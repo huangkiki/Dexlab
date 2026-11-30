@@ -48,6 +48,20 @@
 
 引导夹爪的验收包含持续双侧接触、保持位移、速度和冲量一致性。原分析分开处理低夹持力下的间歇接触、高夹持力下的蠕变，以及边界工况的冲量不闭合。[夹爪原协议和逐例对照](https://github.com/huangkiki/Dexlab/blob/main/docs/pinch-load-results.zh-CN.md) · [平面摩擦原协议](https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/FRICTION_RESPONSE.zh-CN.md)
 
+### Genesis 方块夹持与释放
+
+Genesis 1.5.0 / Quadrants 1.4.0 通过 UniSim 1.7.12 在 CPU FP64 上完成全部 16 个力限工况。每个回合 4 秒，步长 0.5 ms，沿用原来的 64 g 方块、动作和评分。验收结果与 Genesis 1.4.3 历史原生配置逐组一致。**两套配置均通过 7/13 个夹持工况，另有 3/3 个张指对照正确留在桌面。**
+
+夹爪上升时，六个低力限工况仍由桌面分担重力。方块重 0.628 N。下表给出 1.10 s 的受力读回，左、右偏移各跑一遍。六组的保持期最低中心高度均为约 20.0 mm，低于 60 mm 要求，在 2.00 s 进入保持判据时即失分。
+
+| 初始横向偏移 | 逐指力限 | 双指向上支撑 | 桌面向上支撑 |
+| --- | ---: | ---: | ---: |
+| 居中 | 0.2 N | 0.200 N | 0.428 N |
+| 左右各偏 2 mm | 0.2 N | 各 0.119 N | 各 0.509 N |
+| 居中、左偏、右偏 | 0.4 N | 各 0.400 N | 各 0.228 N |
+
+0.8 N 和 10 N 的七组夹持都在保持期把方块中心抬至至少 83.7 mm，并通过释放判据。低力限下像用筷子轻夹仍放在桌上的方块，桌面补足指间摩擦没承担的重量。这里的力来自仿真读回，力限是驱动设置。若要缩小转折区间，需要在 0.4–0.8 N 之间增加同一初态的工况。[原协议、旧版逐项结果和读回](https://github.com/huangkiki/Dexlab/blob/main/docs/force-limit-results.zh-CN.md)
+
 (wuji-hold-release)=
 ## Wuji 双指夹球与释放
 

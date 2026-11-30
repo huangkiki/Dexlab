@@ -193,9 +193,17 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">
 <div><h3><a href="visual-comparisons.html#pinch">夹具夹持、抬升与释放</a></h3>
-<p class="task-register-engines">MuJoCo 4.0.1 · Genesis 1.4.3（独立的历史力限夹持）</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · MuJoCo 引导夹爪加载复测 18 例，3 例通过、9 例物理失败、6 例记录无效。Genesis 独立工况保留历史版。</p>
+<p class="task-register-engines">Genesis 1.5.0 与 1.4.3 · MuJoCo 4.0.1（独立的引导加载协议）</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两套 Genesis 夹持配置同为 7/13，张指对照均 3/3。独立的 MuJoCo 引导加载 18 例中，3 例通过、9 例物理失败、6 例记录无效。</p>
 <p><a href="historical-retests.html#pinch-and-friction">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Genesis 方块夹持 · 13 个力限工况</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">Genesis 1.5.0 · UniSim 1.7.12</th><td>7 / 13</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Genesis 1.4.3 · native</th><td>7 / 13</td><td>0</td></tr>
+</tbody></table>
+<p>相同方块、动作、力限和初始位置。完整夹持及释放各工况得 1 分。3 个张指对照单独报告。</p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">

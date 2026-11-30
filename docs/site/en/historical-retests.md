@@ -48,6 +48,19 @@ The center crosses the floor height at 0.450 s with collision disabled. The spee
 
 The guided-jaw criteria cover sustained bilateral contact, hold displacement, speed and impulse consistency. The original analysis distinguishes intermittent contact under low squeeze, creep under high squeeze, and impulse inconsistencies in borderline cases. [Original guided-jaw protocol and case analysis](https://github.com/huangkiki/Dexlab/blob/main/docs/pinch-load-results.md) · [Planar friction protocol](https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/FRICTION_RESPONSE.md)
 
+### Genesis block grasp and release
+Genesis 1.5.0 / Quadrants 1.4.0 through UniSim 1.7.12 ran all 16 force-limit cases on CPU FP64. Each case used the original four-second action, 0.5 ms timestep, 64 g cube and acceptance criteria. Outcomes matched the archived native Genesis 1.4.3 configuration case by case. **Both configurations passed 7/13 grasps. All 3 open-gripper controls correctly left the cube on the table.**
+
+The table still carried part of the cube's 0.628 N weight as the gripper rose in the six low-cap cases. The readings below are at 1.10 s, with separate runs for the left and right offsets. In all six cases, the hold-window minimum center height was about 20.0 mm, under the 60 mm requirement. The hold check first failed at the start of its scoring window at 2.00 s.
+
+| Initial lateral offset | Per-finger cap | Upward pad support | Upward table support |
+| --- | ---: | ---: | ---: |
+| Centered | 0.2 N | 0.200 N | 0.428 N |
+| 2 mm left or right | 0.2 N | 0.119 N each | 0.509 N each |
+| Centered, left or right | 0.4 N | 0.400 N each | 0.228 N each |
+
+In all seven grasps using caps of 0.8 or 10 N, the cube center stayed at least 83.7 mm high during the hold and the release passed. As with weakly pinching a block on a table with chopsticks, the table carried the weight the pads could not support. These are simulated forces and the actuator cap is a setting. More cases between 0.4 and 0.8 N at the same initial positions would locate the transition more closely. [Original protocol, archived results and force readbacks](https://github.com/huangkiki/Dexlab/blob/main/docs/force-limit-results.md)
+
 (wuji-hold-release)=
 ## Wuji two-finger hold and release
 

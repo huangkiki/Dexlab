@@ -232,14 +232,64 @@
     },
     "pinch-load": {
       "runtime": {
-        "zh": "MuJoCo 4.0.1 · Genesis 1.4.3（独立的历史力限夹持）",
-        "en": "MuJoCo 4.0.1 · Genesis 1.4.3 (separate historical force-limited grasp)"
+        "zh": "Genesis 1.5.0 与 1.4.3 · MuJoCo 4.0.1（独立的引导加载协议）",
+        "en": "Genesis 1.5.0 and 1.4.3 · MuJoCo 4.0.1 (separate guided-loading protocol)"
       },
       "outcome": {
-        "zh": "MuJoCo 引导夹爪加载复测 18 例，3 例通过、9 例物理失败、6 例记录无效。Genesis 独立工况保留历史版。",
-        "en": "The MuJoCo guided-jaw load retest had three passes, nine physical failures and six invalid records in 18 runs. Genesis retains its historical result."
+        "zh": "两套 Genesis 夹持配置同为 7/13，张指对照均 3/3。独立的 MuJoCo 引导加载 18 例中，3 例通过、9 例物理失败、6 例记录无效。",
+        "en": "Both Genesis configurations scored 7/13 grasps and passed all three open-gripper controls. The separate MuJoCo guided-loading test yielded three passes, nine physical failures and six invalid records across 18 cases."
       },
-      "detail": "historical-retests.html#pinch-and-friction"
+      "detail": "historical-retests.html#pinch-and-friction",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "Genesis 方块夹持 · 13 个力限工况",
+            "en": "Genesis block grasp · 13 force-limit cases"
+          },
+          "method": {
+            "zh": "相同方块、动作、力限和初始位置。完整夹持及释放各工况得 1 分。3 个张指对照单独报告。",
+            "en": "Same cube, action, force limits and initial positions. One point per case that met grasp and release criteria. Three open-gripper controls are reported separately."
+          },
+          "profiles": [
+            {
+              "label": "Genesis 1.5.0 · UniSim 1.7.12",
+              "cases": {
+                "dev-cap-0.2": "fail",
+                "dev-cap-0.4": "fail",
+                "dev-cap-0.8": "pass",
+                "dev-cap-10": "pass",
+                "dev-repeat-10": "pass",
+                "eval-left-cap-0.2": "fail",
+                "eval-left-cap-0.4": "fail",
+                "eval-left-cap-0.8": "pass",
+                "eval-left-cap-10": "pass",
+                "eval-right-cap-0.2": "fail",
+                "eval-right-cap-0.4": "fail",
+                "eval-right-cap-0.8": "pass",
+                "eval-right-cap-10": "pass"
+              }
+            },
+            {
+              "label": "Genesis 1.4.3 · native",
+              "cases": {
+                "dev-cap-0.2": "fail",
+                "dev-cap-0.4": "fail",
+                "dev-cap-0.8": "pass",
+                "dev-cap-10": "pass",
+                "dev-repeat-10": "pass",
+                "eval-left-cap-0.2": "fail",
+                "eval-left-cap-0.4": "fail",
+                "eval-left-cap-0.8": "pass",
+                "eval-left-cap-10": "pass",
+                "eval-right-cap-0.2": "fail",
+                "eval-right-cap-0.4": "fail",
+                "eval-right-cap-0.8": "pass",
+                "eval-right-cap-10": "pass"
+              }
+            }
+          ]
+        }
+      ]
     },
     "planar-friction": {
       "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",

@@ -30925,5 +30925,1538 @@
         }
       }
     }
+  },
+  "genesis_force_limit_1_5_0": {
+    "scope": "All sixteen frozen force-limit cases, four seconds per case",
+    "current_configuration": "Genesis 1.5.0 / Quadrants 1.4.0 / UniSim 1.7.12 / CPU FP64",
+    "archived_configuration": "Genesis 1.4.3 / native / CPU FP64",
+    "manifest_sha256": "2ed2d8d1c608d16aaacf052d92777b55398dca1cef7e71df361f7e4e70d14e76",
+    "historical_results_sha256": "4dadfa3c198c25e8a723c0d59093bd497f38c00da4dfc6c058a75f7633d81704",
+    "resources": {
+      "verified_pilot": {
+        "wall_s": 46.27834513800008,
+        "cgroup_sha256": "68beb2d6dab355abb69ad597f407bb858faf792a40b126d2e54f425137cbbac0",
+        "receipt_sha256": "610544a4e0d940a55e4ddcde1283dcf45cc9983f25f4ff0a6bdf8b42fabcaa90"
+      },
+      "remaining": {
+        "wall_s": 277.19002519899914,
+        "cgroup_sha256": "a5a140e35dec5e1f479ce4ee073fab348e6d9be1679ba4562412e2f4d171e4ba",
+        "receipt_sha256": "2e9c388b4139b966da50a5dfca4ae5351e87e193c54c047300f89b69ace932ad"
+      }
+    },
+    "records": [
+      {
+        "score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 5.2226223195610266e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6050678063984824e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-cap-0.2",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 0.2,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "41a988ff89047cb3bbd03a130c0be683e31dc6016b2838fd4bc4aefa1821dc49",
+        "score_sha256": "d870146c3baf82c6ed35d07e12453faa4a3670c638726be2981c26c3fe1264f5",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.019999255159455664,
+          "velocity_z_m_s": 2.4124823914667867e-15,
+          "pad_forces_on_cube_N": [
+            [
+              0.19999999999999174,
+              6.067917296728817e-15,
+              0.0999999999999959
+            ],
+            [
+              -0.20000000000000734,
+              6.16621392679797e-15,
+              0.10000000000000367
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.19999999999999174,
+            0.20000000000000734
+          ],
+          "other_absolute_vertical_support_N": 0.4278399999999991
+        },
+        "historical_score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 5.222622319561161e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6049652585656328e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-cap-0.2",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 0.2,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.24557432398432866
+        }
+      },
+      {
+        "score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 5.261539379516206e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.606668870688976e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-cap-0.4",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 0.4,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "607d600c23c1ddf887dc62d9f6653e84697fd578bcee936a6f9ec44924321539",
+        "score_sha256": "eaffb2c9b1fdd4e57344dc9c9363e6ddd249f3535e8c78f599f4b56bdd5f1f22",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.01999960334575528,
+          "velocity_z_m_s": 2.0728156958655445e-15,
+          "pad_forces_on_cube_N": [
+            [
+              0.3999999999999954,
+              -1.19673628561689e-16,
+              0.1999999999999977
+            ],
+            [
+              -0.4000000000000036,
+              -7.252888993910256e-17,
+              0.2000000000000018
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.3999999999999954,
+            0.4000000000000036
+          ],
+          "other_absolute_vertical_support_N": 0.22783999999995047
+        },
+        "historical_score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 5.2615393795161956e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6066545973025153e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-cap-0.4",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 0.4,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.2440569440368563
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006648502491562869,
+            "reference_table_max_penetration_m": 0.000664850249156284,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6069031658677717e-09,
+            "minimum_hold_center_z_m": 0.0837011011769657,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-cap-0.8",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 0.8,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "5b250a5b4843034107bcd8174ab017170a33f142934f16ddf6e6234bd9b1a7f0",
+        "score_sha256": "e07a928d95072e7b1611472a6c6145884f321560c2b3cc6e46c3726b04ba53ec",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.020049481774986076,
+          "velocity_z_m_s": 0.0007174864168300078,
+          "pad_forces_on_cube_N": [
+            [
+              0.7999999999999938,
+              -4.461887152767359e-14,
+              0.31393216121703404
+            ],
+            [
+              -0.7999999999999936,
+              4.461887185441674e-14,
+              0.3139321612171122
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.7999999999999938,
+            0.7999999999999936
+          ],
+          "other_absolute_vertical_support_N": 0.0
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006648502491588063,
+            "reference_table_max_penetration_m": 0.0006648502491588063,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.605731860421156e-09,
+            "minimum_hold_center_z_m": 0.0837011011769657,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-cap-0.8",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 0.8,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.269395547977183
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006648491197916417,
+            "reference_table_max_penetration_m": 0.000664849119791644,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.605267017284134e-09,
+            "minimum_hold_center_z_m": 0.0837011018485747,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-cap-10",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "f91b81cbe5a6a12d21bdf87e0c3596b18e364d1f192891c771f5d1c1f6bc5b9f",
+        "score_sha256": "834139febfd1d972e0c7746685212381712fa9cbb43417c5024a8cacac9242f9",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.020049481835526205,
+          "velocity_z_m_s": 0.0007174870905375643,
+          "pad_forces_on_cube_N": [
+            [
+              0.9904515775860738,
+              -2.2390990647530982e-14,
+              0.3139321612152668
+            ],
+            [
+              -0.9904515775860757,
+              2.2390990890225462e-14,
+              0.3139321612150705
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.9904515775860738,
+            0.9904515775860757
+          ],
+          "other_absolute_vertical_support_N": 0.0
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.000664849119904564,
+            "reference_table_max_penetration_m": 0.000664849119904564,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6052971944291032e-09,
+            "minimum_hold_center_z_m": 0.0837011018485747,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-cap-10",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.2731002179789357
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006648491197916417,
+            "reference_table_max_penetration_m": 0.000664849119791644,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.605267017284134e-09,
+            "minimum_hold_center_z_m": 0.0837011018485747,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-repeat-10",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "da83636456da3b307f0823caaa84730241fe26b5dea77ee73a554c38e41e795a",
+        "score_sha256": "4f540911688daff4a5d53a6ee9a3411a4cc5f70f3f54247a3ff8a232ccc6b7d1",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.020049481835526205,
+          "velocity_z_m_s": 0.0007174870905375643,
+          "pad_forces_on_cube_N": [
+            [
+              0.9904515775860738,
+              -2.2390990647530982e-14,
+              0.3139321612152668
+            ],
+            [
+              -0.9904515775860757,
+              2.2390990890225462e-14,
+              0.3139321612150705
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.9904515775860738,
+            0.9904515775860757
+          ],
+          "other_absolute_vertical_support_N": 0.0
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.000664849119904564,
+            "reference_table_max_penetration_m": 0.000664849119904564,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6052971944291032e-09,
+            "minimum_hold_center_z_m": 0.0837011018485747,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-repeat-10",
+            "split": "development",
+            "condition": "pinch",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.2719706589705311
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 3.9784150574380395e-06,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.987417466173537e-10,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-open",
+            "split": "development",
+            "condition": "open_negative",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "bc38b2425f14fe325a2b2eab859feb96bb573b0434cb419543a1407e69978bf7",
+        "score_sha256": "5a316e43317569d8d37e42438de3c3164929ac81bbd715e0dd8866204830331c",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.01999890697381822,
+          "velocity_z_m_s": -3.096638452458028e-14,
+          "pad_forces_on_cube_N": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.0,
+            0.0
+          ],
+          "other_absolute_vertical_support_N": 0.6278400001296607
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 3.9784150574380395e-06,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.987417466173537e-10,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "dev-open",
+            "split": "development",
+            "condition": "open_negative",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.0
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.1467897769762203
+        }
+      },
+      {
+        "score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 4.8588516049666523e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.5981787642776426e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-cap-0.2",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.2,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "1934dc2cb0e3ced8c579f2c14b5362a8887f3b3f14a3757fcf21a02b6396bf18",
+        "score_sha256": "1d6f60c79e178e4e28f48043d8789ae3b314f7f2f2994da6425237214080dc31",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.019999113919910487,
+          "velocity_z_m_s": 3.3582513100991617e-10,
+          "pad_forces_on_cube_N": [
+            [
+              0.19999999876467972,
+              1.3411198689870614e-11,
+              0.09999496493628732
+            ],
+            [
+              -0.03775792197289472,
+              -1.917104371066598e-12,
+              0.01887896098644736
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.19999999876467972,
+            0.03775792197289472
+          ],
+          "other_absolute_vertical_support_N": 0.5089660740696564
+        },
+        "historical_score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 4.85885345729243e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.566529865286427e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-cap-0.2",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.2,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.2523709060042165
+        }
+      },
+      {
+        "score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 9.861594815261179e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.60444948334667e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-cap-0.4",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.4,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "25f96ed2b3dacdb92733c63527587fe3ce0502bc8999cdf6a5b7b6ad4e19fe8c",
+        "score_sha256": "b1cd6116c19c84694f96adbe09f3b904210aff101fb5dceb6d35b0c50ab947eb",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.01999960334575528,
+          "velocity_z_m_s": 2.0642188105522847e-15,
+          "pad_forces_on_cube_N": [
+            [
+              0.4000000002085991,
+              -5.741330820274405e-13,
+              0.20000000010428112
+            ],
+            [
+              -0.39999999979144885,
+              5.612088972094074e-13,
+              0.19999999989574285
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.4000000002085991,
+            0.39999999979144885
+          ],
+          "other_absolute_vertical_support_N": 0.2278400000000786
+        },
+        "historical_score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 9.8645654241232e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.59080767667296e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-cap-0.4",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.4,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.2622400539694354
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006650876766198018,
+            "reference_table_max_penetration_m": 0.0006650876766198001,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.60444948334667e-09,
+            "minimum_hold_center_z_m": 0.08370078457286204,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-cap-0.8",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.8,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "1d4011ad7eb86c6f3687033c5e61c3ba88e89c1f96b20a5b0bb91a262a435430",
+        "score_sha256": "5abe745cb73d85ac87f7b89b7344eef52285a8b980f98d8afabcc8f23f22cdac",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.020049166016955257,
+          "velocity_z_m_s": 0.0007174218118515159,
+          "pad_forces_on_cube_N": [
+            [
+              0.7999999999582376,
+              -6.196015145325826e-10,
+              0.3154370987897571
+            ],
+            [
+              -0.8000000000418748,
+              7.333470170638746e-10,
+              0.31242754037366915
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.7999999999582376,
+            0.8000000000418748
+          ],
+          "other_absolute_vertical_support_N": 0.0
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006650870699778146,
+            "reference_table_max_penetration_m": 0.0006650870699778134,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.59080767667296e-09,
+            "minimum_hold_center_z_m": 0.08370078532050079,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-cap-0.8",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.8,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.28327865502797067
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.000665158096312264,
+            "reference_table_max_penetration_m": 0.0006651580963122627,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.60444948334667e-09,
+            "minimum_hold_center_z_m": 0.08370078747729374,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-cap-10",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 10.0,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "1855aab1d83a8747278f2194ebe21c3e8b65d9d6c72c10c8812d0e97ab81a451",
+        "score_sha256": "bb08d12a24572f5531db453b8d4275a157866ffc385c0fb41223fd4409a34384",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.020049169010717245,
+          "velocity_z_m_s": 0.0007173726684776275,
+          "pad_forces_on_cube_N": [
+            [
+              0.989786856502441,
+              -4.173295522221557e-10,
+              0.3307917667721667
+            ],
+            [
+              -0.9911163727032084,
+              4.173295833578773e-10,
+              0.29707311434656236
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.989786856502441,
+            0.9911163727032084
+          ],
+          "other_absolute_vertical_support_N": 0.0
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006651573827965338,
+            "reference_table_max_penetration_m": 0.0006651573827965336,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.59080767667296e-09,
+            "minimum_hold_center_z_m": 0.08370078832311136,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-cap-10",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 10.0,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.2807992320158519
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 3.9784150574380395e-06,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.987453470442203e-10,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-open",
+            "split": "evaluation",
+            "condition": "open_negative",
+            "force_limit_N": 10.0,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "050b679eae6fae43677307ef15fc1d7a54d354f51fbbc477e3b3eecfaa069678",
+        "score_sha256": "6beb0bae3cf65ef8b38a929e31c73026dccfc534da4555bdd38499f10663d6ad",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.01999890697381822,
+          "velocity_z_m_s": -3.096628432882892e-14,
+          "pad_forces_on_cube_N": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.0,
+            0.0
+          ],
+          "other_absolute_vertical_support_N": 0.6278400001296605
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 3.9784150574380395e-06,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.987435476161001e-10,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-left-open",
+            "split": "evaluation",
+            "condition": "open_negative",
+            "force_limit_N": 10.0,
+            "initial_x_m": -0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.17119371402077377
+        }
+      },
+      {
+        "score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 4.8588516049659585e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.5993331396418414e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-cap-0.2",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.2,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "9a26321584fe6dc4b1a781f6db4fa8d632e1b5d21d6025f0a230a02eb602e0b3",
+        "score_sha256": "c4f9cc82830107ce1486b5b90295556004abef78e97878b5948b74a1db3ea307",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.019999113919910484,
+          "velocity_z_m_s": 3.3582510819070857e-10,
+          "pad_forces_on_cube_N": [
+            [
+              0.03775792197288494,
+              1.86770104196279e-12,
+              0.01887896098644247
+            ],
+            [
+              -0.19999999876467958,
+              -1.250426821181848e-11,
+              0.09999496493628725
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.03775792197288494,
+            0.19999999876467958
+          ],
+          "other_absolute_vertical_support_N": 0.5089660740697216
+        },
+        "historical_score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 4.858853610928383e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.5733137801574588e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-cap-0.2",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.2,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.26089346897788346
+        }
+      },
+      {
+        "score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 9.861594815261526e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6044500769604624e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-cap-0.4",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.4,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "2f0694c5de679a6a3dee529bf92cff7f5c4e2edeae13d9acd05a9395c01a48ab",
+        "score_sha256": "6c74209578d7579817c1d4bde373dba8469b299c9a501deb734643b2bd25f741",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.01999960334575528,
+          "velocity_z_m_s": 2.1204495532137153e-15,
+          "pad_forces_on_cube_N": [
+            [
+              0.39999999979146433,
+              -5.60316760669134e-13,
+              0.19999999989575062
+            ],
+            [
+              -0.4000000002086131,
+              5.74559193730629e-13,
+              0.2000000001042881
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.39999999979146433,
+            0.4000000002086131
+          ],
+          "other_absolute_vertical_support_N": 0.22783999999976773
+        },
+        "historical_score": {
+          "passed": false,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": false,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {
+            "hold_or_negative": 2.0
+          },
+          "metrics": {
+            "native_max_penetration_m": 9.864565414390361e-05,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.5827107977453674e-09,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-cap-0.4",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.4,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": false,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.25461766502121463
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006650876766202684,
+            "reference_table_max_penetration_m": 0.0006650876766202685,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6044500769604624e-09,
+            "minimum_hold_center_z_m": 0.08370078457286204,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-cap-0.8",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.8,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "77b00d99cdea4808d318aca7723f995a3037d580d1a9d965b5eee1ec4593663b",
+        "score_sha256": "1edfe3a2830dcb8f859a28d43ffe653fa4b2b1dcf21740659bfae673fb766e16",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.020049166016955257,
+          "velocity_z_m_s": 0.0007174218118515161,
+          "pad_forces_on_cube_N": [
+            [
+              0.8000000000418658,
+              -3.5260196543428422e-09,
+              0.31242754037382575
+            ],
+            [
+              -0.7999999999582312,
+              3.5260457819813123e-09,
+              0.31543709878960047
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.8000000000418658,
+            0.7999999999582312
+          ],
+          "other_absolute_vertical_support_N": 0.0
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006650870699061085,
+            "reference_table_max_penetration_m": 0.0006650870699061104,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.5827107977453674e-09,
+            "minimum_hold_center_z_m": 0.08370078532051246,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-cap-0.8",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 0.8,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.28667736798524857
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006651580963115566,
+            "reference_table_max_penetration_m": 0.000665158096311555,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6044500769604624e-09,
+            "minimum_hold_center_z_m": 0.08370078747729374,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-cap-10",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "6bf4534d6f8b3bdca493fde505e9a131fa0d113de532a4e1f9f34fb89a7183f7",
+        "score_sha256": "b439500cbcd20ff917ed0ed1da407ed15cc3d2a84c7d2d5fe5b725ed31458c68",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.020049169010717245,
+          "velocity_z_m_s": 0.0007173726684776273,
+          "pad_forces_on_cube_N": [
+            [
+              0.9911163727032126,
+              -4.1749004014376843e-10,
+              0.2970731143465785
+            ],
+            [
+              -0.9897868565024482,
+              4.1749004347654684e-10,
+              0.33079176677215055
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.9911163727032126,
+            0.9897868565024482
+          ],
+          "other_absolute_vertical_support_N": 0.0
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 0.0006651573827800508,
+            "reference_table_max_penetration_m": 0.0006651573827800503,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.587667754009365e-09,
+            "minimum_hold_center_z_m": 0.08370078832312274,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-cap-10",
+            "split": "evaluation",
+            "condition": "pinch",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.2974043019930832
+        }
+      },
+      {
+        "score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 3.9784150574380395e-06,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.987462460336416e-10,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-open",
+            "split": "evaluation",
+            "condition": "open_negative",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim"
+        },
+        "protocol_sha256": "68ebc20e5ccfe4514348407ca6141fc2afe507e2c310182cc5cab4a73b63aed5",
+        "score_sha256": "1efaf738291f775ad034b7b701debe821f1c9a7cbe25f4ba203a2573a7f9ebf1",
+        "force_sample_at_1_1_s": {
+          "time_s": 1.1,
+          "center_z_m": 0.01999890697381822,
+          "velocity_z_m_s": -3.0966654458068e-14,
+          "pad_forces_on_cube_N": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          "pad_abs_x_force_proxy_N": [
+            0.0,
+            0.0
+          ],
+          "other_absolute_vertical_support_N": 0.6278400001296616
+        },
+        "historical_score": {
+          "passed": true,
+          "checks": {
+            "declared_import": true,
+            "native_penetration_1mm": true,
+            "reference_table_penetration_1mm": true,
+            "force_ledger": true,
+            "momentum_balance_5percent_weight": true,
+            "released": true,
+            "hold_or_negative": true,
+            "initial_rest_orientation": true,
+            "box_inertia_and_friction": true
+          },
+          "first_failure_time_s": {},
+          "metrics": {
+            "native_max_penetration_m": 3.9784150574380395e-06,
+            "reference_table_max_penetration_m": 3.9784150574380395e-06,
+            "maximum_force_ledger_error_N": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.9873994622960843e-10,
+            "minimum_hold_center_z_m": 0.01999890697381819,
+            "maximum_release_center_z_m": 0.019998906973818325
+          },
+          "case": {
+            "id": "eval-right-open",
+            "split": "evaluation",
+            "condition": "open_negative",
+            "force_limit_N": 10.0,
+            "initial_x_m": 0.002
+          },
+          "numerically_valid": true,
+          "task_passed": true,
+          "scope": "Fixed simulation challenges; no hardware or population success claim",
+          "scoring_wall_s": 0.1706738649518229
+        }
+      }
+    ]
   }
 }

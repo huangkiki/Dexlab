@@ -193,9 +193,17 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">
 <div><h3><a href="visual-comparisons.html#pinch">Fixture pinch, lift &amp; release</a></h3>
-<p class="task-register-engines">MuJoCo 4.0.1 · Genesis 1.4.3 (separate historical force-limited grasp)</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The MuJoCo guided-jaw load retest had three passes, nine physical failures and six invalid records in 18 runs. Genesis retains its historical result.</p>
+<p class="task-register-engines">Genesis 1.5.0 and 1.4.3 · MuJoCo 4.0.1 (separate guided-loading protocol)</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both Genesis configurations scored 7/13 grasps and passed all three open-gripper controls. The separate MuJoCo guided-loading test yielded three passes, nine physical failures and six invalid records across 18 cases.</p>
 <p><a href="historical-retests.html#pinch-and-friction">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Genesis block grasp · 13 force-limit cases</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">Genesis 1.5.0 · UniSim 1.7.12</th><td>7 / 13</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Genesis 1.4.3 · native</th><td>7 / 13</td><td>0</td></tr>
+</tbody></table>
+<p>Same cube, action, force limits and initial positions. One point per case that met grasp and release criteria. Three open-gripper controls are reported separately.</p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">
