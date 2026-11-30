@@ -179,12 +179,12 @@ The two tomato-sauce failures on the current release occurred during grasp acqui
 
 All scores here use final goals. The new force data come from replays with verified original trajectories and goals. Force timestamps are native solve times. [Original workflow and held-out physics scores](libero-workflow.md)
 
-The two milk regressions occurred at different points in the replay. Pose and command times are control-step endpoints. Forces in the table come from the archived 2.3.7 substeps.
+The two milk regressions occurred at different points in the replay. Pose and command times are control-step endpoints. Native forces come from both versions. Observation-only reruns on 4.0.1 preserved the complete trajectories and goal flags.
 
 | Demonstration | First measured deviation and consequence |
 | --- | --- |
-| `demo_18` | Both runs grasped and raised the carton about 199 mm. At the 6.75 s open command, the carton was about 156 mm high on both runs. By 7.00 s the archived fingers had separated, and at 7.10 s the carton reached the basket goal. On 4.0.1 the carton rose another 44.9 mm while remaining about 25–28 mm below the hand. It ended only 7.4 mm from the basket center horizontally, with the basket goal still false. Native pad contact and finger positions around the open command can distinguish continued pinching from another hand contact. |
-| `demo_38` | The first close command ended at 2.65 s. During the first lift, the new carton rose 83.5 mm by the 3.75 s open command, while the archived carton remained floor-supported with 0.564 N upward at that time. The new carton fell and had shifted 80.9 mm by the second closing command at 4.55 s. It never lifted again and ended 553 mm from the basket. On 2.3.7 the second grasp lifted it by 235 mm and reached the goal at 9.15 s. The new carton and pad contacts during the first opening and second approach can resolve exactly where it slipped or was missed. |
+| `demo_18` | Both runs lifted the carton about 199 mm. At the 6.75 s open command, the carton was about 156 mm high on both runs. In 2.3.7 both fingers had separated by 7.00 s and the carton reached the goal at 7.10 s. In 4.0.1 the left tip re-established contact at 6.992 s and kept supporting the carton, with 0.670 N upward at 7.20 s against a weight of 0.672 N. The carton rose another 44.9 mm after the open command and ended 7.4 mm from the basket center horizontally with the goal false. Finger position and contact locations would show how the carton stayed on the tip. |
+| `demo_38` | After the first close at 2.65 s, the newer carton rose 83.5 mm by the 3.75 s open command. The archived carton was still floor-supported with 0.564 N upward. On 4.0.1 both pads had separated at 3.996 s and the carton regained floor contact at 4.086 s. During the next approach, the left finger pushed down with 76.9 N and the floor supported 77.7 N at 4.20 s. By the second close at 4.55 s the carton had shifted 80.9 mm. Both pads never re-established support in the measured retry window. The carton ended 553 mm from the basket. On 2.3.7 the second grasp reached the goal at 9.15 s. Contact positions and carton orientation would show how the offset changed the retry. |
 
 (cloth-development-retest)=
 ## Cloth extension, sag and sphere drape · Development retest
@@ -209,7 +209,7 @@ Newton VBD was the sole sag failure. Gravity folded the hanging cloth around its
 
 ### Robot cloth grasp · Compatibility of the archived settings
 
-The MuJoCo 3.14.0 robot grasp used the discrete integrator with flex-edge damping of 0.002. MuJoCo 4.0.1 rejected that combination during model load, before the first step. The official changelog confirms that this combination was removed. The archived score remains available. A different integrator or damping setup requires separate qualification. [Original robot grasp protocol](https://github.com/huangkiki/Dexlab/blob/main/demos/cloth-folding/SETTLING.md) · [Official MuJoCo change](https://mujoco.readthedocs.io/en/4.0.1/changelog.html)
+The MuJoCo 3.14.0 robot grasp used the discrete integrator with flex-edge damping of 0.002. MuJoCo 4.0.1 rejected the combination before the first step in both the box-table baseline and the convex-mesh compliance configuration. The official changelog confirms that this combination was removed. The archived score remains available. A different integrator or damping setup requires separate qualification. [Original robot grasp protocol](https://github.com/huangkiki/Dexlab/blob/main/demos/cloth-folding/SETTLING.md) · [Official MuJoCo change](https://mujoco.readthedocs.io/en/4.0.1/changelog.html)
 
 (rss-wiping-retest)=
 ## Sponge wiping · Three matched latch comparisons
