@@ -207,6 +207,12 @@ MuJoCo 4.0.1 和 SuperDex 1.0.1 FP64 均通过标准场景。两组在 11–14 s
 
 历史 0.25 ms 回合完成了抓梗和支撑保持。指腹与苹果的接触几何最大重叠达 1.152 mm，超过 1 mm 上限，因此本档失分。原存档给出了峰值和判据结果。要定位首次越线的时刻及对应指腹，需要按步读回旧回合的接触距离。4.0.1 的中间档穿透在三档中最大，三档均在上限以内。[历史逐档评分](https://github.com/huangkiki/Dexlab/blob/main/demos/apple-stem-grasp/evidence/benchmark/timestep-v1.json)
 
+### SuperDex 三档步长
+
+SuperDex 1.0.1 和历史 1.0.0 均使用 CPU FP64。同一标准场景用 2、1、0.5 ms 各跑一次，两个版本均为 **3/3**。新版三档的最大穿透分别约为 **0.4523、0.4517、0.4520 mm**。三组在 11–14 s 内均由两侧指腹持续支撑苹果梗。
+
+在共同的 **0.5 ms** 步长上，MuJoCo 4.0.1 和 SuperDex 1.0.1 都通过原判据。各引擎沿用自身的接触和驱动参数。[历史逐档评分](https://github.com/huangkiki/Dexlab/blob/main/demos/apple-stem-grasp/evidence/benchmark/timestep-v1.json)
+
 (bumi-fixed-actor-retest)=
 ## Bumi 动作模仿 · 固定策略
 

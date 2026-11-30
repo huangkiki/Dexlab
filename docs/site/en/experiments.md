@@ -163,7 +163,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">Apple-stem grasp · SDF contact</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both engines passed the 14-second standard scene and tied at 3/3 on the completed perturbations. The current MuJoCo stack passed all three timesteps. Remaining perturbations and the PhysX path are pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both engines passed the 14-second standard scene and their three timesteps. They tied at 3/3 on the matched perturbations. Remaining perturbations and the PhysX path are pending.</p>
 <p><a href="historical-retests.html#apple-stem-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -189,6 +189,14 @@ AMP recorder parity failure <amp-lift>
 <tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>3 / 3</td><td>0</td></tr>
 </tbody></table>
 <p>Both engines completed 3 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings.</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Apple-stem grasp · Three SuperDex timesteps</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.0 FP64</th><td>3 / 3</td><td>0</td></tr>
+</tbody></table>
+<p>Same standard task, input parameters and criteria. One point per pass at 2, 1 and 0.5 ms. Both versions used CPU FP64.</p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">

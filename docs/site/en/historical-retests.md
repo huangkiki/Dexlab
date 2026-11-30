@@ -206,6 +206,12 @@ Both stacks used the same 14-second standard task, 200 g apple, action parameter
 
 The archived 0.25 ms run completed the grasp and held the apple. Peak overlap between the finger pad and apple collision geometry reached 1.152 mm, exceeding the 1 mm limit and costing that timestep its point. The archive gives the peak and check results. Per-step contact distances from the old run are needed to identify the first crossing and the pad involved. In 4.0.1, the middle timestep recorded the highest penetration of the three, and all three stayed below the limit. [Archived scores by timestep](https://github.com/huangkiki/Dexlab/blob/main/demos/apple-stem-grasp/evidence/benchmark/timestep-v1.json)
 
+### Three SuperDex timesteps
+
+SuperDex 1.0.1 and the archived 1.0.0 ran the same standard scene using CPU FP64. Both scored **3/3** across 2, 1 and 0.5 ms. On 1.0.1, peak penetrations were about **0.4523, 0.4517 and 0.4520 mm**, respectively. Both pads supported the stem throughout the 11–14 s hold on all three runs.
+
+At the shared **0.5 ms** timestep, MuJoCo 4.0.1 and SuperDex 1.0.1 both passed the original criteria. Each engine retained its own contact and drive settings. [Archived scores by timestep](https://github.com/huangkiki/Dexlab/blob/main/demos/apple-stem-grasp/evidence/benchmark/timestep-v1.json)
+
 (bumi-fixed-actor-retest)=
 ## Bumi motion imitation · Fixed policy
 

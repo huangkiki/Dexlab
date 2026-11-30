@@ -1083,8 +1083,8 @@
     "apple": {
       "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
       "outcome": {
-        "zh": "两个引擎均通过 14 秒标准场景。已复测的三组扰动并列 3/3。MuJoCo 的三档步长全部通过。其余扰动及 PhysX 路径待完成。",
-        "en": "Both engines passed the 14-second standard scene and tied at 3/3 on the completed perturbations. The current MuJoCo stack passed all three timesteps. Remaining perturbations and the PhysX path are pending."
+        "zh": "两个引擎均通过 14 秒标准场景和各自三档步长。已配对的三组扰动并列 3/3。其余扰动及 PhysX 路径待完成。",
+        "en": "Both engines passed the 14-second standard scene and their three timesteps. They tied at 3/3 on the matched perturbations. Remaining perturbations and the PhysX path are pending."
       },
       "detail": "historical-retests.html#apple-stem-retest",
       "comparisons": [
@@ -1164,6 +1164,34 @@
                 "regression-000": "pass",
                 "regression-002": "pass",
                 "regression-003": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "苹果抓梗 · SuperDex 三档步长",
+            "en": "Apple-stem grasp · Three SuperDex timesteps"
+          },
+          "method": {
+            "zh": "相同标准任务、输入参数和判据，2、1、0.5 ms 每档通过得 1 分。两个版本均使用 CPU FP64。",
+            "en": "Same standard task, input parameters and criteria. One point per pass at 2, 1 and 0.5 ms. Both versions used CPU FP64."
+          },
+          "profiles": [
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "2000us": "pass",
+                "1000us": "pass",
+                "500us": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.0 FP64",
+              "cases": {
+                "2000us": "pass",
+                "1000us": "pass",
+                "500us": "pass"
               }
             }
           ]
