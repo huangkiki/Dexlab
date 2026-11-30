@@ -124,4 +124,11 @@ Newton VBD was the sole sag failure. Gravity folded the hanging cloth around its
 
 MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run, both finger pads supported the stem throughout the 11–14 s hold. MuJoCo recorded 0.121 mm peak penetration and 0.251 mm peak wrist-relative displacement during the hold. SuperDex recorded 0.452 mm and 0.040 mm, respectively. The scene and grasp objective were shared. Each engine retained its drive and contact settings, with timesteps of 0.5 and 2 ms, respectively. The ten perturbations and the separate PhysX path are scheduled for separate retests. <a href="experiments.html#apple-replays">Original grasp evidence and replays</a>
 
+(bumi-fixed-actor-retest)=
+## Bumi motion imitation · Fixed policy
+
+RaiSim 2.19.0 on CPU FP64 evaluated the original set of six reference motions. Each clip started at its beginning using the MuJoCo policy weights from update 10,000. Walk, run, jump, dance and fight completed. Mean body position error across the six clips was 57.1 mm.
+
+The fall-and-get-up clip triggered tracking termination at 0.404% progress. The current record locates the problem in pose tracking at the start of the clip. Per-step trunk height, tilt and limb height are needed to determine which error drove the termination score over its limit. The same-weight older-release control is pending. The original report covers continued training through update 15,000. [Reference motions, historical training and termination criteria](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md)
+
 <a href="experiments.html#tasks-deformables">Cloth development ranks</a> · <a href="experiments.html#tasks-rigid-contact">Rigid-contact ranks</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

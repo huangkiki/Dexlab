@@ -322,8 +322,9 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md">Bumi motion imitation</a></h3>
-<p class="task-register-engines">RaiSim 2.16.0 CPU FP64</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · The frozen MuJoCo checkpoint completed 5/6 clips in RaiSim. After training through update 15,000, the final checkpoint completed 0/6.</p>
+<p class="task-register-engines">RaiSim 2.19.0 CPU FP64</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The fixed MuJoCo policy completed 5/6 clips with 57.1 mm mean body position error. The fall-and-get-up clip terminated shortly after reset.</p>
+<p><a href="historical-retests.html#bumi-fixed-actor-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
 </div>

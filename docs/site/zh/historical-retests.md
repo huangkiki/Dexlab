@@ -124,4 +124,11 @@ MuJoCo 和 SuperDex 首次超限时，最深三角面的节点也已越过球面
 
 MuJoCo 4.0.1 和 SuperDex 1.0.1 FP64 均通过标准场景。两组在 11–14 s 保持期均由两侧指腹支撑苹果梗。MuJoCo 的最大穿透为 0.121 mm，保持期相对手腕最大位移为 0.251 mm。SuperDex 分别为 0.452 mm 和 0.040 mm。两组使用同一标准苹果和抓持任务，步长分别为 0.5 ms 和 2 ms，沿用各自的驱动与接触设置。十组扰动和独立的 PhysX 路径另行复测。<a href="experiments.html#apple-replays">原抓梗实验与回放</a>
 
+(bumi-fixed-actor-retest)=
+## Bumi 动作模仿 · 固定策略
+
+RaiSim 2.19.0 在 CPU FP64 上复测了六段原参考动作。使用第 10,000 次更新的 MuJoCo 策略权重，在每段参考动作开头重置。走、跑、跳、舞蹈和搏击五段完成，六段平均身体位置误差为 57.1 mm。
+
+跌倒起身段在进度 0.404% 时触发跟踪终止条件。现有新版记录将失效定位到动作开头的姿态跟踪。躯干高度、倾斜和四肢高度如何推动终止分数越界，需要逐步核对。同权重的旧版对照待复测。第 15,000 次更新的续训结果见原报告。[参考动作、历史训练和终止判据](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.zh-CN.md)
+
 <a href="experiments.html#tasks-deformables">布料开发工况排名</a> · <a href="experiments.html#tasks-rigid-contact">刚体接触排名</a> · <a href="experience.html#normal-response">原接触响应协议与分析</a> · [双球历史结果](results.md) · [逐工况评分、输入和记录哈希](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

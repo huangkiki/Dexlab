@@ -20992,5 +20992,66 @@
       "vertical_speed_error_from_free_fall_cm_s": -0.007324219000111043,
       "center_height_error_from_semi_implicit_reference_cm": -0.002270171666623355
     }
+  },
+  "bumi_fixed_actor_219": {
+    "scope": "Frozen MuJoCo policy from update 10000; native RaiSim evaluation on six reference motions",
+    "engine": "RaiSim",
+    "version": "2.19.0",
+    "physics": "CPU FP64",
+    "policy_inference": "CUDA",
+    "actor_input_sha256": "f5b52f67080b1d4bfe7211a467ab12fe94ff310d05187d80474c8730b9aa8d96",
+    "source_checkpoint_sha256": "b2ba0efc3b099ad47f43c59462165a5d14d7320bff4990719738e8061ce80f81",
+    "reference_motion_sha256": "8a9ac977de900db22038780f40b914f5a03454532130129aaa876b7a9eaf11e5",
+    "verified_policy_source_files": 41,
+    "completed": 5,
+    "episodes": 6,
+    "clips": [
+      {
+        "motion": "walk1_subject1",
+        "completed": true,
+        "failed": false,
+        "progress": 0.9999234676361084,
+        "body_position_error_mean": 0.02309351973235607
+      },
+      {
+        "motion": "run1_subject5",
+        "completed": true,
+        "failed": false,
+        "progress": 0.9999158978462219,
+        "body_position_error_mean": 0.0326346829533577
+      },
+      {
+        "motion": "jumps1_subject1",
+        "completed": true,
+        "failed": false,
+        "progress": 0.9999181628227234,
+        "body_position_error_mean": 0.03515194356441498
+      },
+      {
+        "motion": "dance1_subject3",
+        "completed": true,
+        "failed": false,
+        "progress": 0.9998478889465332,
+        "body_position_error_mean": 0.029320206493139267
+      },
+      {
+        "motion": "fallAndGetUp1_subject4",
+        "completed": false,
+        "failed": true,
+        "progress": 0.0040423255413770676,
+        "body_position_error_mean": 0.18429812788963318
+      },
+      {
+        "motion": "fight1_subject3",
+        "completed": true,
+        "failed": false,
+        "progress": 0.9999183416366577,
+        "body_position_error_mean": 0.03817353770136833
+      }
+    ],
+    "body_position_error_mean": 0.05711200305571159,
+    "result_sha256": "8bbf2533b33416c44676055b0cfc83b84113f23a3e9004a47ce388e86252d40b",
+    "final_resource_receipt_sha256": "884afcc9394ca2467abe8e1bfea87a4245c61a1c3623f2710bda1e2a2869a9a5",
+    "container_final_cgroup_sha256": "0c8b95db04aab87aa99279575d52973666b398af4ae2fe57fd33454bd8b160ce"
   }
 }

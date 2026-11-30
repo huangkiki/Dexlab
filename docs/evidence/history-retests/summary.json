@@ -697,6 +697,14 @@
           ]
         }
       ]
+    },
+    "raisim-bumi": {
+      "runtime": "RaiSim 2.19.0 CPU FP64",
+      "outcome": {
+        "zh": "固定的 MuJoCo 策略完成 5/6 段，平均身体位置误差 57.1 mm。跌倒起身段在动作开头终止。",
+        "en": "The fixed MuJoCo policy completed 5/6 clips with 57.1 mm mean body position error. The fall-and-get-up clip terminated shortly after reset."
+      },
+      "detail": "historical-retests.html#bumi-fixed-actor-retest"
     }
   },
   "incline_profiles": {

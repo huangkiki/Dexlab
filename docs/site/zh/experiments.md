@@ -322,8 +322,9 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.zh-CN.md">Bumi 动作模仿</a></h3>
-<p class="task-register-engines">RaiSim 2.16.0 CPU FP64</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 冻结的 MuJoCo checkpoint 在 RaiSim 上完成 5/6 段动作。继续训练至第 15,000 次更新后，最终 checkpoint 完成 0/6。</p>
+<p class="task-register-engines">RaiSim 2.19.0 CPU FP64</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 固定的 MuJoCo 策略完成 5/6 段，平均身体位置误差 57.1 mm。跌倒起身段在动作开头终止。</p>
+<p><a href="historical-retests.html#bumi-fixed-actor-retest">复测记录与判据</a></p>
 </div>
 </article>
 </div>
