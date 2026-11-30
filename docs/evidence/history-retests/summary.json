@@ -326,21 +326,143 @@
     "banana-cut": {
       "runtime": "DexLab CPU TLMPM @ b85979b",
       "outcome": {
-        "zh": "标准三刀工况逐刀形成 2、3、4 块，探测后相对位移 3.807 mm，通过原判据。其余五个配置与对照仍按原清单复测。",
-        "en": "The standard case formed two, three, then four pieces. The probe gave 3.807 mm relative displacement and met the frozen criteria. Five configurations and controls remain in the retest."
+        "zh": "标准与半步长两组均逐刀形成 2、3、4 块，通过原判据。探测后相对位移分别为 3.807 和 4.034 mm。其余四组待复测。",
+        "en": "Standard and half-timestep cases formed two, three, then four pieces and passed. Probe displacement was 3.807 and 4.034 mm, respectively. Four cases remain."
       },
       "detail": "historical-retests.html#banana-three-cut-retest"
     },
     "libero-workflow": {
       "runtime": {
-        "zh": "MuJoCo 4.0.1 · robosuite 1.4.0（开发复测）",
-        "en": "MuJoCo 4.0.1 · robosuite 1.4.0 (development replay)"
+        "zh": "MuJoCo 4.0.1 与 2.3.7 · robosuite 1.4.0",
+        "en": "MuJoCo 4.0.1 and 2.3.7 · robosuite 1.4.0"
       },
       "outcome": {
-        "zh": "奶油奶酪示范 demo_1 完整执行 187 步，终态达到原生目标。子步受力、两档步长与留出结果仍采用历史版证据。",
-        "en": "Cream-cheese demo_1 executed all 187 actions and reached its final native goal. Substep force, timestep and held-out results retain their historical evidence."
+        "zh": "新版完整复跑奶油奶酪任务的 50 条原示范，终态目标 50/50。49 条可逐项比对的示范中，两版同为 49/49。子步受力复测待做。",
+        "en": "All 50 original cream-cheese demonstrations reached the final goal on 4.0.1. Both versions reached 49/49 on the verified shared cases. Substep force retests are pending."
       },
-      "detail": "historical-retests.html#libero-goal-retest"
+      "detail": "historical-retests.html#libero-goal-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "LIBERO 奶油奶酪 · 49 条可核对的共同示范",
+            "en": "LIBERO cream cheese · 49 verified shared demonstrations"
+          },
+          "method": {
+            "zh": "同一示范、初始状态、动作与控制间隔。终态满足原生目标得 1 分。新版的 50 条复测中，有 49 条可逐项核对旧记录。",
+            "en": "Same demonstrations, initial states, actions and control periods. One point if the final native goal is satisfied. Historical records could be verified for 49 of the 50 retested demonstrations."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_1": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_2": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_3": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_4": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_1": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_2": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_3": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_4": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass"
+              }
+            }
+          ]
+        }
+      ]
     },
     "cloth": {
       "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64 · Newton Physics 1.8.0 / Warp 1.19.0",

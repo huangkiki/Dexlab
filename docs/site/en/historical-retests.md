@@ -48,14 +48,14 @@ DexLab CPU TLMPM source `140970f` replayed five cases. Full cut, half timestep a
 The partial-cut blade entered the block and stopped at mid-depth. The transfer graph retained one component, and the probe produced 0.166 mm of relative displacement. The uncut blade stayed clear throughout, the material reaction was zero, and one component remained with 0.147 mm of relative displacement after the probe. The original scorer rejects both controls as completed halving. These displacements apply to the synthetic material and the fixed probe load.
 
 (banana-three-cut-retest)=
-## Three sequential banana cuts · Standard case
+## Three sequential banana cuts · Standard and half timestep
 
-DexLab CPU TLMPM `b85979b` ran the original 7.0 s case with a 0.25 ms timestep and 6 mm grid spacing. The three cuts left two, three, and four connected components in sequence. The probe impulse produced 3.807 mm of relative displacement, and peak material reaction was 0.03071 N. The case passed all original checks for the same synthetic material and load. Five configurations and controls remain in the retest. [Original protocol and historical controls](banana-cutting.md)
+DexLab CPU TLMPM `b85979b` ran the original 7.0 s action on a 6 mm grid at timesteps of 0.25 and 0.125 ms. Both cases produced two, three, then four connected components and passed the original checks. Probe displacements were 3.807 and 4.034 mm. Peak geometric overlaps were 0.754 and 0.531 mm. These measurements apply to the specified synthetic material and load. Four cases remain in the retest. [Original protocol and historical controls](banana-cutting.md)
 
 (libero-goal-retest)=
 ## LIBERO cream cheese · Native goal
 
-MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 187 actions from the original official `demo_1` state. The independent check matched that state, the action sequence, and the per-action native goal records. The object ended in the basket. This previously exposed demonstration establishes full replay for the new build. Substep contact forces and the held-out scores still require retesting on the new build. [Original workflow and held-out physics scores](libero-workflow.md)
+MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official cream-cheese demonstrations. Every replay reached the final native goal. Independent rescoring checked the initial state, actions, control clock and native goal records for each run. Original MuJoCo 2.3.7 runs could be verified for 49 of those demonstrations. Both versions reached 49/49 on that matched set. The score measures the final goal after replaying recorded actions. Substep-force and held-out results retain their original runtime scope. [Original workflow and held-out physics scores](libero-workflow.md)
 
 (cloth-development-retest)=
 ## Cloth extension, sag and sphere drape · Development retest

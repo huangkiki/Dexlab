@@ -169,9 +169,17 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">LIBERO 原生抓取：诊断与改进</a></h3>
-<p class="task-register-engines">MuJoCo 4.0.1 · robosuite 1.4.0（开发复测）</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 奶油奶酪示范 demo_1 完整执行 187 步，终态达到原生目标。子步受力、两档步长与留出结果仍采用历史版证据。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 与 2.3.7 · robosuite 1.4.0</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 新版完整复跑奶油奶酪任务的 50 条原示范，终态目标 50/50。49 条可逐项比对的示范中，两版同为 49/49。子步受力复测待做。</p>
 <p><a href="historical-retests.html#libero-goal-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>LIBERO 奶油奶酪 · 49 条可核对的共同示范</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>49 / 49</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>49 / 49</td><td>0</td></tr>
+</tbody></table>
+<p>同一示范、初始状态、动作与控制间隔。终态满足原生目标得 1 分。新版的 50 条复测中，有 49 条可逐项核对旧记录。</p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -270,7 +278,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="banana-cutting.html">香蕉连续三刀切片</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM @ b85979b</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 标准三刀工况逐刀形成 2、3、4 块，探测后相对位移 3.807 mm，通过原判据。其余五个配置与对照仍按原清单复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 标准与半步长两组均逐刀形成 2、3、4 块，通过原判据。探测后相对位移分别为 3.807 和 4.034 mm。其余四组待复测。</p>
 <p><a href="historical-retests.html#banana-three-cut-retest">复测记录与判据</a></p>
 </div>
 </article>

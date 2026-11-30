@@ -169,9 +169,17 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">Native LIBERO: diagnosis and change</a></h3>
-<p class="task-register-engines">MuJoCo 4.0.1 · robosuite 1.4.0 (development replay)</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Cream-cheese demo_1 executed all 187 actions and reached its final native goal. Substep force, timestep and held-out results retain their historical evidence.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 and 2.3.7 · robosuite 1.4.0</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All 50 original cream-cheese demonstrations reached the final goal on 4.0.1. Both versions reached 49/49 on the verified shared cases. Substep force retests are pending.</p>
 <p><a href="historical-retests.html#libero-goal-retest">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>LIBERO cream cheese · 49 verified shared demonstrations</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>49 / 49</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>49 / 49</td><td>0</td></tr>
+</tbody></table>
+<p>Same demonstrations, initial states, actions and control periods. One point if the final native goal is satisfied. Historical records could be verified for 49 of the 50 retested demonstrations.</p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -270,7 +278,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="banana-cutting.html">Three sequential banana cuts</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM @ b85979b</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The standard case formed two, three, then four pieces. The probe gave 3.807 mm relative displacement and met the frozen criteria. Five configurations and controls remain in the retest.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Standard and half-timestep cases formed two, three, then four pieces and passed. Probe displacement was 3.807 and 4.034 mm, respectively. Four cases remain.</p>
 <p><a href="historical-retests.html#banana-three-cut-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
