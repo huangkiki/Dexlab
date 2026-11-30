@@ -327,14 +327,14 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">Sponge wiping</a></h3>
 <p class="task-register-engines">SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · First pair complete. SuperDex 1.0.1 passed with the latch and cleaned 95.9%. With the latch disabled, the sponge separated and 42.0% was cleaned. Archived results were 95.5% and 39.9% on the same model.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Two pairs are complete. Both releases passed 2/2 with the latch enabled. All four no-latch runs lost their grip during wiping, cleaned 39.9–42.0%, and missed the cleaning and return checks.</p>
 <p><a href="historical-retests.html#rss-wiping-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
-<table><caption>Sponge wiping · First matched assisted scene</caption>
+<table><caption>Sponge wiping · two matched assisted repeats</caption>
 <thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
-<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP32</th><td>1 / 1</td><td>0</td></tr>
-<tr><td>1</td><th scope="row">SuperDex 1.0.0 FP32</th><td>1 / 1</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP32</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.0 FP32</th><td>2 / 2</td><td>0</td></tr>
 </tbody></table>
 <p>Same compiled model hash, wiping routine and criteria. Meeting the original wipe, 90% coverage and return checks earns one point. See the detail for the no-latch control.</p>
 </div>

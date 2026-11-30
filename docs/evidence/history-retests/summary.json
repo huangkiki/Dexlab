@@ -1542,15 +1542,15 @@
     "rss-wiping": {
       "runtime": "SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0",
       "outcome": {
-        "zh": "首对复测完成。SuperDex 1.0.1 带锁定的擦拭通过，清洁 95.9%；禁用锁定后海绵脱手，清洁 42.0%。同场景历史版分别为 95.5% 与 39.9%。",
-        "en": "First pair complete. SuperDex 1.0.1 passed with the latch and cleaned 95.9%. With the latch disabled, the sponge separated and 42.0% was cleaned. Archived results were 95.5% and 39.9% on the same model."
+        "zh": "两对复测完成。锁定开启时，新旧版均通过 2/2。锁定关闭后四个回合都在擦拭中脱手，清洁比例 39.9–42.0%，均未满足清洁和归还判据。",
+        "en": "Two pairs are complete. Both releases passed 2/2 with the latch enabled. All four no-latch runs lost their grip during wiping, cleaned 39.9–42.0%, and missed the cleaning and return checks."
       },
       "detail": "historical-retests.html#rss-wiping-retest",
       "comparisons": [
         {
           "title": {
-            "zh": "海绵擦拭 · 首个带锁定场景",
-            "en": "Sponge wiping · First matched assisted scene"
+            "zh": "海绵擦拭 · 2 次共同带锁定回合",
+            "en": "Sponge wiping · two matched assisted repeats"
           },
           "method": {
             "zh": "编译模型哈希、擦拭动作和原判据一致。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。无锁定对照见详情。",
@@ -1560,13 +1560,15 @@
             {
               "label": "SuperDex 1.0.1 FP32",
               "cases": {
-                "assisted-01": "pass"
+                "assisted-01": "pass",
+                "assisted-02": "pass"
               }
             },
             {
               "label": "SuperDex 1.0.0 FP32",
               "cases": {
-                "assisted-01": "pass"
+                "assisted-01": "pass",
+                "assisted-02": "pass"
               }
             }
           ]

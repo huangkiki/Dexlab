@@ -38829,5 +38829,1046 @@
     ],
     "final_resource_receipt_sha256": "be880064b1594159f134b31db9cd872ab574092f7a5161798d1003a8124bfcaa",
     "final_cgroup_receipt_sha256": "7c0fad21dc9c6909ad1edbadb8ed0c1dbc5a2c0efbac8fac047853aff90d4680"
+  },
+  "rss_wiping_superdex_101_pair_02": {
+    "scope": "Matched simulation-only sponge replay, original and no-latch",
+    "replicate": "02",
+    "current_resource_sha256": "372ef7314548638b0f3355eaac3a49d3747575c6a5eda655def07a41a30c28b4",
+    "current_cgroup_sha256": "adce7bea9b5f074baa107465d69e047ee66dadace004551a0db8f40de9441d1b",
+    "bounded_wall_s": 255.50985448199935,
+    "records": {
+      "1.0.1": {
+        "original": {
+          "compiled_model_sha256": "87804477f990e24c48b023d5d9b6d42a79f3123765fa15a1e98d0e2824b268bf",
+          "independent_score": {
+            "schema_version": 2,
+            "mode": "original",
+            "measured": {
+              "final_cleaned_fraction": 0.9547325102880658,
+              "peak_bar_force_n": 4.914220222076062,
+              "peak_pressure_pa": 84142.71802873624,
+              "sponge_return_xy_error_m": 8.874541121966573e-05,
+              "sponge_return_min_z_error_m": 2.980232238769531e-07
+            },
+            "record_integrity_pass": true,
+            "record_failures": [],
+            "task_outcomes": {
+              "routine_finished": true,
+              "finite": true,
+              "cleaned_at_least_90_percent": true,
+              "bar_force_over_1_n": true,
+              "bar_pressure_over_5_kpa": true,
+              "sponge_return_xy_under_20_mm": true,
+              "sponge_return_height_within_3_mm": true,
+              "arms_home_within_6_mm": true
+            },
+            "task_pass": true,
+            "max_hold_patch_centroid_slip_m": 6.045839471789004e-05,
+            "max_hold_patch_node_displacement_m": 0.0007609079685563297,
+            "holding_under_10_mm": true,
+            "actual_max_pin_count": 1,
+            "video_recorded": true,
+            "scope": "Saved-state consistency and upstream task thresholds. Not material validation or a substitute for the unchanged upstream test."
+          },
+          "manifest_sha256": "7576e0cd5a8e8efd77853b50a97b7cb05f496081147bbc4c26d93f8ce4f9e054",
+          "observations_sha256": "c7f388732f0406f5d80ec0f191688415081194a41c02a25c4b017cb7553cbaa1",
+          "physics_settings": {
+            "control_hz": 60.0,
+            "substeps": 16,
+            "gravity": -9.81,
+            "use_cuda_graph": true,
+            "backends": [
+              [
+                "*",
+                {
+                  "solver": "mujoco",
+                  "params": [
+                    [
+                      "cone",
+                      "elliptic"
+                    ],
+                    [
+                      "enable_multiccd",
+                      true
+                    ],
+                    [
+                      "impratio",
+                      10.0
+                    ],
+                    [
+                      "iterations",
+                      100
+                    ],
+                    [
+                      "ls_iterations",
+                      50
+                    ],
+                    [
+                      "nconmax",
+                      2048
+                    ],
+                    [
+                      "njmax",
+                      4096
+                    ],
+                    [
+                      "use_mujoco_contacts",
+                      true
+                    ]
+                  ],
+                  "substeps": 1
+                }
+              ],
+              [
+                "soft",
+                {
+                  "solver": "superdex",
+                  "params": [
+                    [
+                      "feedback_dv_max",
+                      5.0
+                    ]
+                  ],
+                  "substeps": 2
+                }
+              ]
+            ],
+            "coupling": {
+              "method": "proxy",
+              "params": []
+            },
+            "collision": {
+              "soft_contact_margin": 0.008,
+              "full_surface_contact": false,
+              "force_sdf": false,
+              "rigid_gap": 0.0002,
+              "contact_ke": 60000.0,
+              "contact_kd": 500.0,
+              "rigid_contact_max": 8192,
+              "collide_every": 1,
+              "contact_matching": "disabled",
+              "broad_phase": "explicit"
+            },
+            "overrides": []
+          }
+        },
+        "no-latch": {
+          "compiled_model_sha256": "87804477f990e24c48b023d5d9b6d42a79f3123765fa15a1e98d0e2824b268bf",
+          "independent_score": {
+            "schema_version": 2,
+            "mode": "no-latch",
+            "measured": {
+              "final_cleaned_fraction": 0.4156378600823045,
+              "peak_bar_force_n": 12.597975361194091,
+              "peak_pressure_pa": 115098.9860689109,
+              "sponge_return_xy_error_m": 0.4326481605087316,
+              "sponge_return_min_z_error_m": 5.364418029785156e-07
+            },
+            "record_integrity_pass": true,
+            "record_failures": [],
+            "task_outcomes": {
+              "routine_finished": true,
+              "finite": true,
+              "cleaned_at_least_90_percent": false,
+              "bar_force_over_1_n": true,
+              "bar_pressure_over_5_kpa": true,
+              "sponge_return_xy_under_20_mm": false,
+              "sponge_return_height_within_3_mm": true,
+              "arms_home_within_6_mm": true
+            },
+            "task_pass": false,
+            "max_hold_patch_centroid_slip_m": 0.4469771773720953,
+            "max_hold_patch_node_displacement_m": 0.46721380210480334,
+            "holding_under_10_mm": false,
+            "actual_max_pin_count": 0,
+            "video_recorded": true,
+            "scope": "Saved-state consistency and upstream task thresholds. Not material validation or a substitute for the unchanged upstream test."
+          },
+          "manifest_sha256": "9159295ece0756cd1f0e75b882888ceb3697c7133f126789706e7af0853be8a9",
+          "observations_sha256": "691ad3de3f1318996429215da6875ae9da34e5030452c8a472ac5f294f2a7d17",
+          "physics_settings": {
+            "control_hz": 60.0,
+            "substeps": 16,
+            "gravity": -9.81,
+            "use_cuda_graph": true,
+            "backends": [
+              [
+                "*",
+                {
+                  "solver": "mujoco",
+                  "params": [
+                    [
+                      "cone",
+                      "elliptic"
+                    ],
+                    [
+                      "enable_multiccd",
+                      true
+                    ],
+                    [
+                      "impratio",
+                      10.0
+                    ],
+                    [
+                      "iterations",
+                      100
+                    ],
+                    [
+                      "ls_iterations",
+                      50
+                    ],
+                    [
+                      "nconmax",
+                      2048
+                    ],
+                    [
+                      "njmax",
+                      4096
+                    ],
+                    [
+                      "use_mujoco_contacts",
+                      true
+                    ]
+                  ],
+                  "substeps": 1
+                }
+              ],
+              [
+                "soft",
+                {
+                  "solver": "superdex",
+                  "params": [
+                    [
+                      "feedback_dv_max",
+                      5.0
+                    ]
+                  ],
+                  "substeps": 2
+                }
+              ]
+            ],
+            "coupling": {
+              "method": "proxy",
+              "params": []
+            },
+            "collision": {
+              "soft_contact_margin": 0.008,
+              "full_surface_contact": false,
+              "force_sdf": false,
+              "rigid_gap": 0.0002,
+              "contact_ke": 60000.0,
+              "contact_kd": 500.0,
+              "rigid_contact_max": 8192,
+              "collide_every": 1,
+              "contact_matching": "disabled",
+              "broad_phase": "explicit"
+            },
+            "overrides": []
+          }
+        }
+      },
+      "1.0.0": {
+        "original": {
+          "compiled_model_sha256": "87804477f990e24c48b023d5d9b6d42a79f3123765fa15a1e98d0e2824b268bf",
+          "independent_score": {
+            "schema_version": 2,
+            "mode": "original",
+            "measured": {
+              "final_cleaned_fraction": 0.9588477366255144,
+              "peak_bar_force_n": 4.894728899800032,
+              "peak_pressure_pa": 84081.9946870326,
+              "sponge_return_xy_error_m": 5.866875358907517e-05,
+              "sponge_return_min_z_error_m": 2.384185791015625e-07
+            },
+            "record_integrity_pass": true,
+            "record_failures": [],
+            "task_outcomes": {
+              "routine_finished": true,
+              "finite": true,
+              "cleaned_at_least_90_percent": true,
+              "bar_force_over_1_n": true,
+              "bar_pressure_over_5_kpa": true,
+              "sponge_return_xy_under_20_mm": true,
+              "sponge_return_height_within_3_mm": true,
+              "arms_home_within_6_mm": true
+            },
+            "task_pass": true,
+            "max_hold_patch_centroid_slip_m": 6.0581437376990116e-05,
+            "max_hold_patch_node_displacement_m": 0.0007595985739415779,
+            "holding_under_10_mm": true,
+            "actual_max_pin_count": 1,
+            "video_recorded": true,
+            "scope": "Saved-state consistency and upstream task thresholds. Not material validation or a substitute for the unchanged upstream test."
+          },
+          "manifest_sha256": "5e89a85890dd114931275f22e5c57a2b1093d216dc704128c5ce2d4b54674152",
+          "observations_sha256": "8fc777881730a6cbee59a0880e820a5f5505cba6fdf02761ce84c42a3fad78b9",
+          "physics_settings": {
+            "control_hz": 60.0,
+            "substeps": 16,
+            "gravity": -9.81,
+            "use_cuda_graph": true,
+            "backends": [
+              [
+                "*",
+                {
+                  "solver": "mujoco",
+                  "params": [
+                    [
+                      "cone",
+                      "elliptic"
+                    ],
+                    [
+                      "enable_multiccd",
+                      true
+                    ],
+                    [
+                      "impratio",
+                      10.0
+                    ],
+                    [
+                      "iterations",
+                      100
+                    ],
+                    [
+                      "ls_iterations",
+                      50
+                    ],
+                    [
+                      "nconmax",
+                      2048
+                    ],
+                    [
+                      "njmax",
+                      4096
+                    ],
+                    [
+                      "use_mujoco_contacts",
+                      true
+                    ]
+                  ],
+                  "substeps": 1
+                }
+              ],
+              [
+                "soft",
+                {
+                  "solver": "superdex",
+                  "params": [
+                    [
+                      "feedback_dv_max",
+                      5.0
+                    ]
+                  ],
+                  "substeps": 2
+                }
+              ]
+            ],
+            "coupling": {
+              "method": "proxy",
+              "params": []
+            },
+            "collision": {
+              "soft_contact_margin": 0.008,
+              "full_surface_contact": false,
+              "force_sdf": false,
+              "rigid_gap": 0.0002,
+              "contact_ke": 60000.0,
+              "contact_kd": 500.0,
+              "rigid_contact_max": 8192,
+              "collide_every": 1,
+              "contact_matching": "disabled",
+              "broad_phase": "explicit"
+            },
+            "overrides": []
+          }
+        },
+        "no-latch": {
+          "compiled_model_sha256": "87804477f990e24c48b023d5d9b6d42a79f3123765fa15a1e98d0e2824b268bf",
+          "independent_score": {
+            "schema_version": 2,
+            "mode": "no-latch",
+            "measured": {
+              "final_cleaned_fraction": 0.411522633744856,
+              "peak_bar_force_n": 12.260646898262447,
+              "peak_pressure_pa": 112693.02207623335,
+              "sponge_return_xy_error_m": 0.4305529209868356,
+              "sponge_return_min_z_error_m": 0.0
+            },
+            "record_integrity_pass": true,
+            "record_failures": [],
+            "task_outcomes": {
+              "routine_finished": true,
+              "finite": true,
+              "cleaned_at_least_90_percent": false,
+              "bar_force_over_1_n": true,
+              "bar_pressure_over_5_kpa": true,
+              "sponge_return_xy_under_20_mm": false,
+              "sponge_return_height_within_3_mm": true,
+              "arms_home_within_6_mm": true
+            },
+            "task_pass": false,
+            "max_hold_patch_centroid_slip_m": 0.4449448792888931,
+            "max_hold_patch_node_displacement_m": 0.46722155503394,
+            "holding_under_10_mm": false,
+            "actual_max_pin_count": 0,
+            "video_recorded": true,
+            "scope": "Saved-state consistency and upstream task thresholds. Not material validation or a substitute for the unchanged upstream test."
+          },
+          "manifest_sha256": "224debdcd53c6e99d3b6be4adec1c63592afb24eccd98502714625999a8f187d",
+          "observations_sha256": "5ad2aba53e8903fb36e79b667023fe903c2ce1e58b7e778ad4605358760b2fae",
+          "physics_settings": {
+            "control_hz": 60.0,
+            "substeps": 16,
+            "gravity": -9.81,
+            "use_cuda_graph": true,
+            "backends": [
+              [
+                "*",
+                {
+                  "solver": "mujoco",
+                  "params": [
+                    [
+                      "cone",
+                      "elliptic"
+                    ],
+                    [
+                      "enable_multiccd",
+                      true
+                    ],
+                    [
+                      "impratio",
+                      10.0
+                    ],
+                    [
+                      "iterations",
+                      100
+                    ],
+                    [
+                      "ls_iterations",
+                      50
+                    ],
+                    [
+                      "nconmax",
+                      2048
+                    ],
+                    [
+                      "njmax",
+                      4096
+                    ],
+                    [
+                      "use_mujoco_contacts",
+                      true
+                    ]
+                  ],
+                  "substeps": 1
+                }
+              ],
+              [
+                "soft",
+                {
+                  "solver": "superdex",
+                  "params": [
+                    [
+                      "feedback_dv_max",
+                      5.0
+                    ]
+                  ],
+                  "substeps": 2
+                }
+              ]
+            ],
+            "coupling": {
+              "method": "proxy",
+              "params": []
+            },
+            "collision": {
+              "soft_contact_margin": 0.008,
+              "full_surface_contact": false,
+              "force_sdf": false,
+              "rigid_gap": 0.0002,
+              "contact_ke": 60000.0,
+              "contact_kd": 500.0,
+              "rigid_contact_max": 8192,
+              "collide_every": 1,
+              "contact_matching": "disabled",
+              "broad_phase": "explicit"
+            },
+            "overrides": []
+          }
+        }
+      }
+    },
+    "no_latch_chronology": {
+      "1.0.1": {
+        "wipe_entry": {
+          "step": 861,
+          "sim_time_s": 14.350000000000293,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500166143875063,
+            -0.03792403469560596,
+            0.9551944389586157
+          ],
+          "hand_quaternion_xyzw": [
+            0.6744062900543213,
+            -0.6743736267089844,
+            -0.21264873445034027,
+            -0.2125614434480667
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500166143875063,
+              -0.03792403469560596,
+              0.9551944389586157
+            ],
+            "left": [
+              0.5500036139909499,
+              0.2199997854516257,
+              0.8844280843779877
+            ]
+          },
+          "jaw_width_m": 0.06240358721461531,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5410526174671796,
+            -0.03372059984474766,
+            0.9474292839060025
+          ],
+          "pad_normal_forces_n": [
+            8.31996884745321,
+            8.616324522078832
+          ],
+          "bar_force_n": 0.0,
+          "bar_peak_pressure_pa": 0.0,
+          "cleaned_fraction": 0.0,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": -0.0003329654864501208,
+          "patch_centroid_slip_m": 0.008906194146019522,
+          "patch_max_node_displacement_m": 0.009543501154188005,
+          "centroid_relative_displacement_m": 0.00892029197911421
+        },
+        "before_10mm": {
+          "step": 904,
+          "sim_time_s": 15.066666666666995,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500208328652245,
+            -0.037489789005999516,
+            0.948088920757514
+          ],
+          "hand_quaternion_xyzw": [
+            0.6743931174278259,
+            -0.6743375062942505,
+            -0.212599977850914,
+            -0.21276690065860748
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500208328652245,
+              -0.037489789005999516,
+              0.948088920757514
+            ],
+            "left": [
+              0.5500036139909499,
+              0.2199997854516257,
+              0.8844280843779877
+            ]
+          },
+          "jaw_width_m": 0.06446926253368056,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5399891580854144,
+            -0.03327317645355147,
+            0.9403087588597318
+          ],
+          "pad_normal_forces_n": [
+            8.459617987903998,
+            8.766246035034584
+          ],
+          "bar_force_n": 0.0,
+          "bar_peak_pressure_pa": 0.0,
+          "cleaned_fraction": 0.0,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": -0.0003487618232611567,
+          "patch_centroid_slip_m": 0.00997679533346781,
+          "patch_max_node_displacement_m": 0.010637911640417599,
+          "centroid_relative_displacement_m": 0.009983580240736156
+        },
+        "first_10mm": {
+          "step": 905,
+          "sim_time_s": 15.083333333333663,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500147932476389,
+            -0.037494399567135184,
+            0.9478053289676387
+          ],
+          "hand_quaternion_xyzw": [
+            0.6743865013122559,
+            -0.6743573546409607,
+            -0.21261586248874664,
+            -0.21270838379859924
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500147932476389,
+              -0.037494399567135184,
+              0.9478053289676387
+            ],
+            "left": [
+              0.5500036139909499,
+              0.2199997854516257,
+              0.8844280843779877
+            ]
+          },
+          "jaw_width_m": 0.06454878895908643,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.539938494806387,
+            -0.033277209194339054,
+            0.9400240352567362
+          ],
+          "pad_normal_forces_n": [
+            8.462009974710924,
+            8.770454558139711
+          ],
+          "bar_force_n": 0.0,
+          "bar_peak_pressure_pa": 0.0,
+          "cleaned_fraction": 0.0,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": -0.00034922422491945326,
+          "patch_centroid_slip_m": 0.010020804637632667,
+          "patch_max_node_displacement_m": 0.010685654630680183,
+          "centroid_relative_displacement_m": 0.010027278709153944
+        },
+        "maximum_bar_load_before_slip_N": 0.0,
+        "last_readback_with_pad_support": {
+          "step": 1273,
+          "sim_time_s": 21.216666666666743,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500467841413038,
+            0.15440031720589897,
+            0.954607768034783
+          ],
+          "hand_quaternion_xyzw": [
+            0.6744040846824646,
+            -0.6743438839912415,
+            -0.21263252198696136,
+            -0.21267929673194885
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500467841413038,
+              0.15440031720589897,
+              0.954607768034783
+            ],
+            "left": [
+              0.5500036139909499,
+              0.2199997854516257,
+              0.8844280843779877
+            ]
+          },
+          "jaw_width_m": 0.032589232022376215,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5312146839438653,
+            0.10946380508189299,
+            0.9270069560226128
+          ],
+          "pad_normal_forces_n": [
+            0.000530998570827973,
+            0.0
+          ],
+          "bar_force_n": 0.13311011797624234,
+          "bar_peak_pressure_pa": 14856.778912576678,
+          "cleaned_fraction": 0.4156378600823045,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": 0.0007740408182144165,
+          "patch_centroid_slip_m": 0.05312176037469864,
+          "patch_max_node_displacement_m": 0.08407103136340863,
+          "centroid_relative_displacement_m": 0.05595715682333788
+        },
+        "pads_lost_through_end_of_wipe": {
+          "step": 1274,
+          "sim_time_s": 21.23333333333341,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500460997531817,
+            0.15435975492631365,
+            0.9548371933076639
+          ],
+          "hand_quaternion_xyzw": [
+            0.6744073629379272,
+            -0.674333930015564,
+            -0.21263588964939117,
+            -0.21269619464874268
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500460997531817,
+              0.15435975492631365,
+              0.9548371933076639
+            ],
+            "left": [
+              0.5500036139909499,
+              0.2199997854516257,
+              0.8844280843779877
+            ]
+          },
+          "jaw_width_m": 0.03011978434333405,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5306821658903239,
+            0.1081461959347433,
+            0.9264491724116461
+          ],
+          "pad_normal_forces_n": [
+            0.0,
+            0.0
+          ],
+          "bar_force_n": 0.11538929660301184,
+          "bar_peak_pressure_pa": 13138.199509194043,
+          "cleaned_fraction": 0.4156378600823045,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": null,
+          "patch_centroid_slip_m": 0.05474898568774791,
+          "patch_max_node_displacement_m": 0.08515793924496468,
+          "centroid_relative_displacement_m": 0.05753454300953296
+        },
+        "final": {
+          "step": 2502,
+          "sim_time_s": 41.699999999998916,
+          "phase": "done",
+          "hand_position_m": [
+            0.6266747835954453,
+            -0.46389712465584704,
+            1.1024963397130305
+          ],
+          "hand_quaternion_xyzw": [
+            -0.33025863766670227,
+            -0.6603906750679016,
+            0.40540626645088196,
+            -0.5389474630355835
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.6266747835954453,
+              -0.46389712465584704,
+              1.1024963397130305
+            ],
+            "left": [
+              0.6270978923666789,
+              0.156277391999808,
+              1.102453509964999
+            ]
+          },
+          "jaw_width_m": 0.09395998526196712,
+          "grip_command": 0.0,
+          "sponge_centroid_m": [
+            0.48249774316743926,
+            0.10083048063881543,
+            0.7758206256798336
+          ],
+          "pad_normal_forces_n": [
+            0.0,
+            0.0
+          ],
+          "bar_force_n": 0.0,
+          "bar_peak_pressure_pa": 0.0,
+          "cleaned_fraction": 0.4156378600823045,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": null,
+          "patch_centroid_slip_m": 0.6732318779860462,
+          "patch_max_node_displacement_m": 0.7099907717628817,
+          "centroid_relative_displacement_m": 0.6736635485695268
+        }
+      },
+      "1.0.0": {
+        "wipe_entry": {
+          "step": 861,
+          "sim_time_s": 14.350000000000293,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500152566247446,
+            -0.03792231019957433,
+            0.9551830968218289
+          ],
+          "hand_quaternion_xyzw": [
+            0.6744069457054138,
+            -0.67437744140625,
+            -0.21265238523483276,
+            -0.21254415810108185
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500152566247446,
+              -0.03792231019957433,
+              0.9551830968218289
+            ],
+            "left": [
+              0.5500038170057752,
+              0.21999969202318248,
+              0.8844280843792671
+            ]
+          },
+          "jaw_width_m": 0.061996692233922505,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5412580057674524,
+            -0.03371860695128538,
+            0.9474188693932124
+          ],
+          "pad_normal_forces_n": [
+            8.32700533251132,
+            8.621852665911842
+          ],
+          "bar_force_n": 0.0,
+          "bar_peak_pressure_pa": 0.0,
+          "cleaned_fraction": 0.0,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": -0.00033323359093628824,
+          "patch_centroid_slip_m": 0.008695074448356436,
+          "patch_max_node_displacement_m": 0.009332382932755153,
+          "centroid_relative_displacement_m": 0.008712101261688693
+        },
+        "before_10mm": {
+          "step": 911,
+          "sim_time_s": 15.183333333333668,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500128149677925,
+            -0.0374924273805788,
+            0.9468215249009736
+          ],
+          "hand_quaternion_xyzw": [
+            0.6743872165679932,
+            -0.6743522882461548,
+            -0.2126144915819168,
+            -0.2127235382795334
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500128149677925,
+              -0.0374924273805788,
+              0.9468215249009736
+            ],
+            "left": [
+              0.5500038170057752,
+              0.21999969202318248,
+              0.8844280843792671
+            ]
+          },
+          "jaw_width_m": 0.06451572418232622,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5399604378306135,
+            -0.03327461365534335,
+            0.9390416123429123
+          ],
+          "pad_normal_forces_n": [
+            8.469991839839428,
+            8.781101501876387
+          ],
+          "bar_force_n": 0.0,
+          "bar_peak_pressure_pa": 0.0,
+          "cleaned_fraction": 0.0,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": -0.0003502497565932572,
+          "patch_centroid_slip_m": 0.00999284349871587,
+          "patch_max_node_displacement_m": 0.010652624615993304,
+          "centroid_relative_displacement_m": 0.010000379307752846
+        },
+        "first_10mm": {
+          "step": 912,
+          "sim_time_s": 15.200000000000335,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500097091088415,
+            -0.03749596428198318,
+            0.9466206921156812
+          ],
+          "hand_quaternion_xyzw": [
+            0.6743816137313843,
+            -0.6743696331977844,
+            -0.21262769401073456,
+            -0.2126743495464325
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500097091088415,
+              -0.03749596428198318,
+              0.9466206921156812
+            ],
+            "left": [
+              0.5500038170057752,
+              0.21999969202318248,
+              0.8844280843792671
+            ]
+          },
+          "jaw_width_m": 0.06458693835718932,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5399196674020923,
+            -0.03327792387227623,
+            0.9388401093531628
+          ],
+          "pad_normal_forces_n": [
+            8.472010224412134,
+            8.782250273398098
+          ],
+          "bar_force_n": 0.0,
+          "bar_peak_pressure_pa": 0.0,
+          "cleaned_fraction": 0.0,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": -0.00035042225499637425,
+          "patch_centroid_slip_m": 0.010029651495051684,
+          "patch_max_node_displacement_m": 0.010690374409321432,
+          "centroid_relative_displacement_m": 0.010037220824619162
+        },
+        "maximum_bar_load_before_slip_N": 0.0,
+        "last_readback_with_pad_support": {
+          "step": 1272,
+          "sim_time_s": 21.200000000000077,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500751220808672,
+            0.15439870796820557,
+            0.9542452652688709
+          ],
+          "hand_quaternion_xyzw": [
+            0.6744048595428467,
+            -0.6743593215942383,
+            -0.21262863278388977,
+            -0.2126312255859375
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500751220808672,
+              0.15439870796820557,
+              0.9542452652688709
+            ],
+            "left": [
+              0.5500038170057752,
+              0.21999969202318248,
+              0.8844280843792671
+            ]
+          },
+          "jaw_width_m": 0.03716078928001039,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5291797334746439,
+            0.10764257238835705,
+            0.9263076750599608
+          ],
+          "pad_normal_forces_n": [
+            0.011956452016408806,
+            0.0
+          ],
+          "bar_force_n": 0.12084283643887112,
+          "bar_peak_pressure_pa": 8226.122395535622,
+          "cleaned_fraction": 0.411522633744856,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": 0.0005247059743851423,
+          "patch_centroid_slip_m": 0.055718862000553544,
+          "patch_max_node_displacement_m": 0.08725989378088582,
+          "centroid_relative_displacement_m": 0.05836464411158275
+        },
+        "pads_lost_through_end_of_wipe": {
+          "step": 1273,
+          "sim_time_s": 21.216666666666743,
+          "phase": "wipe",
+          "hand_position_m": [
+            0.5500804326933824,
+            0.15437209828885307,
+            0.9546131508263138
+          ],
+          "hand_quaternion_xyzw": [
+            0.6744041442871094,
+            -0.6743434071540833,
+            -0.21263237297534943,
+            -0.21267949044704437
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.5500804326933824,
+              0.15437209828885307,
+              0.9546131508263138
+            ],
+            "left": [
+              0.5500038170057752,
+              0.21999969202318248,
+              0.8844280843792671
+            ]
+          },
+          "jaw_width_m": 0.03468916221435651,
+          "grip_command": 1.0,
+          "sponge_centroid_m": [
+            0.5287686612228958,
+            0.10662996799361948,
+            0.9258522665014073
+          ],
+          "pad_normal_forces_n": [
+            0.0,
+            0.0
+          ],
+          "bar_force_n": 0.1198871435050724,
+          "bar_peak_pressure_pa": 7333.0191870247445,
+          "cleaned_fraction": 0.411522633744856,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": null,
+          "patch_centroid_slip_m": 0.057039984489031,
+          "patch_max_node_displacement_m": 0.0881425583251149,
+          "centroid_relative_displacement_m": 0.05966282847139398
+        },
+        "final": {
+          "step": 2502,
+          "sim_time_s": 41.699999999998916,
+          "phase": "done",
+          "hand_position_m": [
+            0.6266840263838007,
+            -0.4638924675588935,
+            1.1024943846488826
+          ],
+          "hand_quaternion_xyzw": [
+            -0.3302428424358368,
+            -0.6604024767875671,
+            0.40538692474365234,
+            -0.538957417011261
+          ],
+          "arm_positions_m": {
+            "right": [
+              0.6266840263838007,
+              -0.4638924675588935,
+              1.1024943846488826
+            ],
+            "left": [
+              0.6270979361280223,
+              0.15627744607241312,
+              1.1024534873779657
+            ]
+          },
+          "jaw_width_m": 0.09396,
+          "grip_command": 0.0,
+          "sponge_centroid_m": [
+            0.4860678749729176,
+            0.09953250894132926,
+            0.7758206092581457
+          ],
+          "pad_normal_forces_n": [
+            0.0,
+            0.0
+          ],
+          "bar_force_n": 0.0,
+          "bar_peak_pressure_pa": 0.0,
+          "cleaned_fraction": 0.411522633744856,
+          "active_pins": 0,
+          "pad_min_contact_gap_m": null,
+          "patch_centroid_slip_m": 0.6713764737131275,
+          "patch_max_node_displacement_m": 0.7093325538867874,
+          "centroid_relative_displacement_m": 0.6717879536570484
+        }
+      }
+    }
   }
 }
