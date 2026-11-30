@@ -112,7 +112,9 @@ DexLab CPU TLMPM `ee45965` used the original 5 mm grid and 4.2-second action at 
 
 Each saved state hash and all 22 shared time series match the corresponding archive from source `5599c59`.
 
-The uncut control kept the blade edge at least 42 mm above the board throughout both motions. Material reaction stayed at zero, no particles were marked as cut, and the block remained in one piece. Both sources rejected it as a completed scoring task. The two-cut regression is still in progress. [Original protocol and evidence](tofu-scoring.md)
+The uncut control kept the blade edge at least 42 mm above the board throughout both motions. Material reaction stayed at zero, no particles were marked as cut, and the block remained in one piece. Both sources rejected it as a completed scoring task.
+
+With the original 7.5 mm grid and the two full cuts, the regression formed two pieces and then three. A one-sided impulse produced 2.799 mm of relative motion, above the 1 mm threshold. The archived and current scores both passed, with the same saved state hash and 22 shared arrays. [Original protocol and evidence](tofu-scoring.md)
 
 (banana-three-cut-retest)=
 ## Three sequential banana cuts · Standard, half timestep and finer grid

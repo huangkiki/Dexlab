@@ -51461,6 +51461,138 @@
           ],
           "control_behaved_as_expected": true
         }
+      },
+      {
+        "source_frozen_for_retest": "ee45965bfa1e4c8549fc697cfd7597a6983d2fbf",
+        "source_sha256": {
+          "cutting.py": "df1fa57226783d7e414fa66e9a81accf929ec2c83e4963e824637911aae0c7e1",
+          "cutting_geometry.py": "8bd675ce801dd07d53800a60216db2dce6695e7e100b0caf421bd96e37be2846",
+          "tofu_cut.py": "d04f60183802d97540ab8abec3fa0ec7f6a3e9956d7a057a2cc2f8776e9e3f85",
+          "cutting_score.py": "4f69346aebde131a10b0951dbf8219972c68ab956da74d65d0cd89c93c4451b5"
+        },
+        "case": "physics-004-sequential-regression",
+        "historical_report_sha256": "5d7d9e7aeaf2da5d36d7c500185540c799c268f2c1e5bf97f3f7d80975261b6d",
+        "historical_manifest_sha256": "b23110078db913611dbb286621a5e60f9531aa678df5710b5e730a77fcd461d0",
+        "retest_bounded_sha256": "721926ab18af4826113d4cf77391c6481ad0a81709306c2c536afc89014790ce",
+        "retest_cgroup_sha256": "3aad6143f7072607a08cbb4a0b205fbfc75040054e089fe97cd023eed9468f3d",
+        "wall_s": 168.35150343100395,
+        "state_and_trace_sha256": {
+          "states.npz": "fea7fe3b235d6086b70cb68e8fb7ea6ca5d95538c6d94a3f8f179b97cb724ce4",
+          "trace.npz": "d5469475a5fe9d4277e08f098e226f162eefa9f5df5a09998832ab2d48d43eda"
+        },
+        "matching_trace_arrays": [
+          "blade_board_impulse_ns",
+          "blade_position_m",
+          "blade_velocity_m_s",
+          "blade_yaw_rad",
+          "board_impulse_ns",
+          "contact_work_j",
+          "cut_index",
+          "cutting_active",
+          "drive_force_n",
+          "external_impulse_ns",
+          "guide_reaction_torque_nm",
+          "labelled_particles",
+          "material_reaction_n",
+          "maximum_det_f",
+          "maximum_material_overlap_m",
+          "maximum_proxy_overlap_m",
+          "maximum_rigid_overlap_m",
+          "minimum_det_f",
+          "momentum_ns",
+          "momentum_residual_ns",
+          "target_edge_m",
+          "time_s"
+        ],
+        "new_trace_arrays": [],
+        "changed_or_missing_trace_arrays": [],
+        "state_sha256_matches": true,
+        "historical_passed": true,
+        "passed": true,
+        "score": {
+          "schema_version": 1,
+          "task": "tofu-sequential",
+          "mode": "full",
+          "passed": true,
+          "checks": {
+            "complete_duration": true,
+            "initially_connected": true,
+            "persistent_cut_labels": true,
+            "momentum_balance": true,
+            "frame_momentum_matches": true,
+            "external_impulse_matches": true,
+            "blade_reaction_feedback": true,
+            "positive_jacobian": true,
+            "bounded_overlap": true,
+            "blade_withdrawn": true,
+            "independent_motion": true,
+            "nonzero_material_reaction": true,
+            "three_mechanical_components": true,
+            "piece_mass_inventory": true,
+            "progressive_separation": true
+          },
+          "component_mass_fractions": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "progressive_components": [
+            2,
+            3
+          ],
+          "scoring_side_counts": [],
+          "scoring_maximum_depth_m": [],
+          "initial_components": 1,
+          "final_components": 3,
+          "mass_kg": 0.08909999999999998,
+          "particle_count": 1536,
+          "momentum_error_ns": 1.8865117801247777e-17,
+          "frame_momentum_error_ns": 0.0,
+          "external_impulse_error_ns": 5.421010862427522e-20,
+          "blade_impulse_error_ns": 5.5294310796760726e-18,
+          "relative_motion_m": 0.0027988238290981896,
+          "left_displacement_m": [
+            -0.0028510925994121306,
+            1.1529812478025536e-17,
+            -1.3630514565153226e-05
+          ],
+          "right_displacement_m": [
+            -5.2268770313941034e-05,
+            -1.1841520602615119e-18,
+            -6.534806903968002e-06
+          ],
+          "piece_displacements_m": [
+            [
+              -0.0028510925994121306,
+              1.1529812478025536e-17,
+              -1.3630514565153226e-05
+            ],
+            [
+              -7.515898870320939e-05,
+              -1.2061749168901237e-18,
+              -1.3080404665934825e-05
+            ],
+            [
+              -2.9378551924672675e-05,
+              -1.1621292036329e-18,
+              1.0790857998821402e-08
+            ]
+          ],
+          "cut_planes_m_in_execution_order": [
+            0.01503369286598358,
+            -0.015042405922571174
+          ],
+          "cut_geometry_complete": true,
+          "peak_material_reaction_n": 0.0325037307926027,
+          "motion_protocol": "impulse",
+          "leftward_knife_impulse_ns": null,
+          "maximum_proxy_overlap_m": 0.00010239519171150293,
+          "det_f_range": [
+            0.9643863981732022,
+            1.0264973930352372
+          ],
+          "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
+        }
       }
     ]
   },

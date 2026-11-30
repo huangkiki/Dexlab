@@ -428,7 +428,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">豆腐交叉浅切</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 5599c59</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两档步长均通过，两道切口各约 6 mm，底部始终连通。未切对照无材料反力，按预期被拒绝。连续两刀回归仍在复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 四组已复测。两档浅切均通过，两道切口各约 6 mm，底部始终连通。未切对照按预期被拒绝，连续两刀回归切成三块。</p>
 <p><a href="historical-retests.html#tofu-crossed-scoring-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">

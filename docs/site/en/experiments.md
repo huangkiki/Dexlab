@@ -428,7 +428,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">Crossed shallow tofu cuts</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 5599c59</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both timesteps passed. Each cut was about 6 mm deep and the base stayed connected. The negative control produced no material reaction and was rejected as expected. The two-cut regression is pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All four cases ran. Both scoring timesteps passed with about 6 mm per cut and a connected base. The uncut control was rejected as expected and the two-cut regression formed three pieces.</p>
 <p><a href="historical-retests.html#tofu-crossed-scoring-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
