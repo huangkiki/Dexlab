@@ -1993,8 +1993,8 @@
         "en": "Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32"
       },
       "outcome": {
-        "zh": "Newton 1.8.0 第一对已复测。有辅助固定时清洁 95.5% 并通过，关闭时清洁 47.3% 并且海绵脱手。Newton 1.6.0 的三对记录也可查。",
-        "en": "The first Newton 1.8.0 pair completed. With latch assistance it cleaned 95.5% and passed. Without it the sponge slipped out and cleaning reached 47.3%. Three Newton 1.6.0 pairs remain available."
+        "zh": "Newton 1.8.0 完成三对。开启辅助固定 3/3，清洁率均为 95.5%。关闭后 0/3，海绵三次均滑脱。",
+        "en": "Three Newton 1.8.0 pairs completed. With latch assistance, all three passed and cleaned 95.5%. Without it, the sponge slipped out in all three and the score was 0/3."
       },
       "detail": "historical-retests.html#rss-wiping-retest",
       "comparisons": [
@@ -2004,12 +2004,12 @@
             "en": "Sponge wiping · three matched assisted repeats"
           },
           "method": {
-            "zh": "编译模型哈希、擦拭动作和原判据一致。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。无锁定对照见详情。",
-            "en": "Same compiled model hash, wiping routine and criteria. Meeting the original wipe, 90% coverage and return checks earns one point. See the detail for the no-latch control."
+            "zh": "同一场景、动作和判据。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。新版的编译质量与惯量变化仅见于两处固定基座。无锁定对照见详情。",
+            "en": "One point per pass using the same scene, routine, 90% coverage and return criteria. Compiled mass and inertia differences on the new stack are confined to two fixed bases. The detail includes the no-latch control."
           },
           "profiles": [
             {
-              "label": "SuperDex 1.0.1 FP32",
+              "label": "Newton 1.8.0 + SuperDex 1.0.1 FP32",
               "cases": {
                 "assisted-01": "pass",
                 "assisted-02": "pass",
@@ -2017,7 +2017,15 @@
               }
             },
             {
-              "label": "SuperDex 1.0.0 FP32",
+              "label": "Newton 1.6.0 + SuperDex 1.0.1 FP32",
+              "cases": {
+                "assisted-01": "pass",
+                "assisted-02": "pass",
+                "assisted-03": "pass"
+              }
+            },
+            {
+              "label": "Newton 1.6.0 + SuperDex 1.0.0 FP32",
               "cases": {
                 "assisted-01": "pass",
                 "assisted-02": "pass",
@@ -2114,8 +2122,8 @@
     "cut-push": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 052d193",
       "outcome": {
-        "zh": "标准豆腐已复测通过，切成三块，侧推相对位移 10.906 mm。香蕉、半步长、无侧推和黏性工况待复测。",
-        "en": "Standard tofu passed. It formed three pieces and the push moved the target 10.906 mm relative to the other pieces. Banana, half steps, no-push controls and viscosity are pending."
+        "zh": "标准豆腐和香蕉均复测通过，分别切成三块和四块，侧推相对位移为 10.906 和 10.209 mm。半步长、无侧推和黏性工况待复测。",
+        "en": "Standard tofu and banana both passed. They formed three and four pieces and moved by 10.906 and 10.209 mm relative to the other pieces. Half steps, no-push controls and viscosity are pending."
       },
       "detail": "historical-retests.html#cut-push-retest"
     }

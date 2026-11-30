@@ -136,7 +136,9 @@ The same batch reran the tofu split as a regression control. It produced two pie
 (cut-push-retest)=
 ## Last cut and direct push · Tofu and banana
 
-DexLab CPU TLMPM `ee45965` completed the standard tofu replay with a 5 mm grid and 0.25 ms timestep. The first cut formed two pieces and the second formed three. The knife then moved the target piece 10.906 mm relative to the other pieces without adding cut labels during the push. The saved state hash and all 22 shared time series match the historical source `052d193`. The other cut, control and viscosity cases are still in progress. [Original task and criteria](cut-push.md)
+DexLab CPU TLMPM `ee45965` completed the standard tofu replay with a 5 mm grid and 0.25 ms timestep. The first cut formed two pieces and the second formed three. The knife then moved the target piece 10.906 mm relative to the other pieces without adding cut labels during the push. The saved state hash and all 22 shared time series match the historical source `052d193`.
+
+The standard banana also passed, forming 2, 3 and 4 pieces. Its measured relative push was 10.209 mm. Its state hash differs from the archive. Across affected samples, the largest differences were 1.73×10⁻¹⁷ m in blade position and 2.74×10⁻¹⁴ N in material-force components, with identical scores. The half steps, no-push controls and viscosity cases are still in progress. [Original task and criteria](cut-push.md)
 
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples
@@ -274,12 +276,17 @@ All six missed the 90% cleaning and 20 mm return thresholds. Material-point velo
 
 ### Newton 1.8.0 and MuJoCo Warp 3.17.0
 
-The first pair on the newer rigid stack reused the original scene, controller and frozen collision meshes with SuperDex 1.0.1 FP32. With latch assistance it cleaned **95.5%** and returned the sponge within **0.056 mm** horizontally. Without assistance it cleaned **47.3%**, and the sponge ended **432.0 mm** from its start.
+The newer stack ran all three pairs with SuperDex 1.0.1 FP32 and the original scene, controller and frozen meshes. **Assistance passed 3/3. All three runs without assistance failed.**
 
-In the no-latch replay, the sponge had already moved 8.7 mm relative to the hand when the wipe phase began at 14.350 s. At 15.217 s the slip passed 10 mm, with 8.48 N and 8.79 N of normal force on the pads and zero force on the bar. The sponge continued shifting during the first stroke. Both pads lost contact by 21.217 s, and the subsequent press missed the sponge. This sequence puts the initial slip before bar contact. Measuring tangential forces and deformation at each pad would distinguish the contributions to early slip.
+| Repeat | With latch, cleaned / return error | Without latch, cleaned / return error |
+| --- | ---: | ---: |
+| 01 | 95.5% / 0.056 mm | 47.3% / 432.0 mm |
+| 02 | 95.5% / 0.088 mm | 39.5% / 436.8 mm |
+| 03 | 95.5% / 0.048 mm | 44.4% / 435.6 mm |
 
-Both modes shared the newer compiled model. The comparison to Newton 1.6.0 found two mass and inertia changes, confined to the fixed YAM bases. Their mass went from 0.3175 kg to 0.4709 kg each. The other 448 compiled arrays and both sponge-start records matched. Two more pairs are in progress.
+The sponge shifted during carry in all three no-latch runs. At the start of wiping it had already slipped 8.4–8.7 mm. The slip passed 10 mm at 15.217, 15.583 and 15.200 s respectively, with about 8.47–8.50 N and 8.78–8.81 N of pad normal force and zero load on the bar. After the bar came into contact, slide grew during the wipe. Both pads lost contact by 21.217, 21.333 and 21.217 s respectively. The next press missed the sponge, and all three runs failed the cleaning and return checks. Pad contact locations, tangential loads and deformation would distinguish the contributions to the early slip.
 
+The six runs share a compiled model. Compared with Newton 1.6.0, mass and inertia changed only for the two YAM bases fixed to the world. Their mass rose from 0.3175 kg to 0.4709 kg each. The other 448 compiled arrays, initial and settled sponge particles and tracked patch indices match the old stack. All three software configurations passed the same three assisted runs.
 
 (apple-stem-retest)=
 ## Apple-stem grasp · 14-second standard scene

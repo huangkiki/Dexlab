@@ -361,16 +361,17 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">海绵擦拭</a></h3>
 <p class="task-register-engines">Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · Newton 1.8.0 第一对已复测。有辅助固定时清洁 95.5% 并通过，关闭时清洁 47.3% 并且海绵脱手。Newton 1.6.0 的三对记录也可查。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · Newton 1.8.0 完成三对。开启辅助固定 3/3，清洁率均为 95.5%。关闭后 0/3，海绵三次均滑脱。</p>
 <p><a href="historical-retests.html#rss-wiping-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
 <table><caption>海绵擦拭 · 3 次共同带锁定回合</caption>
 <thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
-<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP32</th><td>3 / 3</td><td>0</td></tr>
-<tr><td>1</td><th scope="row">SuperDex 1.0.0 FP32</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 + SuperDex 1.0.1 FP32</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.6.0 + SuperDex 1.0.1 FP32</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.6.0 + SuperDex 1.0.0 FP32</th><td>3 / 3</td><td>0</td></tr>
 </tbody></table>
-<p>编译模型哈希、擦拭动作和原判据一致。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。无锁定对照见详情。</p>
+<p>同一场景、动作和判据。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。新版的编译质量与惯量变化仅见于两处固定基座。无锁定对照见详情。</p>
 </div>
 </article>
 </div>
@@ -385,7 +386,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">最后一刀直接侧推：豆腐与香蕉</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 标准豆腐已复测通过，切成三块，侧推相对位移 10.906 mm。香蕉、半步长、无侧推和黏性工况待复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 标准豆腐和香蕉均复测通过，分别切成三块和四块，侧推相对位移为 10.906 和 10.209 mm。半步长、无侧推和黏性工况待复测。</p>
 <p><a href="historical-retests.html#cut-push-retest">复测记录与判据</a></p>
 </div>
 </article>

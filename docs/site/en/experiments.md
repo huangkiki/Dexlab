@@ -361,16 +361,17 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">Sponge wiping</a></h3>
 <p class="task-register-engines">Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The first Newton 1.8.0 pair completed. With latch assistance it cleaned 95.5% and passed. Without it the sponge slipped out and cleaning reached 47.3%. Three Newton 1.6.0 pairs remain available.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Three Newton 1.8.0 pairs completed. With latch assistance, all three passed and cleaned 95.5%. Without it, the sponge slipped out in all three and the score was 0/3.</p>
 <p><a href="historical-retests.html#rss-wiping-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
 <table><caption>Sponge wiping · three matched assisted repeats</caption>
 <thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
-<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP32</th><td>3 / 3</td><td>0</td></tr>
-<tr><td>1</td><th scope="row">SuperDex 1.0.0 FP32</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 + SuperDex 1.0.1 FP32</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.6.0 + SuperDex 1.0.1 FP32</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.6.0 + SuperDex 1.0.0 FP32</th><td>3 / 3</td><td>0</td></tr>
 </tbody></table>
-<p>Same compiled model hash, wiping routine and criteria. Meeting the original wipe, 90% coverage and return checks earns one point. See the detail for the no-latch control.</p>
+<p>One point per pass using the same scene, routine, 90% coverage and return criteria. Compiled mass and inertia differences on the new stack are confined to two fixed bases. The detail includes the no-latch control.</p>
 </div>
 </article>
 </div>
@@ -385,7 +386,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Standard tofu passed. It formed three pieces and the push moved the target 10.906 mm relative to the other pieces. Banana, half steps, no-push controls and viscosity are pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Standard tofu and banana both passed. They formed three and four pieces and moved by 10.906 and 10.209 mm relative to the other pieces. Half steps, no-push controls and viscosity are pending.</p>
 <p><a href="historical-retests.html#cut-push-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
