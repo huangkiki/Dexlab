@@ -387,7 +387,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The four elastic pushes and standard viscous tofu passed. All three no-push controls were rejected as expected. Standard viscous tofu formed three pieces and moved 10.905 mm relative to its neighbors.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All four elastic pushes and both viscous pushes passed. Both sources scored 4/4 and 2/2, respectively. Half-step viscous tofu moved 11.001 mm relative to its neighbors.</p>
 <p><a href="historical-retests.html#cut-push-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -397,6 +397,14 @@ AMP recorder parity failure <amp-lift>
 <tr><td>1</td><th scope="row">DexLab CPU TLMPM · 052d193</th><td>4 / 4</td><td>0</td></tr>
 </tbody></table>
 <p>One point per pass over two materials and two steps. The original checks include connectivity, 1 mm of relative motion and 0.001 N·s of impulse in the push direction.</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Viscous tofu push · two matched timesteps</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · ee45965</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 052d193</th><td>2 / 2</td><td>0</td></tr>
+</tbody></table>
+<p>One point per pass using the same 5 Pa·s viscosity, 5 mm grid, six-second action and checks for three pieces, relative displacement and positive impulse.</p>
 </div>
 </article>
 <article class="task-register-entry">

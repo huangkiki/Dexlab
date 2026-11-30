@@ -2122,8 +2122,8 @@
     "cut-push": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 052d193",
       "outcome": {
-        "zh": "四组弹性侧推和标准黏性侧推均通过，三组无侧推均按预期被拒绝。标准黏性组切成三块，侧推相对位移 10.905 mm。",
-        "en": "The four elastic pushes and standard viscous tofu passed. All three no-push controls were rejected as expected. Standard viscous tofu formed three pieces and moved 10.905 mm relative to its neighbors."
+        "zh": "四组弹性侧推和两组黏性侧推均通过。两版分别同得 4/4 和 2/2。半步长黏性组侧推相对位移 11.001 mm。",
+        "en": "All four elastic pushes and both viscous pushes passed. Both sources scored 4/4 and 2/2, respectively. Half-step viscous tofu moved 11.001 mm relative to its neighbors."
       },
       "detail": "historical-retests.html#cut-push-retest",
       "comparisons": [
@@ -2153,6 +2153,32 @@
                 "physics-002-banana": "pass",
                 "physics-003-tofu-half": "pass",
                 "physics-004-banana-half": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "黏性豆腐侧推 · 2 档共同步长",
+            "en": "Viscous tofu push · two matched timesteps"
+          },
+          "method": {
+            "zh": "相同 5 Pa·s 黏性、5 mm 网格、6 秒动作和验收。切成三块，并达到相对侧移和正向冲量门槛，每档得 1 分。",
+            "en": "One point per pass using the same 5 Pa·s viscosity, 5 mm grid, six-second action and checks for three pieces, relative displacement and positive impulse."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · ee45965",
+              "cases": {
+                "viscosity-002-tofu": "pass",
+                "viscosity-003-tofu-half": "pass"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 052d193",
+              "cases": {
+                "viscosity-002-tofu": "pass",
+                "viscosity-003-tofu-half": "pass"
               }
             }
           ]

@@ -160,11 +160,18 @@ The minus sign indicates movement or net impulse opposite the specified push. Bo
 
 The half-step tofu control also fixed its lateral target after 3.30 s. Its first measured lateral reaction was −0.00163 N at 3.300125 s. It formed three pieces, with −0.236 mm of relative motion and −0.002326 N·s of signed impulse. It was rejected by the same two push checks. The saved state and all 22 shared series match the archive.
 
-### Viscous tofu · One-second probe
+### Viscous tofu · Short probe and full runs
 
 The original short probe at 5 Pa·s integrated all 4,000 steps. At 1.0 s the first cut was still in progress, the block had one connected component and the prescribed push at 3.3 s had not begun. Independent checks found a positive minimum Jacobian of 0.9656, momentum balance and 0.162 mJ of constitutive viscous dissipation. The saved state and 23 shared time series match the archived probe.
 
-The six-second, 0.25 ms viscous tofu case passed. Two cuts formed three pieces. The blade then moved the target piece 10.905 mm relative to the others, with 0.095026 N·s of impulse in the push direction and 0.171 mJ of constitutive dissipation. Its state hash and all 23 shared time series match the archive. The half-step push and no-push control are in progress. [Original task and criteria](cut-push.md)
+Both six-second cases passed and formed three pieces. Each source scored **2/2**.
+
+| Timestep | Relative push | Blade impulse in the push direction | Viscous dissipation |
+| --- | ---: | ---: | ---: |
+| 0.25 ms | 10.905 mm | 0.095026 N·s | 0.171 mJ |
+| 0.125 ms | 11.001 mm | 0.092625 N·s | 0.136 mJ |
+
+Both saved states and all 23 shared time series match the archives. The half-step no-push control is in progress. [Original task and criteria](cut-push.md)
 
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples

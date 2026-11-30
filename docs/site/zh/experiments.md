@@ -387,7 +387,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">最后一刀直接侧推：豆腐与香蕉</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 四组弹性侧推和标准黏性侧推均通过，三组无侧推均按预期被拒绝。标准黏性组切成三块，侧推相对位移 10.905 mm。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 四组弹性侧推和两组黏性侧推均通过。两版分别同得 4/4 和 2/2。半步长黏性组侧推相对位移 11.001 mm。</p>
 <p><a href="historical-retests.html#cut-push-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -397,6 +397,14 @@ AMP 记录器一致性失败 <amp-lift>
 <tr><td>1</td><th scope="row">DexLab CPU TLMPM · 052d193</th><td>4 / 4</td><td>0</td></tr>
 </tbody></table>
 <p>两种材料各两档步长。达到原有连通、1 mm 独立侧移和 0.001 N·s 正向冲量门槛才计 1 分。</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>黏性豆腐侧推 · 2 档共同步长</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · ee45965</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 052d193</th><td>2 / 2</td><td>0</td></tr>
+</tbody></table>
+<p>相同 5 Pa·s 黏性、5 mm 网格、6 秒动作和验收。切成三块，并达到相对侧移和正向冲量门槛，每档得 1 分。</p>
 </div>
 </article>
 <article class="task-register-entry">
