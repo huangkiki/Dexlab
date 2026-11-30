@@ -129,7 +129,7 @@ The four one-factor sensitivity cases passed the numerical-record and cutting ch
 (libero-goal-retest)=
 ## LIBERO object placement · Final native goal
 
-MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each of the nine basket placement tasks below. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records.
+MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each of the ten basket placement tasks below. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records. MuJoCo 4.0.1 passed 483/500 in total. On 499 shared demonstrations, the two releases scored **482/499** and **494/499**, respectively. One cream-cheese demonstration lacks a matching archived raw record.
 
 | Task | Full 4.0.1 replay | Matched on 4.0.1 | Matched on 2.3.7 |
 | --- | ---: | ---: | ---: |
@@ -142,6 +142,7 @@ MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for eac
 | Place butter in the basket | 50/50 | 50/50 | 50/50 |
 | Place the milk carton in the basket | 48/50 | 48/50 | 50/50 |
 | Place chocolate pudding in the basket | 50/50 | 50/50 | 50/50 |
+| Place the orange juice carton in the basket | 46/50 | 46/50 | 50/50 |
 
 For chocolate pudding, workers for `demo_24` and `demo_26` timed out after saving the initial trajectory files. Both completed when replayed one at a time. All trajectory arrays and goal records matched the original attempts. Each demonstration counts once.
 
@@ -188,6 +189,15 @@ The two milk regressions occurred at different points in the replay. Pose and co
 | --- | --- |
 | `demo_18` | Both runs lifted the carton about 199 mm. At the 6.75 s open command, the carton was about 156 mm high on both runs. In 2.3.7 both fingers had separated by 7.00 s and the carton reached the goal at 7.10 s. In 4.0.1 the left tip re-established contact at 6.992 s and kept supporting the carton, with 0.670 N upward at 7.20 s against a weight of 0.672 N. The carton rose another 44.9 mm after the open command and ended 7.4 mm from the basket center horizontally with the goal false. Finger position and contact locations would show how the carton stayed on the tip. |
 | `demo_38` | After the first close at 2.65 s, the newer carton rose 83.5 mm by the 3.75 s open command. The archived carton was still floor-supported with 0.564 N upward. On 4.0.1 both pads had separated at 3.996 s and the carton regained floor contact at 4.086 s. During the next approach, the left finger pushed down with 76.9 N and the floor supported 77.7 N at 4.20 s. By the second close at 4.55 s the carton had shifted 80.9 mm. Both pads never re-established support in the measured retry window. The carton ended 553 mm from the basket. On 2.3.7 the second grasp reached the goal at 9.15 s. Contact positions and carton orientation would show how the offset changed the retry. |
+
+The four orange juice regressions span approach, reacquisition and placement. Pose and command times denote control-step endpoints. The forces in the table come from the archived native substeps.
+
+| Demonstration | First measured deviation and consequence |
+| --- | --- |
+| `demo_7` | Both runs first reached the basket goal. On 4.0.1, it became true at 6.15 s. After opening at 6.35 s, the carton rose about 18 mm by 6.70 s and remained about 29–32 mm below the hand. The goal then became false. On 2.3.7 the carton had no recorded contacts at 6.65 s, descended about 22 mm after opening, and stayed in the basket. New contact readback would distinguish carry by the hand from contact with the basket. |
+| `demo_22` | After closing at 2.55 s, the new carton shifted sideways by 47.4 mm at 3.15 s. By 3.40 s its center had fallen to about 26 mm and the shift reached 98.2 mm, before opening at 3.65 s. At opening the archived carton had shifted only 7.2 mm and retained 0.641 N of upward floor support. The new second grasp carried the displaced carton. At the 9.65 s open command it was 77.9 mm from the basket and the goal remained false. Contact locations and carton orientation would locate the changes during the first shift and second grasp. |
+| `demo_38` | The new hand stayed around 138–139 mm high from 2.20 s during approach. At the 2.70 s close command it was 68.8 mm above the carton center, versus 30.5 mm in the archive. The archived right-side finger contact pushed down with 66.9 N at 2.20 s against 67.5 N of floor support, and the hand continued descending. On 4.0.1 the carton rose at most 1.1 mm and ended 366 mm from the basket. The archived carton reached the goal. Contact locations, joint targets and measured finger positions would help identify why the new hand stopped descending. |
+| `demo_40` | Both versions regrasped at 4.60 s and lifted about 192 and 194 mm. From 7.15 s to opening at 7.60 s the new hand descended about 4.7 mm, versus 53 mm in the archive. At opening the new carton was still about 207 mm high and 55 mm from the basket. The archived carton entered at 7.90 s and received about 0.498 N of upward basket support at 8.00 s. The new carton ended about 141 mm high with the goal false. Contact positions and the arm's measured response would help explain why descent stopped. |
 
 (cloth-development-retest)=
 ## Cloth extension, sag and sphere drape · Development retest

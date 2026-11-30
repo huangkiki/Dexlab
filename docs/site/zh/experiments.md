@@ -217,7 +217,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">LIBERO 原生抓取：诊断与改进</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 与 2.3.7 · robosuite 1.4.0</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 新版已复跑九项各 50 条示范。奶油奶酪、字母汤罐、黄油、巧克力布丁各 50/50，烧烤酱、沙拉酱、番茄烹调酱、牛奶各 48/50，番茄蘸酱 45/50。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 十项各 50 条示范已复测，MuJoCo 4.0.1 通过 483/500。499 条共同示范上，4.0.1 通过 482/499，2.3.7 通过 494/499。</p>
 <p><a href="historical-retests.html#libero-goal-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -289,6 +289,14 @@ AMP 记录器一致性失败 <amp-lift>
 <thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
 <tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>50 / 50</td><td>0</td></tr>
 <tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>50 / 50</td><td>0</td></tr>
+</tbody></table>
+<p>相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>LIBERO 橙汁 · 50 条共同示范</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>50 / 50</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>46 / 50</td><td>0</td></tr>
 </tbody></table>
 <p>相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。</p>
 </div>
