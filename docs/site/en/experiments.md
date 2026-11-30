@@ -217,7 +217,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">Native LIBERO: diagnosis and change</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 and 2.3.7 · robosuite 1.4.0</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The new release replayed 50 demonstrations per task across six tasks. Cream cheese and alphabet soup reached 50/50, BBQ sauce, salad dressing and tomato sauce 48/50 each, and ketchup 45/50.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The new release replayed 50 demonstrations per task across seven tasks. Cream cheese, alphabet soup and butter reached 50/50 each, BBQ sauce, salad dressing and tomato sauce 48/50 each, and ketchup 45/50.</p>
 <p><a href="historical-retests.html#libero-goal-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -265,6 +265,14 @@ AMP recorder parity failure <amp-lift>
 <thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
 <tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>50 / 50</td><td>0</td></tr>
 <tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>48 / 50</td><td>0</td></tr>
+</tbody></table>
+<p>Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point.</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>LIBERO butter · 50 shared demonstrations</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>50 / 50</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>50 / 50</td><td>0</td></tr>
 </tbody></table>
 <p>Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point.</p>
 </div>

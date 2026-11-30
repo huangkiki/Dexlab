@@ -125,7 +125,7 @@ The four one-factor sensitivity cases passed the numerical-record and cutting ch
 (libero-goal-retest)=
 ## LIBERO object placement · Final native goal
 
-MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each of the six basket placement tasks below. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records.
+MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each of the seven basket placement tasks below. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records.
 
 | Task | Full 4.0.1 replay | Matched on 4.0.1 | Matched on 2.3.7 |
 | --- | ---: | ---: | ---: |
@@ -135,6 +135,7 @@ MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for eac
 | Place the salad-dressing bottle in the basket | 48/50 | 48/50 | 49/50 |
 | Place the ketchup bottle in the basket | 45/50 | 45/50 | 48/50 |
 | Place the tomato-sauce bottle in the basket | 48/50 | 48/50 | 50/50 |
+| Place butter in the basket | 50/50 | 50/50 | 50/50 |
 
 Alphabet-soup `demo_29` changed its final outcome. The second close command is recorded at the 4.200 s control boundary. In 2.3.7 the can briefly leaves the floor and rises only about 14 mm. At 4.700 s, the fingers' combined upward force is about **0.069 N** against a can weight of **0.499 N**. The floor supports the can again at 4.730 s. By 4.900 s both fingers have separated, and the can ends about 499 mm from the basket. On 4.0.1 the 4.524 s force sample showed no floor contact. At 4.700 s the fingers supplied 0.560 N upward against a weight of 0.527 N. The same actions lifted the can about 209 mm and reached the goal at 8.750 s.
 
