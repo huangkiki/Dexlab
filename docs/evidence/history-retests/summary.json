@@ -1950,6 +1950,25 @@
           ]
         }
       ]
+    },
+    "tofu-scoring": {
+      "runtime": "DexLab CPU TLMPM · ee45965 / 5599c59",
+      "outcome": {
+        "zh": "标准步长已复测通过。两道切口深约 6 mm，底部仍连通。半步长、未切和连续两刀回归待复测。",
+        "en": "The standard timestep passed. Both incisions were about 6 mm deep and the base remained connected. The half step, uncut control and two-cut regression are pending."
+      },
+      "detail": "historical-retests.html#tofu-crossed-scoring-retest"
+    },
+    "cloth-grasp": {
+      "runtime": {
+        "zh": "MuJoCo 4.0.1（原设置启动失败） · 3.14.0（历史实跑）",
+        "en": "MuJoCo 4.0.1 (original settings rejected) · 3.14.0 (historical run)"
+      },
+      "outcome": {
+        "zh": "两套原场景均在第一步前被 4.0.1 拒绝，原因是离散积分器已移除布边阻尼支持。3.14.0 的一个 9 秒历史场景通过。",
+        "en": "Both original scenes were rejected before the first step. MuJoCo 4.0.1 removed edge damping support from its discrete integrator. One archived nine-second 3.14.0 run passed."
+      },
+      "detail": "historical-retests.html#cloth-grasp-runtime"
     }
   },
   "incline_profiles": {

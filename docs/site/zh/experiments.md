@@ -344,8 +344,9 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#cloth-grasp-replay">机器人夹布、抬升与释放</a></h3>
-<p class="task-register-engines">MuJoCo 3.14.0</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 修复后一个 9 秒场景通过。自接触穿透接近阈值，历史桌体相交失败保留。</p>
+<p class="task-register-engines">MuJoCo 4.0.1（原设置启动失败） · 3.14.0（历史实跑）</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两套原场景均在第一步前被 4.0.1 拒绝，原因是离散积分器已移除布边阻尼支持。3.14.0 的一个 9 秒历史场景通过。</p>
+<p><a href="historical-retests.html#cloth-grasp-runtime">复测记录与判据</a></p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -409,8 +410,9 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">豆腐交叉浅切</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 5599c59</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 默认与半步长均形成两条浅切，保持一个原生连通块；未切负例被拒绝。合成材料，非食材标定。</p>
+<p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 5599c59</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 标准步长已复测通过。两道切口深约 6 mm，底部仍连通。半步长、未切和连续两刀回归待复测。</p>
+<p><a href="historical-retests.html#tofu-crossed-scoring-retest">复测记录与判据</a></p>
 </div>
 </article>
 <article class="task-register-entry">

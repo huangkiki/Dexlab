@@ -344,8 +344,9 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#cloth-grasp-replay">Robot cloth grasp, lift and release</a></h3>
-<p class="task-register-engines">MuJoCo 3.14.0</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · One repaired 9-second case passed. Self-contact penetration remained near its limit. An earlier table-intersection failure is retained.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 (original settings rejected) · 3.14.0 (historical run)</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both original scenes were rejected before the first step. MuJoCo 4.0.1 removed edge damping support from its discrete integrator. One archived nine-second 3.14.0 run passed.</p>
+<p><a href="historical-retests.html#cloth-grasp-runtime">Retest evidence and criteria</a></p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -409,8 +410,9 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">Crossed shallow tofu cuts</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 5599c59</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · Default and half-step cases form two shallow cuts while retaining one native component; the uncut control is rejected. Synthetic material, not food calibration.</p>
+<p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 5599c59</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The standard timestep passed. Both incisions were about 6 mm deep and the base remained connected. The half step, uncut control and two-cut regression are pending.</p>
+<p><a href="historical-retests.html#tofu-crossed-scoring-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
 <article class="task-register-entry">
