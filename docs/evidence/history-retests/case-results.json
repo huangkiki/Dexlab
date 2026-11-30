@@ -37761,5 +37761,159 @@
       ],
       "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
     }
+  },
+  "apple_stem_perturbation_005": {
+    "scope": "One completed paired perturbation from the fixed ten-case regression suite",
+    "case": "regression-005",
+    "suite_sha256": "550b4fcf8c89277695a39e201fb84eb8e826affd1c70b041082a30882ac20d68",
+    "runner_sha256": "dde2549352b15c51093bc2081b8519288eb73dd56b377d7111edbba6538fe007",
+    "run_manifest_sha256": "38397688b30e23a70a2e1a821932f951ba9512229b9e45a751372d63a289d7bb",
+    "paired_bounded_sha256": "afe9c97e0f721a86abea494241b63f90c10ad3121cf1401237062abefd7d194c",
+    "paired_cgroup_sha256": "b7453f1c6009b37cf392a720905cd8e1383968e40754c7fe11e535b1584d55b1",
+    "hold_window_s": [
+      11,
+      14
+    ],
+    "records": [
+      {
+        "job": "regression-005-mujoco-500us",
+        "backend": "mujoco",
+        "native_version": "4.0.1",
+        "precision": "CPU FP64",
+        "steps": 28000,
+        "parameters": {
+          "gap": 0.001,
+          "stiffness": 30.0,
+          "friction_velocity": 2e-05,
+          "roll": -20.0,
+          "yaw": 0.0,
+          "height_offset": 0.0015,
+          "timestep": 0.0005,
+          "mujoco_height_offset": 0.00725,
+          "mujoco_friction": 1.0,
+          "mujoco_pinch_gain": 2.0,
+          "apple_x_offset": 0.001025518,
+          "apple_y_offset": 0.000391314,
+          "apple_yaw": 3.064816372,
+          "apple_mass": 0.197956275
+        },
+        "independent_score": {
+          "passed": true,
+          "backend": "mujoco",
+          "scope": "14 s stem grasp; 11-14 s hold",
+          "checks": {
+            "completed": true,
+            "uniform_step_coverage": true,
+            "finite_records": true,
+            "official_wheel": true,
+            "native_sdf_apple_and_pads": true,
+            "free_apple_no_attachment": true,
+            "original_apple_mass": true,
+            "no_apple_actuation": true,
+            "fixed_base": true,
+            "no_solver_warnings": true,
+            "bounded_penetration": true,
+            "full_hold": true,
+            "lifted": true,
+            "hand_supports_weight": true,
+            "no_table_support": true,
+            "no_other_support": true,
+            "retained": true,
+            "contact_step_times_valid": true,
+            "contact_ledger_matches_hand_force": true,
+            "two_sdf_pads_throughout_hold": true,
+            "no_fruit_support_during_hold": true,
+            "only_two_pads_support": true,
+            "momentum_balance": true
+          },
+          "metrics": {
+            "maximum_penetration_mm": 0.10238321728495021,
+            "maximum_wrist_relative_displacement_mm": 0.5275365681662472,
+            "maximum_wrist_relative_rotation_deg": 0.6985959201916139,
+            "minimum_clearance_mm": 125.22835436911912,
+            "mean_hand_support_weight_ratio": 1.000005702363273,
+            "maximum_off_stem_contact_n": 0.0,
+            "maximum_momentum_residual_weight_ratio": 2.6880173996983215e-06
+          },
+          "limits": "Known-pose scripted control. Rigid stem; no fracture or hardware validation. SDF discretization and contact-point classification are approximate."
+        },
+        "result_sha256": "fba3d3da4ddbd451585090ce9ebe94454741f001a77cf5c16e38b49b90469e84",
+        "raw_artifacts_sha256": {
+          "engine.json": "fda603656a1bb1638d68b3892dd448524635643446a50b1e1565a8558b8278f5",
+          "sdf-dynamics.npz": "bee44c9af16619ec05c23e8536be079e42aeaabdbfcdb55bf57860e44b8820b9",
+          "sdf-contacts.npz": "ce9f808a263dd0a495a0e172feac488aa55b2a7513f28642a235b46f8cf5b897",
+          "timing.json": "5c18e6c57d06b2a5db57402fc853ce63b7bbc2d3ad52b0e05bf82b76b7d8891c",
+          "jitter-diagnostics.json": "5ef6d950a6c038886183331e748abd24726d471dd7aa829f43ad59f8a65c9403"
+        }
+      },
+      {
+        "job": "regression-005-superdex-2000us",
+        "backend": "superdex",
+        "native_version": "1.0.1",
+        "precision": "CPU FP64",
+        "steps": 7000,
+        "parameters": {
+          "gap": 0.001,
+          "stiffness": 30.0,
+          "friction_velocity": 2e-05,
+          "roll": -20.0,
+          "yaw": 0.0,
+          "height_offset": 0.0015,
+          "timestep": 0.002,
+          "linear_solver": "GMRES",
+          "apple_x_offset": 0.001025518,
+          "apple_y_offset": 0.000391314,
+          "apple_yaw": 3.064816372,
+          "apple_mass": 0.197956275
+        },
+        "independent_score": {
+          "passed": true,
+          "backend": "superdex",
+          "scope": "14 s stem grasp; 11-14 s hold",
+          "checks": {
+            "completed": true,
+            "uniform_step_coverage": true,
+            "finite_records": true,
+            "fp64": true,
+            "native_sdf_apple_and_pads": true,
+            "free_apple_no_attachment": true,
+            "original_apple_mass": true,
+            "fixed_base": true,
+            "no_solver_warnings": true,
+            "bounded_penetration": true,
+            "full_hold": true,
+            "lifted": true,
+            "hand_supports_weight": true,
+            "no_table_support": true,
+            "no_other_support": true,
+            "retained": true,
+            "contact_step_times_valid": true,
+            "contact_ledger_matches_hand_force": true,
+            "two_sdf_pads_throughout_hold": true,
+            "no_fruit_support_during_hold": true,
+            "only_two_pads_support": true,
+            "momentum_balance": true
+          },
+          "metrics": {
+            "maximum_penetration_mm": 0.4468299473533888,
+            "maximum_wrist_relative_displacement_mm": 0.037072050955220405,
+            "maximum_wrist_relative_rotation_deg": 0.47995050591590094,
+            "minimum_clearance_mm": 115.23669739488435,
+            "mean_hand_support_weight_ratio": 0.9998442487628589,
+            "maximum_off_stem_contact_n": 0.0,
+            "maximum_momentum_residual_weight_ratio": 0.0009524276660348263
+          },
+          "limits": "Known-pose scripted control. Rigid stem; no fracture or hardware validation. SDF discretization and contact-point classification are approximate."
+        },
+        "result_sha256": "085bf0636f910574ef9701eef19f678923f4e883e7eef27789efb5381b972398",
+        "raw_artifacts_sha256": {
+          "engine.json": "003a039e69e8e22b8001e7cf7897843036d3174bd75684489c99ff7ca21f0d01",
+          "sdf-dynamics.npz": "f06d8ebe2c728548f977d336e4c10fb289de96a6a0608f688b5e940ba1667453",
+          "sdf-contacts.npz": "147aad81d7810f15078574373e2607cc489dd9ffee947418c58b0fd6ed35eefa",
+          "timing.json": "d3bb0d19d8c3b3cd67d2d3c3479a22af0c4d651f11496729f7fb8cec12c761e6",
+          "jitter-diagnostics.json": "1994a8ed839b43a3162ad3f385042c8feab9bf4d7ef65a2ffecbc2d25e273050"
+        }
+      }
+    ]
   }
 }

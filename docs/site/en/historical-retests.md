@@ -213,7 +213,7 @@ With the latch off, the sponge first moved relative to the pads during closed-gr
 
 MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run, both finger pads supported the stem throughout the 11–14 s hold. MuJoCo recorded 0.121 mm peak penetration and 0.251 mm peak wrist-relative displacement during the hold. SuperDex recorded 0.452 mm and 0.040 mm, respectively. The scene and grasp objective were shared. Each engine retained its drive and contact settings, with timesteps of 0.5 and 2 ms, respectively. <a href="experiments.html#apple-replays">Original grasp evidence and replays</a>
 
-Five of the ten paired perturbations are complete. Both engine configurations passed the 14 s run and final three seconds of bilateral stem support in all five cases, tying at **5/5**. The remaining five cases and the separate PhysX path are pending.
+Six of the ten paired perturbations are complete. Both engine configurations passed the 14 s run and final three seconds of bilateral stem support in all six cases, tying at **6/6**. The remaining four cases and the separate PhysX path are pending.
 
 | Case | Apple mass | Initial horizontal offsets and yaw | Minimum hold clearance, MuJoCo / SuperDex |
 | --- | ---: | --- | ---: |
@@ -222,6 +222,7 @@ Five of the ten paired perturbations are complete. Both engine configurations pa
 | `regression-002` | 184.9 g | −3.01 mm, +4.32 mm, +7.39° | 124.5 / 115.3 mm |
 | `regression-003` | 169.9 g | −0.50 mm, −0.25 mm, +4.09° | 126.3 / 115.5 mm |
 | `regression-004` | 218.5 g | −1.42 mm, +2.16 mm, +7.59° | 125.4 / 115.0 mm |
+| `regression-005` | 198.0 g | +1.03 mm, +0.39 mm, +3.06° | 125.2 / 115.2 mm |
 
 ### Three MuJoCo timesteps
 
