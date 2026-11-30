@@ -89,7 +89,9 @@ With the grid fixed, halving the timestep reduced peak overlap by 0.223 mm. With
 
 DexLab CPU TLMPM `16236ef` reran the original 20 particle samples. All 20 passed the force-channel, momentum, material-then-board contact and cut progression checks. The samples have distinct hashes.
 
-Before the blade reached the board, the individual material-force peaks averaged **0.8469 ± 0.1511 N**. Averaging the 20 curves at each time gave a peak of **0.6661 N**. Individual curves can peak at different times, so these statistics answer different questions. All six published force and impulse statistics reproduced exactly. The four timestep and normal-scale sensitivity cases and the 64× particle case are pending. [Original force protocol and curves](banana-force.md)
+Before the blade reached the board, the individual material-force peaks averaged **0.8469 ± 0.1511 N**. Averaging the 20 curves at each time gave a peak of **0.6661 N**. Individual curves can peak at different times, so these statistics answer different questions. All six published force and impulse statistics reproduced exactly.
+
+The four one-factor sensitivity cases passed the numerical-record and cutting checks. Pre-board force-curve normalized RMSE versus the original seed-zero sample was **0.621** for half the timestep, **0.219** for twice the timestep, **0.153** for half the normal scale and **0.387** for twice the normal scale. All four values reproduced exactly. Halving the timestep changed the curve most in this comparison. The 64× particle retest is still pending. [Original force protocol and curves](banana-force.md)
 
 (libero-goal-retest)=
 ## LIBERO object placement · Final native goal
@@ -134,8 +136,10 @@ MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run
 (bumi-fixed-actor-retest)=
 ## Bumi motion imitation · Fixed policy
 
-RaiSim 2.19.0 on CPU FP64 evaluated the original set of six reference motions. Each clip started at its beginning using the MuJoCo policy weights from update 10,000. Walk, run, jump, dance and fight completed. Mean body position error across the six clips was 57.1 mm.
+Both RaiSim releases used CPU FP64 physics, the same MuJoCo policy weights from update 10,000, and the same six reference clips, resets and termination rule. Version 2.19.0 completed **5/6**, and 2.16.0 completed **4/6**. Mean body position error across the six clips was 57.1 and 58.1 mm respectively, measured over the frames each run reached. The ranking uses completed clips.
 
-The fall-and-get-up clip triggered tracking termination at 0.404% progress. The current record locates the problem in pose tracking at the start of the clip. Per-step trunk height, tilt and limb height are needed to determine which error drove the termination score over its limit. The same-weight older-release control is pending. The original report covers continued training through update 15,000. [Reference motions, historical training and termination criteria](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md)
+In the 2.19.0 fall-and-get-up clip, the policy began driving the robot from the reference start. Between 0.62 and 0.68 s, trunk height fell from 44.4 to 38.7 cm. Its height error rose from 18.6 to 24.3 cm, and the maximum limb height error increased from 27.1 to 39.4 cm. The termination score rose from 0.428 at 0.66 s to **0.682** on the next step, crossing **0.5** and ending the clip at 0.68 s, or 0.404% of the reference. The combined height errors were enough to trigger termination while individually below their scales of 25 and 40 cm. The tilt term contributed less than 0.001. Identifying what drove the pose away from the reference requires aligning foot contacts, joint targets and measured joint response before the deviation.
+
+The original report covers continued training through update 15,000. [Reference motions, historical training and termination criteria](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md)
 
 <a href="experiments.html#tasks-deformables">Cloth development ranks</a> · <a href="experiments.html#tasks-rigid-contact">Rigid-contact ranks</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

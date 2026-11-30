@@ -699,18 +699,57 @@
       ]
     },
     "raisim-bumi": {
-      "runtime": "RaiSim 2.19.0 CPU FP64",
-      "outcome": {
-        "zh": "固定的 MuJoCo 策略完成 5/6 段，平均身体位置误差 57.1 mm。跌倒起身段在动作开头终止。",
-        "en": "The fixed MuJoCo policy completed 5/6 clips with 57.1 mm mean body position error. The fall-and-get-up clip terminated shortly after reset."
+      "runtime": {
+        "zh": "RaiSim 2.19.0 · RaiSim 2.16.0（CPU FP64）",
+        "en": "RaiSim 2.19.0 · RaiSim 2.16.0 (CPU FP64)"
       },
-      "detail": "historical-retests.html#bumi-fixed-actor-retest"
+      "outcome": {
+        "zh": "同一份固定 MuJoCo 策略在 2.19.0 完成 5/6 段，在 2.16.0 完成 4/6 段。",
+        "en": "The same fixed MuJoCo policy finished 5/6 clips on 2.19.0 and 4/6 on 2.16.0."
+      },
+      "detail": "historical-retests.html#bumi-fixed-actor-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "Bumi 固定策略 · 6 段共同参考动作",
+            "en": "Bumi fixed policy · 6 shared reference clips"
+          },
+          "method": {
+            "zh": "从每段动作起点重置，按原规则走完整段得 1 分。",
+            "en": "Each run resets at the start of the clip. Finishing the clip under the original rule earns one point."
+          },
+          "profiles": [
+            {
+              "label": "RaiSim 2.19.0",
+              "cases": {
+                "walk1_subject1": "pass",
+                "run1_subject5": "pass",
+                "jumps1_subject1": "pass",
+                "dance1_subject3": "pass",
+                "fallAndGetUp1_subject4": "fail",
+                "fight1_subject3": "pass"
+              }
+            },
+            {
+              "label": "RaiSim 2.16.0",
+              "cases": {
+                "walk1_subject1": "pass",
+                "run1_subject5": "pass",
+                "jumps1_subject1": "pass",
+                "dance1_subject3": "pass",
+                "fallAndGetUp1_subject4": "fail",
+                "fight1_subject3": "fail"
+              }
+            }
+          ]
+        }
+      ]
     },
     "banana-force": {
       "runtime": "DexLab CPU TLMPM @ 16236ef",
       "outcome": {
-        "zh": "20 次采样全部通过。碰砧板前各次材料峰值为 0.8469 ± 0.1511 N，均值曲线峰值为 0.6661 N。敏感性与 64 倍粒子工况待复测。",
-        "en": "All 20 samples passed. Individual material peaks before board contact averaged 0.8469 ± 0.1511 N, and the mean curve peaked at 0.6661 N. Sensitivity and the 64× particle case are pending."
+        "zh": "20 次采样与 4 个敏感性工况均通过。切板前的单次峰值平均为 0.8469 N。四项力曲线敏感性读数逐值复现，64 倍粒子工况待复测。",
+        "en": "All 20 samples and four sensitivity cases passed. The individual pre-board peaks averaged 0.8469 N. All four force-curve sensitivity values matched. The 64× particle case is pending."
       },
       "detail": "historical-retests.html#banana-force-retest"
     }

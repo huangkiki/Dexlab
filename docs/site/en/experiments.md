@@ -276,7 +276,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="banana-force.html">Banana single-cut force: 20 samplings and 64× particles</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM @ 16236ef</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · All 20 samples passed. Individual material peaks before board contact averaged 0.8469 ± 0.1511 N, and the mean curve peaked at 0.6661 N. Sensitivity and the 64× particle case are pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All 20 samples and four sensitivity cases passed. The individual pre-board peaks averaged 0.8469 N. All four force-curve sensitivity values matched. The 64× particle case is pending.</p>
 <p><a href="historical-retests.html#banana-force-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
@@ -323,9 +323,17 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md">Bumi motion imitation</a></h3>
-<p class="task-register-engines">RaiSim 2.19.0 CPU FP64</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The fixed MuJoCo policy completed 5/6 clips with 57.1 mm mean body position error. The fall-and-get-up clip terminated shortly after reset.</p>
+<p class="task-register-engines">RaiSim 2.19.0 · RaiSim 2.16.0 (CPU FP64)</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The same fixed MuJoCo policy finished 5/6 clips on 2.19.0 and 4/6 on 2.16.0.</p>
 <p><a href="historical-retests.html#bumi-fixed-actor-retest">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Bumi fixed policy · 6 shared reference clips</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">RaiSim 2.19.0</th><td>5 / 6</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">RaiSim 2.16.0</th><td>4 / 6</td><td>0</td></tr>
+</tbody></table>
+<p>Each run resets at the start of the clip. Finishing the clip under the original rule earns one point.</p>
 </div>
 </article>
 </div>

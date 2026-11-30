@@ -276,7 +276,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="banana-force.html">香蕉单刀测力：20 次采样与 64× 粒子</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM @ 16236ef</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 20 次采样全部通过。碰砧板前各次材料峰值为 0.8469 ± 0.1511 N，均值曲线峰值为 0.6661 N。敏感性与 64 倍粒子工况待复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 20 次采样与 4 个敏感性工况均通过。切板前的单次峰值平均为 0.8469 N。四项力曲线敏感性读数逐值复现，64 倍粒子工况待复测。</p>
 <p><a href="historical-retests.html#banana-force-retest">复测记录与判据</a></p>
 </div>
 </article>
@@ -323,9 +323,17 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.zh-CN.md">Bumi 动作模仿</a></h3>
-<p class="task-register-engines">RaiSim 2.19.0 CPU FP64</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 固定的 MuJoCo 策略完成 5/6 段，平均身体位置误差 57.1 mm。跌倒起身段在动作开头终止。</p>
+<p class="task-register-engines">RaiSim 2.19.0 · RaiSim 2.16.0（CPU FP64）</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 同一份固定 MuJoCo 策略在 2.19.0 完成 5/6 段，在 2.16.0 完成 4/6 段。</p>
 <p><a href="historical-retests.html#bumi-fixed-actor-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Bumi 固定策略 · 6 段共同参考动作</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">RaiSim 2.19.0</th><td>5 / 6</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">RaiSim 2.16.0</th><td>4 / 6</td><td>0</td></tr>
+</tbody></table>
+<p>从每段动作起点重置，按原规则走完整段得 1 分。</p>
 </div>
 </article>
 </div>
