@@ -337,8 +337,8 @@
         "en": "MuJoCo 4.0.1 and 2.3.7 · robosuite 1.4.0"
       },
       "outcome": {
-        "zh": "新版已跑完奶油奶酪、字母汤罐和烧烤酱各 50 条，分别为 50/50、50/50 和 48/50。烧烤酱相同示范旧版为 49/50。",
-        "en": "On 4.0.1, all 50 demonstrations per task were replayed for cream cheese, alphabet soup and BBQ sauce, reaching 50/50, 50/50 and 48/50. The older release reached 49/50 on the same BBQ-sauce cases."
+        "zh": "新版已复跑四项各 50 条示范。奶油奶酪、字母汤罐均 50/50，烧烤酱、沙拉酱均 48/50。后两项相同示范的旧版均为 49/50。",
+        "en": "The new release replayed 50 demonstrations per task across four tasks. Cream cheese and alphabet soup reached 50/50, and BBQ sauce and salad dressing 48/50 each. The old release reached 49/50 on the same cases for both sauces."
       },
       "detail": "historical-retests.html#libero-goal-retest",
       "comparisons": [
@@ -705,6 +705,128 @@
               }
             }
           ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 沙拉酱 · 50 条共同示范",
+            "en": "LIBERO salad dressing · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "同一示范、初始状态、动作和控制间隔。终态满足原生入篮目标得 1 分。",
+            "en": "Same demonstrations, initial states, actions and control periods. One point for satisfying the final native basket goal."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "fail",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "fail",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "pass",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "fail",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
         }
       ]
     },
@@ -789,8 +911,8 @@
     "apple": {
       "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
       "outcome": {
-        "zh": "14 秒标准场景两组都通过。十个扰动工况已复测第一组，两版均通过。其余九组及 PhysX 路径待完成。",
-        "en": "Both configurations passed the 14-second standard scene and the first of ten perturbations. The other nine perturbations and the PhysX path are pending."
+        "zh": "14 秒标准场景两组都通过。扰动工况已配对复测两组，两版均通过。其余八组及 PhysX 路径待完成。",
+        "en": "Both configurations passed the 14-second standard scene and two paired perturbations. Eight other perturbations and the PhysX path are pending."
       },
       "detail": "historical-retests.html#apple-stem-retest",
       "comparisons": [
