@@ -82,7 +82,9 @@ DexLab CPU TLMPM `b85979b` retained the original 7.0 s action. Standard, half-ti
 | Half timestep | 6 mm | 0.125 ms | 4.034 mm | 0.531 mm |
 | Finer grid | 5 mm | 0.25 ms | 2.350 mm | 1.145 mm |
 
-With the grid fixed, halving the timestep reduced peak overlap by 0.223 mm. With the timestep fixed, refining the grid increased peak overlap by 0.391 mm. These measurements apply to the specified synthetic material and load. Three cases remain in the retest. [Original protocol and historical controls](banana-cutting.md)
+With the grid fixed, halving the timestep reduced peak overlap by 0.223 mm. With the timestep fixed, refining the grid increased peak overlap by 0.391 mm. These measurements apply to the specified synthetic material and load.
+
+The four-piece task rejected both negative controls as intended. In the **uncut control**, the blade edge stayed 36 mm above the board through all three commands. Material reaction stayed at zero and cutting was inactive. The material remained connected, with 0.464 mm relative motion after the probe impulse at 6.20 s, below the 1 mm independent-motion threshold. In the **shallow third cut**, the first two cuts made two and then three pieces. The third cut first recorded material reaction at 4.851 s. The edge stayed at least 12.0 mm above the board. The material below the third cut stayed connected, leaving three pieces and 0.740 mm relative motion after the probe. As with a groove in a soft block, material under the groove can still transmit force. The recorded mechanical components and probe motion determine these outcomes. [Original protocol and historical controls](banana-cutting.md)
 
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples

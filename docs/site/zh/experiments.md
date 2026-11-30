@@ -302,7 +302,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="banana-cutting.html">香蕉连续三刀切片</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM @ b85979b</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 标准、半步长与细网格均逐刀形成 2、3、4 块，通过原判据。最大重叠分别为 0.754、0.531、1.145 mm。其余三组待复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 三种完整配置均逐刀形成 2、3、4 块。未切只剩 1 块，第三刀浅切保留 3 块。两组负对照都按原判据拒绝。</p>
 <p><a href="historical-retests.html#banana-three-cut-retest">复测记录与判据</a></p>
 </div>
 </article>

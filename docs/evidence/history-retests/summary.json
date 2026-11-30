@@ -326,8 +326,8 @@
     "banana-cut": {
       "runtime": "DexLab CPU TLMPM @ b85979b",
       "outcome": {
-        "zh": "标准、半步长与细网格均逐刀形成 2、3、4 块，通过原判据。最大重叠分别为 0.754、0.531、1.145 mm。其余三组待复测。",
-        "en": "Standard, half-timestep and finer-grid runs all formed two, three, then four pieces and passed. Peak overlap was 0.754, 0.531 and 1.145 mm, respectively. Three cases remain."
+        "zh": "三种完整配置均逐刀形成 2、3、4 块。未切只剩 1 块，第三刀浅切保留 3 块。两组负对照都按原判据拒绝。",
+        "en": "All three full-cut configurations formed two, three, then four pieces. The uncut and shallow-third-cut controls remained at one and three pieces and were rejected as expected."
       },
       "detail": "historical-retests.html#banana-three-cut-retest"
     },

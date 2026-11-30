@@ -302,7 +302,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="banana-cutting.html">Three sequential banana cuts</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM @ b85979b</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Standard, half-timestep and finer-grid runs all formed two, three, then four pieces and passed. Peak overlap was 0.754, 0.531 and 1.145 mm, respectively. Three cases remain.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All three full-cut configurations formed two, three, then four pieces. The uncut and shallow-third-cut controls remained at one and three pieces and were rejected as expected.</p>
 <p><a href="historical-retests.html#banana-three-cut-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
