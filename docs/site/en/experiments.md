@@ -145,6 +145,14 @@ AMP recorder parity failure <amp-lift>
 <div class="task-register-result"><p><strong>Recent retest</strong> · Maximum displacement over the two-second hold was 2.734 mm for point contact and 1.025 mm for torsional contact. The latter met the 2 mm hold limit and passed release.</p>
 <p><a href="historical-retests.html#wuji-hold-release">Retest evidence and criteria</a></p>
 </div>
+<div class="task-register-ranking">
+<table><caption>Wuji hold and release · 1 shared case</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · condim=4</th><td>1 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1 · condim=3</th><td>0 / 1</td><td>0</td></tr>
+</tbody></table>
+<p>The same grasp motion earns one point if it meets the 2 mm hold limit and passes release. condim=4 enables torsional contact and condim=3 uses point contact.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">Apple-stem grasp · SDF contact</a></h3>

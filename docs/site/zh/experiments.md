@@ -145,6 +145,14 @@ AMP 记录器一致性失败 <amp-lift>
 <div class="task-register-result"><p><strong>近期复测</strong> · 两秒保持的最大位移，点接触 2.734 mm，抗扭接触 1.025 mm。后者通过 2 mm 保持门槛与释放复验。</p>
 <p><a href="historical-retests.html#wuji-hold-release">复测记录与判据</a></p>
 </div>
+<div class="task-register-ranking">
+<table><caption>Wuji 保持与释放 · 1 个共同工况</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · condim=4</th><td>1 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1 · condim=3</th><td>0 / 1</td><td>0</td></tr>
+</tbody></table>
+<p>同一夹持动作，两秒保持位移不超过 2 mm 且通过释放检查得 1 分。condim=4 为抗扭接触，condim=3 为点接触。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">苹果抓梗 · SDF 接触</a></h3>
