@@ -387,7 +387,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">最后一刀直接侧推：豆腐与香蕉</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 四个弹性侧推工况均通过。两个标准无侧推对照切出同样块数，目标块相对位移不足 0.25 mm，两版均按预期未通过侧推判据。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 四个弹性侧推工况均通过，三组无侧推均按预期未通过侧推判据。黏性 1 秒探针通过动量与耗散检查，完整黏性回合在跑。</p>
 <p><a href="historical-retests.html#cut-push-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">

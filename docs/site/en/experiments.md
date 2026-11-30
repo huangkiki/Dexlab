@@ -387,7 +387,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · All four elastic pushes passed. Both standard no-push controls formed the same pieces but measured less than 0.25 mm of relative motion and were rejected as expected on both versions.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All four elastic pushes passed and all three no-push controls were rejected as expected. The one-second viscosity probe passed momentum and dissipation checks. Full viscosity cases are in progress.</p>
 <p><a href="historical-retests.html#cut-push-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">

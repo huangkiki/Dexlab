@@ -2122,8 +2122,8 @@
     "cut-push": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 052d193",
       "outcome": {
-        "zh": "四个弹性侧推工况均通过。两个标准无侧推对照切出同样块数，目标块相对位移不足 0.25 mm，两版均按预期未通过侧推判据。",
-        "en": "All four elastic pushes passed. Both standard no-push controls formed the same pieces but measured less than 0.25 mm of relative motion and were rejected as expected on both versions."
+        "zh": "四个弹性侧推工况均通过，三组无侧推均按预期未通过侧推判据。黏性 1 秒探针通过动量与耗散检查，完整黏性回合在跑。",
+        "en": "All four elastic pushes passed and all three no-push controls were rejected as expected. The one-second viscosity probe passed momentum and dissipation checks. Full viscosity cases are in progress."
       },
       "detail": "historical-retests.html#cut-push-retest",
       "comparisons": [
