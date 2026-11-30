@@ -144,6 +144,33 @@ main > section > h1 {
   font-weight: 600;
 }
 
+.home-engine-retest {
+  margin-bottom: 28px;
+  padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--accent);
+}
+
+.home-engine-retest h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+.home-engine-versions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.home-engine-retest p {
+  margin: 8px 0 0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
 .home-opening .opening {
   font-size: clamp(23px, 3vw, 32px);
   line-height: 1.5;

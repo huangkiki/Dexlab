@@ -8,6 +8,28 @@
     <p class="hero-thesis">Agents and simulation,<br><strong>improving together through experiments.</strong></p>
   </header>
 
+<!-- stable-engines:start -->
+  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
+    <h2 id="home-engine-heading">10 physics engines · latest stable releases tested</h2>
+    <ul class="home-engine-versions">
+      <li>MuJoCo <strong>4.0.1</strong></li>
+      <li>SuperDex <strong>1.0.1</strong></li>
+      <li>Genesis <strong>1.5.0</strong></li>
+      <li>Newton Physics <strong>1.8.0</strong></li>
+      <li>PhysX <strong>5.9.1</strong></li>
+    </ul>
+    <ul class="home-engine-versions">
+      <li>Drake <strong>1.59.0</strong></li>
+      <li>Chaos <strong>UE 5.8.4</strong></li>
+      <li>Bullet <strong>3.2.7</strong></li>
+      <li>SOFA <strong>26.06.00</strong></li>
+      <li>RaiSim <strong>2.18.1</strong></li>
+    </ul>
+    <p><strong>Incline retest covers 10/10 engines · 90 scored cases · 10 disabled-collision controls</strong></p>
+    <p>Stable versions checked on 2026-11-27 · <a href="visual-comparisons.html#incline-results">See ranking</a> · <a href="incline-latest.html">See case results</a></p>
+  </aside>
+<!-- stable-engines:end -->
+
   <figure id="architecture" class="home-overview" data-home-reveal aria-label="DexLab architecture">
     <a id="architecture-heading" href="../../zh-cn/latest/_static/images/dexlab-architecture.png" target="_blank" rel="noopener" aria-label="Open the original DexLab architecture image">
       <picture>

@@ -10,6 +10,18 @@
 
 [English](README.md)
 
+<!-- stable-engines:start -->
+
+## 10 个物理引擎 · 最新稳定版实测
+
+MuJoCo **4.0.1** · SuperDex **1.0.1** · Genesis **1.5.0** · Newton Physics **1.8.0** · PhysX **5.9.1**<br>
+Drake **1.59.0** · Chaos **UE 5.8.4** · Bullet **3.2.7** · SOFA **26.06.00** · RaiSim **2.18.1**
+
+**斜面实验已复测 10/10 个引擎 · 90 个计分工况 · 10 个禁碰撞对照**<br>
+版本核验于 2026-11-27 · [查看排名](https://huangkiki.github.io/Dexlab/zh-cn/latest/visual-comparisons.html#incline-results) · [查看逐例结果](https://huangkiki.github.io/Dexlab/zh-cn/latest/incline-latest.html)
+
+<!-- stable-engines:end -->
+
 ## 验证边界
 
 当前**没有任何真机实验**。这里的“物理正确”只表示冻结仿真模型内的可复验一致性：输入可审计、有解析或工程参照、正负对照成立、守恒检查闭合，并且每次声明参数改动后都重跑完整回归。它不代表真实材料已经标定，也不代表已经通过 sim-to-real。

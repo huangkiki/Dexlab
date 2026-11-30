@@ -9,6 +9,7 @@ from pathlib import Path
 from visual_research import ROOT, check, read_bundle
 
 MARKERS = ("<!-- visual-research:start -->", "<!-- visual-research:end -->")
+ENGINE_MARKERS = ("<!-- stable-engines:start -->", "<!-- stable-engines:end -->")
 CATALOGUE_GROUPS = {
     "rigid-contact": {"zh": "刚体接触与摩擦", "en": "Rigid contact and friction"},
     "grasping": {"zh": "夹持与灵巧操作", "en": "Grasping and manipulation"},
@@ -306,6 +307,41 @@ def ranked_incline_rows(rows):
         yield f"{rank}. {name}", configuration, [cells[-1], *cells[:-1]]
 
 
+def stable_engine_summary(report, language, *, website):
+    profiles = report["profiles"]
+    count = len(profiles)
+    if count != 10:
+        raise ValueError("Expected ten versions in the published incline retest")
+    versions = [(row["engine"], f'UE {row["version"]}' if row["engine"] == "Chaos" else row["version"])
+                for row in profiles]
+    checked = report["stable_versions_verified_at"][:10]
+    cases = sum(len(row["cases"]) for row in profiles)
+    zh = language == "zh"
+    heading = f"{count} 个物理引擎 · 最新稳定版实测" if zh else f"{count} physics engines · latest stable releases tested"
+    coverage = (f"斜面实验已复测 {count}/{count} 个引擎 · {cases} 个计分工况 · {count} 个禁碰撞对照"
+                if zh else f"Incline retest covers {count}/{count} engines · {cases} scored cases · {count} disabled-collision controls")
+    date = f"版本核验于 {checked}" if zh else f"Stable versions checked on {checked}"
+    ranking, details = ("查看排名", "查看逐例结果") if zh else ("See ranking", "See case results")
+    paths = ("visual-comparisons.html#incline-results", "incline-latest.html")
+    rows = [versions[:5], versions[5:]]
+    if website:
+        lines = ['  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">',
+                 f'    <h2 id="home-engine-heading">{heading}</h2>']
+        for row in rows:
+            lines.append('    <ul class="home-engine-versions">')
+            lines.extend(f"      <li>{html.escape(name)} <strong>{html.escape(version)}</strong></li>"
+                         for name, version in row)
+            lines.append("    </ul>")
+        links = " · ".join(f'<a href="{path}">{label}</a>' for label, path in zip((ranking, details), paths))
+        lines.extend([f"    <p><strong>{coverage}</strong></p>", f"    <p>{date} · {links}</p>", "  </aside>"])
+        return "\n".join(lines)
+    route = "zh-cn" if zh else "en"
+    base = f"https://huangkiki.github.io/Dexlab/{route}/latest/"
+    links = " · ".join(f"[{label}]({base}{path})" for label, path in zip((ranking, details), paths))
+    entries = "<br>\n".join(" · ".join(f"{name} **{version}**" for name, version in row) for row in rows)
+    return f"## {heading}\n\n{entries}\n\n**{coverage}**<br>\n{date} · {links}"
+
+
 def comparison_table(case, language, root):
     zh = language == "zh"
     if case["id"] == "incline":
@@ -555,17 +591,22 @@ def update(root=ROOT, check_only=False):
             if not check_only:
                 path.write_text(content)
 
-    for lang in ("zh", "en"):
-        # Homepages are curated reading paths; detailed indexes stay reproducible.
-        path = root / f"docs/site/{lang}/experiments.md"
+    def replace_block(path, markers, content):
         text = path.read_text()
-        start, end = MARKERS
+        start, end = markers
         if text.count(start) != 1 or text.count(end) != 1:
-            raise ValueError("Expected generated visual marker pair")
+            raise ValueError(f"Expected one generated marker pair in {path}")
         before, rest = text.split(start)
         _, after = rest.split(end)
-        block = catalogue(index, lang)
-        save(path, before + start + "\n" + block + "\n" + end + after)
+        save(path, before + start + "\n" + content + "\n" + end + after)
+
+    latest = json.loads((root / "docs/evidence/incline-latest/summary.json").read_text())
+    for lang, readme in (("zh", "README.zh-CN.md"), ("en", "README.md")):
+        readme_summary = stable_engine_summary(latest, lang, website=False)
+        home_summary = stable_engine_summary(latest, lang, website=True)
+        replace_block(root / readme, ENGINE_MARKERS, f"\n{readme_summary}\n")
+        replace_block(root / f"docs/site/{lang}/index.md", ENGINE_MARKERS, home_summary)
+        replace_block(root / f"docs/site/{lang}/experiments.md", MARKERS, catalogue(index, lang))
         save(
             root / f"docs/site/{lang}/visual-comparisons.md",
             comparisons(index, manifest["experiences"], lang, root),

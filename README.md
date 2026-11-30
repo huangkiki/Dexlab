@@ -12,6 +12,18 @@ DexLab starts with concrete problems like this. **Use tasks to expose problems, 
 
 The improved simulation helps the Agent learn new Skills. With those Skills, the Agent can take on harder tasks and probe the limits of the simulation.
 
+<!-- stable-engines:start -->
+
+## 10 physics engines · latest stable releases tested
+
+MuJoCo **4.0.1** · SuperDex **1.0.1** · Genesis **1.5.0** · Newton Physics **1.8.0** · PhysX **5.9.1**<br>
+Drake **1.59.0** · Chaos **UE 5.8.4** · Bullet **3.2.7** · SOFA **26.06.00** · RaiSim **2.18.1**
+
+**Incline retest covers 10/10 engines · 90 scored cases · 10 disabled-collision controls**<br>
+Stable versions checked on 2026-11-27 · [See ranking](https://huangkiki.github.io/Dexlab/en/latest/visual-comparisons.html#incline-results) · [See case results](https://huangkiki.github.io/Dexlab/en/latest/incline-latest.html)
+
+<!-- stable-engines:end -->
+
 <p align="center">
   <a href="https://huangkiki.github.io/Dexlab/en/latest/index.html">
     <img src="docs/site/_static/images/dexlab-architecture.webp" width="100%" alt="DexLab architecture: tasks and protocols, systems under test, action execution, environment backends, and evidence and scoring">
