@@ -541,6 +541,40 @@
           ]
         }
       ]
+    },
+    "apple": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "两组均通过 14 秒标准场景，完成最后三秒双侧抓梗保持。十个扰动工况与 PhysX 路径保留历史结果，正在复测。",
+        "en": "Both configurations passed the 14-second standard scene, including the three-second bilateral stem hold. The ten perturbations and PhysX path retain their historical results pending retest."
+      },
+      "detail": "historical-retests.html#apple-stem-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "苹果抓梗 · 1 个标准场景",
+            "en": "Apple-stem grasp · 1 shared standard scene"
+          },
+          "method": {
+            "zh": "同一标准苹果与抓持任务。通过 14 秒回合和 11–14 秒持续双侧梗部支撑等原判据得 1 分。各配置沿用原步长和控制设置。",
+            "en": "Same standard apple and grasp objective. One point for meeting the original criteria, including the complete 14-second run and bilateral stem support through 11–14 seconds. Each configuration uses its original timestep and control settings."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "standard-stem-hold": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "standard-stem-hold": "pass"
+              }
+            }
+          ]
+        }
+      ]
     }
   },
   "incline_profiles": {

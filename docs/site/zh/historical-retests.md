@@ -78,4 +78,9 @@ MuJoCo 和 SuperDex 首次超限时，最深三角面的节点也已越过球面
 
 下垂的唯一未通过工况是 Newton VBD。布的一边固定，另一边在重力作用下翻卷，0.930 s 首次采样到不相邻三角面自交。23 帧检测到交叉，最大固定边偏差仍小于 0.013 µm。最早可观测的失败在布面自身接触。区分接触候选漏检和求解后残余穿透，需要看相交三角面附近的原生自接触对与反力。
 
+(apple-stem-retest)=
+## 苹果抓梗 · 14 秒标准场景
+
+MuJoCo 4.0.1 和 SuperDex 1.0.1 FP64 均通过标准场景。两组在 11–14 s 保持期均由两侧指腹支撑苹果梗。MuJoCo 的最大穿透为 0.121 mm，保持期相对手腕最大位移为 0.251 mm。SuperDex 分别为 0.452 mm 和 0.040 mm。两组使用同一标准苹果和抓持任务，步长分别为 0.5 ms 和 2 ms，沿用各自的驱动与接触设置。十组扰动和独立的 PhysX 路径另行复测。<a href="experiments.html#apple-replays">原抓梗实验与回放</a>
+
 <a href="experiments.html#tasks-deformables">布料开发工况排名</a> · <a href="experiments.html#tasks-rigid-contact">刚体接触排名</a> · <a href="experience.html#normal-response">原接触响应协议与分析</a> · [双球历史结果](results.md) · [逐工况评分、输入和记录哈希](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

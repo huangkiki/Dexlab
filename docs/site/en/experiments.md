@@ -156,8 +156,17 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">Apple-stem grasp · SDF contact</a></h3>
-<p class="task-register-engines">MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · PhysX via Isaac Sim 5.1.0.0</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · On the historical perturbation set for the same apple asset, MuJoCo passed 1/10 and SuperDex 10/10 under their respective fixed timestep and drive settings. PhysX has a separate fixed-scene grasp record.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both configurations passed the 14-second standard scene, including the three-second bilateral stem hold. The ten perturbations and PhysX path retain their historical results pending retest.</p>
+<p><a href="historical-retests.html#apple-stem-retest">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Apple-stem grasp · 1 shared standard scene</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>1 / 1</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>1 / 1</td><td>0</td></tr>
+</tbody></table>
+<p>Same standard apple and grasp objective. One point for meeting the original criteria, including the complete 14-second run and bilateral stem support through 11–14 seconds. Each configuration uses its original timestep and control settings.</p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">

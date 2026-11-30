@@ -19103,5 +19103,157 @@
       ],
       "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
     }
+  },
+  "apple_stem_latest_pair": {
+    "scope": "matched baseline only; original ten-test perturbation set remains separate",
+    "run_duration_s": 14,
+    "hold_window_s": [
+      11,
+      14
+    ],
+    "native_package_versions": {
+      "mujoco-core": "4.0.1",
+      "superdex-physics": "1.0.1",
+      "superdex-robotics": "1.0.1",
+      "superdex-physics-fp64": "1.0.1",
+      "superdex-robotics-fp64": "1.0.1"
+    },
+    "records": [
+      {
+        "profile": "MuJoCo 4.0.1",
+        "version": "4.0.1",
+        "settings": {
+          "backend": "mujoco",
+          "device": "cpu",
+          "precision": "float64",
+          "parameters": {
+            "mujoco_height_offset": 0.00725,
+            "mujoco_friction": 1.0,
+            "mujoco_pinch_gain": 2.0,
+            "gap": 0.001,
+            "stiffness": 30,
+            "friction_velocity": 2e-05,
+            "roll": -20,
+            "yaw": 0,
+            "height_offset": 0.0015,
+            "linear_solver": "GMRES",
+            "timestep": 0.0005
+          }
+        },
+        "score": {
+          "passed": true,
+          "backend": "mujoco",
+          "scope": "14 s stem grasp; 11-14 s hold",
+          "checks": {
+            "completed": true,
+            "uniform_step_coverage": true,
+            "finite_records": true,
+            "official_wheel": true,
+            "native_sdf_apple_and_pads": true,
+            "free_apple_no_attachment": true,
+            "original_apple_mass": true,
+            "no_apple_actuation": true,
+            "fixed_base": true,
+            "no_solver_warnings": true,
+            "bounded_penetration": true,
+            "full_hold": true,
+            "lifted": true,
+            "hand_supports_weight": true,
+            "no_table_support": true,
+            "no_other_support": true,
+            "retained": true,
+            "contact_step_times_valid": true,
+            "contact_ledger_matches_hand_force": true,
+            "two_sdf_pads_throughout_hold": true,
+            "no_fruit_support_during_hold": true,
+            "only_two_pads_support": true,
+            "momentum_balance": true
+          },
+          "metrics": {
+            "maximum_penetration_mm": 0.12137987953801718,
+            "maximum_wrist_relative_displacement_mm": 0.25073549814735335,
+            "maximum_wrist_relative_rotation_deg": 0.26594985972964524,
+            "minimum_clearance_mm": 125.69164705225289,
+            "mean_hand_support_weight_ratio": 1.0000101979272542,
+            "maximum_off_stem_contact_n": 0.0,
+            "maximum_momentum_residual_weight_ratio": 7.685623250942609e-06
+          },
+          "limits": "Known-pose scripted control. Rigid stem; no fracture or hardware validation. SDF discretization and contact-point classification are approximate."
+        },
+        "observed_native_payloads": {
+          "mujoco": "0863b0c75c57512842e23f5ff6fd2d5f08b6451f17988edaaf7530a3a6e7cad1",
+          "superdex-physics-fp64": "0187e7a16ff8b2f0ff6e8bed1e388beb90005214f7041d219f72b787af196559",
+          "superdex-robotics-fp64": "8b2dcf705d66d13ea7457f4b8b720ec3275bdb68d4d7cb7470cc119fe6590df5"
+        },
+        "independently_verified_raw_sha256": "e4f016f9d13f530f51c6e87212352656992b90fef4b2014c4494dd627da76c44"
+      },
+      {
+        "profile": "SuperDex 1.0.1 FP64",
+        "version": "1.0.1",
+        "settings": {
+          "backend": "superdex",
+          "device": "cpu",
+          "precision": "float64",
+          "parameters": {
+            "mujoco_height_offset": 0.00725,
+            "mujoco_friction": 1.0,
+            "mujoco_pinch_gain": 2.0,
+            "gap": 0.001,
+            "stiffness": 30,
+            "friction_velocity": 2e-05,
+            "roll": -20,
+            "yaw": 0,
+            "height_offset": 0.0015,
+            "linear_solver": "GMRES",
+            "timestep": 0.002
+          }
+        },
+        "score": {
+          "passed": true,
+          "backend": "superdex",
+          "scope": "14 s stem grasp; 11-14 s hold",
+          "checks": {
+            "completed": true,
+            "uniform_step_coverage": true,
+            "finite_records": true,
+            "fp64": true,
+            "native_sdf_apple_and_pads": true,
+            "free_apple_no_attachment": true,
+            "original_apple_mass": true,
+            "fixed_base": true,
+            "no_solver_warnings": true,
+            "bounded_penetration": true,
+            "full_hold": true,
+            "lifted": true,
+            "hand_supports_weight": true,
+            "no_table_support": true,
+            "no_other_support": true,
+            "retained": true,
+            "contact_step_times_valid": true,
+            "contact_ledger_matches_hand_force": true,
+            "two_sdf_pads_throughout_hold": true,
+            "no_fruit_support_during_hold": true,
+            "only_two_pads_support": true,
+            "momentum_balance": true
+          },
+          "metrics": {
+            "maximum_penetration_mm": 0.4522579213426946,
+            "maximum_wrist_relative_displacement_mm": 0.03982926349256331,
+            "maximum_wrist_relative_rotation_deg": 0.55535312866374,
+            "minimum_clearance_mm": 115.2156137341261,
+            "mean_hand_support_weight_ratio": 0.9997222569802684,
+            "maximum_off_stem_contact_n": 0.0,
+            "maximum_momentum_residual_weight_ratio": 0.0009600109616298648
+          },
+          "limits": "Known-pose scripted control. Rigid stem; no fracture or hardware validation. SDF discretization and contact-point classification are approximate."
+        },
+        "observed_native_payloads": {
+          "mujoco": "0863b0c75c57512842e23f5ff6fd2d5f08b6451f17988edaaf7530a3a6e7cad1",
+          "superdex-physics-fp64": "0187e7a16ff8b2f0ff6e8bed1e388beb90005214f7041d219f72b787af196559",
+          "superdex-robotics-fp64": "8b2dcf705d66d13ea7457f4b8b720ec3275bdb68d4d7cb7470cc119fe6590df5"
+        },
+        "independently_verified_raw_sha256": "28aef522cc22e55302248a776136392359567378a8c9e09014b42759e279af1e"
+      }
+    ]
   }
 }

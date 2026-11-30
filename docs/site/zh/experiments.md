@@ -156,8 +156,17 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">苹果抓梗 · SDF 接触</a></h3>
-<p class="task-register-engines">MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · PhysX（Isaac Sim 5.1.0.0 路径）</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 同苹果资产的旧扰动组，MuJoCo 1/10，SuperDex 10/10，步长和驱动设置各自固定。PhysX 有独立固定场景的抓取记录。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两组均通过 14 秒标准场景，完成最后三秒双侧抓梗保持。十个扰动工况与 PhysX 路径保留历史结果，正在复测。</p>
+<p><a href="historical-retests.html#apple-stem-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>苹果抓梗 · 1 个标准场景</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>1 / 1</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>1 / 1</td><td>0</td></tr>
+</tbody></table>
+<p>同一标准苹果与抓持任务。通过 14 秒回合和 11–14 秒持续双侧梗部支撑等原判据得 1 分。各配置沿用原步长和控制设置。</p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">

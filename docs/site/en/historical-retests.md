@@ -78,4 +78,9 @@ At the first failure, the deepest triangle had vertices inside the collision env
 
 Newton VBD was the sole sag failure. Gravity folded the hanging cloth around its fixed edge. A nonadjacent triangle crossing first appeared in the sampled states at 0.930 s. The audit found 23 crossing frames while fixed-edge displacement stayed below 0.013 µm. The first observed failure is in cloth self-contact. Distinguishing missed contact candidates from residual intersection after the solve requires native contact pairs and forces near those triangles.
 
+(apple-stem-retest)=
+## Apple-stem grasp · 14-second standard scene
+
+MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run, both finger pads supported the stem throughout the 11–14 s hold. MuJoCo recorded 0.121 mm peak penetration and 0.251 mm peak wrist-relative displacement during the hold. SuperDex recorded 0.452 mm and 0.040 mm, respectively. The scene and grasp objective were shared. Each engine retained its drive and contact settings, with timesteps of 0.5 and 2 ms, respectively. The ten perturbations and the separate PhysX path are scheduled for separate retests. <a href="experiments.html#apple-replays">Original grasp evidence and replays</a>
+
 <a href="experiments.html#tasks-deformables">Cloth development ranks</a> · <a href="experiments.html#tasks-rigid-contact">Rigid-contact ranks</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)
