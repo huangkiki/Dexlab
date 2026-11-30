@@ -162,7 +162,9 @@ The half-step tofu control also fixed its lateral target after 3.30 s. Its first
 
 ### Viscous tofu · One-second probe
 
-The original short probe at 5 Pa·s integrated all 4,000 steps. At 1.0 s the first cut was still in progress, the block had one connected component and the prescribed push at 3.3 s had not begun. Independent checks found a positive minimum Jacobian of 0.9656, momentum balance and 0.162 mJ of constitutive viscous dissipation. The saved state and 23 shared time series match the archived probe. The six-second task cases are in progress. [Original task and criteria](cut-push.md)
+The original short probe at 5 Pa·s integrated all 4,000 steps. At 1.0 s the first cut was still in progress, the block had one connected component and the prescribed push at 3.3 s had not begun. Independent checks found a positive minimum Jacobian of 0.9656, momentum balance and 0.162 mJ of constitutive viscous dissipation. The saved state and 23 shared time series match the archived probe.
+
+The six-second, 0.25 ms viscous tofu case passed. Two cuts formed three pieces. The blade then moved the target piece 10.905 mm relative to the others, with 0.095026 N·s of impulse in the push direction and 0.171 mJ of constitutive dissipation. Its state hash and all 23 shared time series match the archive. The half-step push and no-push control are in progress. [Original task and criteria](cut-push.md)
 
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples
