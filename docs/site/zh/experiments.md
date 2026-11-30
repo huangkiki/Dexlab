@@ -395,7 +395,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">历史：豆腐连续两刀与三列对比</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 0c5edcd</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两档细网格全切都完成 2→3 块。新版和历史源码均 2/2。半步长组的探测相对位移为 2.939 mm，峰值代理重叠为 0.044 mm。未切和第二刀浅切按预期各保留一块和两块。同批香蕉细网格待复核。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两档细网格全切都完成 2→3 块。新版和历史源码均 2/2。半步长组的探测相对位移为 2.939 mm，峰值代理重叠为 0.044 mm。未切和第二刀浅切按预期各保留一块和两块。同批的香蕉细网格回归也通过。</p>
 <p><a href="historical-retests.html#tofu-sequential-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">

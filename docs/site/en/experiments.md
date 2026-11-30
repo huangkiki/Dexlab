@@ -395,7 +395,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">Historical: Two tofu cuts: three-method view</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 0c5edcd</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. The uncut and shallow second-cut controls retained one and two pieces, respectively. The fine-grid banana case awaits matched verification.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. The uncut and shallow second-cut controls retained one and two pieces, respectively. The fine-grid banana regression also passed.</p>
 <p><a href="historical-retests.html#tofu-sequential-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">

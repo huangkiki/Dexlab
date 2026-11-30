@@ -47847,5 +47847,181 @@
         }
       }
     }
+  },
+  "tofu_sequential_banana_regression": {
+    "source_frozen_for_retest": "ee45965bfa1e4c8549fc697cfd7597a6983d2fbf",
+    "source_sha256": {
+      "cutting.py": "df1fa57226783d7e414fa66e9a81accf929ec2c83e4963e824637911aae0c7e1",
+      "cutting_geometry.py": "8bd675ce801dd07d53800a60216db2dce6695e7e100b0caf421bd96e37be2846",
+      "tofu_cut.py": "d04f60183802d97540ab8abec3fa0ec7f6a3e9956d7a057a2cc2f8776e9e3f85",
+      "cutting_score.py": "4f69346aebde131a10b0951dbf8219972c68ab956da74d65d0cd89c93c4451b5"
+    },
+    "case": "physics-005-banana-fine",
+    "historical_report_sha256": "05d2571bd0f07024de96e8817d4f8330e447df38dbf5b5202f1c7e059c4ca50e",
+    "historical_manifest_sha256": "a737bec35b4688bf4a9e0fc786668ca63cd447e0b02c7ab2843a2d3a81991002",
+    "retest_bounded_sha256": "d0d02fc17b3b80c39b216927f9ea029b9845ef68799383d70ffb3a6ffc296972",
+    "retest_cgroup_sha256": "3ab6b022f65a7bdeb733056e612b641822447f4d82ca5a704d50abde9101d409",
+    "wall_s": 389.11916196999664,
+    "state_and_trace_sha256": {
+      "states.npz": "d50812b3118ed7f7a671beee76a7dbce8a6ae4b595b233344999ba11fc0bd61f",
+      "trace.npz": "6eed11d808acfe1e35fa9db18977855799cae3211c34af7b5027f0e4bdd48a25"
+    },
+    "matching_trace_arrays": [
+      "blade_board_impulse_ns",
+      "blade_position_m",
+      "blade_velocity_m_s",
+      "contact_work_j",
+      "cut_index",
+      "cutting_active",
+      "drive_force_n",
+      "guide_reaction_torque_nm",
+      "labelled_particles",
+      "material_reaction_n",
+      "maximum_det_f",
+      "target_edge_m",
+      "time_s"
+    ],
+    "new_trace_arrays": [
+      "blade_yaw_rad"
+    ],
+    "changed_or_missing_trace_arrays": [
+      "board_impulse_ns",
+      "external_impulse_ns",
+      "maximum_material_overlap_m",
+      "maximum_proxy_overlap_m",
+      "maximum_rigid_overlap_m",
+      "minimum_det_f",
+      "momentum_ns",
+      "momentum_residual_ns"
+    ],
+    "state_sha256_matches": false,
+    "historical_passed": true,
+    "passed": true,
+    "score": {
+      "schema_version": 1,
+      "task": "banana",
+      "mode": "full",
+      "passed": true,
+      "checks": {
+        "complete_duration": true,
+        "initially_connected": true,
+        "persistent_cut_labels": true,
+        "momentum_balance": true,
+        "frame_momentum_matches": true,
+        "external_impulse_matches": true,
+        "blade_reaction_feedback": true,
+        "positive_jacobian": true,
+        "bounded_overlap": true,
+        "blade_withdrawn": true,
+        "independent_motion": true,
+        "nonzero_material_reaction": true,
+        "four_mechanical_components": true,
+        "piece_mass_inventory": true,
+        "progressive_separation": true
+      },
+      "component_mass_fractions": [
+        0.325,
+        0.30483870967741933,
+        0.19516129032258064,
+        0.175
+      ],
+      "progressive_components": [
+        2,
+        3,
+        4
+      ],
+      "scoring_side_counts": [],
+      "scoring_maximum_depth_m": [],
+      "initial_components": 1,
+      "final_components": 4,
+      "mass_kg": 0.04262500000000001,
+      "particle_count": 2480,
+      "momentum_error_ns": 2.1955093992831465e-17,
+      "frame_momentum_error_ns": 0.0,
+      "external_impulse_error_ns": 1.0842021724855044e-19,
+      "blade_impulse_error_ns": 5.583641188300348e-18,
+      "relative_motion_m": 0.002350013960699174,
+      "left_displacement_m": [
+        7.027345828840698e-05,
+        4.352321468997443e-05,
+        -1.0414813825419348e-05
+      ],
+      "right_displacement_m": [
+        0.002420287418987581,
+        0.0007024022320236416,
+        6.283538333744926e-06
+      ],
+      "piece_displacements_m": [
+        [
+          1.4000036761135926e-07,
+          1.1084588100871893e-06,
+          1.733275495248432e-07
+        ],
+        [
+          1.933161570631496e-05,
+          3.4433169382388704e-05,
+          -6.54024618984908e-07
+        ],
+        [
+          0.0001913487587912946,
+          9.50280158774474e-05,
+          -3.076374440679798e-05
+        ],
+        [
+          0.002420287418987581,
+          0.0007024022320236416,
+          6.283538333744926e-06
+        ]
+      ],
+      "cut_planes_m_in_execution_order": [
+        -0.03004191836240628,
+        1.1920059352054507e-05,
+        0.02999998202130455
+      ],
+      "cut_geometry_complete": true,
+      "peak_material_reaction_n": 0.06981634317849861,
+      "maximum_proxy_overlap_m": 0.0011452464496132725,
+      "det_f_range": [
+        0.8336890454143414,
+        1.0717351962490682
+      ],
+      "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
+    },
+    "duplicate_of": "banana_three_cuts_finer_grid",
+    "same_current_config_packages_source_and_artifacts": true,
+    "maximum_channel_differences_from_archive": {
+      "board_impulse_ns": {
+        "maximum_absolute_change": 5.55653613398821e-19,
+        "changed_values": 8754
+      },
+      "external_impulse_ns": {
+        "maximum_absolute_change": 5.55653613398821e-19,
+        "changed_values": 8754
+      },
+      "maximum_material_overlap_m": {
+        "maximum_absolute_change": 1.8214596497756474e-17,
+        "changed_values": 2844
+      },
+      "maximum_proxy_overlap_m": {
+        "maximum_absolute_change": 1.929879867024198e-17,
+        "changed_values": 2836
+      },
+      "maximum_rigid_overlap_m": {
+        "maximum_absolute_change": 1.929879867024198e-17,
+        "changed_values": 2836
+      },
+      "minimum_det_f": {
+        "maximum_absolute_change": 4.551914400963142e-15,
+        "changed_values": 1442
+      },
+      "momentum_ns": {
+        "maximum_absolute_change": 1.4811218115688696e-17,
+        "changed_values": 8843
+      },
+      "momentum_residual_ns": {
+        "maximum_absolute_change": 2.0328790734103208e-19,
+        "changed_values": 8637
+      }
+    }
   }
 }
