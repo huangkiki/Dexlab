@@ -99,14 +99,33 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--official-proof', type=Path, help='Required for MuJoCo 4.0.1')
     args = parser.parse_args()
     import mujoco as mj
     protocol = json.loads(args.manifest.read_text())
+    version = protocol['version']
     budget = protocol.get('case_budget', 18)
-    if budget not in (18, 27) or len(protocol['cases']) != budget or protocol['version'] != mj.mj_versionString():
+    if budget not in (18, 27) or len(protocol['cases']) != budget or version != mj.mj_versionString():
         raise ValueError('Frozen case budget or version mismatch')
-    identity = mujoco_profile_identity(package_identity('mujoco'), mj.mj_versionString(),
-                                       profile='qualification-3.15.0')
+    packages = {'3.15.0': 'mujoco', '4.0.1': 'mujoco-core'}
+    if version not in packages:
+        raise ValueError(f'Unsupported impact runtime {version}')
+    package = packages[version]
+    identity = mujoco_profile_identity(package_identity(package), mj.mj_versionString(),
+                                       profile=f'qualification-{version}')
+    if version == '4.0.1':
+        if args.official_proof is None:
+            parser.error('MuJoCo 4.0.1 requires --official-proof')
+        from dexlab.apple_admission import loaded_mujoco_library, record_native_file
+
+        proof = json.loads(args.official_proof.read_bytes())
+        native_hash = record_native_file(package, loaded_mujoco_library())
+        if (proof['version'] != version or proof['distribution'] != package
+                or proof['wheel']['package_code_sha256'] != identity['code_sha256']
+                or proof['native_core_sha256'] != native_hash):
+            raise ValueError('Loaded runtime differs from the official wheel proof')
+        identity.update(native_core_sha256=native_hash,
+                        official_proof_sha256=file_hash(args.official_proof))
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output/'manifest.json').write_bytes(args.manifest.read_bytes())
     start = time.perf_counter()

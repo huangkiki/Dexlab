@@ -161,7 +161,7 @@ def audit(roots, evidence):
     for root, campaign, ids, published in zip(roots, campaigns, groups, [reports[0], reports[0], reports[1]]):
         bind_records(campaign, published, ids)
         p = campaign['protocol']
-        if p['version'] != '3.15.0' or p['impedance'] != .9:
+        if p['version'] not in ('3.15.0', '4.0.1') or p['impedance'] != .9:
             raise ValueError('Unsupported runtime or impedance')
         cases = {c['id']: c for c in p['cases']}
         for name in ids:

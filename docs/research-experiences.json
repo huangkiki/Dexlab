@@ -452,7 +452,11 @@
         "link": "experience.html#normal-response",
         "thumbnail_sha256": "31ad2d0a2f83de1f704efe98878da4ceed830894c95f18e0295c52d82a516ec2",
         "site_thumbnail": "_static/visual/catalogue/normal-response-v1.png",
-        "group": "rigid-contact"
+        "group": "rigid-contact",
+        "historical_runtime": {
+          "zh": "MuJoCo 3.11.0（静态） · SuperDex 1.0.0 FP64 · PhysX（Isaac Sim 5.1.0.0 路径，核心版本未独立核验）",
+          "en": "MuJoCo 3.11.0 (static) · SuperDex 1.0.0 FP64 · PhysX via Isaac Sim 5.1.0.0 (core version unverified)"
+        }
       },
       {
         "id": "impact",
@@ -473,7 +477,8 @@
         "link": "results.html",
         "thumbnail_sha256": "8ca1132f6d52a2a940bcd55ae0fdd908ec809bd0476f808f8ed8ea168703388c",
         "site_thumbnail": "_static/visual/catalogue/sensitivity.png",
-        "group": "rigid-contact"
+        "group": "rigid-contact",
+        "historical_runtime": "MuJoCo 3.15.0 · MuJoCo 3.14.0 / SuperDex 1.0.0 FP64"
       },
       {
         "id": "mass-size-transfer",
@@ -494,7 +499,8 @@
         "link": "experience.html#mass-size-transfer",
         "thumbnail_sha256": "339cdc6a58fc73a54383309b3bf106da38c3878da2126b1505e6bcd6e6582ab6",
         "site_thumbnail": "_static/visual/catalogue/contact-transfer-v1.png",
-        "group": "rigid-contact"
+        "group": "rigid-contact",
+        "historical_runtime": "MuJoCo 3.14.0 · SuperDex 1.0.0 FP64"
       },
       {
         "id": "transient-cost",
@@ -515,7 +521,8 @@
         "link": "experience.html#transient-cost",
         "thumbnail_sha256": "37b02e843a12da54d8eeb65b412b31a4893155e37ceea6fb5151d6ba23f565bd",
         "site_thumbnail": "_static/visual/catalogue/response-cost-v1.png",
-        "group": "rigid-contact"
+        "group": "rigid-contact",
+        "historical_runtime": "MuJoCo 3.14.0 · SuperDex 1.0.0 FP64"
       },
       {
         "id": "wuji",
@@ -529,7 +536,8 @@
           "zh": "加入抗扭接触后，两秒保持段最大角速度由 29.336 降至 0.025 rad/s，随后释放通过。",
           "en": "Torsional contact reduced peak angular speed from 29.336 to 0.025 rad/s over the two-second hold. Release passed."
         },
-        "group": "grasping"
+        "group": "grasping",
+        "historical_runtime": "MuJoCo 3.17.0 CPU FP64"
       },
       {
         "id": "apple",
@@ -544,13 +552,17 @@
           "en": "Can a grasp maintain contact on complex geometry?"
         },
         "finding": {
-          "zh": "三条路径均有固定场景抓梗验收与近景回放。PhysX 是独立配置，三个记录分别看。",
-          "en": "All three paths have fixed-scene grasp evidence and close-up replays. PhysX was evaluated in a separate setup."
+          "zh": "同苹果资产的旧扰动组，MuJoCo 1/10，SuperDex 10/10，步长和驱动设置各自固定。PhysX 有独立固定场景的抓取记录。",
+          "en": "On the historical perturbation set for the same apple asset, MuJoCo passed 1/10 and SuperDex 10/10 under their respective fixed timestep and drive settings. PhysX has a separate fixed-scene grasp record."
         },
         "link": "experiments.html#apple-replays",
         "thumbnail_sha256": "a38bb120e6edc269025f45f6612723ac5270bcc8b30f45e8fa2a32ebac7e7937",
         "site_thumbnail": "_static/visual/catalogue/superdex-sdf.png",
-        "group": "grasping"
+        "group": "grasping",
+        "historical_runtime": {
+          "zh": "MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · PhysX（Isaac Sim 5.1.0.0 路径）",
+          "en": "MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · PhysX via Isaac Sim 5.1.0.0"
+        }
       },
       {
         "id": "pinch-load",
@@ -568,13 +580,17 @@
           "en": "Why does the grasp hold or slip?"
         },
         "finding": {
-          "zh": "在 Genesis 同一夹具中，0.4 N 滑脱，0.8 N 保持并随后完成释放。",
-          "en": "In the same Genesis fixture, 0.4 N slipped. At 0.8 N the box held and was released."
+          "zh": "Genesis 力限夹持中 0.4 N 滑脱，0.8 N 保持并释放。独立的 MuJoCo 加载夹持实验 3/18 通过、9 例物理失败、6 例记录无效。",
+          "en": "The Genesis fixture slipped at 0.4 N and held and released at 0.8 N. A separate MuJoCo load protocol has 3/18 passes, nine physical failures and six invalid records."
         },
         "link": "visual-comparisons.html#pinch",
         "thumbnail_sha256": "a26e1646d59338e1205888dfb37d5e84cd19ce58a38f675dfe8f0216d6c2282d",
         "site_thumbnail": "_static/visual/catalogue/frame-060.png",
-        "group": "grasping"
+        "group": "grasping",
+        "historical_runtime": {
+          "zh": "Genesis 1.4.3（力限夹持） · MuJoCo 3.15.0（独立加载协议）",
+          "en": "Genesis 1.4.3 (force-limited grasp) · MuJoCo 3.15.0 (separate load protocol)"
+        }
       },
       {
         "id": "libero-workflow",
@@ -595,7 +611,8 @@
           "zh": "留出任务原版与半步长均为 10/10，物理检查却从 5/10 降至 3/10。另定位并修复了观测陈旧。",
           "en": "Original and half-step runs both completed 10/10 held-out tasks. Physical checks dropped from 5/10 to 3/10. A separate stale-observation bug was fixed."
         },
-        "group": "grasping"
+        "group": "grasping",
+        "historical_runtime": "MuJoCo 2.3.7 · robosuite 1.4.0"
       },
       {
         "id": "bread-slip",
@@ -609,10 +626,14 @@
           "en": "RoboDojo bread grasp"
         },
         "finding": {
-          "zh": "公开运行批次成功 19/100。对两次脱落逐帧追查，分别见到相邻物体挤压和浅夹持处的转动。",
-          "en": "The published batch succeeded in 19/100 runs. Two slip cases were traced to contact from neighboring pieces and rotation at a shallow grasp."
+          "zh": "外部 RoboDojo 两批分别为 19/100 和 65/100。记录追踪了浅抓滚出、邻块碰撞和插槽卡住后脱离。",
+          "en": "Two external RoboDojo batches scored 19/100 and 65/100 respectively. Records trace shallow-grasp roll-out, neighboring-slice contact and escape after slot jamming."
         },
-        "group": "grasping"
+        "group": "grasping",
+        "historical_runtime": {
+          "zh": "PhysX · 外部轨迹离线分析，核心版本未独立核验",
+          "en": "PhysX · offline analysis of external trajectories, core version unverified"
+        }
       },
       {
         "id": "amp-lift",
@@ -626,7 +647,8 @@
           "zh": "两个短探针执行完成，记录前后状态一致性未通过。完整抬箱回合未运行。",
           "en": "Both short probes ran. Recorded and unrecorded states disagreed beyond tolerance. Full lift episodes remain unrun."
         },
-        "group": "grasping"
+        "group": "grasping",
+        "historical_runtime": "MuJoCo Warp 3.8.0.3 · MuJoCo 3.10.0 · Warp 1.15.0"
       },
       {
         "id": "cloth",
@@ -641,8 +663,8 @@
           "en": "When do deformation, contact and retention fail?"
         },
         "finding": {
-          "zh": "同一 Newton VBD 配置通过固定边下垂，覆盖球体时最大穿透 10.35 mm，超过 1.5 mm 门槛。",
-          "en": "The same Newton VBD configuration passed edge-clamped sag but reached 10.35 mm penetration when draped over a sphere, above the 1.5 mm limit."
+          "zh": "原 15 工况批次，MuJoCo 4/15、SuperDex 7/15、Newton 五配置为 8/15 或 9/15。另有独立的 PhysX 表面布料试验。",
+          "en": "In the 15-case historical batch, MuJoCo passed 4/15, SuperDex 7/15, and the five Newton configurations 8/15 or 9/15. PhysX surface cloth has a separate study."
         },
         "link": "cloth-comparison.html",
         "thumbnail_sha256": "77a3cbd26e0ad6c8717095123d216bc13a56bebbd83cfa2925d74c05e84da093",
@@ -652,7 +674,11 @@
           "sha256": "866415b8e795a395f8d43c790bc07b6638f07903afc70ac0b896a12c0364c602",
           "frame_selection": "middle frame, historical compliance-grasp protocol; not a new comparison"
         },
-        "group": "deformables"
+        "group": "deformables",
+        "historical_runtime": {
+          "zh": "MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · Newton Physics 1.7.0.dev0 · PhysX（Isaac Sim 5.1.0.0 路径）",
+          "en": "MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · Newton Physics 1.7.0.dev0 · PhysX via Isaac Sim 5.1.0.0"
+        }
       },
       {
         "id": "cloth-grasp",
@@ -666,7 +692,8 @@
           "zh": "修复后一个 9 秒场景通过。自接触穿透接近阈值，历史桌体相交失败保留。",
           "en": "One repaired 9-second case passed. Self-contact penetration remained near its limit. An earlier table-intersection failure is retained."
         },
-        "group": "deformables"
+        "group": "deformables",
+        "historical_runtime": "MuJoCo 3.14.0"
       },
       {
         "id": "rss-wiping",
@@ -680,7 +707,8 @@
           "zh": "原版辅助保持通过 3/3。去掉辅助后失败 3/3，海绵从夹爪滑出。",
           "en": "The original assisted retention passed 3/3 runs. Removing the assistance caused slips and failed 3/3 runs."
         },
-        "group": "deformables"
+        "group": "deformables",
+        "historical_runtime": "Newton Physics 1.6.0 · MuJoCo Warp 3.12.0 · SuperDex 1.0.0 FP32"
       },
       {
         "id": "cut-push",
@@ -701,7 +729,8 @@
         "thumbnail": "docs/evidence/cutting/tofu-cut-push/surface-poster.png",
         "site_thumbnail": "_static/cutting/tofu-cut-push/surface-poster.png",
         "thumbnail_sha256": "23b0b45045caeb1ca7c4258d7eee92f24fbb3bb6a6bd97070cc448faecd754f8",
-        "group": "cutting"
+        "group": "cutting",
+        "historical_runtime": "DexLab CPU TLMPM @ 052d193"
       },
       {
         "id": "banana-force",
@@ -722,7 +751,8 @@
         "thumbnail": "docs/evidence/cutting/banana-force/force-protocol.svg",
         "site_thumbnail": "_static/cutting/banana-force/force-protocol.svg",
         "thumbnail_sha256": "c3d76cf18f17ea8bee695366485b50ed199142a07db75fd580babee1f0b317d6",
-        "group": "cutting"
+        "group": "cutting",
+        "historical_runtime": "DexLab CPU TLMPM @ 3be006e"
       },
       {
         "id": "tofu-cut",
@@ -743,7 +773,8 @@
           "zh": "三个完整切割均分成两块，各占50%质量；负对照保持连接。力值收敛未验证，未做真实豆腐标定。",
           "en": "Three full-cut cases yield 50% mass pieces; negative controls stay connected. Force convergence and real-tofu calibration are unproven."
         },
-        "group": "cutting"
+        "group": "cutting",
+        "historical_runtime": "DexLab CPU TLMPM @ 7e4a077"
       },
       {
         "id": "tofu-sequential-cut",
@@ -764,7 +795,8 @@
         "thumbnail": "docs/evidence/cutting/tofu-sequential/surface-poster.png",
         "thumbnail_sha256": "909ecf6809c16faf23c633f4c2a9d111e284046f4bb9e0d2e75e75b7da2b3245",
         "site_thumbnail": "_static/cutting/tofu-sequential/surface-poster.png",
-        "group": "cutting"
+        "group": "cutting",
+        "historical_runtime": "DexLab CPU TLMPM @ 0c5edcd"
       },
       {
         "id": "tofu-scoring",
@@ -785,7 +817,8 @@
           "en": "Default and half-step cases form two shallow cuts while retaining one native component; the uncut control is rejected. Synthetic material, not food calibration."
         },
         "thumbnail_sha256": "a029509d2326ce8a778d73825788b43c4419dd307efa1227637ac210564975c7",
-        "group": "cutting"
+        "group": "cutting",
+        "historical_runtime": "DexLab CPU TLMPM @ 5599c59"
       },
       {
         "id": "banana-cut",
@@ -806,7 +839,8 @@
         "thumbnail": "docs/evidence/cutting/banana/surface-poster.png",
         "thumbnail_sha256": "6a625636097befc13dd2cd95681b45828679f827a06084a56ea08dc671185f4b",
         "site_thumbnail": "_static/cutting/banana/surface-poster.png",
-        "group": "cutting"
+        "group": "cutting",
+        "historical_runtime": "DexLab CPU TLMPM @ 6e387a9"
       },
       {
         "id": "framework-path",
@@ -827,7 +861,8 @@
         "link": "experience.html#framework-path",
         "thumbnail_sha256": "af4051520404419903d59a1141796854c169e6c726524b115c0da10b17b2598d",
         "site_thumbnail": "_static/visual/catalogue/contact-parameters.png",
-        "group": "execution"
+        "group": "execution",
+        "historical_runtime": "MuJoCo / MuJoCo Warp 3.11.0 · Warp 1.16.0 · Isaac Sim 6.1 (source tag)"
       },
       {
         "id": "raisim-bumi",
@@ -844,7 +879,8 @@
           "zh": "https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.zh-CN.md",
           "en": "https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md"
         },
-        "group": "execution"
+        "group": "execution",
+        "historical_runtime": "RaiSim 2.16.0 CPU FP64"
       }
     ],
     "cases": [

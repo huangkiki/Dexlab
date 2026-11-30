@@ -25,16 +25,83 @@ HIGHLIGHT_ANCHORS = {
 }
 
 
-def catalogue(index, language):
+def task_rankings(comparisons, language):
+    zh = language == "zh"
+    for comparison in comparisons:
+        profiles = comparison["profiles"]
+        cases = set(profiles[0]["cases"])
+        if len(profiles) < 2 or not cases or any(set(p["cases"]) != cases for p in profiles):
+            raise ValueError("Only profiles with the same complete case set can be ranked")
+        if any(status not in ("pass", "fail", "invalid")
+               for p in profiles for status in p["cases"].values()):
+            raise ValueError("Unexpected task verdict")
+        scored = sorted(
+            ((sum(status == "pass" for status in p["cases"].values()), p) for p in profiles),
+            key=lambda row: -row[0],
+        )
+        yield '<div class="task-register-ranking">'
+        yield '<table><caption>' + html.escape(comparison["title"][language]) + '</caption>'
+        headers = ("名次", "配置与实测版本", "通过 / 总数", "无效") if zh else (
+            "Rank", "Configuration and tested version", "Passed / total", "Invalid"
+        )
+        yield "<thead><tr>" + "".join(f'<th scope="col">{title}</th>' for title in headers) + "</tr></thead><tbody>"
+        previous_score = None
+        for position, (score, profile) in enumerate(scored, 1):
+            if score != previous_score:
+                rank = position
+                previous_score = score
+            label = html.escape(profile["label"])
+            invalid = sum(status == "invalid" for status in profile["cases"].values())
+            yield (f'<tr><td>{rank}</td><th scope="row">{label}</th>'
+                   f"<td>{score} / {len(cases)}</td><td>{invalid}</td></tr>")
+        yield "</tbody></table>"
+        yield "<p>" + html.escape(comparison["method"][language]) + "</p>"
+        yield "</div>"
+
+
+def incline_catalogue_result(report):
+    profiles = []
+    for profile in report["profiles"]:
+        version = f'UE {profile["version"]}' if profile["engine"] == "Chaos" else profile["version"]
+        profiles.append({
+            "label": f'{profile["engine"]} {version}',
+            "cases": {
+                f'{case["regime"]}/{case["timestep_s"]}': case["status"] for case in profile["cases"]
+            },
+        })
+    note = {
+        "zh": "同一斜面、三类运动、三档步长。每通过一例得 1 分。同分并列，禁碰撞对照单独报告。",
+        "en": "Same incline, three motion regimes and three timesteps. One point per pass. Ties share rank. Collision-disabled controls are reported separately.",
+    }
+    return {
+        "runtime": " · ".join(p["label"] for p in profiles),
+        "outcome": {
+            "zh": "10 个实测版本各跑 9 个计分工况，另加 1 个禁碰撞对照。",
+            "en": "All 10 tested versions ran nine scored cases plus one collision-disabled control each.",
+        },
+        "detail": "incline-latest.html",
+        "comparisons": [{
+            "title": {"zh": "斜面复测排名", "en": "Incline retest ranking"},
+            "method": note,
+            "profiles": profiles,
+        }],
+    }
+
+
+def catalogue(index, language, latest_incline, updates):
     rows = index["catalogue"]
     ids = {row["id"] for row in rows}
     if len(ids) != len(rows) or {row["group"] for row in rows} != set(CATALOGUE_GROUPS):
         raise ValueError("Expected unique catalogue entries in the published task groups")
+    updates = updates | {"six-engine-incline": incline_catalogue_result(latest_incline)}
+    if updates.keys() - ids:
+        raise ValueError("Retest refers to an unknown catalogue task")
+    zh = language == "zh"
     links = " · ".join(
         f"[{titles[language]}](#tasks-{key})" for key, titles in CATALOGUE_GROUPS.items()
     )
     lines = ["(full-experiment-catalogue)=", links, ""]
-    labels = ["任务与所用仿真", "实验结果"] if language == "zh" else ["Task and simulator", "Observed outcome"]
+    labels = ["任务与实测版本", "实验结果"] if zh else ["Task and tested versions", "Observed outcome"]
     for key, titles in CATALOGUE_GROUPS.items():
         lines += [f"(tasks-{key})=", "## " + titles[language], "", "```{raw} html",
                   '<div class="task-register">',
@@ -43,7 +110,8 @@ def catalogue(index, language):
         for row in rows:
             if row["group"] != key:
                 continue
-            engine = row["engines"]
+            current = updates.get(row["id"])
+            engine = current["runtime"] if current else row["historical_runtime"]
             if isinstance(engine, dict):
                 engine = engine[language]
             link = row["link"]
@@ -51,14 +119,26 @@ def catalogue(index, language):
                 link = link[language]
             alias = HIGHLIGHT_ANCHORS.get(row["id"])
             anchor = f' id="experiment-highlight-{alias}"' if alias else ""
-            lines += [
+            status = ("近期复测" if zh else "Recent retest") if current else (
+                "历史证据" if zh else "Historical evidence"
+            )
+            finding = (current["outcome"] if current else row["finding"])[language]
+            lines.extend([
                 f'<article class="task-register-entry"{anchor}>',
                 '<div><h3><a href="' + html.escape(link) + '">'
                 + html.escape(row["title"][language]) + "</a></h3>",
                 '<p class="task-register-engines">' + html.escape(engine) + "</p></div>",
-                '<p class="task-register-result">' + html.escape(row["finding"][language]) + "</p>",
-                "</article>",
-            ]
+                '<div class="task-register-result"><p><strong>' + status + "</strong> · "
+                + html.escape(finding) + "</p>",
+            ])
+            if current:
+                detail = html.escape(current["detail"], quote=True)
+                detail_label = "复测记录与判据" if zh else "Retest evidence and criteria"
+                lines.append(f'<p><a href="{detail}">{detail_label}</a></p>')
+            lines.append("</div>")
+            if current:
+                lines.extend(task_rankings(current.get("comparisons", []), language))
+            lines.append("</article>")
         lines += ["</div>", "```", ""]
     lines += [
         "[切割任务全集](cutting-experiments.md) · [完整任务盘点](https://github.com/huangkiki/Dexlab/blob/main/docs/inventory/README.zh-CN.md)"
@@ -605,12 +685,14 @@ def update(root=ROOT, check_only=False):
         save(path, before + start + "\n" + content + "\n" + end + after)
 
     latest = json.loads((root / "docs/evidence/incline-latest/summary.json").read_text())
+    retests = json.loads((root / "docs/evidence/history-retests/summary.json").read_text())
     for lang, readme in (("zh", "README.zh-CN.md"), ("en", "README.md")):
         readme_summary = stable_engine_summary(latest, lang, website=False)
         home_summary = stable_engine_summary(latest, lang, website=True)
         replace_block(root / readme, ENGINE_MARKERS, f"\n{readme_summary}\n")
         replace_block(root / f"docs/site/{lang}/index.md", ENGINE_MARKERS, home_summary)
-        replace_block(root / f"docs/site/{lang}/experiments.md", MARKERS, catalogue(index, lang))
+        replace_block(root / f"docs/site/{lang}/experiments.md", MARKERS,
+                      catalogue(index, lang, latest, retests["tasks"]))
         save(
             root / f"docs/site/{lang}/visual-comparisons.md",
             comparisons(index, manifest["experiences"], lang, root),

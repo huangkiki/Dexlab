@@ -33,8 +33,9 @@ class MuJoCoPlane:
 
         self.step_timing = {"native_call_seconds": 0.0, "observation_seconds": 0.0, "steps": 0} if measure_step_timing else None
         self.mj, self.case = mj, case
-        identity = mujoco_profile_identity(package_identity("mujoco"),
-                                           mj.mj_versionString())
+        native_version = mj.mj_versionString()
+        package = "mujoco-core" if native_version == "4.0.1" else "mujoco"
+        identity = mujoco_profile_identity(package_identity(package), native_version)
         normal = contact_parameters.normal_parameters("mujoco", normal_parameters)
         solver_values = {"iterations": 100, "tolerance": 1e-10} | contact_parameters.solver_parameters("mujoco", solver_parameters)
         solref = " ".join(map(str, normal["solref"]))
@@ -160,7 +161,7 @@ class SuperDexPlane:
     """Official FP64 API with actual COM state and signed per-contact forces."""
 
     def __init__(self, case, output, *, normal_parameters=None, solver_parameters=None,
-                 measure_step_timing=False, incline_angle_deg=0., expected_version="1.0.0"):
+                 measure_step_timing=False, incline_angle_deg=0., expected_version=None):
         os.environ.setdefault("SUPERDEX_PRECISION", "fp64")
         import trimesh
         from superdex import physics as p
@@ -172,6 +173,8 @@ class SuperDexPlane:
         _, normal_axis, quaternion = axes(incline_angle_deg)
         self.p, self.case = p, case
         identity = package_identity("superdex-physics-fp64")
+        if expected_version is None:
+            expected_version = os.environ.get("DEXLAB_SUPERDEX_PLANE_VERSION", "1.0.0")
         if expected_version not in ("1.0.0", "1.0.1") or identity["version"] != expected_version or not p.uses_double_precision():
             raise ValueError(f"The frozen native profile requires SuperDex {expected_version} FP64")
         if not p.is_initialized():

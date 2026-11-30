@@ -1,14 +1,15 @@
 # 按任务查实验
 
-每条记录列出任务、用过的仿真和已测到的结果。点任务名查看条件、曲线和原始记录。
+每项任务列出实际运行的引擎、版本和结果。复测按该任务原有的共同工况和判据计分，未复测的任务保留历史结果与版本。
 
-[求解器与版本矩阵](coverage.md) · [并排回放](visual-comparisons.md) · [失败判因](failure-root-cause-atlas.md)
+[近期复测记录](historical-retests.md) · [求解器与版本矩阵](coverage.md) · [并排回放](visual-comparisons.md) · [失败判因](failure-root-cause-atlas.md)
 
 ```{toctree}
 :maxdepth: 1
 :hidden:
 :caption: 本栏目录
 
+历史实验复测 <historical-retests>
 Wuji 抓持与抗扭接触 <wuji-contact>
 海绵擦拭与辅助保持对照 <rss-wiping>
 RoboDojo 面包脱落诊断 <robodojo-bread-slip>
@@ -27,31 +28,92 @@ AMP 记录器一致性失败 <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>任务与所用仿真</span><span>实验结果</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry" id="experiment-highlight-incline">
 <div><h3><a href="visual-comparisons.html#incline">斜面静止与滑动</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex · Genesis · Newton Physics · PhysX · Drake · Chaos · Bullet · SOFA · RaiSim</p></div>
-<p class="task-register-result">十种公开配置各跑九例。RaiSim 静止与名义零摩擦各通过 3/3，三档有摩擦滑动均出现旋转超限。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 · Genesis 1.5.0 · Newton Physics 1.8.0 · PhysX 5.9.1 · Drake 1.59.0 · Chaos UE 5.8.4 · Bullet 3.2.7 · SOFA 26.06.00 · RaiSim 2.18.1</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 10 个实测版本各跑 9 个计分工况，另加 1 个禁碰撞对照。</p>
+<p><a href="incline-latest.html">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>斜面复测排名</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1</th><td>8 / 9</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">PhysX 5.9.1</th><td>7 / 9</td><td>1</td></tr>
+<tr><td>3</td><th scope="row">Genesis 1.5.0</th><td>6 / 9</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">Drake 1.59.0</th><td>6 / 9</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">RaiSim 2.18.1</th><td>6 / 9</td><td>0</td></tr>
+<tr><td>6</td><th scope="row">Chaos UE 5.8.4</th><td>5 / 9</td><td>0</td></tr>
+<tr><td>7</td><th scope="row">MuJoCo 4.0.1</th><td>3 / 9</td><td>0</td></tr>
+<tr><td>7</td><th scope="row">Bullet 3.2.7</th><td>3 / 9</td><td>0</td></tr>
+<tr><td>9</td><th scope="row">Newton Physics 1.8.0</th><td>1 / 9</td><td>6</td></tr>
+<tr><td>10</td><th scope="row">SOFA 26.06.00</th><td>0 / 9</td><td>0</td></tr>
+</tbody></table>
+<p>同一斜面、三类运动、三档步长。每通过一例得 1 分。同分并列，禁碰撞对照单独报告。</p>
+</div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-normal">
 <div><h3><a href="experience.html#normal-response">法向与瞬态响应</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex · PhysX（历史路径）</p></div>
-<p class="task-register-result">静态校准有效，动态响应和质量迁移须分别验证。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 静态 7/12，瞬态联合 3/9。历史 PhysX 的静态 5 例和瞬态 3 例待复测。</p>
+<p><a href="historical-retests.html">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>静态法向响应 · 5 个共同工况</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>3 / 5</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>2 / 5</td><td>0</td></tr>
+</tbody></table>
+<p>按静态判据计分，包括初始拟合与确认。MuJoCo 专有的两次质量换算、待复测的 PhysX 历史路径在证据页单列。</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>瞬态响应 · 3 档相同步长</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · d=0.001</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1 · d=0.9</th><td>0 / 3</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">SuperDex 1.0.1 FP64 · load damping</th><td>0 / 3</td><td>0</td></tr>
+</tbody></table>
+<p>同一 0.2 kg 方块、目标刚度和阻尼。静态与瞬态门槛都通过才得 1 分。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="results.html">碰撞与接触起始</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex</p></div>
-<p class="task-register-result">已有相位与刚度扫描；更小步长不自动消除模型差异。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 CPU FP64（双球三批）</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 双球碰撞新跑 63 例，轨迹哈希与原版一致。末态和重叠同时合格的工况，刚度实验为 2/27，相位实验为 14/36（各含复用对照）。</p>
+<p><a href="historical-retests.html">复测记录与判据</a></p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experience.html#mass-size-transfer">质量／尺寸迁移</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex</p></div>
-<p class="task-register-result">30 条历史迁移记录，联合验收 0/30；失败也是选型依据。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 30 项中静态通过 1 项，静态与瞬态联合通过 0 项。</p>
+<p><a href="historical-retests.html">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>质量／尺寸迁移 · 10 个共同种子</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · d=0.9</th><td>0 / 10</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · d=0.001</th><td>0 / 10</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64 · load damping</th><td>0 / 10</td><td>0</td></tr>
+</tbody></table>
+<p>沿用固定配置、不重新调参。静态与瞬态门槛都通过才得 1 分。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experience.html#transient-cost">响应误差与计算成本</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex</p></div>
-<p class="task-register-result">27 条记录区分原生计算、记录和评分成本。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 重复响应联合通过 9/27。另跑 SuperDex 阻尼消融 6 例，联合通过 0/6。</p>
+<p><a href="historical-retests.html">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>重复响应实验 · 3 档步长 × 3 次</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · d=0.001</th><td>9 / 9</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1 · d=0.9</th><td>0 / 9</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">SuperDex 1.0.1 FP64 · load damping</th><td>0 / 9</td><td>0</td></tr>
+</tbody></table>
+<p>按联合物理判据计分。耗时另行记录，重复运行不增加场景覆盖。</p>
+</div>
 </article>
 </div>
 ```
@@ -61,36 +123,42 @@ AMP 记录器一致性失败 <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>任务与所用仿真</span><span>实验结果</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry">
 <div><h3><a href="wuji-contact.html">Wuji 双指夹球</a></h3>
-<p class="task-register-engines">MuJoCo</p></div>
-<p class="task-register-result">加入抗扭接触后，两秒保持段最大角速度由 29.336 降至 0.025 rad/s，随后释放通过。</p>
+<p class="task-register-engines">MuJoCo 3.17.0 CPU FP64</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 加入抗扭接触后，两秒保持段最大角速度由 29.336 降至 0.025 rad/s，随后释放通过。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">苹果抓梗 · SDF 接触</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex · PhysX</p></div>
-<p class="task-register-result">三条路径均有固定场景抓梗验收与近景回放。PhysX 是独立配置，三个记录分别看。</p>
+<p class="task-register-engines">MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · PhysX（Isaac Sim 5.1.0.0 路径）</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 同苹果资产的旧扰动组，MuJoCo 1/10，SuperDex 10/10，步长和驱动设置各自固定。PhysX 有独立固定场景的抓取记录。</p>
+</div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">
 <div><h3><a href="visual-comparisons.html#pinch">夹具夹持、抬升与释放</a></h3>
-<p class="task-register-engines">Genesis · MuJoCo · SuperDex（分属不同协议）</p></div>
-<p class="task-register-result">在 Genesis 同一夹具中，0.4 N 滑脱，0.8 N 保持并随后完成释放。</p>
+<p class="task-register-engines">Genesis 1.4.3（力限夹持） · MuJoCo 3.15.0（独立加载协议）</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · Genesis 力限夹持中 0.4 N 滑脱，0.8 N 保持并释放。独立的 MuJoCo 加载夹持实验 3/18 通过、9 例物理失败、6 例记录无效。</p>
+</div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">LIBERO 原生抓取：诊断与改进</a></h3>
-<p class="task-register-engines">MuJoCo 2.3.7 / robosuite 1.4.0</p></div>
-<p class="task-register-result">留出任务原版与半步长均为 10/10，物理检查却从 5/10 降至 3/10。另定位并修复了观测陈旧。</p>
+<p class="task-register-engines">MuJoCo 2.3.7 · robosuite 1.4.0</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 留出任务原版与半步长均为 10/10，物理检查却从 5/10 降至 3/10。另定位并修复了观测陈旧。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="robodojo-bread-slip.html">RoboDojo 夹面包</a></h3>
-<p class="task-register-engines">PhysX · 外部记录离线分析</p></div>
-<p class="task-register-result">公开运行批次成功 19/100。对两次脱落逐帧追查，分别见到相邻物体挤压和浅夹持处的转动。</p>
+<p class="task-register-engines">PhysX · 外部轨迹离线分析，核心版本未独立核验</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 外部 RoboDojo 两批分别为 19/100 和 65/100。记录追踪了浅抓滚出、邻块碰撞和插槽卡住后脱离。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="amp-lift.html">AMP 抬箱</a></h3>
-<p class="task-register-engines">MuJoCo Warp</p></div>
-<p class="task-register-result">两个短探针执行完成，记录前后状态一致性未通过。完整抬箱回合未运行。</p>
+<p class="task-register-engines">MuJoCo Warp 3.8.0.3 · MuJoCo 3.10.0 · Warp 1.15.0</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 两个短探针执行完成，记录前后状态一致性未通过。完整抬箱回合未运行。</p>
+</div>
 </article>
 </div>
 ```
@@ -100,21 +168,24 @@ AMP 记录器一致性失败 <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>任务与所用仿真</span><span>实验结果</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry">
 <div><h3><a href="cloth-comparison.html">布条下垂与覆盖球体</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex · Newton Physics · PhysX</p></div>
-<p class="task-register-result">同一 Newton VBD 配置通过固定边下垂，覆盖球体时最大穿透 10.35 mm，超过 1.5 mm 门槛。</p>
+<p class="task-register-engines">MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · Newton Physics 1.7.0.dev0 · PhysX（Isaac Sim 5.1.0.0 路径）</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 原 15 工况批次，MuJoCo 4/15、SuperDex 7/15、Newton 五配置为 8/15 或 9/15。另有独立的 PhysX 表面布料试验。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#cloth-grasp-replay">机器人夹布、抬升与释放</a></h3>
-<p class="task-register-engines">MuJoCo</p></div>
-<p class="task-register-result">修复后一个 9 秒场景通过。自接触穿透接近阈值，历史桌体相交失败保留。</p>
+<p class="task-register-engines">MuJoCo 3.14.0</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 修复后一个 9 秒场景通过。自接触穿透接近阈值，历史桌体相交失败保留。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">海绵擦拭</a></h3>
-<p class="task-register-engines">Newton Physics / MuJoCo Warp + SuperDex</p></div>
-<p class="task-register-result">原版辅助保持通过 3/3。去掉辅助后失败 3/3，海绵从夹爪滑出。</p>
+<p class="task-register-engines">Newton Physics 1.6.0 · MuJoCo Warp 3.12.0 · SuperDex 1.0.0 FP32</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 原版辅助保持通过 3/3。去掉辅助后失败 3/3，海绵从夹爪滑出。</p>
+</div>
 </article>
 </div>
 ```
@@ -124,36 +195,43 @@ AMP 记录器一致性失败 <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>任务与所用仿真</span><span>实验结果</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">最后一刀直接侧推：豆腐与香蕉</a></h3>
-<p class="task-register-engines">CPU TLMPM / measured knife contact</p></div>
-<p class="task-register-result">豆腐三块、香蕉四块；最后一刀直接侧推，逐帧显示接触力与位移。豆腐增加牛顿黏性，并保留纯弹性、半步长及无侧推对照。</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 052d193</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 豆腐三块、香蕉四块；最后一刀直接侧推，逐帧显示接触力与位移。豆腐增加牛顿黏性，并保留纯弹性、半步长及无侧推对照。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="banana-force.html">香蕉单刀测力：20 次采样与 64× 粒子</a></h3>
-<p class="task-register-engines">CPU TLMPM / independent paper-value protocol</p></div>
-<p class="task-register-result">20 次基准记账合格；64× 在 0.5 s 内未接触砧板，RMSE 为 2.051，不能支持收敛或真实力精度。</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 3be006e</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 20 次基准记账合格；64× 在 0.5 s 内未接触砧板，RMSE 为 2.051，不能支持收敛或真实力精度。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="cutting.html">历史：豆腐状软块对半切</a></h3>
-<p class="task-register-engines">CPU TLMPM / BladeMaster v2 reference</p></div>
-<p class="task-register-result">三个完整切割均分成两块，各占50%质量；负对照保持连接。力值收敛未验证，未做真实豆腐标定。</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 140970f</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 复测 5 例。3 个完整切割工况各形成 2 块、各占 50% 质量。浅切和未切对照均保持连通。</p>
+<p><a href="historical-retests.html">复测记录与判据</a></p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">历史：豆腐连续两刀与三列对比</a></h3>
-<p class="task-register-engines">CPU TLMPM / author reference videos</p></div>
-<p class="task-register-result">两刀形成三等份；刀面接触后将左块推开，动图显示实际接触力与位移。原作末尾采用初速度输入，双方输入不同。</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 0c5edcd</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 两刀形成三等份；刀面接触后将左块推开，动图显示实际接触力与位移。原作末尾采用初速度输入，双方输入不同。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">豆腐交叉浅切</a></h3>
-<p class="task-register-engines">CPU TLMPM / guided orthogonal scoring</p></div>
-<p class="task-register-result">默认与半步长均形成两条浅切，保持一个原生连通块；未切负例被拒绝。合成材料，非食材标定。</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 5599c59</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 默认与半步长均形成两条浅切，保持一个原生连通块；未切负例被拒绝。合成材料，非食材标定。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="banana-cutting.html">历史：香蕉连续三刀切片</a></h3>
-<p class="task-register-engines">CPU TLMPM / persistent cut history</p></div>
-<p class="task-register-result">逐刀分离与完整负对照见实验记录；表面和粒子来自相同状态，未做真实香蕉标定。</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 6e387a9</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 逐刀分离与完整负对照见实验记录；表面和粒子来自相同状态，未做真实香蕉标定。</p>
+</div>
 </article>
 </div>
 ```
@@ -163,16 +241,18 @@ AMP 记录器一致性失败 <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>任务与所用仿真</span><span>实验结果</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry">
 <div><h3><a href="experience.html#framework-path">原生与框架接入路径</a></h3>
-<p class="task-register-engines">MuJoCo Warp / Newton Physics / Isaac Sim</p></div>
-<p class="task-register-result">对齐四项 GPU 字段后原生支撑仍未通过动量核对，轨迹仍与 Isaac Sim 不同。</p>
+<p class="task-register-engines">MuJoCo / MuJoCo Warp 3.11.0 · Warp 1.16.0 · Isaac Sim 6.1 (source tag)</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 对齐四项 GPU 字段后原生支撑仍未通过动量核对，轨迹仍与 Isaac Sim 不同。</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.zh-CN.md">Bumi 动作模仿</a></h3>
-<p class="task-register-engines">RaiSim 2.16.0 · CPU FP64</p></div>
-<p class="task-register-result">冻结的 MuJoCo checkpoint 在 RaiSim 上完成 5/6 段动作。继续训练至第 15,000 次更新后，最终 checkpoint 完成 0/6。</p>
+<p class="task-register-engines">RaiSim 2.16.0 CPU FP64</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 冻结的 MuJoCo checkpoint 在 RaiSim 上完成 5/6 段动作。继续训练至第 15,000 次更新后，最终 checkpoint 完成 0/6。</p>
+</div>
 </article>
 </div>
 ```

@@ -1,14 +1,15 @@
 # Experiments by task
 
-Each entry shows the task, the simulation it used and the measured outcome. Follow a task to its conditions, plots and original records.
+Each task shows its tested engines, versions and measured outcome. Retest rankings use the original shared cases and criteria. Tasks awaiting retests retain their historical versions and results.
 
-[Solver and version matrix](coverage.md) · [Side-by-side replays](visual-comparisons.md) · [Failure analysis](failure-root-cause-atlas.md)
+[Recent retests](historical-retests.md) · [Solver and version matrix](coverage.md) · [Side-by-side replays](visual-comparisons.md) · [Failure analysis](failure-root-cause-atlas.md)
 
 ```{toctree}
 :maxdepth: 1
 :hidden:
 :caption: In this section
 
+Historical experiment retests <historical-retests>
 Wuji grasp and torsional contact <wuji-contact>
 Sponge wiping and grasp-assistance comparison <rss-wiping>
 RoboDojo bread-slip diagnosis <robodojo-bread-slip>
@@ -27,31 +28,92 @@ AMP recorder parity failure <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>Task and simulator</span><span>Observed outcome</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry" id="experiment-highlight-incline">
 <div><h3><a href="visual-comparisons.html#incline">Resting and sliding on an incline</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex · Genesis · Newton Physics · PhysX · Drake · Chaos · Bullet · SOFA · RaiSim</p></div>
-<p class="task-register-result">Ten profiles ran nine cases each. RaiSim passed 3/3 static and 3/3 nominal-zero-friction cases. Its three frictional sliding cases exceeded the rotation limit.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 · Genesis 1.5.0 · Newton Physics 1.8.0 · PhysX 5.9.1 · Drake 1.59.0 · Chaos UE 5.8.4 · Bullet 3.2.7 · SOFA 26.06.00 · RaiSim 2.18.1</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All 10 tested versions ran nine scored cases plus one collision-disabled control each.</p>
+<p><a href="incline-latest.html">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Incline retest ranking</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1</th><td>8 / 9</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">PhysX 5.9.1</th><td>7 / 9</td><td>1</td></tr>
+<tr><td>3</td><th scope="row">Genesis 1.5.0</th><td>6 / 9</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">Drake 1.59.0</th><td>6 / 9</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">RaiSim 2.18.1</th><td>6 / 9</td><td>0</td></tr>
+<tr><td>6</td><th scope="row">Chaos UE 5.8.4</th><td>5 / 9</td><td>0</td></tr>
+<tr><td>7</td><th scope="row">MuJoCo 4.0.1</th><td>3 / 9</td><td>0</td></tr>
+<tr><td>7</td><th scope="row">Bullet 3.2.7</th><td>3 / 9</td><td>0</td></tr>
+<tr><td>9</td><th scope="row">Newton Physics 1.8.0</th><td>1 / 9</td><td>6</td></tr>
+<tr><td>10</td><th scope="row">SOFA 26.06.00</th><td>0 / 9</td><td>0</td></tr>
+</tbody></table>
+<p>Same incline, three motion regimes and three timesteps. One point per pass. Ties share rank. Collision-disabled controls are reported separately.</p>
+</div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-normal">
 <div><h3><a href="experience.html#normal-response">Normal &amp; transient response</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex · PhysX (historical path)</p></div>
-<p class="task-register-result">Static calibration works; dynamics and mass transfer need separate checks.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Static 7/12, joint transient 3/9. Five historical PhysX static and three transient cases await retesting.</p>
+<p><a href="historical-retests.html">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Static normal response · five matched cases</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>3 / 5</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>2 / 5</td><td>0</td></tr>
+</tbody></table>
+<p>Scored by the static checks, including fit and confirmation. Two MuJoCo-only conversions and the historical PhysX path are listed separately in the evidence.</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Transient response · three matched steps</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · d=0.001</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1 · d=0.9</th><td>0 / 3</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">SuperDex 1.0.1 FP64 · load damping</th><td>0 / 3</td><td>0</td></tr>
+</tbody></table>
+<p>Same 0.2 kg block, target stiffness and damping. One point only when both static and transient criteria pass.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="results.html">Impact &amp; contact onset</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex</p></div>
-<p class="task-register-result">Existing phase/stiffness sweeps; smaller steps do not automatically remove model differences.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 CPU FP64 (three two-sphere cohorts)</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All 63 new two-sphere runs match the original trace hashes. Joint final-state and overlap passes were 2/27 for stiffness and 14/36 for phase, each including reused controls.</p>
+<p><a href="historical-retests.html">Retest evidence and criteria</a></p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experience.html#mass-size-transfer">Mass / size transfer</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex</p></div>
-<p class="task-register-result">30 historical transfer records, 0/30 joint passes; failures guide selection.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Of 30 runs, one passed the static checks and none passed the joint criteria.</p>
+<p><a href="historical-retests.html">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Mass/size transfer · ten matched seeds</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · d=0.9</th><td>0 / 10</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · d=0.001</th><td>0 / 10</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64 · load damping</th><td>0 / 10</td><td>0</td></tr>
+</tbody></table>
+<p>Fixed configurations with no retuning. One point only when both static and transient criteria pass.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experience.html#transient-cost">Response error &amp; cost</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex</p></div>
-<p class="task-register-result">27 records separate native computation, recording and scoring costs.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Joint response criteria passed in 9/27 repeats. The separate six-case SuperDex damping ablation had zero joint passes.</p>
+<p><a href="historical-retests.html">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Repeated response · three steps × three repeats</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1 · d=0.001</th><td>9 / 9</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1 · d=0.9</th><td>0 / 9</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">SuperDex 1.0.1 FP64 · load damping</th><td>0 / 9</td><td>0</td></tr>
+</tbody></table>
+<p>Ranked by the joint physics criteria. Timing is recorded separately and repeats add no new scenario coverage.</p>
+</div>
 </article>
 </div>
 ```
@@ -61,36 +123,42 @@ AMP recorder parity failure <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>Task and simulator</span><span>Observed outcome</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry">
 <div><h3><a href="wuji-contact.html">Wuji two-finger sphere hold</a></h3>
-<p class="task-register-engines">MuJoCo</p></div>
-<p class="task-register-result">Torsional contact reduced peak angular speed from 29.336 to 0.025 rad/s over the two-second hold. Release passed.</p>
+<p class="task-register-engines">MuJoCo 3.17.0 CPU FP64</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Torsional contact reduced peak angular speed from 29.336 to 0.025 rad/s over the two-second hold. Release passed.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">Apple-stem grasp · SDF contact</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex · PhysX</p></div>
-<p class="task-register-result">All three paths have fixed-scene grasp evidence and close-up replays. PhysX was evaluated in a separate setup.</p>
+<p class="task-register-engines">MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · PhysX via Isaac Sim 5.1.0.0</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · On the historical perturbation set for the same apple asset, MuJoCo passed 1/10 and SuperDex 10/10 under their respective fixed timestep and drive settings. PhysX has a separate fixed-scene grasp record.</p>
+</div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">
 <div><h3><a href="visual-comparisons.html#pinch">Fixture pinch, lift &amp; release</a></h3>
-<p class="task-register-engines">Genesis · MuJoCo · SuperDex (separate protocols)</p></div>
-<p class="task-register-result">In the same Genesis fixture, 0.4 N slipped. At 0.8 N the box held and was released.</p>
+<p class="task-register-engines">Genesis 1.4.3 (force-limited grasp) · MuJoCo 3.15.0 (separate load protocol)</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · The Genesis fixture slipped at 0.4 N and held and released at 0.8 N. A separate MuJoCo load protocol has 3/18 passes, nine physical failures and six invalid records.</p>
+</div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">Native LIBERO: diagnosis and change</a></h3>
-<p class="task-register-engines">MuJoCo 2.3.7 / robosuite 1.4.0</p></div>
-<p class="task-register-result">Original and half-step runs both completed 10/10 held-out tasks. Physical checks dropped from 5/10 to 3/10. A separate stale-observation bug was fixed.</p>
+<p class="task-register-engines">MuJoCo 2.3.7 · robosuite 1.4.0</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Original and half-step runs both completed 10/10 held-out tasks. Physical checks dropped from 5/10 to 3/10. A separate stale-observation bug was fixed.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="robodojo-bread-slip.html">RoboDojo bread grasp</a></h3>
-<p class="task-register-engines">PhysX · offline analysis of external runs</p></div>
-<p class="task-register-result">The published batch succeeded in 19/100 runs. Two slip cases were traced to contact from neighboring pieces and rotation at a shallow grasp.</p>
+<p class="task-register-engines">PhysX · offline analysis of external trajectories, core version unverified</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Two external RoboDojo batches scored 19/100 and 65/100 respectively. Records trace shallow-grasp roll-out, neighboring-slice contact and escape after slot jamming.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="amp-lift.html">AMP box lift</a></h3>
-<p class="task-register-engines">MuJoCo Warp</p></div>
-<p class="task-register-result">Both short probes ran. Recorded and unrecorded states disagreed beyond tolerance. Full lift episodes remain unrun.</p>
+<p class="task-register-engines">MuJoCo Warp 3.8.0.3 · MuJoCo 3.10.0 · Warp 1.15.0</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Both short probes ran. Recorded and unrecorded states disagreed beyond tolerance. Full lift episodes remain unrun.</p>
+</div>
 </article>
 </div>
 ```
@@ -100,21 +168,24 @@ AMP recorder parity failure <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>Task and simulator</span><span>Observed outcome</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry">
 <div><h3><a href="cloth-comparison.html">Cloth sag and sphere drape</a></h3>
-<p class="task-register-engines">MuJoCo · SuperDex · Newton Physics · PhysX</p></div>
-<p class="task-register-result">The same Newton VBD configuration passed edge-clamped sag but reached 10.35 mm penetration when draped over a sphere, above the 1.5 mm limit.</p>
+<p class="task-register-engines">MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · Newton Physics 1.7.0.dev0 · PhysX via Isaac Sim 5.1.0.0</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · In the 15-case historical batch, MuJoCo passed 4/15, SuperDex 7/15, and the five Newton configurations 8/15 or 9/15. PhysX surface cloth has a separate study.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#cloth-grasp-replay">Robot cloth grasp, lift and release</a></h3>
-<p class="task-register-engines">MuJoCo</p></div>
-<p class="task-register-result">One repaired 9-second case passed. Self-contact penetration remained near its limit. An earlier table-intersection failure is retained.</p>
+<p class="task-register-engines">MuJoCo 3.14.0</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · One repaired 9-second case passed. Self-contact penetration remained near its limit. An earlier table-intersection failure is retained.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">Sponge wiping</a></h3>
-<p class="task-register-engines">Newton Physics / MuJoCo Warp + SuperDex</p></div>
-<p class="task-register-result">The original assisted retention passed 3/3 runs. Removing the assistance caused slips and failed 3/3 runs.</p>
+<p class="task-register-engines">Newton Physics 1.6.0 · MuJoCo Warp 3.12.0 · SuperDex 1.0.0 FP32</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · The original assisted retention passed 3/3 runs. Removing the assistance caused slips and failed 3/3 runs.</p>
+</div>
 </article>
 </div>
 ```
@@ -124,36 +195,43 @@ AMP recorder parity failure <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>Task and simulator</span><span>Observed outcome</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
-<p class="task-register-engines">CPU TLMPM / measured knife contact</p></div>
-<p class="task-register-result">Three tofu pieces and four banana pieces; the final cut transitions directly to a face push, displaying contact force and motion. Tofu adds Newtonian viscosity with retained elastic, half-step and no-push controls.</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 052d193</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Three tofu pieces and four banana pieces; the final cut transitions directly to a face push, displaying contact force and motion. Tofu adds Newtonian viscosity with retained elastic, half-step and no-push controls.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="banana-force.html">Banana single-cut force: 20 samplings and 64× particles</a></h3>
-<p class="task-register-engines">CPU TLMPM / independent paper-value protocol</p></div>
-<p class="task-register-result">Twenty baseline runs qualify numerically; the 64× case misses support contact within 0.5 s and gives 2.051 RMSE, so convergence and real-force accuracy remain unsupported.</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 3be006e</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Twenty baseline runs qualify numerically; the 64× case misses support contact within 0.5 s and gives 2.051 RMSE, so convergence and real-force accuracy remain unsupported.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="cutting.html">Historical: Synthetic tofu halving</a></h3>
-<p class="task-register-engines">CPU TLMPM / BladeMaster v2 reference</p></div>
-<p class="task-register-result">Three full-cut cases yield 50% mass pieces; negative controls stay connected. Force convergence and real-tofu calibration are unproven.</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 140970f</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Five cases retested. All three full cuts formed two equal-mass pieces. Partial and uncut controls remained connected.</p>
+<p><a href="historical-retests.html">Retest evidence and criteria</a></p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">Historical: Two tofu cuts: three-method view</a></h3>
-<p class="task-register-engines">CPU TLMPM / author reference videos</p></div>
-<p class="task-register-result">Two cuts form three pieces; native knife contact pushes the left piece, with measured force and displacement. Author clips use a final velocity input, so inputs differ.</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 0c5edcd</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Two cuts form three pieces; native knife contact pushes the left piece, with measured force and displacement. Author clips use a final velocity input, so inputs differ.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">Crossed shallow tofu cuts</a></h3>
-<p class="task-register-engines">CPU TLMPM / guided orthogonal scoring</p></div>
-<p class="task-register-result">Default and half-step cases form two shallow cuts while retaining one native component; the uncut control is rejected. Synthetic material, not food calibration.</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 5599c59</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Default and half-step cases form two shallow cuts while retaining one native component; the uncut control is rejected. Synthetic material, not food calibration.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="banana-cutting.html">Historical: Three sequential banana cuts</a></h3>
-<p class="task-register-engines">CPU TLMPM / persistent cut history</p></div>
-<p class="task-register-result">Progressive separation and complete controls in the experiment record. Surface/particles share physical states; no real-banana calibration.</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 6e387a9</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · Progressive separation and complete controls in the experiment record. Surface/particles share physical states; no real-banana calibration.</p>
+</div>
 </article>
 </div>
 ```
@@ -163,16 +241,18 @@ AMP recorder parity failure <amp-lift>
 
 ```{raw} html
 <div class="task-register">
-<div class="task-register-labels" aria-hidden="true"><span>Task and simulator</span><span>Observed outcome</span></div>
+<div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry">
 <div><h3><a href="experience.html#framework-path">Native &amp; framework paths</a></h3>
-<p class="task-register-engines">MuJoCo Warp / Newton Physics / Isaac Sim</p></div>
-<p class="task-register-result">After aligning four GPU fields, native support still failed the momentum check and its trajectory still differed from Isaac Sim.</p>
+<p class="task-register-engines">MuJoCo / MuJoCo Warp 3.11.0 · Warp 1.16.0 · Isaac Sim 6.1 (source tag)</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · After aligning four GPU fields, native support still failed the momentum check and its trajectory still differed from Isaac Sim.</p>
+</div>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md">Bumi motion imitation</a></h3>
-<p class="task-register-engines">RaiSim 2.16.0 · CPU FP64</p></div>
-<p class="task-register-result">The frozen MuJoCo checkpoint completed 5/6 clips in RaiSim. After training through update 15,000, the final checkpoint completed 0/6.</p>
+<p class="task-register-engines">RaiSim 2.16.0 CPU FP64</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · The frozen MuJoCo checkpoint completed 5/6 clips in RaiSim. After training through update 15,000, the final checkpoint completed 0/6.</p>
+</div>
 </article>
 </div>
 ```

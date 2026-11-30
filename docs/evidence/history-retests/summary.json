@@ -1,0 +1,234 @@
+{
+  "date": "2026-11-30",
+  "tasks": {
+    "normal-response": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "静态 7/12，瞬态联合 3/9。历史 PhysX 的静态 5 例和瞬态 3 例待复测。",
+        "en": "Static 7/12, joint transient 3/9. Five historical PhysX static and three transient cases await retesting."
+      },
+      "detail": "historical-retests.html",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "静态法向响应 · 5 个共同工况",
+            "en": "Static normal response · five matched cases"
+          },
+          "method": {
+            "zh": "按静态判据计分，包括初始拟合与确认。MuJoCo 专有的两次质量换算、待复测的 PhysX 历史路径在证据页单列。",
+            "en": "Scored by the static checks, including fit and confirmation. Two MuJoCo-only conversions and the historical PhysX path are listed separately in the evidence."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "initial": "fail",
+                "validation/reference": "pass",
+                "validation/mass01": "fail",
+                "validation/mass04": "fail",
+                "validation/h2": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "initial": "pass",
+                "validation/reference": "pass",
+                "validation/mass01": "pass",
+                "validation/mass04": "fail",
+                "validation/h2": "fail"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "瞬态响应 · 3 档相同步长",
+            "en": "Transient response · three matched steps"
+          },
+          "method": {
+            "zh": "同一 0.2 kg 方块、目标刚度和阻尼。静态与瞬态门槛都通过才得 1 分。",
+            "en": "Same 0.2 kg block, target stiffness and damping. One point only when both static and transient criteria pass."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1 · d=0.9",
+              "cases": {
+                "500us": "fail",
+                "250us": "fail",
+                "125us": "fail"
+              }
+            },
+            {
+              "label": "MuJoCo 4.0.1 · d=0.001",
+              "cases": {
+                "500us": "pass",
+                "250us": "pass",
+                "125us": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64 · load damping",
+              "cases": {
+                "500us": "fail",
+                "250us": "fail",
+                "125us": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "mass-size-transfer": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "30 项中静态通过 1 项，静态与瞬态联合通过 0 项。",
+        "en": "Of 30 runs, one passed the static checks and none passed the joint criteria."
+      },
+      "detail": "historical-retests.html",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "质量／尺寸迁移 · 10 个共同种子",
+            "en": "Mass/size transfer · ten matched seeds"
+          },
+          "method": {
+            "zh": "沿用固定配置、不重新调参。静态与瞬态门槛都通过才得 1 分。",
+            "en": "Fixed configurations with no retuning. One point only when both static and transient criteria pass."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1 · d=0.9",
+              "cases": {
+                "2026100500": "fail",
+                "2026100501": "fail",
+                "2026100502": "fail",
+                "2026100503": "fail",
+                "2026100504": "fail",
+                "2026100505": "fail",
+                "2026100506": "fail",
+                "2026100507": "fail",
+                "2026100508": "fail",
+                "2026100509": "fail"
+              }
+            },
+            {
+              "label": "MuJoCo 4.0.1 · d=0.001",
+              "cases": {
+                "2026100500": "fail",
+                "2026100501": "fail",
+                "2026100502": "fail",
+                "2026100503": "fail",
+                "2026100504": "fail",
+                "2026100505": "fail",
+                "2026100506": "fail",
+                "2026100507": "fail",
+                "2026100508": "fail",
+                "2026100509": "fail"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64 · load damping",
+              "cases": {
+                "2026100500": "fail",
+                "2026100501": "fail",
+                "2026100502": "fail",
+                "2026100503": "fail",
+                "2026100504": "fail",
+                "2026100505": "fail",
+                "2026100506": "fail",
+                "2026100507": "fail",
+                "2026100508": "fail",
+                "2026100509": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "transient-cost": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "重复响应联合通过 9/27。另跑 SuperDex 阻尼消融 6 例，联合通过 0/6。",
+        "en": "Joint response criteria passed in 9/27 repeats. The separate six-case SuperDex damping ablation had zero joint passes."
+      },
+      "detail": "historical-retests.html",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "重复响应实验 · 3 档步长 × 3 次",
+            "en": "Repeated response · three steps × three repeats"
+          },
+          "method": {
+            "zh": "按联合物理判据计分。耗时另行记录，重复运行不增加场景覆盖。",
+            "en": "Ranked by the joint physics criteria. Timing is recorded separately and repeats add no new scenario coverage."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1 · d=0.9",
+              "cases": {
+                "500us/1": "fail",
+                "250us/1": "fail",
+                "125us/1": "fail",
+                "500us/2": "fail",
+                "250us/2": "fail",
+                "125us/2": "fail",
+                "500us/3": "fail",
+                "250us/3": "fail",
+                "125us/3": "fail"
+              }
+            },
+            {
+              "label": "MuJoCo 4.0.1 · d=0.001",
+              "cases": {
+                "500us/1": "pass",
+                "250us/1": "pass",
+                "125us/1": "pass",
+                "500us/2": "pass",
+                "250us/2": "pass",
+                "125us/2": "pass",
+                "500us/3": "pass",
+                "250us/3": "pass",
+                "125us/3": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64 · load damping",
+              "cases": {
+                "500us/1": "fail",
+                "250us/1": "fail",
+                "125us/1": "fail",
+                "500us/2": "fail",
+                "250us/2": "fail",
+                "125us/2": "fail",
+                "500us/3": "fail",
+                "250us/3": "fail",
+                "125us/3": "fail"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "impact": {
+      "runtime": {
+        "zh": "MuJoCo 4.0.1 CPU FP64（双球三批）",
+        "en": "MuJoCo 4.0.1 CPU FP64 (three two-sphere cohorts)"
+      },
+      "outcome": {
+        "zh": "双球碰撞新跑 63 例，轨迹哈希与原版一致。末态和重叠同时合格的工况，刚度实验为 2/27，相位实验为 14/36（各含复用对照）。",
+        "en": "All 63 new two-sphere runs match the original trace hashes. Joint final-state and overlap passes were 2/27 for stiffness and 14/36 for phase, each including reused controls."
+      },
+      "detail": "historical-retests.html",
+      "comparisons": []
+    },
+    "tofu-cut": {
+      "runtime": "DexLab CPU TLMPM @ 140970f",
+      "outcome": {
+        "zh": "复测 5 例。3 个完整切割工况各形成 2 块、各占 50% 质量。浅切和未切对照均保持连通。",
+        "en": "Five cases retested. All three full cuts formed two equal-mass pieces. Partial and uncut controls remained connected."
+      },
+      "detail": "historical-retests.html"
+    }
+  }
+}

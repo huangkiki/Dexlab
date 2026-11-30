@@ -864,6 +864,37 @@ html:lang(en) :is(.paper-sharing-local, .paper-sharing-links a) > [lang="zh-CN"]
   line-height: 1.55;
 }
 
+.task-register-result p + p {
+  padding-top: 4px;
+  font-size: 14px;
+}
+
+.task-register-ranking {
+  grid-column: 1 / -1;
+}
+
+.lesson-article .task-register-ranking table {
+  width: 100%;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.task-register-ranking caption {
+  padding: 0 0 8px;
+  text-align: left;
+  font-weight: 650;
+}
+
+.task-register-ranking td {
+  white-space: nowrap;
+}
+
+.task-register-ranking p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 @media (max-width: 600px) {
   .task-register-labels {
     display: none;
@@ -872,5 +903,9 @@ html:lang(en) :is(.paper-sharing-local, .paper-sharing-links a) > [lang="zh-CN"]
   .task-register-entry {
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
+  }
+
+  .task-register-ranking {
+    margin-top: 12px;
   }
 }
