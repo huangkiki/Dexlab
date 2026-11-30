@@ -337,8 +337,9 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">历史：豆腐连续两刀与三列对比</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 0c5edcd</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 两刀形成三等份；刀面接触后将左块推开，动图显示实际接触力与位移。原作末尾采用初速度输入，双方输入不同。</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ ee45965</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 细网格全切标准组已复测，逐刀得到 2 块和 3 块，三块等重，单侧探测后的相对位移为 2.398 mm。共有的 21 项时序读数与旧记录逐值相同。同批其余四例待复核。</p>
+<p><a href="historical-retests.html#tofu-sequential-retest">复测记录与判据</a></p>
 </div>
 </article>
 <article class="task-register-entry">

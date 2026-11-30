@@ -337,8 +337,9 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">Historical: Two tofu cuts: three-method view</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 0c5edcd</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · Two cuts form three pieces; native knife contact pushes the left piece, with measured force and displacement. Author clips use a final velocity input, so inputs differ.</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ ee45965</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The standard fine-grid case passed, forming two and then three equal-mass pieces with 2.398 mm of relative motion after the probe. All 21 shared time-series channels match the archive. The other four cases await retest verification.</p>
+<p><a href="historical-retests.html#tofu-sequential-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
 <article class="task-register-entry">

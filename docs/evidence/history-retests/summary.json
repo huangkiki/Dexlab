@@ -1224,6 +1224,14 @@
         "en": "All 20 samples and four sensitivity cases passed. The individual pre-board peaks averaged 0.8469 N. All four force-curve sensitivity values matched. The 64× particle case is pending."
       },
       "detail": "historical-retests.html#banana-force-retest"
+    },
+    "tofu-sequential-cut": {
+      "runtime": "DexLab CPU TLMPM @ ee45965",
+      "outcome": {
+        "zh": "细网格全切标准组已复测，逐刀得到 2 块和 3 块，三块等重，单侧探测后的相对位移为 2.398 mm。共有的 21 项时序读数与旧记录逐值相同。同批其余四例待复核。",
+        "en": "The standard fine-grid case passed, forming two and then three equal-mass pieces with 2.398 mm of relative motion after the probe. All 21 shared time-series channels match the archive. The other four cases await retest verification."
+      },
+      "detail": "historical-retests.html#tofu-sequential-retest"
     }
   },
   "incline_profiles": {

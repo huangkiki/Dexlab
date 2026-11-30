@@ -84,6 +84,13 @@ DexLab CPU TLMPM source `140970f` replayed five cases. Full cut, half timestep a
 
 The partial-cut blade entered the block and stopped at mid-depth. The transfer graph retained one component, and the probe produced 0.166 mm of relative displacement. The uncut blade stayed clear throughout, the material reaction was zero, and one component remained with 0.147 mm of relative displacement after the probe. The original scorer rejects both controls as completed halving. These displacements apply to the synthetic material and the fixed probe load.
 
+(tofu-sequential-retest)=
+## Two tofu cuts · Fine-grid full cut
+
+DexLab CPU TLMPM `ee45965` retained the 5 mm grid, 0.25 ms timestep and original five-second action. The first cut produced two pieces and the second produced three, each with one-third of the mass. After the blade withdrew, the one-sided probe produced **2.398 mm** of relative motion, above the 1 mm threshold. Peak proxy overlap was 0.194 mm.
+
+The saved-state SHA256 matches the archive and all 21 original time-series arrays match element by element. The new trace also records blade yaw. The half-step, uncut, shallow-cut and fine-grid banana cases still await verification within this cohort. [Original five-case cohort and criteria](tofu-comparison.md)
+
 (banana-three-cut-retest)=
 ## Three sequential banana cuts · Standard, half timestep and finer grid
 
@@ -98,6 +105,8 @@ DexLab CPU TLMPM `b85979b` retained the original 7.0 s action. Standard, half-ti
 With the grid fixed, halving the timestep reduced peak overlap by 0.223 mm. With the timestep fixed, refining the grid increased peak overlap by 0.391 mm. These measurements apply to the specified synthetic material and load.
 
 The four-piece task rejected both negative controls as intended. In the **uncut control**, the blade edge stayed 36 mm above the board through all three commands. Material reaction stayed at zero and cutting was inactive. The material remained connected, with 0.464 mm relative motion after the probe impulse at 6.20 s, below the 1 mm independent-motion threshold. In the **shallow third cut**, the first two cuts made two and then three pieces. The third cut first recorded material reaction at 4.851 s. The edge stayed at least 12.0 mm above the board. The material below the third cut stayed connected, leaving three pieces and 0.740 mm relative motion after the probe. As with a groove in a soft block, material under the groove can still transmit force. The recorded mechanical components and probe motion determine these outcomes. [Original protocol and historical controls](banana-cutting.md)
+
+The same batch reran the tofu split as a regression control. It produced two pieces with 50% of the mass each and 3.221 mm of relative displacement after the one-sided probe. The state and physics-record hashes match the earlier standard tofu case exactly. The two runs cover one distinct case.
 
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples
