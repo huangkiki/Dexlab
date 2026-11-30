@@ -94,7 +94,9 @@ DexLab CPU TLMPM `ee45965` replayed the original five-second action on a 5 mm gr
 | 0.25 ms | 2.398 mm | 0.194 mm |
 | 0.125 ms | 2.939 mm | 0.044 mm |
 
-Both runs exceeded the 1 mm independent-motion threshold. Each saved-state SHA256 matches its archive and all 21 original time-series arrays match element by element. The new traces also record blade yaw. The uncut, shallow-cut and fine-grid banana cases still await verification within this cohort. [Original five-case cohort and criteria](tofu-comparison.md)
+Both runs exceeded the 1 mm independent-motion threshold. Each saved-state SHA256 matches its archive and all 21 original time-series arrays match element by element. The new traces also record blade yaw.
+
+The uncut control replayed the same five seconds with the blade edge fixed at 36.0 mm above the board. Peak blade reaction was zero and no particles were labelled for cutting. A one-sided probe at 4.20 s produced 0.234 mm of relative displacement while the block remained one connected piece. Both versions were rejected by the full-cut criteria, as expected. The saved state and all 21 shared trace channels match the archive. The shallow-cut and fine-grid banana cases await retesting. [Original five-case cohort and criteria](tofu-comparison.md)
 
 (banana-three-cut-retest)=
 ## Three sequential banana cuts · Standard, half timestep and finer grid
@@ -216,7 +218,7 @@ The second pair followed the same sequence. At wipe entry the sponge had slipped
 
 MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run, both finger pads supported the stem throughout the 11–14 s hold. MuJoCo recorded 0.121 mm peak penetration and 0.251 mm peak wrist-relative displacement during the hold. SuperDex recorded 0.452 mm and 0.040 mm, respectively. The scene and grasp objective were shared. Each engine retained its drive and contact settings, with timesteps of 0.5 and 2 ms, respectively. <a href="experiments.html#apple-replays">Original grasp evidence and replays</a>
 
-Six of the ten paired perturbations are complete. Both engine configurations passed the 14 s run and final three seconds of bilateral stem support in all six cases, tying at **6/6**. The remaining four cases and the separate PhysX path are pending.
+Seven of the ten paired perturbations are complete. Both engine configurations passed the 14 s run and final three seconds of bilateral stem support in all seven cases, tying at **7/7**. The remaining three cases and the separate PhysX path are pending.
 
 | Case | Apple mass | Initial horizontal offsets and yaw | Minimum hold clearance, MuJoCo / SuperDex |
 | --- | ---: | --- | ---: |
@@ -226,6 +228,7 @@ Six of the ten paired perturbations are complete. Both engine configurations pas
 | `regression-003` | 169.9 g | −0.50 mm, −0.25 mm, +4.09° | 126.3 / 115.5 mm |
 | `regression-004` | 218.5 g | −1.42 mm, +2.16 mm, +7.59° | 125.4 / 115.0 mm |
 | `regression-005` | 198.0 g | +1.03 mm, +0.39 mm, +3.06° | 125.2 / 115.2 mm |
+| `regression-006` | 170.0 g | −3.59 mm, −2.75 mm, +3.80° | 125.9 / 115.6 mm |
 
 ### Three MuJoCo timesteps
 

@@ -163,7 +163,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">Apple-stem grasp · SDF contact</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 6/6 and SuperDex 6/6. The PhysX path awaits retesting.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 7/7 and SuperDex 7/7. The PhysX path awaits retesting.</p>
 <p><a href="historical-retests.html#apple-stem-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -183,12 +183,12 @@ AMP recorder parity failure <amp-lift>
 <p>Same standard task, input parameters and scoring thresholds, with one point per pass at 0.5, 0.25 and 0.125 ms. Supporting package versions vary with the runtime stack.</p>
 </div>
 <div class="task-register-ranking">
-<table><caption>Apple-stem grasp · 6 matched perturbations</caption>
+<table><caption>Apple-stem grasp · 7 matched perturbations</caption>
 <thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
-<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>6 / 6</td><td>0</td></tr>
-<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>6 / 6</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>7 / 7</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>7 / 7</td><td>0</td></tr>
 </tbody></table>
-<p>Both engines completed 6 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings.</p>
+<p>Both engines completed 7 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings.</p>
 </div>
 <div class="task-register-ranking">
 <table><caption>Apple-stem grasp · Three SuperDex timesteps</caption>
@@ -371,7 +371,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">Historical: Two tofu cuts: three-method view</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 0c5edcd</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. Three other cases await matched verification.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. The uncut control retained a single piece with zero blade reaction. The shallow cut and fine-grid banana await matched verification.</p>
 <p><a href="historical-retests.html#tofu-sequential-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
