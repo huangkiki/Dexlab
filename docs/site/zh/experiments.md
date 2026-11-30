@@ -54,8 +54,17 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="historical-retests.html#chaos-floor-control">方块落地 · 地板碰撞开关</a></h3>
-<p class="task-register-engines">Chaos · Unreal Editor 5.7.1</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 开启碰撞约 0.429 s 出现首次 Hit，最终静止在 10 cm。禁碰撞组穿过地板，全程无 Hit。UE 5.8.4 复测待完成。</p>
+<p class="task-register-engines">Chaos · Unreal Editor 5.8.4 / 5.7.1</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两版的正常与禁碰撞对照均通过。正常组 0.429 s 首次撞地，静止于中心高度 10 cm。禁碰撞组 0.450 s 穿过地板，零 Hit。</p>
+<p><a href="historical-retests.html#chaos-floor-control">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Chaos 方块落地 · 2 组共同开关</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">Chaos UE 5.8.4</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Chaos UE 5.7.1</th><td>2 / 2</td><td>0</td></tr>
+</tbody></table>
+<p>同一场景和步长。正常组必须触发碰撞并静止于支撑高度，禁碰撞组必须无 Hit 且持续下落。每组通过得 1 分。</p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-normal">
@@ -419,7 +428,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">豆腐交叉浅切</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 5599c59</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两档步长均通过。两道切口各约 6 mm，底部始终连通。未切对照和连续两刀回归仍在复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两档步长均通过，两道切口各约 6 mm，底部始终连通。未切对照无材料反力，按预期被拒绝。连续两刀回归仍在复测。</p>
 <p><a href="historical-retests.html#tofu-crossed-scoring-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">

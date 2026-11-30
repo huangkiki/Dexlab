@@ -27,16 +27,16 @@ The 2.18.1 cohort's nine scored cases and one collision-disabled control were re
 In the three frictional sliding cases, the cube begins at rest and accumulates angular impulse from contact as it starts sliding. Rotation first crosses the 0.01 rad limit at 0.055–0.056 s. Speed and position subsequently diverge from the translational reference, and peak rotation reaches 0.8337–0.8346 rad. The identical state and contact records carry over the original contact chronology. The precise mechanism of the contact distribution remains unresolved. [Case-level measurements and diagnosis](https://github.com/huangkiki/Dexlab/issues/431)
 
 (chaos-floor-control)=
-## Chaos box drop · Floor collision control
+## Chaos box drop · floor collision switch
 
-The historical run used Unreal Editor 5.7.1. The automation dropped the same box from rest with its center at 100 cm and the floor surface at 0 cm. Each case ran for 480 world ticks of 1/240 s. Both met the preset criteria. The UE 5.8.4 retest is pending.
+Unreal Editor 5.8.4 and 5.7.1 ran the same automation test. The box began at rest with its center 100 cm above the floor. Each setting ran for 480 world ticks at 1/240 s. Both versions scored **2/2**.
 
-| Floor setting | Readback at 0.4292 s | Readback at 2.000 s |
+| Floor setting | Native readback | At 2.000 s |
 | --- | --- | --- |
-| Collision enabled | First `Hit` at tick 103. Vertical speed changes from −416.50 cm/s at the previous tick to +2.13 cm/s | Box center approximately 10.000 cm, vertical speed zero |
-| Collision disabled | No `Hit` at the same tick. The box center is already below the normal support height and its vertical speed is −420.58 cm/s | Box center −1,864.09 cm, vertical speed −1,960.01 cm/s, zero `Hit` events throughout |
+| Collision enabled | Both versions recorded the first `Hit` at tick 103 (0.4292 s). Vertical speed changed from −416.50 cm/s to +1.81 cm/s in 5.8.4 and +2.13 cm/s in 5.7.1. | The center settled at 10.000 cm with zero vertical velocity. Both recorded 22 `Hit` events. |
+| Collision disabled | The center crossed the floor at tick 108 (0.4500 s). Both versions recorded zero `Hit` events. | Both had a center height of −1,864.09 cm and a vertical speed of −1,960.01 cm/s. |
 
-The center crosses the floor height at 0.450 s with collision disabled. The speed at two seconds is within 0.0073 cm/s of the gravity-only free-fall reference. This experiment checks whether the collision setting changes support. The editor automation records per-tick state and native `Hit` events. [Scene and debugger exercise](chaos-learning/box-contact.md)
+The disabled trajectories match at all 480 ticks. With collision enabled, the maximum center-height difference was 0.0162 mm and the maximum vertical-speed difference was 0.434 cm/s. The first impact stops the fall in both builds and the floor supports the box. With collision disabled, gravity keeps accelerating the box downward. The 5.8.4 run completed headlessly with verified editor and Chaos binaries and a private NetCore rebuild. [Scene and debugger exercise](chaos-learning/box-contact.md)
 
 (pinch-and-friction)=
 ## Guided jaw loading and planar sliding
@@ -110,7 +110,9 @@ DexLab CPU TLMPM `ee45965` used the original 5 mm grid and 4.2-second action at 
 | 0.25 ms | 5.977 / 5.967 mm | 0.182 mm |
 | 0.125 ms | 5.966 / 5.964 mm | 0.044 mm |
 
-Each saved state hash and all 22 shared time series match the corresponding archive from source `5599c59`. The uncut control and two-cut regression are still in progress. [Original protocol and evidence](tofu-scoring.md)
+Each saved state hash and all 22 shared time series match the corresponding archive from source `5599c59`.
+
+The uncut control kept the blade edge at least 42 mm above the board throughout both motions. Material reaction stayed at zero, no particles were marked as cut, and the block remained in one piece. Both sources rejected it as a completed scoring task. The two-cut regression is still in progress. [Original protocol and evidence](tofu-scoring.md)
 
 (banana-three-cut-retest)=
 ## Three sequential banana cuts · Standard, half timestep and finer grid

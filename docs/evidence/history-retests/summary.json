@@ -2028,8 +2028,8 @@
     "tofu-scoring": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 5599c59",
       "outcome": {
-        "zh": "两档步长均通过。两道切口各约 6 mm，底部始终连通。未切对照和连续两刀回归仍在复测。",
-        "en": "Both timesteps passed. Each cut was about 6 mm deep and the base stayed connected. The uncut control and two-cut regression are pending."
+        "zh": "两档步长均通过，两道切口各约 6 mm，底部始终连通。未切对照无材料反力，按预期被拒绝。连续两刀回归仍在复测。",
+        "en": "Both timesteps passed. Each cut was about 6 mm deep and the base stayed connected. The negative control produced no material reaction and was rejected as expected. The two-cut regression is pending."
       },
       "detail": "historical-retests.html#tofu-crossed-scoring-retest",
       "comparisons": [
@@ -2071,6 +2071,42 @@
         "en": "Both original scenes were rejected before the first step. MuJoCo 4.0.1 removed edge damping support from its discrete integrator. One archived nine-second 3.14.0 run passed."
       },
       "detail": "historical-retests.html#cloth-grasp-runtime"
+    },
+    "chaos-floor-control": {
+      "runtime": "Chaos · Unreal Editor 5.8.4 / 5.7.1",
+      "outcome": {
+        "zh": "两版的正常与禁碰撞对照均通过。正常组 0.429 s 首次撞地，静止于中心高度 10 cm。禁碰撞组 0.450 s 穿过地板，零 Hit。",
+        "en": "Both controls passed on both builds. The normal box hit at 0.429 s and settled at a center height of 10 cm. The disabled box crossed the floor at 0.450 s with zero Hit events."
+      },
+      "detail": "historical-retests.html#chaos-floor-control",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "Chaos 方块落地 · 2 组共同开关",
+            "en": "Chaos box drop · two matched switch settings"
+          },
+          "method": {
+            "zh": "同一场景和步长。正常组必须触发碰撞并静止于支撑高度，禁碰撞组必须无 Hit 且持续下落。每组通过得 1 分。",
+            "en": "One point per control with the same scene and timestep. With collision enabled, the box must hit and settle at support height. With collision disabled, it must keep falling with no Hit events."
+          },
+          "profiles": [
+            {
+              "label": "Chaos UE 5.8.4",
+              "cases": {
+                "collision-enabled": "pass",
+                "collision-disabled": "pass"
+              }
+            },
+            {
+              "label": "Chaos UE 5.7.1",
+              "cases": {
+                "collision-enabled": "pass",
+                "collision-disabled": "pass"
+              }
+            }
+          ]
+        }
+      ]
     }
   },
   "incline_profiles": {

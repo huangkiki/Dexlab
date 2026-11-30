@@ -440,8 +440,8 @@
         "engines": "Chaos Physics",
         "historical_runtime": "Chaos · Unreal Editor 5.7.1",
         "finding": {
-          "zh": "开启碰撞约 0.429 s 出现首次 Hit，最终静止在 10 cm。禁碰撞组穿过地板，全程无 Hit。UE 5.8.4 复测待完成。",
-          "en": "With collision enabled, the first Hit arrived at about 0.429 s and the box settled at 10 cm. The disabled case crossed the floor with zero Hit events. The UE 5.8.4 retest is pending."
+          "zh": "开启碰撞约 0.429 s 出现首次 Hit，最终静止在 10 cm。禁碰撞组穿过地板，全程无 Hit。",
+          "en": "With collision enabled, the first Hit arrived at about 0.429 s and the box settled at 10 cm. The disabled case crossed the floor with zero Hit events."
         },
         "link": "historical-retests.html#chaos-floor-control"
       },

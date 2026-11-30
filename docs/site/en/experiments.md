@@ -54,8 +54,17 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="historical-retests.html#chaos-floor-control">Box drop · floor collision control</a></h3>
-<p class="task-register-engines">Chaos · Unreal Editor 5.7.1</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · With collision enabled, the first Hit arrived at about 0.429 s and the box settled at 10 cm. The disabled case crossed the floor with zero Hit events. The UE 5.8.4 retest is pending.</p>
+<p class="task-register-engines">Chaos · Unreal Editor 5.8.4 / 5.7.1</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both controls passed on both builds. The normal box hit at 0.429 s and settled at a center height of 10 cm. The disabled box crossed the floor at 0.450 s with zero Hit events.</p>
+<p><a href="historical-retests.html#chaos-floor-control">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Chaos box drop · two matched switch settings</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">Chaos UE 5.8.4</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Chaos UE 5.7.1</th><td>2 / 2</td><td>0</td></tr>
+</tbody></table>
+<p>One point per control with the same scene and timestep. With collision enabled, the box must hit and settle at support height. With collision disabled, it must keep falling with no Hit events.</p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-normal">
@@ -419,7 +428,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">Crossed shallow tofu cuts</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 5599c59</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both timesteps passed. Each cut was about 6 mm deep and the base stayed connected. The uncut control and two-cut regression are pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both timesteps passed. Each cut was about 6 mm deep and the base stayed connected. The negative control produced no material reaction and was rejected as expected. The two-cut regression is pending.</p>
 <p><a href="historical-retests.html#tofu-crossed-scoring-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">

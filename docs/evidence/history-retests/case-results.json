@@ -51323,6 +51323,144 @@
           ],
           "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
         }
+      },
+      {
+        "source_frozen_for_retest": "ee45965bfa1e4c8549fc697cfd7597a6983d2fbf",
+        "source_sha256": {
+          "cutting.py": "df1fa57226783d7e414fa66e9a81accf929ec2c83e4963e824637911aae0c7e1",
+          "cutting_geometry.py": "8bd675ce801dd07d53800a60216db2dce6695e7e100b0caf421bd96e37be2846",
+          "tofu_cut.py": "d04f60183802d97540ab8abec3fa0ec7f6a3e9956d7a057a2cc2f8776e9e3f85",
+          "cutting_score.py": "4f69346aebde131a10b0951dbf8219972c68ab956da74d65d0cd89c93c4451b5"
+        },
+        "case": "physics-003-cross-uncut",
+        "historical_report_sha256": "5d7d9e7aeaf2da5d36d7c500185540c799c268f2c1e5bf97f3f7d80975261b6d",
+        "historical_manifest_sha256": "c479410ed7e771251294e92f1c8f03b9b1c3a2c029f35edd877d6d8da18ddf19",
+        "retest_bounded_sha256": "df16264090882dd3ef0bee160b97307967618de68d26f6272f58b6192e3f79ce",
+        "retest_cgroup_sha256": "d2e2e54b6704fb02161fad7cb3d53c9bc26e97388e9ccf1f4ef80ff2fcc53703",
+        "wall_s": 353.90691888599395,
+        "state_and_trace_sha256": {
+          "states.npz": "519849b90f63be069bb7651f5c389d6f0335ac2b474eb25c2a458c4e3b1f8b9b",
+          "trace.npz": "6481231341b9af99e55aca23ba662397a491b8b77d74e5da5ebbd530ae379260"
+        },
+        "matching_trace_arrays": [
+          "blade_board_impulse_ns",
+          "blade_position_m",
+          "blade_velocity_m_s",
+          "blade_yaw_rad",
+          "board_impulse_ns",
+          "contact_work_j",
+          "cut_index",
+          "cutting_active",
+          "drive_force_n",
+          "external_impulse_ns",
+          "guide_reaction_torque_nm",
+          "labelled_particles",
+          "material_reaction_n",
+          "maximum_det_f",
+          "maximum_material_overlap_m",
+          "maximum_proxy_overlap_m",
+          "maximum_rigid_overlap_m",
+          "minimum_det_f",
+          "momentum_ns",
+          "momentum_residual_ns",
+          "target_edge_m",
+          "time_s"
+        ],
+        "new_trace_arrays": [],
+        "changed_or_missing_trace_arrays": [],
+        "state_sha256_matches": true,
+        "historical_passed": false,
+        "passed": false,
+        "score": {
+          "schema_version": 1,
+          "task": "tofu-scoring",
+          "mode": "uncut",
+          "passed": false,
+          "checks": {
+            "complete_duration": true,
+            "initially_connected": true,
+            "persistent_cut_labels": true,
+            "momentum_balance": true,
+            "frame_momentum_matches": true,
+            "external_impulse_matches": true,
+            "blade_reaction_feedback": true,
+            "positive_jacobian": true,
+            "bounded_overlap": true,
+            "blade_withdrawn": true,
+            "nonzero_material_reaction": false,
+            "one_component_at_scoring_events": true,
+            "uncut_connected_base": true,
+            "two_opposing_partial_cuts": false,
+            "shallow_measured_depth": false
+          },
+          "component_mass_fractions": [
+            1.0
+          ],
+          "progressive_components": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scoring_side_counts": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "scoring_maximum_depth_m": [
+            -0.011999999999999997,
+            -0.011999999999999997
+          ],
+          "initial_components": 1,
+          "final_components": 1,
+          "mass_kg": 0.06682500000000002,
+          "particle_count": 3888,
+          "momentum_error_ns": 4.4858864886587746e-17,
+          "frame_momentum_error_ns": 0.0,
+          "external_impulse_error_ns": 5.421010862427522e-20,
+          "blade_impulse_error_ns": 0.0,
+          "relative_motion_m": null,
+          "left_displacement_m": [
+            -7.492395868038612e-05,
+            -6.182183251835041e-18,
+            -0.0005221201523025534
+          ],
+          "right_displacement_m": [
+            7.492395868045724e-05,
+            -8.668263295081638e-18,
+            -0.0005221201523025586
+          ],
+          "piece_displacements_m": [],
+          "peak_material_reaction_n": 0.0,
+          "maximum_proxy_overlap_m": 0.00018184744366229154,
+          "det_f_range": [
+            0.9619699395566835,
+            1.0100822978567627
+          ],
+          "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
+        },
+        "negative_control_observations": {
+          "minimum_knife_edge_above_board_m": 0.042,
+          "peak_force_n": 0,
+          "maximum_cut_particle_labels": 0,
+          "completed_physical_action_s": 4.2,
+          "components_at_six_events": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "control_behaved_as_expected": true
+        }
       }
     ]
   },
@@ -51530,6 +51668,97 @@
       "actual_segments": 7,
       "other_resource_constraints_verified": true,
       "effect_on_acceptance": "The historical physical threshold still fails. This completed replay does not meet the historical maximum checkpoint segment count."
+    }
+  },
+  "chaos_box_drop_ue584": {
+    "engine": "Chaos Physics",
+    "runtime": "Unreal Editor 5.8.4",
+    "runtime_build": {
+      "MajorVersion": 5,
+      "MinorVersion": 8,
+      "PatchVersion": 4,
+      "Changelist": 0,
+      "CompatibleChangelist": 55116800,
+      "IsLicenseeVersion": 0,
+      "IsPromotedBuild": 0,
+      "BranchName": "UE5"
+    },
+    "scope": "Same headless native automation and per-tick thresholds as UE 5.7.1. The project and private NetCore support module were rebuilt. The editor and native Chaos digests match the retained build.",
+    "automation_test": "ChaosDrop.FloorControl",
+    "automation_outcome": "Success",
+    "automation_wall_s": 8.009078025817871,
+    "bounded_wall_s": 117.22804796299897,
+    "world_tick_s": 0.004166666666666667,
+    "first_disabled_center_crossing_s": 0.450000018,
+    "first_disabled_crossing_step": 108,
+    "raw_trace_sha256": "0746a666cc4035092a52d5454930cf0bf9973f6f4235c87d6e187dbb6e8f640c",
+    "automation_report_sha256": "8705daf8ae1d9a72873689109aa23b56b41b05e0788efeb64902f6005c317625",
+    "project_binary_inventory_sha256": "8ce7c7c38b6ea33eb85087b0866f753d9f45d9f239f256106f88617ae8cbe4a0",
+    "bounded_sha256": "aaa62509d6524b8270ea2b8ea2373ce33e68866de606ce73ab894b281ba3f768",
+    "remote_cgroup_sha256": "8dc868f5e4058bf4ca40c7b173dec318564247712a1338cdd0a5a2cdf7aa2e8c",
+    "editor_and_chaos_hash_checks": [
+      "Engine/Binaries/Linux/UnrealEditor: OK",
+      "Engine/Binaries/Linux/libUnrealEditor-Chaos.so: OK"
+    ],
+    "netcore_build_readback_sha256": "16789939bdf7902e3d99f4774dec744116e2fe6a0771a20b7cd406a8a947ce97",
+    "comparison_to_ue571": {
+      "matching_tick_and_hit_fields": [
+        "collision_enabled",
+        "step",
+        "time_s",
+        "world_time_s",
+        "hit_count"
+      ],
+      "disabled_position_and_speed_identical": true,
+      "normal_maximum_state_difference": {
+        "center_z_cm": 0.0016240419999995481,
+        "velocity_z_cm_s": 0.433741206
+      }
+    },
+    "steps_per_case": 480,
+    "seconds_per_case": 2.0,
+    "normal": {
+      "before_first_hit": {
+        "step": 102,
+        "time_s": 0.425000012,
+        "height_cm": 10.626029741,
+        "velocity_cm_s": -416.500274658,
+        "hits": 0,
+        "editor_frame": 702,
+        "world_time_s": 0.425000022
+      },
+      "first_hit": {
+        "step": 103,
+        "time_s": 0.429166675,
+        "height_cm": 9.999999253,
+        "velocity_cm_s": 1.813458443,
+        "hits": 1,
+        "editor_frame": 703,
+        "world_time_s": 0.429166689
+      },
+      "mean_center_height_last_0.5_s_cm": 9.999999424,
+      "last": {
+        "step": 480,
+        "time_s": 2.0,
+        "height_cm": 9.999999424,
+        "velocity_cm_s": 0.0,
+        "hits": 22,
+        "editor_frame": 1080,
+        "world_time_s": 2.000000104
+      }
+    },
+    "disabled": {
+      "last": {
+        "step": 480,
+        "time_s": 2.0,
+        "height_cm": -1864.085603505,
+        "velocity_cm_s": -1960.007324219,
+        "hits": 0,
+        "editor_frame": 1560,
+        "world_time_s": 2.000000104
+      },
+      "vertical_speed_error_from_free_fall_cm_s": -0.007324219000111043,
+      "center_height_error_from_semi_implicit_reference_cm": -0.002270171666623355
     }
   }
 }
