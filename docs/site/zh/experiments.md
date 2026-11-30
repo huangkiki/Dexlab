@@ -163,7 +163,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">苹果抓梗 · SDF 接触</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两组均通过 14 秒标准场景，完成最后三秒双侧抓梗保持。十个扰动工况与 PhysX 路径保留历史结果，正在复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 14 秒标准场景两组都通过。十个扰动工况已复测第一组，两版均通过。其余九组及 PhysX 路径待完成。</p>
 <p><a href="historical-retests.html#apple-stem-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -185,7 +185,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">LIBERO 原生抓取：诊断与改进</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 与 2.3.7 · robosuite 1.4.0</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 新版完整复跑奶油奶酪、字母汤罐各 50 条官方示范，均为 50/50。字母汤罐同一组示范旧版 49/50。子步受力复测待做。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 新版已跑完奶油奶酪、字母汤罐和烧烤酱各 50 条，分别为 50/50、50/50 和 48/50。烧烤酱相同示范旧版为 49/50。</p>
 <p><a href="historical-retests.html#libero-goal-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -203,6 +203,14 @@ AMP 记录器一致性失败 <amp-lift>
 <tr><td>2</td><th scope="row">MuJoCo 2.3.7</th><td>49 / 50</td><td>0</td></tr>
 </tbody></table>
 <p>同一示范、初始状态、动作与控制间隔。终态满足入篮目标得 1 分。</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>LIBERO 烧烤酱 · 50 条共同示范</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>49 / 50</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>48 / 50</td><td>0</td></tr>
+</tbody></table>
+<p>同一示范、初始状态、动作和控制间隔。终态满足原生入篮目标得 1 分。</p>
 </div>
 </article>
 <article class="task-register-entry">

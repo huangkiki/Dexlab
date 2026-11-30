@@ -98,16 +98,25 @@ The four one-factor sensitivity cases passed the numerical-record and cutting ch
 (libero-goal-retest)=
 ## LIBERO object placement · Final native goal
 
-MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each task, putting cream cheese or an alphabet-soup can in a basket. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records.
+MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each of three basket placement tasks involving cream cheese, alphabet soup and BBQ sauce. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records.
 
 | Task | Full 4.0.1 replay | Matched on 4.0.1 | Matched on 2.3.7 |
 | --- | ---: | ---: | ---: |
 | Place cream cheese in the basket | 50/50 | 49/49 | 49/49 |
 | Place the alphabet-soup can in the basket | 50/50 | 50/50 | 49/50 |
+| Place the BBQ-sauce bottle in the basket | 48/50 | 48/50 | 49/50 |
 
-Only alphabet-soup `demo_29` changed its final outcome. The second close command is recorded at the 4.200 s control boundary. In 2.3.7 the can briefly leaves the floor and rises only about 14 mm. At 4.700 s, the fingers' combined upward force is about **0.069 N** against a can weight of **0.499 N**. The floor supports the can again at 4.730 s. By 4.900 s both fingers have separated, and the can ends about 499 mm from the basket. In 4.0.1, the same actions lift the can about 209 mm and first satisfy the basket goal at 8.750 s.
+Alphabet-soup `demo_29` changed its final outcome. The second close command is recorded at the 4.200 s control boundary. In 2.3.7 the can briefly leaves the floor and rises only about 14 mm. At 4.700 s, the fingers' combined upward force is about **0.069 N** against a can weight of **0.499 N**. The floor supports the can again at 4.730 s. By 4.900 s both fingers have separated, and the can ends about 499 mm from the basket. In 4.0.1, the same actions lift the can about 209 mm and first satisfy the basket goal at 8.750 s.
 
-The earliest established failure in the old run is the loss of sustained support during pickup. The new replays capture control-step states. Explaining the difference in support requires matched substep forces and drive readbacks around liftoff after the second close, to see whether the contact locations, force directions or control response differed. These scores use the final state after recorded actions. Substep-force qualification retains its original runtime scope. [Original workflow and held-out physics scores](libero-workflow.md)
+Three BBQ-sauce outcomes changed at different stages. Pose and command times denote control-step endpoints. The `demo_31` contact forces come from the archived native substeps on 2.3.7.
+
+| Demonstration and failing version | First observable failure and task consequence |
+| --- | --- |
+| `demo_0` · 4.0.1 | During approach at 2.55 s, before closing, the bottle had shifted 13.4 mm horizontally. It had shifted 2.6 mm at the same time on 2.3.7. After closing at 3.00 s, the bottle's center rose at most 5.7 mm and did not travel with the hand to the basket. It finished 376 mm from the basket center in the horizontal plane. Approach substep contacts are needed to identify which collider moved the bottle. |
+| `demo_31` · 2.3.7 | Before the first close, at 2.65 s the gripper body pressed down on the bottle with 37.4 N and the floor supplied 37.6 N of upward force. Neither pad had a recorded contact on that step. The first close at 2.75 s had contact from one pad. By the second close the bottle had shifted 41.5 mm, and no pad contact appeared at the checked epochs from 4.70 to 5.15 s. The bottle's center then dropped about 38 mm, and it finished 378 mm from the basket center. On 4.0.1 the same demonstration raised it about 198 mm and first reached the goal at 7.80 s. |
+| `demo_35` · 4.0.1 | After the second close at 4.65 s, the bottle rose with the hand by about 225 mm. From 6.55 to 6.70 s its center fell 70 mm while the hand still rose slightly. The opening command came at 7.65 s. The bottle landed outside the basket and ended 188 mm from its center. Substep forces and gripper state around 6.60–6.65 s in both versions would distinguish loss of contact from a change in force direction. |
+
+The older alphabet-soup run first failed to sustain support after lifting. Attributing that difference requires aligned substep forces and control records around the first lift after the second close. The BBQ-sauce scores likewise use final goals, and the archived native forces retain their original runtime scope. [Original workflow and held-out physics scores](libero-workflow.md)
 
 (cloth-development-retest)=
 ## Cloth extension, sag and sphere drape · Development retest
@@ -133,7 +142,9 @@ Newton VBD was the sole sag failure. Gravity folded the hanging cloth around its
 (apple-stem-retest)=
 ## Apple-stem grasp · 14-second standard scene
 
-MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run, both finger pads supported the stem throughout the 11–14 s hold. MuJoCo recorded 0.121 mm peak penetration and 0.251 mm peak wrist-relative displacement during the hold. SuperDex recorded 0.452 mm and 0.040 mm, respectively. The scene and grasp objective were shared. Each engine retained its drive and contact settings, with timesteps of 0.5 and 2 ms, respectively. The ten perturbations and the separate PhysX path are scheduled for separate retests. <a href="experiments.html#apple-replays">Original grasp evidence and replays</a>
+MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run, both finger pads supported the stem throughout the 11–14 s hold. MuJoCo recorded 0.121 mm peak penetration and 0.251 mm peak wrist-relative displacement during the hold. SuperDex recorded 0.452 mm and 0.040 mm, respectively. The scene and grasp objective were shared. Each engine retained its drive and contact settings, with timesteps of 0.5 and 2 ms, respectively. <a href="experiments.html#apple-replays">Original grasp evidence and replays</a>
+
+One of the ten paired perturbations is complete, case `regression-002`. The apple weighed 184.9 g, started with horizontal offsets of −3.01 mm and +4.32 mm, and was rotated 7.39° about the vertical axis. Both versions passed the full 14 s episode and the final three seconds of bilateral stem support. Their minimum table clearances during the hold were 124.5 mm and 115.3 mm, respectively. The other nine cases and the separate PhysX path are pending.
 
 (bumi-fixed-actor-retest)=
 ## Bumi motion imitation · Fixed policy

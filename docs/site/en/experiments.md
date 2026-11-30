@@ -163,7 +163,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">Apple-stem grasp · SDF contact</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both configurations passed the 14-second standard scene, including the three-second bilateral stem hold. The ten perturbations and PhysX path retain their historical results pending retest.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both configurations passed the 14-second standard scene and the first of ten perturbations. The other nine perturbations and the PhysX path are pending.</p>
 <p><a href="historical-retests.html#apple-stem-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -185,7 +185,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">Native LIBERO: diagnosis and change</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 and 2.3.7 · robosuite 1.4.0</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · All 50 official demonstrations per task reached the final goal for both cream cheese and alphabet soup on 4.0.1. The older release reached 49/50 on the same alphabet-soup cases. Substep force retests are pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · On 4.0.1, all 50 demonstrations per task were replayed for cream cheese, alphabet soup and BBQ sauce, reaching 50/50, 50/50 and 48/50. The older release reached 49/50 on the same BBQ-sauce cases.</p>
 <p><a href="historical-retests.html#libero-goal-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -203,6 +203,14 @@ AMP recorder parity failure <amp-lift>
 <tr><td>2</td><th scope="row">MuJoCo 2.3.7</th><td>49 / 50</td><td>0</td></tr>
 </tbody></table>
 <p>Same demonstration, initial state, actions and control period. One point for reaching the final basket goal.</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>LIBERO BBQ sauce · 50 shared demonstrations</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>49 / 50</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>48 / 50</td><td>0</td></tr>
+</tbody></table>
+<p>Same demonstrations, initial states, actions and control periods. One point for satisfying the final native basket goal.</p>
 </div>
 </article>
 <article class="task-register-entry">
