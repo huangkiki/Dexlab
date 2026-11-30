@@ -52,6 +52,12 @@ AMP recorder parity failure <amp-lift>
 <p>Same incline, three motion regimes and three timesteps. One point per pass. Ties share rank. Collision-disabled controls are reported separately.</p>
 </div>
 </article>
+<article class="task-register-entry">
+<div><h3><a href="historical-retests.html#chaos-floor-control">Box drop · floor collision control</a></h3>
+<p class="task-register-engines">Chaos · Unreal Editor 5.7.1</p></div>
+<div class="task-register-result"><p><strong>Historical evidence</strong> · With collision enabled, the first Hit arrived at about 0.429 s and the box settled at 10 cm. The disabled case crossed the floor with zero Hit events. The UE 5.8.4 retest is pending.</p>
+</div>
+</article>
 <article class="task-register-entry" id="experiment-highlight-normal">
 <div><h3><a href="experience.html#normal-response">Normal &amp; transient response</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>

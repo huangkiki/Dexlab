@@ -431,6 +431,21 @@
         "group": "rigid-contact"
       },
       {
+        "id": "chaos-floor-control",
+        "group": "rigid-contact",
+        "title": {
+          "zh": "方块落地 · 地板碰撞开关",
+          "en": "Box drop · floor collision control"
+        },
+        "engines": "Chaos Physics",
+        "historical_runtime": "Chaos · Unreal Editor 5.7.1",
+        "finding": {
+          "zh": "开启碰撞约 0.429 s 出现首次 Hit，最终静止在 10 cm。禁碰撞组穿过地板，全程无 Hit。UE 5.8.4 复测待完成。",
+          "en": "With collision enabled, the first Hit arrived at about 0.429 s and the box settled at 10 cm. The disabled case crossed the floor with zero Hit events. The UE 5.8.4 retest is pending."
+        },
+        "link": "historical-retests.html#chaos-floor-control"
+      },
+      {
         "id": "normal-response",
         "title": {
           "zh": "法向与瞬态响应",

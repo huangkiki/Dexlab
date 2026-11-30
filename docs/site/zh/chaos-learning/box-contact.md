@@ -20,6 +20,6 @@
 3. 重启同一关卡，只把 Floor 的 **Collision Enabled** 改为 **No Collision**。地板仍然可见。再次录制，检查相同时间段和同一物体对。方块应继续下落并越过地板高度，录制中应没有这对物体的承载接触。
 4. 如果正例也穿过地面，先核对 Box 的物理状态、两侧碰撞响应和实际的简单形状。形状和过滤都确认后，再查接触首次出现的子步及速度变化，判断问题出现在哪一环。
 
-这里用位置、速度和接触约束交叉确认支撑。两组结果均为你运行时应检查的现象，DexLab 本次没有采集 UE 轨迹。 [Chaos Visual Debugger 操作指南](https://dev.epicgames.com/documentation/en-us/unreal-engine/getting-started-with-chaos-visual-debugger)
+DexLab 用 Unreal Editor 5.7.1 跑过这个碰撞开关对照。地板开启碰撞时，方块在约 0.429 s 首次触发 `Hit`，随后停在中心高度 10 cm。关掉碰撞时，方块持续下落，480 步内没有 `Hit`。这是自动化测试的逐步读数，可和你用调试器录制的结果对照。 <a href="../historical-retests.html#chaos-floor-control">实测读数</a> · [Chaos Visual Debugger 操作指南](https://dev.epicgames.com/documentation/en-us/unreal-engine/getting-started-with-chaos-visual-debugger)
 
 [课程目录](index.md) · [下一课：子步、事件与关节](solver-observations.md)

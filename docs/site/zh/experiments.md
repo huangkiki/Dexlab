@@ -52,6 +52,12 @@ AMP 记录器一致性失败 <amp-lift>
 <p>同一斜面、三类运动、三档步长。每通过一例得 1 分。同分并列，禁碰撞对照单独报告。</p>
 </div>
 </article>
+<article class="task-register-entry">
+<div><h3><a href="historical-retests.html#chaos-floor-control">方块落地 · 地板碰撞开关</a></h3>
+<p class="task-register-engines">Chaos · Unreal Editor 5.7.1</p></div>
+<div class="task-register-result"><p><strong>历史证据</strong> · 开启碰撞约 0.429 s 出现首次 Hit，最终静止在 10 cm。禁碰撞组穿过地板，全程无 Hit。UE 5.8.4 复测待完成。</p>
+</div>
+</article>
 <article class="task-register-entry" id="experiment-highlight-normal">
 <div><h3><a href="experience.html#normal-response">法向与瞬态响应</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>

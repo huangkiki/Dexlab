@@ -20937,5 +20937,60 @@
       }
     },
     "final_resource_receipt_sha256": "f71ee61ddacf1f31394a5686dcc0cd26aedf71fa519d331223b1af5b1b186b5f"
+  },
+  "chaos_box_drop_ue571": {
+    "engine": "Chaos Physics",
+    "runtime": "Unreal Editor 5.7.1",
+    "scope": "Archived headless editor floor collision control verified against original criteria",
+    "automation_test": "ChaosDrop.FloorControl",
+    "world_tick_s": 0.004166666666666667,
+    "archived_raw_trace_sha256": "5626df641ccc96a899976009d7ce54754492773eb447566eb469ac6568491c9a",
+    "archived_automation_report_sha256": "e6bcbb93ef5cd5681ee780f270d11631cc2730e4016ee261b1fa796839805653",
+    "first_disabled_center_crossing_s": 0.450000018,
+    "steps_per_case": 480,
+    "seconds_per_case": 2.0,
+    "normal": {
+      "before_first_hit": {
+        "step": 102,
+        "time_s": 0.425000012,
+        "height_cm": 10.626029741,
+        "velocity_cm_s": -416.500274658,
+        "hits": 0,
+        "editor_frame": 707,
+        "world_time_s": 0.425000022
+      },
+      "first_hit": {
+        "step": 103,
+        "time_s": 0.429166675,
+        "height_cm": 9.999999253,
+        "velocity_cm_s": 2.128689528,
+        "hits": 1,
+        "editor_frame": 708,
+        "world_time_s": 0.429166689
+      },
+      "mean_center_height_last_0.5_s_cm": 9.999997571,
+      "last": {
+        "step": 480,
+        "time_s": 2.0,
+        "height_cm": 9.999997571,
+        "velocity_cm_s": 0.0,
+        "hits": 22,
+        "editor_frame": 1085,
+        "world_time_s": 2.000000104
+      }
+    },
+    "disabled": {
+      "last": {
+        "step": 480,
+        "time_s": 2.0,
+        "height_cm": -1864.085603505,
+        "velocity_cm_s": -1960.007324219,
+        "hits": 0,
+        "editor_frame": 1565,
+        "world_time_s": 2.000000104
+      },
+      "vertical_speed_error_from_free_fall_cm_s": -0.007324219000111043,
+      "center_height_error_from_semi_implicit_reference_cm": -0.002270171666623355
+    }
   }
 }

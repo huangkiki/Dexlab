@@ -26,6 +26,18 @@ The 2.18.1 cohort's nine scored cases and one collision-disabled control were re
 
 In the three frictional sliding cases, the cube begins at rest and accumulates angular impulse from contact as it starts sliding. Rotation first crosses the 0.01 rad limit at 0.055–0.056 s. Speed and position subsequently diverge from the translational reference, and peak rotation reaches 0.8337–0.8346 rad. The identical state and contact records carry over the original contact chronology. The precise mechanism of the contact distribution remains unresolved. [Case-level measurements and diagnosis](https://github.com/huangkiki/Dexlab/issues/431)
 
+(chaos-floor-control)=
+## Chaos box drop · Floor collision control
+
+The historical run used Unreal Editor 5.7.1. The automation dropped the same box from rest with its center at 100 cm and the floor surface at 0 cm. Each case ran for 480 world ticks of 1/240 s. Both met the preset criteria. The UE 5.8.4 retest is pending.
+
+| Floor setting | Readback at 0.4292 s | Readback at 2.000 s |
+| --- | --- | --- |
+| Collision enabled | First `Hit` at tick 103. Vertical speed changes from −416.50 cm/s at the previous tick to +2.13 cm/s | Box center approximately 10.000 cm, vertical speed zero |
+| Collision disabled | No `Hit` at the same tick. The box center is already below the normal support height and its vertical speed is −420.58 cm/s | Box center −1,864.09 cm, vertical speed −1,960.01 cm/s, zero `Hit` events throughout |
+
+The center crosses the floor height at 0.450 s with collision disabled. The speed at two seconds is within 0.0073 cm/s of the gravity-only free-fall reference. This experiment checks whether the collision setting changes support. The editor automation records per-tick state and native `Hit` events. [Scene and debugger exercise](chaos-learning/box-contact.md)
+
 (pinch-and-friction)=
 ## Guided jaw loading and planar sliding
 
