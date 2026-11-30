@@ -145,7 +145,18 @@ DexLab CPU TLMPM `ee45965` reran both materials on two timesteps. The knife move
 | Banana | 0.25 ms | 4 | 10.209 mm | 0.021000 N·s |
 | Banana | 0.125 ms | 4 | 10.629 mm | 0.020038 N·s |
 
-Both tofu cases and the banana half step match the historical `052d193` state hash and all 22 shared time series. The standard banana's state hash differs. Its blade-position samples differ by at most 1.73×10⁻¹⁷ m and material-force components by 2.74×10⁻¹⁴ N. Its original score still passes. The no-push controls and viscosity cases are in progress. [Original task and criteria](cut-push.md)
+Both tofu cases and the banana half step match the historical `052d193` state hash and all 22 shared time series. The standard banana's state hash differs. Its blade-position samples differ by at most 1.73×10⁻¹⁷ m and material-force components by 2.74×10⁻¹⁴ N. Its original score still passes.
+
+### No lateral push · Standard controls
+
+These controls keep the cut and withdrawal sequence. After the last cut, the lateral command stays fixed at −15 mm for tofu and +30 mm for banana. The blade lifts and withdraws without moving the command sideways. The first solved lateral reaction during withdrawal was opposite the intended push direction in both runs. Neither accumulated the required positive impulse.
+
+| Control | Start of withdrawal | Pieces | Relative motion | Blade impulse in the push direction |
+| --- | ---: | ---: | ---: | ---: |
+| Standard tofu, no push | 3.30 s | 3 | −0.240 mm | −0.004750 N·s |
+| Standard banana, no push | 5.30 s | 4 | −0.247 mm | −0.018299 N·s |
+
+The minus sign indicates movement or net impulse opposite the specified push. Both controls kept their pieces but missed the 1 mm relative-motion and 0.001 N·s signed-impulse checks. Both releases rejected them as expected. The tofu archive matched the state hash and all 22 shared time series. The banana's state hash differs and the largest blade-position and material-force differences were 1.73×10⁻¹⁷ m and 2.74×10⁻¹⁴ N. The half-step control and viscosity cases are in progress. [Original task and criteria](cut-push.md)
 
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples

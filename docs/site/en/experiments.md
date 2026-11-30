@@ -387,7 +387,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · All four elastic pushes passed. Tofu formed three pieces, banana four, and relative push ranged from 10.21 to 11.04 mm. No-push controls and viscosity cases are in progress.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All four elastic pushes passed. Both standard no-push controls formed the same pieces but measured less than 0.25 mm of relative motion and were rejected as expected on both versions.</p>
 <p><a href="historical-retests.html#cut-push-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
