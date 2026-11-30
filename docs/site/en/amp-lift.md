@@ -1,5 +1,7 @@
 # Public AMP lift: recorder parity failed
 
+{ref}`MjLab 1.6.1 retest and repeat without the recorder <amp-lift-modern-probe>`
+
 **The two 0.2 s AMP probes completed, but recording parity failed. The three full lift seeds and the no-hand-contact control have not run.** This preserves a qualification failure, not a policy failure or a completed lift result.
 
 The public `Mjlab-G1-DualArm` checkpoint uses Toaster003. It is distinct from the same repository's SuperMimic/PPO-Sim tracking task and its 1.5 kg box; unavailable tracking weights cannot be replaced by AMP scores.

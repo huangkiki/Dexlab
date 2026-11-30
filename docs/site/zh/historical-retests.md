@@ -172,7 +172,11 @@ DexLab CPU TLMPM `ee45965` 在两档步长复测两种材料。最后一刀切�
 | 0.25 ms | 10.905 mm | 0.095026 N·s | 0.171 mJ |
 | 0.125 ms | 11.001 mm | 0.092625 N·s | 0.136 mJ |
 
-两组保存状态与 23 条共有时序均和各自的历史存档一致。半步长无侧推对照仍在复测。[原任务与判据](cut-push.md)
+两组保存状态与 23 条共有时序均和各自的历史存档一致。
+
+半步长黏性无侧推组在 3.30 s 切完时，位置、速度、材料力等 10 条记录逐项匹配侧推组。此后刀只上抬，横向目标保持 −15 mm。3.300125 s 首次记录到超过 10 μN 的横向分量，为 −0.00075 N。最终仍切成三块。目标块相对位移为 −0.240 mm，沿指定方向的净冲量为 −0.001006 N·s，两项均未达原推动门槛。对照组的保存状态与 23 条共有时序也和历史存档一致。
+
+独立复算验证了四组黏性记录的耗散。5.40–6.00 s 已退刀，刀具接触力为零。较小步长使左块质心的横向峰峰值减小，在相同步长加入黏性后还会减小，三个实测值依次为 0.199 → 0.071 → 0.038 mm（按 20 Hz 画面采样）。结果适用于这里的材料和参数。[原任务与判据](cut-push.md)
 
 (banana-force-retest)=
 ## 香蕉单刀测力 · 20 次粒子采样
@@ -261,7 +265,7 @@ MuJoCo 4.0.1 与 robosuite 1.4.0 已完整执行下列十项入篮任务，每�
 (cloth-development-retest)=
 ## 拉伸、下垂与覆球 · 布料开发复测
 
-MuJoCo 4.0.1、SuperDex 1.0.1 FP64 和 Newton Physics 1.8.0 的五种配置都跑了相同的三个开发工况，步长为 0.5 ms。21 个轨迹均完整并独立复算，拉伸通过 7/7，下垂通过 6/7，覆球通过 0/7。Newton 使用 Warp 1.19.0。材料沿用各引擎的名义设置。历史留出集和 PhysX 布料路径另行复测。[原始布料实验](cloth-comparison.md)
+七种配置按同一 0.5 ms 步长跑三个开发工况。MuJoCo 4.0.1 和 SuperDex 1.0.1 FP64 各一种，Newton Physics 1.8.0 五种。21 个轨迹均完整并独立复算，拉伸通过 7/7，下垂通过 6/7，覆球通过 0/7。Newton 使用 Warp 1.19.0。材料沿用各引擎的名义设置。历史留出集和 PhysX 布料路径另行复测。[原始布料实验](cloth-comparison.md)
 
 覆球时，布面从球面上方 49 mm 自由落下。重力加速后，三角面开始进入球体的碰撞包络。所有配置最先越过的判据都是 **1.5 mm 球面穿透上限**。自交按 100 Hz 采样。
 
@@ -389,6 +393,6 @@ MuJoCo 和 MuJoCo Warp 3.11.0 下，两次探针均完成 10 个控制步和 40 
 
 - **布料正式留出集。** 原任务要求在新版上核对实际求解配置和独立验收后，才能派发 105 条正式工况。七种配置的开发覆球都超过原有 1.5 mm 穿透上限，正式集目前保留历史成绩。[布料开发结果](#cloth-development-retest)
 - **AMP 抬箱。** 最新 MjLab 仍将 MuJoCo 和 MuJoCo Warp 限在 3.11 系列。短探针已完成，不开记录器复跑也未通过一致性门槛。[原生探针](#amp-lift-modern-probe) · [MuJoCo Warp 4.0.1 依赖](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
-- **通过 Isaac Sim 运行的 PhysX 任务。** 斜面已有 PhysX 5.9.1 的独立原生复测。压入、抓梗和布料的历史记录使用 Isaac Sim 路径。Isaac Sim 6.2 与 Isaac Lab 3.0 的环境尚需通过原生读回检查，其中 Isaac Lab 的姿态四元数顺序已变更。[原生斜面](incline-latest.md) · [Isaac Lab 3.0 兼容性变更](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
+- **通过 Isaac Sim 运行的 PhysX 任务。** 斜面已有 PhysX 5.9.1 的独立原生复测。压入、抓梗和布料的历史记录使用 Isaac Sim 路径。Isaac Sim 6.2 的基础组件已安装，首次启动停在 NVIDIA 软件许可确认。后续仍需通过原生读回检查，其中 Isaac Lab 3.0 的姿态四元数顺序已变更。[原生斜面](incline-latest.md) · [Isaac Lab 3.0 兼容性变更](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
 
 <a href="experiments.html#tasks-deformables">布料开发工况排名</a> · <a href="experiments.html#tasks-rigid-contact">刚体接触排名</a> · <a href="experience.html#normal-response">原接触响应协议与分析</a> · [双球历史结果](results.md) · [逐工况评分、输入和记录哈希](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

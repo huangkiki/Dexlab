@@ -387,7 +387,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · All four elastic pushes and both viscous pushes passed. Both sources scored 4/4 and 2/2, respectively. Half-step viscous tofu moved 11.001 mm relative to its neighbors.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All four elastic and both viscous pushes passed. Both sources scored 4/4 and 2/2, respectively. All four no-push controls rejected as expected, and the one-second viscosity probe also completed.</p>
 <p><a href="historical-retests.html#cut-push-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">

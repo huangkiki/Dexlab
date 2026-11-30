@@ -31,6 +31,6 @@
 
 ## 实验记录
 
-[完整实验报告、无推对照与复现](cut-push-report.md) · [表面重建与回放来源](cutting-surface.md)
+{ref}`最新版复测与打分 <cut-push-retest>` · [原实验报告与复现](cut-push-report.md) · [表面重建与回放来源](cutting-surface.md)
 
 [Paper Sharing：BladeMaster 原文与中文全译](blademaster-paper)

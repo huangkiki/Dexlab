@@ -34,6 +34,6 @@ The tofu run also tested jitter after the blade left. At a fixed **0.125 ms** st
 
 ## Experiment records
 
-[Full report, no-push controls and reproduction](cut-push-report.md) · [Surface reconstruction and replay provenance](cutting-surface.md)
+{ref}`Current retest and scores <cut-push-retest>` · [Original report and reproduction](cut-push-report.md) · [Surface reconstruction and replay provenance](cutting-surface.md)
 
 [Paper Sharing: BladeMaster original paper and full Chinese translation](blademaster-paper)

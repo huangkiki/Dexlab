@@ -1,5 +1,7 @@
 # 公开 AMP 抬箱：记录器一致性未通过
 
+{ref}`MjLab 1.6.1 复测与不开记录器的重复对照 <amp-lift-modern-probe>`
+
 **两个 0.2 秒 AMP 探针正常结束，但记录前后的一致性检查失败。三个完整抬箱种子及禁用手部接触负例尚未运行。** 这是资格检查失败，不能据此判断策略抬箱失败，也不是完成的抬箱结果。
 
 公开 `Mjlab-G1-DualArm` 权重使用 Toaster003。它与同仓库 SuperMimic/PPO-Sim tracking 的 1.5 kg 箱体任务不同；AMP 成绩不能替代缺失的 tracking 权重与评测。

@@ -171,7 +171,11 @@ Both six-second cases passed and formed three pieces. Each source scored **2/2**
 | 0.25 ms | 10.905 mm | 0.095026 N·s | 0.171 mJ |
 | 0.125 ms | 11.001 mm | 0.092625 N·s | 0.136 mJ |
 
-Both saved states and all 23 shared time series match the archives. The half-step no-push control is in progress. [Original task and criteria](cut-push.md)
+Both saved states and all 23 shared time series match the archives.
+
+The half-step viscous control matched the push case across 10 recorded state and force channels through the last cut at 3.30 s. The blade then lifted with its lateral target fixed at −15 mm. At 3.300125 s the lateral reaction first exceeded 10 μN in magnitude, with a signed value of −0.00075 N. The material still formed three pieces. Relative motion was −0.240 mm and net impulse in the prescribed direction was −0.001006 N·s. Both missed the original push thresholds. The saved state and all 23 shared series match the historical control.
+
+An independent calculation verified dissipation in all four viscous recordings. The blade was clear and exerted zero force between 5.40 and 6.00 s. A smaller timestep reduced peak-to-peak lateral movement of the left piece’s center, and adding viscosity at the same timestep reduced it further. The three results at the original 20 Hz display sampling were 0.199 → 0.071 → 0.038 mm for these material settings. [Original task and criteria](cut-push.md)
 
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples
@@ -388,6 +392,6 @@ At the first 0.020 s control endpoint, one foot-contact force component in the c
 
 - **Formal cloth cases.** The formal 105-case run requires observed solver settings and independent task qualification on the new release. All seven development drape configurations exceeded the original 1.5 mm penetration limit. Historical scores remain available for the held-out cases. [Cloth development retest](#cloth-development-retest)
 - **AMP box lift.** The latest MjLab release still pins the MuJoCo and MuJoCo Warp 3.11 series. The short probes completed, and the unrecorded repeat also missed the parity tolerance. [Native probe](#amp-lift-modern-probe) · [MuJoCo Warp 4.0.1 dependency metadata](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
-- **PhysX tasks through Isaac Sim.** The incline already has an independent native PhysX 5.9.1 retest. The historical indentation, apple-stem grasp and cloth paths use Isaac Sim. The Isaac Sim 6.2 and Isaac Lab 3.0 combination still needs native readback verification. Isaac Lab 3.0 changes the quaternion ordering used for poses. [Native incline](incline-latest.md) · [Isaac Lab 3.0 compatibility changes](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
+- **PhysX tasks through Isaac Sim.** The incline already has an independent native PhysX 5.9.1 retest. The historical indentation, apple-stem grasp and cloth paths use Isaac Sim. The base Isaac Sim 6.2 components are installed. Startup stops at the NVIDIA software license prompt. Native readback verification is still pending for the Isaac Sim 6.2 and Isaac Lab 3.0 combination. Isaac Lab 3.0 changes the quaternion ordering used for poses. [Native incline](incline-latest.md) · [Isaac Lab 3.0 compatibility changes](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
 
 <a href="experiments.html#tasks-deformables">Cloth development ranks</a> · <a href="experiments.html#tasks-rigid-contact">Rigid-contact ranks</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)
