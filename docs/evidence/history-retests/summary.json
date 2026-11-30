@@ -2122,16 +2122,48 @@
     "cut-push": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 052d193",
       "outcome": {
-        "zh": "标准豆腐、标准香蕉和半步长豆腐均通过。侧推相对位移为 10.906、10.209、11.043 mm。其余对照和黏性工况仍在复测。",
-        "en": "Standard tofu, standard banana and half-step tofu all passed. Relative push distances were 10.906, 10.209 and 11.043 mm. The remaining controls and viscosity cases are in progress."
+        "zh": "四个弹性侧推工况均通过。豆腐切成三块，香蕉切成四块，侧推相对位移 10.21–11.04 mm。无侧推和黏性工况仍在复测。",
+        "en": "All four elastic pushes passed. Tofu formed three pieces, banana four, and relative push ranged from 10.21 to 11.04 mm. No-push controls and viscosity cases are in progress."
       },
-      "detail": "historical-retests.html#cut-push-retest"
+      "detail": "historical-retests.html#cut-push-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "切割后侧推 · 4 个共同弹性工况",
+            "en": "Cut and push · four matched elastic cases"
+          },
+          "method": {
+            "zh": "两种材料各两档步长。达到原有连通、1 mm 独立侧移和 0.001 N·s 正向冲量门槛才计 1 分。",
+            "en": "One point per pass over two materials and two steps. The original checks include connectivity, 1 mm of relative motion and 0.001 N·s of impulse in the push direction."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · ee45965",
+              "cases": {
+                "physics-001-tofu": "pass",
+                "physics-002-banana": "pass",
+                "physics-003-tofu-half": "pass",
+                "physics-004-banana-half": "pass"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 052d193",
+              "cases": {
+                "physics-001-tofu": "pass",
+                "physics-002-banana": "pass",
+                "physics-003-tofu-half": "pass",
+                "physics-004-banana-half": "pass"
+              }
+            }
+          ]
+        }
+      ]
     },
     "amp-lift": {
       "runtime": "MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0",
       "outcome": {
-        "zh": "两次 0.20 s 探针均完成。首个控制步末的足底力观测越过 10⁻⁵ 一致性门槛，60 秒回合暂无成绩。",
-        "en": "Both 0.20-second probes completed. A foot-force observation exceeded the 10⁻⁵ parity tolerance at the first control endpoint. No 60-second score is available."
+        "zh": "三次 0.20 s 探针均完成。同设置不开记录器复跑，0.02 s 的同一项足底力读数也越过一致性门槛。60 秒回合暂无成绩。",
+        "en": "Three 0.20-second probes completed. On a fresh unrecorded repeat, the same foot-force observation also exceeded the tolerance at 0.02 s. No 60-second score is available."
       },
       "detail": "historical-retests.html#amp-lift-modern-probe"
     }

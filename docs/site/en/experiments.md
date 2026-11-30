@@ -319,7 +319,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="amp-lift.html">AMP box lift</a></h3>
 <p class="task-register-engines">MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both 0.20-second probes completed. A foot-force observation exceeded the 10⁻⁵ parity tolerance at the first control endpoint. No 60-second score is available.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Three 0.20-second probes completed. On a fresh unrecorded repeat, the same foot-force observation also exceeded the tolerance at 0.02 s. No 60-second score is available.</p>
 <p><a href="historical-retests.html#amp-lift-modern-probe">Retest evidence and criteria</a></p>
 </div>
 </article>
@@ -387,8 +387,16 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Standard tofu, standard banana and half-step tofu all passed. Relative push distances were 10.906, 10.209 and 11.043 mm. The remaining controls and viscosity cases are in progress.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All four elastic pushes passed. Tofu formed three pieces, banana four, and relative push ranged from 10.21 to 11.04 mm. No-push controls and viscosity cases are in progress.</p>
 <p><a href="historical-retests.html#cut-push-retest">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Cut and push · four matched elastic cases</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · ee45965</th><td>4 / 4</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 052d193</th><td>4 / 4</td><td>0</td></tr>
+</tbody></table>
+<p>One point per pass over two materials and two steps. The original checks include connectivity, 1 mm of relative motion and 0.001 N·s of impulse in the push direction.</p>
 </div>
 </article>
 <article class="task-register-entry">

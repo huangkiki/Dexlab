@@ -319,7 +319,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="amp-lift.html">AMP 抬箱</a></h3>
 <p class="task-register-engines">MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两次 0.20 s 探针均完成。首个控制步末的足底力观测越过 10⁻⁵ 一致性门槛，60 秒回合暂无成绩。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 三次 0.20 s 探针均完成。同设置不开记录器复跑，0.02 s 的同一项足底力读数也越过一致性门槛。60 秒回合暂无成绩。</p>
 <p><a href="historical-retests.html#amp-lift-modern-probe">复测记录与判据</a></p>
 </div>
 </article>
@@ -387,8 +387,16 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">最后一刀直接侧推：豆腐与香蕉</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 标准豆腐、标准香蕉和半步长豆腐均通过。侧推相对位移为 10.906、10.209、11.043 mm。其余对照和黏性工况仍在复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 四个弹性侧推工况均通过。豆腐切成三块，香蕉切成四块，侧推相对位移 10.21–11.04 mm。无侧推和黏性工况仍在复测。</p>
 <p><a href="historical-retests.html#cut-push-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>切割后侧推 · 4 个共同弹性工况</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · ee45965</th><td>4 / 4</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 052d193</th><td>4 / 4</td><td>0</td></tr>
+</tbody></table>
+<p>两种材料各两档步长。达到原有连通、1 mm 独立侧移和 0.001 N·s 正向冲量门槛才计 1 分。</p>
 </div>
 </article>
 <article class="task-register-entry">

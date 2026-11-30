@@ -136,9 +136,16 @@ The same batch reran the tofu split as a regression control. It produced two pie
 (cut-push-retest)=
 ## Last cut and direct push · Tofu and banana
 
-DexLab CPU TLMPM `ee45965` completed the standard tofu replay with a 5 mm grid and 0.25 ms timestep. The first cut formed two pieces and the second formed three. The knife then moved the target piece 10.906 mm relative to the other pieces without adding cut labels during the push. The saved state hash and all 22 shared time series match the historical source `052d193`.
+DexLab CPU TLMPM `ee45965` reran both materials on two timesteps. The knife moved the target piece after the last cut without adding cut labels during the push. Both sources scored **4/4** on the elastic cases.
 
-The standard banana also passed, forming 2, 3 and 4 pieces. Its measured relative push was 10.209 mm. Its state hash differs from the archive. Across affected samples, the largest differences were 1.73×10⁻¹⁷ m in blade position and 2.74×10⁻¹⁴ N in material-force components, with identical scores. The tofu half step also passed, with 11.043 mm of relative push and a signed blade impulse of 0.091680 N·s. Its state hash and all 22 shared arrays match the archive. The banana half step, no-push controls and viscosity cases are still in progress. [Original task and criteria](cut-push.md)
+| Material | Timestep | Final pieces | Relative push | Blade impulse in the push direction |
+| --- | ---: | ---: | ---: | ---: |
+| Tofu | 0.25 ms | 3 | 10.906 mm | 0.094646 N·s |
+| Tofu | 0.125 ms | 3 | 11.043 mm | 0.091680 N·s |
+| Banana | 0.25 ms | 4 | 10.209 mm | 0.021000 N·s |
+| Banana | 0.125 ms | 4 | 10.629 mm | 0.020038 N·s |
+
+Both tofu cases and the banana half step match the historical `052d193` state hash and all 22 shared time series. The standard banana's state hash differs. Its blade-position samples differ by at most 1.73×10⁻¹⁷ m and material-force components by 2.74×10⁻¹⁴ N. Its original score still passes. The no-push controls and viscosity cases are in progress. [Original task and criteria](cut-push.md)
 
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples
@@ -348,13 +355,13 @@ The original report covers continued training through update 15,000. [Reference 
 
 Both probes completed 10 control steps and 40 physics substeps with MuJoCo and MuJoCo Warp 3.11.0. They used the same policy checkpoint and initial state, and the randomized model arrays matched exactly. A compatibility shim supplied the original collision-mask defaults explicitly.
 
-At the first 0.020 s control endpoint, one foot-contact force component in the critic observation differed by 1.287×10⁻⁵ after its signed log transform, above the original 10⁻⁵ tolerance. The raw-force difference obtained by undoing this transform was about 0.000134 N. At 0.040 s the right wrist-roll velocity differed by 1.812×10⁻⁵ rad/s. The first out-of-tolerance executed command began at 0.080 s. The parity check failed and the 60-second cases still have no score. The short repeat with recording disabled will measure the baseline's own repeatability. [Original AMP probes and criteria](amp-lift.md) · [MjLab 1.6.1 dependencies](https://pypi.org/pypi/mjlab/1.6.1/json)
+At the first 0.020 s control endpoint, one foot-contact force component in the critic observation differed by 1.287×10⁻⁵ after its signed log transform, above the original 10⁻⁵ tolerance. The raw-force difference obtained by undoing this transform was about 0.000134 N. At 0.040 s the right wrist-roll velocity differed by 1.812×10⁻⁵ rad/s. The first out-of-tolerance executed command began at 0.080 s. The parity check failed and the 60-second cases still have no score. A fresh repeat with recording disabled exceeded the same threshold in the same foot-force component at 0.020 s, with a difference of 1.383×10⁻⁵. Both comparisons had exactly matching initial state and effective model arrays. The unrecorded runtime itself missed the repeatability gate. Comparing ordered foot contact pairs and impulses at the 5 ms substeps would locate where the difference first accumulated. [Original AMP probes and criteria](amp-lift.md) · [MjLab 1.6.1 dependencies](https://pypi.org/pypi/mjlab/1.6.1/json)
 
 (retest-runtime-readiness)=
 ## Retests awaiting runtime qualification
 
 - **Formal cloth cases.** The formal 105-case run requires observed solver settings and independent task qualification on the new release. All seven development drape configurations exceeded the original 1.5 mm penetration limit. Historical scores remain available for the held-out cases. [Cloth development retest](#cloth-development-retest)
-- **AMP box lift.** The latest MjLab release still pins the MuJoCo and MuJoCo Warp 3.11 series. Both short probes completed and the recorder parity check failed. [Native probe](#amp-lift-modern-probe) · [MuJoCo Warp 4.0.1 dependency metadata](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
+- **AMP box lift.** The latest MjLab release still pins the MuJoCo and MuJoCo Warp 3.11 series. The short probes completed, and the unrecorded repeat also missed the parity tolerance. [Native probe](#amp-lift-modern-probe) · [MuJoCo Warp 4.0.1 dependency metadata](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
 - **PhysX tasks through Isaac Sim.** The incline already has an independent native PhysX 5.9.1 retest. The historical indentation, apple-stem grasp and cloth paths use Isaac Sim. The Isaac Sim 6.2 and Isaac Lab 3.0 combination still needs native readback verification. Isaac Lab 3.0 changes the quaternion ordering used for poses. [Native incline](incline-latest.md) · [Isaac Lab 3.0 compatibility changes](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
 
 <a href="experiments.html#tasks-deformables">Cloth development ranks</a> · <a href="experiments.html#tasks-rigid-contact">Rigid-contact ranks</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)
