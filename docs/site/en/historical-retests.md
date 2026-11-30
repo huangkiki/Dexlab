@@ -60,14 +60,31 @@ DexLab CPU TLMPM source `140970f` replayed five cases. Full cut, half timestep a
 The partial-cut blade entered the block and stopped at mid-depth. The transfer graph retained one component, and the probe produced 0.166 mm of relative displacement. The uncut blade stayed clear throughout, the material reaction was zero, and one component remained with 0.147 mm of relative displacement after the probe. The original scorer rejects both controls as completed halving. These displacements apply to the synthetic material and the fixed probe load.
 
 (banana-three-cut-retest)=
-## Three sequential banana cuts · Standard and half timestep
+## Three sequential banana cuts · Standard, half timestep and finer grid
 
-DexLab CPU TLMPM `b85979b` ran the original 7.0 s action on a 6 mm grid at timesteps of 0.25 and 0.125 ms. Both cases produced two, three, then four connected components and passed the original checks. Probe displacements were 3.807 and 4.034 mm. Peak geometric overlaps were 0.754 and 0.531 mm. These measurements apply to the specified synthetic material and load. Four cases remain in the retest. [Original protocol and historical controls](banana-cutting.md)
+DexLab CPU TLMPM `b85979b` retained the original 7.0 s action. Standard, half-timestep and finer-grid runs all produced two, three, then four connected components and passed the original checks.
+
+| Configuration | Grid | Timestep | Relative displacement after the probe | Peak geometric overlap |
+| --- | ---: | ---: | ---: | ---: |
+| Standard | 6 mm | 0.25 ms | 3.807 mm | 0.754 mm |
+| Half timestep | 6 mm | 0.125 ms | 4.034 mm | 0.531 mm |
+| Finer grid | 5 mm | 0.25 ms | 2.350 mm | 1.145 mm |
+
+With the grid fixed, halving the timestep reduced peak overlap by 0.223 mm. With the timestep fixed, refining the grid increased peak overlap by 0.391 mm. These measurements apply to the specified synthetic material and load. Three cases remain in the retest. [Original protocol and historical controls](banana-cutting.md)
 
 (libero-goal-retest)=
-## LIBERO cream cheese · Native goal
+## LIBERO object placement · Final native goal
 
-MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official cream-cheese demonstrations. Every replay reached the final native goal. Independent rescoring checked the initial state, actions, control clock and native goal records for each run. Original MuJoCo 2.3.7 runs could be verified for 49 of those demonstrations. Both versions reached 49/49 on that matched set. The score measures the final goal after replaying recorded actions. Substep-force and held-out results retain their original runtime scope. [Original workflow and held-out physics scores](libero-workflow.md)
+MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each task, putting cream cheese or an alphabet-soup can in a basket. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records.
+
+| Task | Full 4.0.1 replay | Matched on 4.0.1 | Matched on 2.3.7 |
+| --- | ---: | ---: | ---: |
+| Place cream cheese in the basket | 50/50 | 49/49 | 49/49 |
+| Place the alphabet-soup can in the basket | 50/50 | 50/50 | 49/50 |
+
+Only alphabet-soup `demo_29` changed its final outcome. The second close command is recorded at the 4.200 s control boundary. In 2.3.7 the can briefly leaves the floor and rises only about 14 mm. At 4.700 s, the fingers' combined upward force is about **0.069 N** against a can weight of **0.499 N**. The floor supports the can again at 4.730 s. By 4.900 s both fingers have separated, and the can ends about 499 mm from the basket. In 4.0.1, the same actions lift the can about 209 mm and first satisfy the basket goal at 8.750 s.
+
+The earliest established failure in the old run is the loss of sustained support during pickup. The new replays capture control-step states. Explaining the difference in support requires matched substep forces and drive readbacks around liftoff after the second close, to see whether the contact locations, force directions or control response differed. These scores use the final state after recorded actions. Substep-force qualification retains its original runtime scope. [Original workflow and held-out physics scores](libero-workflow.md)
 
 (cloth-development-retest)=
 ## Cloth extension, sag and sphere drape · Development retest
