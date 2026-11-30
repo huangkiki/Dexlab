@@ -205,21 +205,33 @@ At the first failure, the deepest triangle had vertices inside the collision env
 
 Newton VBD was the sole sag failure. Gravity folded the hanging cloth around its fixed edge. A nonadjacent triangle crossing first appeared in the sampled states at 0.930 s. The audit found 23 crossing frames while fixed-edge displacement stayed below 0.013 µm. The first observed failure is in cloth self-contact. Distinguishing missed contact candidates from residual intersection after the solve requires native contact pairs and forces near those triangles.
 
+### Robot cloth grasp · Compatibility of the archived settings
+
+The MuJoCo 3.14.0 robot grasp used the discrete integrator with flex-edge damping of 0.002. MuJoCo 4.0.1 rejected that combination during model load, before the first step. The official changelog confirms that this combination was removed. The archived score remains available. A different integrator or damping setup requires separate qualification. [Original robot grasp protocol](https://github.com/huangkiki/Dexlab/blob/main/demos/cloth-folding/SETTLING.md) · [Official MuJoCo change](https://mujoco.readthedocs.io/en/4.0.1/changelog.html)
+
 (rss-wiping-retest)=
-## Sponge wiping · Two matched latch comparisons
+## Sponge wiping · Three matched latch comparisons
 
-SuperDex 1.0.1 FP32 reran two pairs with the same compiled model, wiping routine and acceptance used for 1.0.0 FP32. Both used Newton Physics 1.6.0, MuJoCo Warp 3.12.0 and Warp 1.18.0. With the simulated latch enabled, a set of sponge material points is attached during carry and wiping.
+SuperDex 1.0.1 FP32 replayed all three pairs with the same compiled model, wiping actions and acceptance as the archived 1.0.0 FP32 runs. Both used Newton Physics 1.6.0, MuJoCo Warp 3.12.0 and Warp 1.18.0. With the simulated latch enabled, a set of sponge material points is attached during carry and wiping.
 
-| SuperDex version | Simulated latch | Cleaned | Horizontal return error | Original criteria |
+| Repeat | Simulated latch | 1.0.1 cleaned / return error | 1.0.0 cleaned / return error | Original criteria, both releases |
 | --- | --- | ---: | ---: | --- |
-| 1.0.1 | On | 95.9% | 0.064 mm | Pass |
-| 1.0.1 | Off | 42.0% | 431.6 mm | Fail |
-| 1.0.0 | On | 95.5% | 0.046 mm | Pass |
-| 1.0.0 | Off | 39.9% | 435.8 mm | Fail |
+| 01 | On | 95.9% / 0.064 mm | 95.5% / 0.046 mm | Pass |
+| 01 | Off | 42.0% / 431.6 mm | 39.9% / 435.8 mm | Fail |
+| 02 | On | 95.5% / 0.089 mm | 95.9% / 0.059 mm | Pass |
+| 02 | Off | 41.6% / 432.6 mm | 41.2% / 430.6 mm | Fail |
+| 03 | On | 95.5% / 0.091 mm | 95.5% / 0.044 mm | Pass |
+| 03 | Off | 38.3% / 431.3 mm | 40.3% / 425.9 mm | Fail |
 
-With the latch off, the sponge first moved relative to the pads during closed-grip carry. On 1.0.1 it had shifted 8.6 mm by the start of wiping and first exceeded 10 mm at 15.283 s. Pad normal forces were still 8.48 and 8.80 N, and the wiping bar had registered zero load up to that point. The sponge continued moving after the bar took load. Both pads lost contact at 21.200 s and the cleaning and return checks then failed. On 1.0.0 the sponge also crossed 10 mm before bar load, at 15.417 s, and lost pad contact at 21.183 s. Material-point velocities, contact distribution and tangential forces would distinguish in-plane shear from local sponge deformation.
+In all six no-latch runs, the sponge first shifted relative to the pads during closed-grip carry. Each cell below lists 1.0.1 followed by 1.0.0. At the 10 mm crossing, the two pad normal forces were approximately 8.46–8.49 N and 8.77–8.81 N. The wiping bar had registered zero force up to that point. The sponge shifted further after bar loading began, then lost contact with both pads.
 
-The second pair followed the same sequence. At wipe entry the sponge had slipped 8.9 mm on 1.0.1 and 8.7 mm on 1.0.0. It crossed 10 mm at 15.083 and 15.200 s. In both runs, pad normal forces were about 8.5 N and 8.8 N, and the wiping bar had registered zero load so far. Both pads lost contact at 21.233 and 21.217 s. Without the latch, cleaning and return error were 41.6% and 432.6 mm on 1.0.1, and 41.2% and 430.6 mm on 1.0.0. Both missed the 90% and 20 mm thresholds. With the latch, the new and old runs cleaned 95.5% and 95.9%, with return errors of 0.089 and 0.059 mm. **Both releases passed 2/2 assisted cases.** The third pair awaits retesting. [Original comparison and criteria](rss-wiping.md)
+| Repeat | Slip at wipe entry | First crossing of 10 mm | Both pads lose contact |
+| --- | ---: | ---: | ---: |
+| 01 | 8.6 / 8.4 mm | 15.283 / 15.417 s | 21.200 / 21.183 s |
+| 02 | 8.9 / 8.7 mm | 15.083 / 15.200 s | 21.233 / 21.217 s |
+| 03 | 8.8 / 8.7 mm | 15.183 / 15.183 s | 21.217 / 21.217 s |
+
+All six missed the 90% cleaning and 20 mm return thresholds. Material-point velocities, contact distribution and tangential forces would distinguish in-plane shear from local sponge deformation during the measured pre-load slip. **Both releases passed 3/3 with the latch.** [Original comparisons and criteria](rss-wiping.md)
 
 (apple-stem-retest)=
 ## Apple-stem grasp · 14-second standard scene

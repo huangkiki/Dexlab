@@ -309,7 +309,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cloth-comparison.html">布条下垂与覆盖球体</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64 · Newton Physics 1.8.0 / Warp 1.19.0</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 7 个配置各跑 3 个开发工况，合计通过 13/21。拉伸 7/7，下垂 6/7，覆球 0/7。历史留出集和 PhysX 路径待复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 7 个配置各跑 3 个开发工况，合计通过 13/21。拉伸 7/7，下垂 6/7，覆球 0/7。历史留出集和 PhysX 路径待复测。 另有原机器人抓布组合在 MuJoCo 4.0.1 加载时被拒，尚无可比回合。</p>
 <p><a href="historical-retests.html#cloth-development-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -335,14 +335,14 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">海绵擦拭</a></h3>
 <p class="task-register-engines">SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两对复测完成。锁定开启时，新旧版均通过 2/2。锁定关闭后四个回合都在擦拭中脱手，清洁比例 39.9–42.0%，均未满足清洁和归还判据。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 三对复测全部完成。锁定开启时，新旧版均通过 3/3。锁定关闭后六个回合都在擦拭中脱手，清洁比例 38.3–42.0%，均未满足清洁和归还判据。</p>
 <p><a href="historical-retests.html#rss-wiping-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
-<table><caption>海绵擦拭 · 2 次共同带锁定回合</caption>
+<table><caption>海绵擦拭 · 3 次共同带锁定回合</caption>
 <thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
-<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP32</th><td>2 / 2</td><td>0</td></tr>
-<tr><td>1</td><th scope="row">SuperDex 1.0.0 FP32</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP32</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.0 FP32</th><td>3 / 3</td><td>0</td></tr>
 </tbody></table>
 <p>编译模型哈希、擦拭动作和原判据一致。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。无锁定对照见详情。</p>
 </div>
