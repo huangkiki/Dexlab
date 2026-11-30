@@ -16430,7 +16430,373 @@
           "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
         }
       }
-    ]
+    ],
+    "controls": [
+      {
+        "chronology": {
+          "case": "open",
+          "runtime": "4.0.1",
+          "support_removed_force_epoch_s": 1,
+          "commanded_action_force_epoch_s": 3.2,
+          "sphere_weight_n": 0.1962,
+          "first_bilateral_contact_force_epoch_s": null,
+          "bilateral_at_support_removal": false,
+          "last_bilateral_force_epoch_s": null,
+          "upward_contact_force_n_at_support_removal": 0.0,
+          "pad_normal_n_at_support_removal": [
+            0.0,
+            0.0
+          ],
+          "maximum_upward_contact_force_n_before_opening": 0.0,
+          "first_speed_limit_crossing_state_epoch_s": 1.0055,
+          "first_displacement_limit_crossing_state_epoch_s": 1.02,
+          "unload_timing": null,
+          "native_object_contact_friction": []
+        },
+        "final_resource_telemetry": "complete",
+        "report": {
+          "case": "open",
+          "observations_sha256": "277d1e15e33f0e9321f4c42debc56d05775f2778064451579bc7afaad121481d",
+          "manifest_sha256": "7380074be5d9ff37db9aa0b888301b8de2ad7fe5647330a73d7451a00ce92c8f",
+          "scorer_sha256": "caae860b30f1cc0fb4665f8bfdcd2b79a826925ac3903bc736bc95c1bd63f012",
+          "record_integrity_pass": true,
+          "numerical_balance_pass": true,
+          "hold_pass": false,
+          "release_pass": false,
+          "qualification_pass": false,
+          "unload": null,
+          "metrics": {
+            "hold_max_displacement_m": 23.745595500001436,
+            "hold_max_speed_m_s": 21.5820000000022,
+            "bilateral_fraction": 0.0,
+            "hold_mean_pad_normals_n": [
+              0.0,
+              0.0
+            ],
+            "other_support_max_n": 0.0,
+            "impulse_error_max_ns": 5.456247433033301e-17,
+            "impulse_error_total_ns": [
+              0.0,
+              0.0,
+              -8.346304875526955e-14
+            ],
+            "angular_impulse_error_max_nms": 0.0,
+            "release_drop_m": 56.71013850000525,
+            "release_no_contact": true,
+            "release_max_single_contact_n": 0.0,
+            "release_conditions_met": true,
+            "max_penetration_m": 0.0,
+            "saturation_fraction": 0.0,
+            "solver_iterations_max": 0,
+            "solver_last_gradient_max": 0.0,
+            "physics_wall_s": 288.2524491820204
+          },
+          "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
+        }
+      },
+      {
+        "chronology": {
+          "case": "no-contact",
+          "runtime": "4.0.1",
+          "support_removed_force_epoch_s": 1,
+          "commanded_action_force_epoch_s": 3.2,
+          "sphere_weight_n": 0.1962,
+          "first_bilateral_contact_force_epoch_s": null,
+          "bilateral_at_support_removal": false,
+          "last_bilateral_force_epoch_s": null,
+          "upward_contact_force_n_at_support_removal": 0.0,
+          "pad_normal_n_at_support_removal": [
+            0.0,
+            0.0
+          ],
+          "maximum_upward_contact_force_n_before_opening": 0.0,
+          "first_speed_limit_crossing_state_epoch_s": 1.0055,
+          "first_displacement_limit_crossing_state_epoch_s": 1.02,
+          "unload_timing": null,
+          "native_object_contact_friction": []
+        },
+        "final_resource_telemetry": "complete",
+        "report": {
+          "case": "no-contact",
+          "observations_sha256": "0f4b25563fbbb45c9576493b546d4d8c848f87f0d5abc36b4fb6fa90d1c60435",
+          "manifest_sha256": "88d75bdb6084114882e45f6d95c2e1ca63473852421b3865b869b33c75cacba8",
+          "scorer_sha256": "caae860b30f1cc0fb4665f8bfdcd2b79a826925ac3903bc736bc95c1bd63f012",
+          "record_integrity_pass": true,
+          "numerical_balance_pass": true,
+          "hold_pass": false,
+          "release_pass": false,
+          "qualification_pass": false,
+          "unload": null,
+          "metrics": {
+            "hold_max_displacement_m": 23.745595500001436,
+            "hold_max_speed_m_s": 21.5820000000022,
+            "bilateral_fraction": 0.0,
+            "hold_mean_pad_normals_n": [
+              0.0,
+              0.0
+            ],
+            "other_support_max_n": 0.0,
+            "impulse_error_max_ns": 5.456247433033301e-17,
+            "impulse_error_total_ns": [
+              0.0,
+              0.0,
+              -8.346304875526955e-14
+            ],
+            "angular_impulse_error_max_nms": 0.0,
+            "release_drop_m": 56.71013850000525,
+            "release_no_contact": true,
+            "release_max_single_contact_n": 0.0,
+            "release_conditions_met": true,
+            "max_penetration_m": 0.0,
+            "saturation_fraction": 0.0,
+            "solver_iterations_max": 0,
+            "solver_last_gradient_max": 0.0,
+            "physics_wall_s": 272.6183012720285
+          },
+          "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
+        }
+      },
+      {
+        "chronology": {
+          "case": "zero-friction",
+          "runtime": "4.0.1",
+          "support_removed_force_epoch_s": 1,
+          "commanded_action_force_epoch_s": 3.2,
+          "sphere_weight_n": 0.1962,
+          "first_bilateral_contact_force_epoch_s": 0.659,
+          "bilateral_at_support_removal": true,
+          "last_bilateral_force_epoch_s": 1.0405,
+          "upward_contact_force_n_at_support_removal": 0.15920181742812486,
+          "pad_normal_n_at_support_removal": [
+            0.7066419542840566,
+            0.7199999018503669
+          ],
+          "maximum_upward_contact_force_n_before_opening": 0.1597190982219527,
+          "first_speed_limit_crossing_state_epoch_s": 1.016,
+          "first_displacement_limit_crossing_state_epoch_s": 1.032,
+          "unload_timing": null,
+          "native_object_contact_friction": [
+            [
+              1e-05,
+              1e-05,
+              1e-05,
+              1e-05,
+              1e-05
+            ]
+          ]
+        },
+        "final_resource_telemetry": "complete",
+        "report": {
+          "case": "zero-friction",
+          "observations_sha256": "336b87bbc115277b4aafb0344a10ef570806874a5cd977600f8c2a7f02cbaa22",
+          "manifest_sha256": "dea3173311d1df37a26107b68a7e19446bd4b6bf9f0743b85be21e8680e67541",
+          "scorer_sha256": "caae860b30f1cc0fb4665f8bfdcd2b79a826925ac3903bc736bc95c1bd63f012",
+          "record_integrity_pass": true,
+          "numerical_balance_pass": true,
+          "hold_pass": false,
+          "release_pass": false,
+          "qualification_pass": false,
+          "unload": null,
+          "metrics": {
+            "hold_max_displacement_m": 23.36425759062516,
+            "hold_max_speed_m_s": 21.40729244125452,
+            "bilateral_fraction": 0.0,
+            "hold_mean_pad_normals_n": [
+              0.0,
+              0.0
+            ],
+            "other_support_max_n": 0.0,
+            "impulse_error_max_ns": 5.456247433033301e-17,
+            "impulse_error_total_ns": [
+              9.098625815917593e-20,
+              -6.568821156066823e-19,
+              -8.287346202779176e-14
+            ],
+            "angular_impulse_error_max_nms": 9.736845226810747e-21,
+            "release_drop_m": 56.11657488216931,
+            "release_no_contact": true,
+            "release_max_single_contact_n": 0.0,
+            "release_conditions_met": true,
+            "max_penetration_m": 1.7416011421349242e-05,
+            "saturation_fraction": 0.0,
+            "solver_iterations_max": 4,
+            "solver_last_gradient_max": 6.866012991956422e-06,
+            "physics_wall_s": 276.43641496597775
+          },
+          "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
+        }
+      },
+      {
+        "chronology": {
+          "case": "unload-index_finger",
+          "runtime": "4.0.1",
+          "support_removed_force_epoch_s": 1,
+          "commanded_action_force_epoch_s": 3.2,
+          "sphere_weight_n": 0.1962,
+          "first_bilateral_contact_force_epoch_s": 0.659,
+          "bilateral_at_support_removal": true,
+          "last_bilateral_force_epoch_s": 3.1995,
+          "upward_contact_force_n_at_support_removal": 0.1257651984452203,
+          "pad_normal_n_at_support_removal": [
+            0.8471234014030438,
+            0.8572039220948025
+          ],
+          "maximum_upward_contact_force_n_before_opening": 0.20504824881066877,
+          "first_speed_limit_crossing_state_epoch_s": null,
+          "first_displacement_limit_crossing_state_epoch_s": null,
+          "unload_timing": {
+            "unloaded_pad_first_below_min_n_force_epoch_s": 3.3345000000000002,
+            "object_first_crosses_hold_displacement_after_action_s": 3.3545000000000003
+          },
+          "native_object_contact_friction": [
+            [
+              1.0,
+              1.0,
+              0.002,
+              1e-05,
+              1e-05
+            ]
+          ]
+        },
+        "final_resource_telemetry": "missing",
+        "report": {
+          "case": "unload-index_finger",
+          "observations_sha256": "25a2b6b5957862214296f9ea49e4a3b3a1d38c0118888677ef1a650a963d60e9",
+          "manifest_sha256": "62147b50dc911e399a73bc2d8972840eeffa20a00ad7ca62bdfb367ba353091c",
+          "scorer_sha256": "caae860b30f1cc0fb4665f8bfdcd2b79a826925ac3903bc736bc95c1bd63f012",
+          "record_integrity_pass": true,
+          "numerical_balance_pass": true,
+          "hold_pass": true,
+          "release_pass": true,
+          "qualification_pass": true,
+          "unload": {
+            "baseline_normal_n": 0.8145568431246504,
+            "tail_max_normal_n": 0.0,
+            "pass_unload": true,
+            "drop_m": 5.504349448115558
+          },
+          "metrics": {
+            "hold_max_displacement_m": 0.0010250080566824406,
+            "hold_max_speed_m_s": 0.0005392718399444273,
+            "bilateral_fraction": 1.0,
+            "hold_mean_pad_normals_n": [
+              0.8145568431246492,
+              0.8288021682574064
+            ],
+            "other_support_max_n": 0.0,
+            "impulse_error_max_ns": 1.649433906864606e-17,
+            "impulse_error_total_ns": [
+              -1.30848533413102e-17,
+              1.0539005513410271e-18,
+              -6.3290856632304174e-15
+            ],
+            "angular_impulse_error_max_nms": 7.283604593613868e-22,
+            "release_drop_m": 5.504349448115558,
+            "release_no_contact": true,
+            "release_max_single_contact_n": 0.0,
+            "release_conditions_met": true,
+            "max_penetration_m": 2.0452089171873675e-05,
+            "saturation_fraction": 0.0,
+            "solver_iterations_max": 6,
+            "solver_last_gradient_max": 6.106889491436638e-06,
+            "physics_wall_s": 270.5835849015275
+          },
+          "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
+        }
+      },
+      {
+        "chronology": {
+          "case": "unload-thumb",
+          "runtime": "4.0.1",
+          "support_removed_force_epoch_s": 1,
+          "commanded_action_force_epoch_s": 3.2,
+          "sphere_weight_n": 0.1962,
+          "first_bilateral_contact_force_epoch_s": 0.659,
+          "bilateral_at_support_removal": true,
+          "last_bilateral_force_epoch_s": 3.1995,
+          "upward_contact_force_n_at_support_removal": 0.1257651984452203,
+          "pad_normal_n_at_support_removal": [
+            0.8471234014030438,
+            0.8572039220948025
+          ],
+          "maximum_upward_contact_force_n_before_opening": 0.20504824881066877,
+          "first_speed_limit_crossing_state_epoch_s": null,
+          "first_displacement_limit_crossing_state_epoch_s": null,
+          "unload_timing": {
+            "unloaded_pad_first_below_min_n_force_epoch_s": 3.349,
+            "object_first_crosses_hold_displacement_after_action_s": 3.3645
+          },
+          "native_object_contact_friction": [
+            [
+              1.0,
+              1.0,
+              0.002,
+              1e-05,
+              1e-05
+            ]
+          ]
+        },
+        "final_resource_telemetry": "missing",
+        "report": {
+          "case": "unload-thumb",
+          "observations_sha256": "e27dedad10e2633cfab39591db6cb2871fa0a01f728ef72216128446232b2caf",
+          "manifest_sha256": "7dbddb99884cc86a30a2039fb1483f7790291ab474b6f31cd15527a0bc33c92f",
+          "scorer_sha256": "caae860b30f1cc0fb4665f8bfdcd2b79a826925ac3903bc736bc95c1bd63f012",
+          "record_integrity_pass": true,
+          "numerical_balance_pass": true,
+          "hold_pass": true,
+          "release_pass": true,
+          "qualification_pass": true,
+          "unload": {
+            "baseline_normal_n": 0.8288021682574039,
+            "tail_max_normal_n": 0.0,
+            "pass_unload": true,
+            "drop_m": 5.395914923650057
+          },
+          "metrics": {
+            "hold_max_displacement_m": 0.0010250080566824406,
+            "hold_max_speed_m_s": 0.0005392718399444273,
+            "bilateral_fraction": 1.0,
+            "hold_mean_pad_normals_n": [
+              0.8145568431246492,
+              0.8288021682574064
+            ],
+            "other_support_max_n": 0.0,
+            "impulse_error_max_ns": 1.6494270305207208e-17,
+            "impulse_error_total_ns": [
+              -1.463043670935812e-17,
+              -7.942014279120923e-19,
+              -6.005335337714362e-15
+            ],
+            "angular_impulse_error_max_nms": 5.372280645095131e-22,
+            "release_drop_m": 5.395914923650057,
+            "release_no_contact": true,
+            "release_max_single_contact_n": 0.0,
+            "release_conditions_met": true,
+            "max_penetration_m": 2.0452089171873675e-05,
+            "saturation_fraction": 0.0,
+            "solver_iterations_max": 7,
+            "solver_last_gradient_max": 8.384390808143767e-06,
+            "physics_wall_s": 273.1267468802398
+          },
+          "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
+        }
+      }
+    ],
+    "negative_control_resources": {
+      "returncode": 0,
+      "wall_s": 1707.519040923,
+      "peak_memory_bytes": 2432401408,
+      "cgroup_limits": {
+        "memory.max": "8589934592",
+        "memory.high": "7516192768",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128"
+      },
+      "bounded_receipt_sha256": "ed54dcc8f2b39a229a6e680c09365651f490b02a7bd435ca1897c421634b9dc0",
+      "cgroup_receipt_sha256": "c21bdd455ca6bc0e85aac3f02ad12bf412707ab964a33742824b7e71e540be32"
+    }
   },
   "banana_three_cuts": {
     "scope": "one standard full-cut case of the six historical controls and configurations",

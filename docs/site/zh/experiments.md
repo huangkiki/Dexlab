@@ -142,7 +142,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="wuji-contact.html">Wuji 双指夹球</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 CPU FP64</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两秒保持的最大位移，点接触 2.734 mm，抗扭接触 1.025 mm。后者通过 2 mm 保持门槛与释放复验。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 抗扭接触通过保持与释放，最大位移 1.025 mm。点接触达到 2.734 mm，超过 2 mm 门槛。三个负对照均掉落，符合预期。</p>
 <p><a href="historical-retests.html#wuji-hold-release">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">

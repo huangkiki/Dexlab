@@ -142,7 +142,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="wuji-contact.html">Wuji two-finger sphere hold</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 CPU FP64</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Maximum displacement over the two-second hold was 2.734 mm for point contact and 1.025 mm for torsional contact. The latter met the 2 mm hold limit and passed release.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Torsional contact passed hold and release at 1.025 mm peak displacement. Point contact reached 2.734 mm, above the 2 mm limit. All three negative controls dropped the sphere as expected.</p>
 <p><a href="historical-retests.html#wuji-hold-release">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">

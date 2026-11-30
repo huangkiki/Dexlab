@@ -39,7 +39,19 @@ The guided-jaw criteria cover sustained bilateral contact, hold displacement, sp
 (wuji-hold-release)=
 ## Wuji two-finger hold and release
 
-Both runs used MuJoCo 4.0.1. The fixed-wrist hand closes on the synthetic sphere and the preparation force is removed at 1.0 s. Both runs sustain bilateral contact throughout the two-second hold. With point contact, displacement first crosses 2 mm at 1.3595 s while sphere speed is 12.00 mm/s. Peak displacement reaches 2.734 mm. With torsional contact, peak displacement is 1.025 mm and hold and subsequent release both pass. The unload and no-contact controls have their own criteria. [Original task and control definitions](wuji-contact-report.md)
+Both runs used MuJoCo 4.0.1. The fixed-wrist hand closes on the synthetic sphere and the preparation force is removed at 1.0 s. Both runs sustain bilateral contact throughout the two-second hold. With point contact, displacement first crosses 2 mm at 1.3595 s while sphere speed is 12.00 mm/s. Peak displacement reaches 2.734 mm. With torsional contact, peak displacement is 1.025 mm and hold and subsequent release both pass. [Original task and control definitions](wuji-contact-report.md)
+
+All three negative controls on the torsional configuration lost the sphere as expected. Independent linear and angular momentum checks passed and final resource receipts are complete. The preparation force ends at 1.000 s and the formal hold window starts at 1.200 s.
+
+| Negative control | Readback after removing the preparation force | First exceeds 50 mm/s | First exceeds 2 mm |
+| --- | --- | ---: | ---: |
+| Open fingers | Neither pad touches the sphere. Upward contact force is zero | 1.0055 s | 1.020 s |
+| Sphere contacts disabled | Both fingers close on schedule. The sphere's collision masks disable contact, and upward contact force is zero | 1.0055 s | 1.020 s |
+| Nominal zero friction | Both pads touch at support removal. Upward contact force peaks at 0.160 N against a sphere weight of 0.196 N. The last bilateral force is measured at 1.0405 s | 1.016 s | 1.032 s |
+
+The zero-friction control reads back the engine's numerical friction floor of 1e-5. The sphere slips down while both pads are still in contact, then separates. Like a smooth bead between two fingers, it needs enough upward contact force to support its weight. These measurements apply to the fixed wrist and synthetic sphere. Each sphere fell before the commanded release and earned no release credit.
+
+Two single-finger unload records also survived. After the 3.200 s command, the index and thumb forces dropped below 0.02 N at 3.3345 s and 3.349 s, respectively. The sphere subsequently crossed 2 mm at 3.3545 s and 3.3645 s. Both passed the independent unload check. The host shut down before final resource telemetry was written for that batch, so both records remain unqualified.
 
 ## 2026-11-30 · Tofu halving
 
