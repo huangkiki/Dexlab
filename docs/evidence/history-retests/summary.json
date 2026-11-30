@@ -342,8 +342,8 @@
     "wuji": {
       "runtime": "MuJoCo 4.0.1 CPU FP64",
       "outcome": {
-        "zh": "抗扭接触通过保持与释放，最大位移 1.025 mm。点接触达到 2.734 mm，超过 2 mm 门槛。三个负对照均掉落，符合预期。",
-        "en": "Torsional contact passed hold and release at 1.025 mm peak displacement. Point contact reached 2.734 mm, above the 2 mm limit. All three negative controls dropped the sphere as expected."
+        "zh": "抗扭接触通过保持与释放，最大位移 1.025 mm。点接触达到 2.734 mm，超过 2 mm 门槛。三个掉落负对照及两组单指卸载对照均符合预期。",
+        "en": "Torsional contact passed hold and release at 1.025 mm peak displacement. Point contact reached 2.734 mm, above the 2 mm limit. Three drop controls and both single-finger unloading controls behaved as expected."
       },
       "detail": "historical-retests.html#wuji-hold-release",
       "comparisons": [

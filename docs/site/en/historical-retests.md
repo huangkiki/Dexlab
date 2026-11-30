@@ -76,7 +76,7 @@ All three negative controls on the torsional configuration lost the sphere as ex
 
 The zero-friction control reads back the engine's numerical friction floor of 1e-5. The sphere slips down while both pads are still in contact, then separates. Like a smooth bead between two fingers, it needs enough upward contact force to support its weight. These measurements apply to the fixed wrist and synthetic sphere. Each sphere fell before the commanded release and earned no release credit.
 
-The index-finger unload reran on the same MuJoCo 4.0.1 configuration, passed the independent check and retained final resource telemetry. After the 3.200 s command, the index force dropped below 0.02 N at 3.3345 s, and the sphere crossed 2 mm at 3.3545 s. The archived thumb case also passed independent rescoring, with force below 0.02 N at 3.349 s and displacement exceeding 2 mm at 3.3645 s. Final resource telemetry is missing from the archived thumb batch, and that case is queued for a fresh run.
+Both single-finger unloading controls passed independent acceptance after fresh runs in the same MuJoCo 4.0.1 configuration. Each held the sphere before the command to unload one finger at 3.200 s. Index force fell below 0.02 N at 3.3345 s and the sphere crossed 2 mm at 3.3545 s. For the thumb those times were 3.3490 s and 3.3645 s. In both controls the sphere moved after support on the unloaded side fell, as expected for the drop.
 
 ## 2026-11-30 · Tofu halving
 

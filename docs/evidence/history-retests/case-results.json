@@ -32458,5 +32458,88 @@
         }
       }
     ]
+  },
+  "wuji_unload_thumb_qualified_recovery": {
+    "scope": "Fresh native control with checked final resource and independent score",
+    "case": "unload-thumb",
+    "engine": "MuJoCo",
+    "version": "4.0.1",
+    "independent_score": {
+      "case": "unload-thumb",
+      "observations_sha256": "410f9e563f27776977ebd2a809ba9587cc6c19de00f59334bfe69b2d7df1fdf6",
+      "manifest_sha256": "0be63aeabad6ba8a167ffcd2d6e8d6cf9f5e7f675e4134a1d7bc4e2d24d66ba3",
+      "scorer_sha256": "caae860b30f1cc0fb4665f8bfdcd2b79a826925ac3903bc736bc95c1bd63f012",
+      "record_integrity_pass": true,
+      "numerical_balance_pass": true,
+      "hold_pass": true,
+      "release_pass": true,
+      "qualification_pass": true,
+      "unload": {
+        "baseline_normal_n": 0.8288021682574039,
+        "tail_max_normal_n": 0.0,
+        "pass_unload": true,
+        "drop_m": 5.395914923650057
+      },
+      "metrics": {
+        "hold_max_displacement_m": 0.0010250080566824406,
+        "hold_max_speed_m_s": 0.0005392718399444273,
+        "bilateral_fraction": 1.0,
+        "hold_mean_pad_normals_n": [
+          0.8145568431246492,
+          0.8288021682574064
+        ],
+        "other_support_max_n": 0.0,
+        "impulse_error_max_ns": 1.6494270305207208e-17,
+        "impulse_error_total_ns": [
+          -1.463043670935812e-17,
+          -7.942014279120923e-19,
+          -6.005335337714362e-15
+        ],
+        "angular_impulse_error_max_nms": 5.372280645095131e-22,
+        "release_drop_m": 5.395914923650057,
+        "release_no_contact": true,
+        "release_max_single_contact_n": 0.0,
+        "release_conditions_met": true,
+        "max_penetration_m": 2.0452089171873675e-05,
+        "saturation_fraction": 0.0,
+        "solver_iterations_max": 7,
+        "solver_last_gradient_max": 8.384390808143767e-06,
+        "physics_wall_s": 272.19222103097127
+      },
+      "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
+    },
+    "chronology": {
+      "case": "unload-thumb",
+      "runtime": "4.0.1",
+      "support_removed_force_epoch_s": 1,
+      "commanded_action_force_epoch_s": 3.2,
+      "sphere_weight_n": 0.1962,
+      "first_bilateral_contact_force_epoch_s": 0.659,
+      "bilateral_at_support_removal": true,
+      "last_bilateral_force_epoch_s": 3.1995,
+      "upward_contact_force_n_at_support_removal": 0.1257651984452203,
+      "pad_normal_n_at_support_removal": [
+        0.8471234014030438,
+        0.8572039220948025
+      ],
+      "maximum_upward_contact_force_n_before_opening": 0.20504824881066877,
+      "first_speed_limit_crossing_state_epoch_s": null,
+      "first_displacement_limit_crossing_state_epoch_s": null,
+      "unload_timing": {
+        "unloaded_pad_first_below_min_n_force_epoch_s": 3.349,
+        "object_first_crosses_hold_displacement_after_action_s": 3.3645
+      },
+      "native_object_contact_friction": [
+        [
+          1.0,
+          1.0,
+          0.002,
+          1e-05,
+          1e-05
+        ]
+      ]
+    },
+    "verified_cgroup_receipt_sha256": "58b0a91a29cab068ecb5a999207eb1a2a45bd1b65c9a1424680f9620e949176e",
+    "verified_bounded_receipt_sha256": "18db7d44cca8e0653b7f9099e47e91cd1c15dc553700df69905dc8eb4d86e50d"
   }
 }
