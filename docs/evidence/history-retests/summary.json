@@ -309,15 +309,38 @@
           "profiles": [
             {
               "label": "MuJoCo 4.0.1 · condim=4",
-              "cases": {"hold-release": "pass"}
+              "cases": {
+                "hold-release": "pass"
+              }
             },
             {
               "label": "MuJoCo 4.0.1 · condim=3",
-              "cases": {"hold-release": "fail"}
+              "cases": {
+                "hold-release": "fail"
+              }
             }
           ]
         }
       ]
+    },
+    "banana-cut": {
+      "runtime": "DexLab CPU TLMPM @ b85979b",
+      "outcome": {
+        "zh": "标准三刀工况逐刀形成 2、3、4 块，探测后相对位移 3.807 mm，通过原判据。其余五个配置与对照仍按原清单复测。",
+        "en": "The standard case formed two, three, then four pieces. The probe gave 3.807 mm relative displacement and met the frozen criteria. Five configurations and controls remain in the retest."
+      },
+      "detail": "historical-retests.html#banana-three-cut-retest"
+    },
+    "libero-workflow": {
+      "runtime": {
+        "zh": "MuJoCo 4.0.1 · robosuite 1.4.0（开发复测）",
+        "en": "MuJoCo 4.0.1 · robosuite 1.4.0 (development replay)"
+      },
+      "outcome": {
+        "zh": "奶油奶酪示范 demo_1 完整执行 187 步，终态达到原生目标。子步受力、两档步长与留出结果仍采用历史版证据。",
+        "en": "Cream-cheese demo_1 executed all 187 actions and reached its final native goal. Substep force, timestep and held-out results retain their historical evidence."
+      },
+      "detail": "historical-retests.html#libero-goal-retest"
     }
   },
   "incline_profiles": {

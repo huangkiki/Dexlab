@@ -47,4 +47,14 @@ DexLab CPU TLMPM 源码 `140970f` 复测 5 例。完整切割、半步长和细�
 
 浅切对照进入材料，但刀路停在中段，切割传递图保留一块，探测冲量后相对位移为 0.166 mm。未切对照中刀刃始终离开材料，材料反力为零，也只有一块，探测后相对位移为 0.147 mm。两项均按原协议拒绝为“完成对半切”。相对位移来自该合成材料与固定探测载荷。
 
+(banana-three-cut-retest)=
+## 香蕉连续三刀 · 标准工况
+
+DexLab CPU TLMPM `b85979b` 按原工况运行 7.0 s，步长 0.25 ms，网格间距 6 mm。三次切割后分别得到 2、3、4 个独立连通块。探测冲量后的相对位移为 3.807 mm，材料峰值反力为 0.03071 N，原判据全部通过。对这一标准工况的结论限于同一合成材料和载荷。其余五个配置和对照待复测。[原协议和历史对照](banana-cutting.md)
+
+(libero-goal-retest)=
+## LIBERO 奶油奶酪 · 原生目标
+
+MuJoCo 4.0.1 与 robosuite 1.4.0 从官方示范 `demo_1` 的原始状态起步，按顺序执行全部 187 条动作。独立检查核对了原始状态、动作序列和每步的原生目标记录，回合结束时物体在篮内。这个已公开的示范用于新版运行验证。子步接触力和留出集评分仍需用新版运行复测。[原生流程、历史留出与物理评分](libero-workflow.md)
+
 <a href="experiments.html#tasks-rigid-contact">任务内排名</a> · <a href="experience.html#normal-response">原接触响应协议与分析</a> · [双球历史结果](results.md) · [逐工况评分、输入和记录哈希](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

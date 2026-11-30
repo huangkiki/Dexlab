@@ -16431,5 +16431,164 @@
         }
       }
     ]
+  },
+  "banana_three_cuts": {
+    "scope": "one standard full-cut case of the six historical controls and configurations",
+    "case": "018-final-full",
+    "engine": "DexLab CPU TLMPM",
+    "source_commit": "b85979b27b5518e80885e65602891b3e769ebe71",
+    "source_sha256": {
+      "cutting.py": "df1fa57226783d7e414fa66e9a81accf929ec2c83e4963e824637911aae0c7e1",
+      "cutting_geometry.py": "8bd675ce801dd07d53800a60216db2dce6695e7e100b0caf421bd96e37be2846",
+      "cutting_score.py": "4f69346aebde131a10b0951dbf8219972c68ab956da74d65d0cd89c93c4451b5",
+      "tofu_cut.py": "d04f60183802d97540ab8abec3fa0ec7f6a3e9956d7a057a2cc2f8776e9e3f85"
+    },
+    "packages": {
+      "numpy": "2.5.2",
+      "scipy": "1.18.1",
+      "numba": "0.67.0"
+    },
+    "duration_s": 7.0,
+    "steps": 28000,
+    "timestep_s": 0.00025,
+    "grid_spacing_m": 0.006,
+    "artifacts": {
+      "states.npz": "987bf0865111c2ed4cd40bf5edcc83c3601287c8e055270344b211e8d24bc641",
+      "trace.npz": "685cd7cbb9b96c79b33a0375070d7418bd2765e63301eae122eee684c591ee23"
+    },
+    "independent_score": {
+      "schema_version": 1,
+      "task": "banana",
+      "mode": "full",
+      "passed": true,
+      "checks": {
+        "complete_duration": true,
+        "initially_connected": true,
+        "persistent_cut_labels": true,
+        "momentum_balance": true,
+        "frame_momentum_matches": true,
+        "external_impulse_matches": true,
+        "blade_reaction_feedback": true,
+        "positive_jacobian": true,
+        "bounded_overlap": true,
+        "blade_withdrawn": true,
+        "independent_motion": true,
+        "nonzero_material_reaction": true,
+        "four_mechanical_components": true,
+        "piece_mass_inventory": true,
+        "progressive_separation": true
+      },
+      "component_mass_fractions": [
+        0.3278236914600551,
+        0.3278236914600551,
+        0.1721763085399449,
+        0.1721763085399449
+      ],
+      "progressive_components": [
+        2,
+        3,
+        4
+      ],
+      "scoring_side_counts": [],
+      "scoring_maximum_depth_m": [],
+      "initial_components": 1,
+      "final_components": 4,
+      "mass_kg": 0.0431244,
+      "particle_count": 1452,
+      "momentum_error_ns": 2.2605615296322767e-17,
+      "frame_momentum_error_ns": 0.0,
+      "external_impulse_error_ns": 1.3552527156068805e-20,
+      "blade_impulse_error_ns": 5.55653613398821e-18,
+      "relative_motion_m": 0.0038074359540956723,
+      "left_displacement_m": [
+        1.0367618518373801e-06,
+        1.8977501389994727e-06,
+        -2.575784646824397e-07
+      ],
+      "right_displacement_m": [
+        0.00380847271594751,
+        0.00013599639533051636,
+        -4.579897809810392e-05
+      ],
+      "piece_displacements_m": [
+        [
+          3.3645902423884433e-07,
+          7.284740079509158e-08,
+          9.628918230288053e-08
+        ],
+        [
+          7.194826634436546e-07,
+          9.700682845927011e-07,
+          6.013658006426281e-07
+        ],
+        [
+          2.0543438678296416e-06,
+          4.650334731610625e-06,
+          -1.4703903769928278e-06
+        ],
+        [
+          0.00380847271594751,
+          0.00013599639533051636,
+          -4.579897809810392e-05
+        ]
+      ],
+      "cut_planes_m_in_execution_order": [
+        -0.03004712911672673,
+        9.850460552813421e-06,
+        0.030044648072171155
+      ],
+      "cut_geometry_complete": true,
+      "peak_material_reaction_n": 0.030712698262783437,
+      "maximum_proxy_overlap_m": 0.0007544935317423811,
+      "det_f_range": [
+        0.8508911223919143,
+        1.0551299502753235
+      ],
+      "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
+    }
+  },
+  "libero_4_0_1_development": {
+    "scope": "one exposed demonstration with control-rate native goal verification",
+    "task": "libero_object/pick_up_the_cream_cheese_and_place_it_in_the_basket",
+    "demo_id": "demo_1",
+    "versions": {
+      "bddl": "1.0.1",
+      "gym": "0.25.2",
+      "h5py": "3.16.0",
+      "libero": "0.1.0",
+      "llvmlite": "0.49.0",
+      "mujoco-core": "4.0.1",
+      "numba": "0.67.0",
+      "numpy": "2.5.2",
+      "robosuite": "1.4.0",
+      "scipy": "1.18.1"
+    },
+    "initialization_contract": "osc-restored-pose-v1",
+    "input_manifest_sha256": "f7e68d2232d9e0a5032733fa2d09b04e926236a589f0f0d1733622020d7bdf37",
+    "asset_manifest_sha256": "85d75946b094c8a58cfcf490ad94fc886723b5f410394b1580ad0b16f53ba830",
+    "execution_sources_sha256": {
+      "libero_bindings.py": "574aced0b3fbd03f21932635480bdd3b965d17106f4b9ccecd5b3e5ce0a90b87",
+      "libero_dataset.py": "e6e63f6037edeaaf73dd0c0d83996c2adf50d5761e326801c6772afee7e91390",
+      "libero_demo.py": "a56424f1750bc93c2fa97fb05680ff97f391a18b3dcbec36d654c7153d14fad1",
+      "libero_execute.py": "2394bd58c8fe7e31bc1916cfa57b751ac6b3005782083e6dba487f5abc930dc6",
+      "libero_goals.py": "58ea1d8028af7b8b5e68b0ded6dc139c27c74ee9f9649e2739effc624bd675de",
+      "libero_initialization.py": "2344b6df8cf38d9ff76015dbb62b8645102377e808ea42570df2eba821aa4f8b",
+      "libero_inputs.py": "20c2e929aa0cb6b80097271125ff9de88a1050fa00972e9bf86ed71c1148309a",
+      "libero_physics.py": "98c4395ec616323da3362942e5119fa9ad1d4bb1bbbfd3d711ce02a300542976",
+      "libero_substeps.py": "805c03acad14a2c8a97e110489de5037ba4d8c7a67e252cb4d22958fb3437804",
+      "libero_workflow.py": "53bddd0c8bbeaab4b09a2682b7bb966b9aad8ca58c0e4913ff93f8409db8eb97",
+      "migration_budget.py": "7e5276af8052f92479d7c73c9672fb0abc9552315db161a58cfdce0b922f03ad"
+    },
+    "artifacts": {
+      "trajectory.npz": "b71f73534ec4fe10ec8c2147410cbeca41ffa605293197a9f4b12fa0a7752c86",
+      "goals.json": "f00bd93fd610fbf3059a15c62742824f07dfc0486cbebd2734cc24d90d874144",
+      "input-model.xml": "fb2cf1bd67229975782b1910b8a53ffccdc32d8f33d4213fe7d0a2f3e853d85f"
+    },
+    "actions_executed": 187,
+    "native_success_any": true,
+    "native_success_final": true,
+    "initial_time_s": 0.25000000000000017,
+    "final_time_s": 9.599999999999875,
+    "substep_force_qualification": "pending"
   }
 }

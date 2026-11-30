@@ -169,8 +169,9 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">LIBERO 原生抓取：诊断与改进</a></h3>
-<p class="task-register-engines">MuJoCo 2.3.7 · robosuite 1.4.0</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 留出任务原版与半步长均为 10/10，物理检查却从 5/10 降至 3/10。另定位并修复了观测陈旧。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · robosuite 1.4.0（开发复测）</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 奶油奶酪示范 demo_1 完整执行 187 步，终态达到原生目标。子步受力、两档步长与留出结果仍采用历史版证据。</p>
+<p><a href="historical-retests.html#libero-goal-retest">复测记录与判据</a></p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -253,9 +254,10 @@ AMP 记录器一致性失败 <amp-lift>
 </div>
 </article>
 <article class="task-register-entry">
-<div><h3><a href="banana-cutting.html">历史：香蕉连续三刀切片</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 6e387a9</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 逐刀分离与完整负对照见实验记录；表面和粒子来自相同状态，未做真实香蕉标定。</p>
+<div><h3><a href="banana-cutting.html">香蕉连续三刀切片</a></h3>
+<p class="task-register-engines">DexLab CPU TLMPM @ b85979b</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 标准三刀工况逐刀形成 2、3、4 块，探测后相对位移 3.807 mm，通过原判据。其余五个配置与对照仍按原清单复测。</p>
+<p><a href="historical-retests.html#banana-three-cut-retest">复测记录与判据</a></p>
 </div>
 </article>
 </div>

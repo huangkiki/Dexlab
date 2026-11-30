@@ -169,8 +169,9 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">Native LIBERO: diagnosis and change</a></h3>
-<p class="task-register-engines">MuJoCo 2.3.7 · robosuite 1.4.0</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · Original and half-step runs both completed 10/10 held-out tasks. Physical checks dropped from 5/10 to 3/10. A separate stale-observation bug was fixed.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · robosuite 1.4.0 (development replay)</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Cream-cheese demo_1 executed all 187 actions and reached its final native goal. Substep force, timestep and held-out results retain their historical evidence.</p>
+<p><a href="historical-retests.html#libero-goal-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -253,9 +254,10 @@ AMP recorder parity failure <amp-lift>
 </div>
 </article>
 <article class="task-register-entry">
-<div><h3><a href="banana-cutting.html">Historical: Three sequential banana cuts</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 6e387a9</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · Progressive separation and complete controls in the experiment record. Surface/particles share physical states; no real-banana calibration.</p>
+<div><h3><a href="banana-cutting.html">Three sequential banana cuts</a></h3>
+<p class="task-register-engines">DexLab CPU TLMPM @ b85979b</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The standard case formed two, three, then four pieces. The probe gave 3.807 mm relative displacement and met the frozen criteria. Five configurations and controls remain in the retest.</p>
+<p><a href="historical-retests.html#banana-three-cut-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
 </div>
