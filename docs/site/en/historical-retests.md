@@ -159,6 +159,18 @@ Two of the ten paired perturbations are complete, `regression-000` and `regressi
 | `regression-000` | 181.5 g | −2.10 mm, −0.34 mm, −4.02° | 125.7 / 115.4 mm |
 | `regression-002` | 184.9 g | −3.01 mm, +4.32 mm, +7.39° | 124.5 / 115.3 mm |
 
+### Three MuJoCo timesteps
+
+Both stacks used the same 14-second standard task, 200 g apple, action parameters and scoring thresholds. Each passing timestep is worth one point. MuJoCo 4.0.1 scored **3/3**, and the archived MuJoCo 3.11.0 stack scored **2/3**. Supporting package versions also differ between the two runs.
+
+| Timestep (ms) | MuJoCo 4.0.1 · Peak penetration | MuJoCo 3.11.0 · Peak penetration |
+| --- | --- | --- |
+| 0.5 | Pass / 0.121 mm | Pass / 0.159 mm |
+| 0.25 | Pass / 0.163 mm | Fail / 1.152 mm |
+| 0.125 | Pass / 0.102 mm | Pass / 0.180 mm |
+
+The archived 0.25 ms run completed the grasp and held the apple. Peak overlap between the finger pad and apple collision geometry reached 1.152 mm, exceeding the 1 mm limit and costing that timestep its point. The archive gives the peak and check results. Per-step contact distances from the old run are needed to identify the first crossing and the pad involved. In 4.0.1, the middle timestep recorded the highest penetration of the three, and all three stayed below the limit. [Archived scores by timestep](https://github.com/huangkiki/Dexlab/blob/main/demos/apple-stem-grasp/evidence/benchmark/timestep-v1.json)
+
 (bumi-fixed-actor-retest)=
 ## Bumi motion imitation · Fixed policy
 

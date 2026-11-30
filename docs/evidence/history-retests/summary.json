@@ -911,8 +911,8 @@
     "apple": {
       "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
       "outcome": {
-        "zh": "14 秒标准场景两组都通过。扰动工况已配对复测两组，两版均通过。其余八组及 PhysX 路径待完成。",
-        "en": "Both configurations passed the 14-second standard scene and two paired perturbations. Eight other perturbations and the PhysX path are pending."
+        "zh": "两个引擎均通过 14 秒标准场景及已配对复测的两组扰动。MuJoCo 的三档步长全部通过。其余扰动及 PhysX 路径待完成。",
+        "en": "Both engines passed the 14-second standard scene and two paired perturbations. The current MuJoCo stack passed all three timesteps. Remaining perturbations and the PhysX path are pending."
       },
       "detail": "historical-retests.html#apple-stem-retest",
       "comparisons": [
@@ -936,6 +936,34 @@
               "label": "SuperDex 1.0.1 FP64",
               "cases": {
                 "standard-stem-hold": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "苹果抓梗 · MuJoCo 三档步长",
+            "en": "Apple-stem grasp · Three MuJoCo timesteps"
+          },
+          "method": {
+            "zh": "同一标准任务、输入参数和判据。0.5、0.25、0.125 ms 每档通过得 1 分。两套运行环境的依赖版本随批次变化。",
+            "en": "Same standard task, input parameters and scoring thresholds, with one point per pass at 0.5, 0.25 and 0.125 ms. Supporting package versions vary with the runtime stack."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "500us": "pass",
+                "250us": "pass",
+                "125us": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 3.11.0",
+              "cases": {
+                "500us": "pass",
+                "250us": "fail",
+                "125us": "pass"
               }
             }
           ]

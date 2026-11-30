@@ -163,7 +163,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">Apple-stem grasp · SDF contact</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both configurations passed the 14-second standard scene and two paired perturbations. Eight other perturbations and the PhysX path are pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both engines passed the 14-second standard scene and two paired perturbations. The current MuJoCo stack passed all three timesteps. Remaining perturbations and the PhysX path are pending.</p>
 <p><a href="historical-retests.html#apple-stem-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -173,6 +173,14 @@ AMP recorder parity failure <amp-lift>
 <tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>1 / 1</td><td>0</td></tr>
 </tbody></table>
 <p>Same standard apple and grasp objective. One point for meeting the original criteria, including the complete 14-second run and bilateral stem support through 11–14 seconds. Each configuration uses its original timestep and control settings.</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Apple-stem grasp · Three MuJoCo timesteps</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 3.11.0</th><td>2 / 3</td><td>0</td></tr>
+</tbody></table>
+<p>Same standard task, input parameters and scoring thresholds, with one point per pass at 0.5, 0.25 and 0.125 ms. Supporting package versions vary with the runtime stack.</p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">
