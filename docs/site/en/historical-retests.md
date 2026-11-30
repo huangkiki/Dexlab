@@ -127,7 +127,7 @@ The four one-factor sensitivity cases passed the numerical-record and cutting ch
 (libero-goal-retest)=
 ## LIBERO object placement · Final native goal
 
-MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each of the seven basket placement tasks below. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records.
+MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for each of the eight basket placement tasks below. Independent rescoring checked the initial state, actions, control clock and goal records. The last two columns use only demonstrations that could be matched to original MuJoCo 2.3.7 raw records.
 
 | Task | Full 4.0.1 replay | Matched on 4.0.1 | Matched on 2.3.7 |
 | --- | ---: | ---: | ---: |
@@ -138,6 +138,7 @@ MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 50 official demonstrations for eac
 | Place the ketchup bottle in the basket | 45/50 | 45/50 | 48/50 |
 | Place the tomato-sauce bottle in the basket | 48/50 | 48/50 | 50/50 |
 | Place butter in the basket | 50/50 | 50/50 | 50/50 |
+| Place the milk carton in the basket | 48/50 | 48/50 | 50/50 |
 
 Alphabet-soup `demo_29` changed its final outcome. The second close command is recorded at the 4.200 s control boundary. In 2.3.7 the can briefly leaves the floor and rises only about 14 mm. At 4.700 s, the fingers' combined upward force is about **0.069 N** against a can weight of **0.499 N**. The floor supports the can again at 4.730 s. By 4.900 s both fingers have separated, and the can ends about 499 mm from the basket. On 4.0.1 the 4.524 s force sample showed no floor contact. At 4.700 s the fingers supplied 0.560 N upward against a weight of 0.527 N. The same actions lifted the can about 209 mm and reached the goal at 8.750 s.
 
@@ -175,6 +176,13 @@ The two tomato-sauce failures on the current release occurred during grasp acqui
 | `demo_24` | The first close produced no sustained carry in either run. At the 3.95 s opening, the new bottle was 11.8 mm above its start and the old bottle was back at floor height. After closing again at 4.85 s, both lifted it about 19 cm. On 4.0.1, the bottle center was 176.7 mm high at the 8.50 s opening and still 175.8 mm at the 9.45 s end, with the goal false. On 2.3.7, pad contact persisted at 8.75 s, then disappeared by the first goal at 8.90 s. New measured finger positions and native contacts after opening would identify what kept the bottle high. |
 
 All scores here use final goals. The new force data come from replays with verified original trajectories and goals. Force timestamps are native solve times. [Original workflow and held-out physics scores](libero-workflow.md)
+
+The two milk regressions occurred at different points in the replay. Pose and command times are control-step endpoints. Forces in the table come from the archived 2.3.7 substeps.
+
+| Demonstration | First measured deviation and consequence |
+| --- | --- |
+| `demo_18` | Both runs grasped and raised the carton about 199 mm. At the 6.75 s open command, the carton was about 156 mm high on both runs. By 7.00 s the archived fingers had separated, and at 7.10 s the carton reached the basket goal. On 4.0.1 the carton rose another 44.9 mm while remaining about 25–28 mm below the hand. It ended only 7.4 mm from the basket center horizontally, with the basket goal still false. Native pad contact and finger positions around the open command can distinguish continued pinching from another hand contact. |
+| `demo_38` | The first close command ended at 2.65 s. During the first lift, the new carton rose 83.5 mm by the 3.75 s open command, while the archived carton remained floor-supported with 0.564 N upward at that time. The new carton fell and had shifted 80.9 mm by the second closing command at 4.55 s. It never lifted again and ended 553 mm from the basket. On 2.3.7 the second grasp lifted it by 235 mm and reached the goal at 9.15 s. The new carton and pad contacts during the first opening and second approach can resolve exactly where it slipped or was missed. |
 
 (cloth-development-retest)=
 ## Cloth extension, sag and sphere drape · Development retest
