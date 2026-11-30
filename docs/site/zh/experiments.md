@@ -258,7 +258,7 @@ AMP 记录器一致性失败 <amp-lift>
 <tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>48 / 50</td><td>0</td></tr>
 <tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>45 / 50</td><td>0</td></tr>
 </tbody></table>
-<p>相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。</p>
+<p>相同初态、动作、模型文件和控制时钟。终态满足入篮目标得 1 分。两版从同一模型文件载入的酱瓶重量读回略有不同。</p>
 </div>
 <div class="task-register-ranking">
 <table><caption>LIBERO 番茄烹调酱 · 50 条共同示范</caption>
@@ -318,8 +318,17 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">海绵擦拭</a></h3>
-<p class="task-register-engines">Newton Physics 1.6.0 · MuJoCo Warp 3.12.0 · SuperDex 1.0.0 FP32</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 原版辅助保持通过 3/3。去掉辅助后失败 3/3，海绵从夹爪滑出。</p>
+<p class="task-register-engines">SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 首对复测完成。SuperDex 1.0.1 带锁定的擦拭通过，清洁 95.9%；禁用锁定后海绵脱手，清洁 42.0%。同场景历史版分别为 95.5% 与 39.9%。</p>
+<p><a href="historical-retests.html#rss-wiping-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>海绵擦拭 · 首个带锁定场景</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP32</th><td>1 / 1</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.0 FP32</th><td>1 / 1</td><td>0</td></tr>
+</tbody></table>
+<p>编译模型哈希、擦拭动作和原判据一致。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。无锁定对照见详情。</p>
 </div>
 </article>
 </div>

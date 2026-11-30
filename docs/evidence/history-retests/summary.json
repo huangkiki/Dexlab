@@ -884,8 +884,8 @@
             "en": "LIBERO ketchup · 50 shared demonstrations"
           },
           "method": {
-            "zh": "相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。",
-            "en": "Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point."
+            "zh": "相同初态、动作、模型文件和控制时钟。终态满足入篮目标得 1 分。两版从同一模型文件载入的酱瓶重量读回略有不同。",
+            "en": "Identical initial states, actions, model files and control clocks. One point per final containment goal. The two runtimes reported slightly different bottle weights from the same input model file."
           },
           "profiles": [
             {
@@ -1386,6 +1386,40 @@
         "en": "The standard fine-grid case passed, forming two and then three equal-mass pieces with 2.398 mm of relative motion after the probe. All 21 shared time-series channels match the archive. The other four cases await retest verification."
       },
       "detail": "historical-retests.html#tofu-sequential-retest"
+    },
+    "rss-wiping": {
+      "runtime": "SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0",
+      "outcome": {
+        "zh": "首对复测完成。SuperDex 1.0.1 带锁定的擦拭通过，清洁 95.9%；禁用锁定后海绵脱手，清洁 42.0%。同场景历史版分别为 95.5% 与 39.9%。",
+        "en": "First pair complete. SuperDex 1.0.1 passed with the latch and cleaned 95.9%. With the latch disabled, the sponge separated and 42.0% was cleaned. Archived results were 95.5% and 39.9% on the same model."
+      },
+      "detail": "historical-retests.html#rss-wiping-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "海绵擦拭 · 首个带锁定场景",
+            "en": "Sponge wiping · First matched assisted scene"
+          },
+          "method": {
+            "zh": "编译模型哈希、擦拭动作和原判据一致。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。无锁定对照见详情。",
+            "en": "Same compiled model hash, wiping routine and criteria. Meeting the original wipe, 90% coverage and return checks earns one point. See the detail for the no-latch control."
+          },
+          "profiles": [
+            {
+              "label": "SuperDex 1.0.1 FP32",
+              "cases": {
+                "assisted-01": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.0 FP32",
+              "cases": {
+                "assisted-01": "pass"
+              }
+            }
+          ]
+        }
+      ]
     }
   },
   "incline_profiles": {
