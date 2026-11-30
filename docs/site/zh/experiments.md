@@ -381,9 +381,17 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="banana-force.html">香蕉单刀测力：20 次采样与 64× 粒子</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 16236ef</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 20 次采样与 4 个敏感性工况均通过。切板前的单次峰值平均为 0.8469 N。四项力曲线敏感性读数逐值复现，64 倍粒子工况待复测。</p>
+<p class="task-register-engines">DexLab CPU TLMPM · 16236ef / 3be006e</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 25 组全跑完。两版 20 次采样和 4 组敏感性均通过。64 倍粒子组在 0.5 s 时仍离砧板 0.065 mm，两版均未通过。</p>
 <p><a href="historical-retests.html#banana-force-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>香蕉单刀测力 · 25 个共同工况</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 16236ef</th><td>24 / 25</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 3be006e</th><td>24 / 25</td><td>0</td></tr>
+</tbody></table>
+<p>原来的 20 次采样、4 个单因素变化和 1 个 64 倍粒子工况，每个通过得 1 分。64 倍组均未观察到砧板支撑。新版的续算分段也超过原资源门槛。</p>
 </div>
 </article>
 <article class="task-register-entry">

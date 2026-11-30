@@ -1870,12 +1870,86 @@
       ]
     },
     "banana-force": {
-      "runtime": "DexLab CPU TLMPM @ 16236ef",
+      "runtime": "DexLab CPU TLMPM · 16236ef / 3be006e",
       "outcome": {
-        "zh": "20 次采样与 4 个敏感性工况均通过。切板前的单次峰值平均为 0.8469 N。四项力曲线敏感性读数逐值复现，64 倍粒子工况待复测。",
-        "en": "All 20 samples and four sensitivity cases passed. The individual pre-board peaks averaged 0.8469 N. All four force-curve sensitivity values matched. The 64× particle case is pending."
+        "zh": "25 组全跑完。两版 20 次采样和 4 组敏感性均通过。64 倍粒子组在 0.5 s 时仍离砧板 0.065 mm，两版均未通过。",
+        "en": "All 25 cases ran. The 20 samples and four sensitivity cases passed on both sources. The 64× knife was still 0.065 mm above the board at 0.5 s, failing both versions."
       },
-      "detail": "historical-retests.html#banana-force-retest"
+      "detail": "historical-retests.html#banana-force-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "香蕉单刀测力 · 25 个共同工况",
+            "en": "Banana cutting force · 25 matched cases"
+          },
+          "method": {
+            "zh": "原来的 20 次采样、4 个单因素变化和 1 个 64 倍粒子工况，每个通过得 1 分。64 倍组均未观察到砧板支撑。新版的续算分段也超过原资源门槛。",
+            "en": "One point per pass over 20 matched samples, four one-factor variations and one 64× case. Both 64× runs missed board support. The new replay also exceeded the original checkpoint segment count."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · 16236ef",
+              "cases": {
+                "base-seed-0": "pass",
+                "base-seed-1": "pass",
+                "base-seed-2": "pass",
+                "base-seed-3": "pass",
+                "base-seed-4": "pass",
+                "base-seed-5": "pass",
+                "base-seed-6": "pass",
+                "base-seed-7": "pass",
+                "base-seed-8": "pass",
+                "base-seed-9": "pass",
+                "base-seed-10": "pass",
+                "base-seed-11": "pass",
+                "base-seed-12": "pass",
+                "base-seed-13": "pass",
+                "base-seed-14": "pass",
+                "base-seed-15": "pass",
+                "base-seed-16": "pass",
+                "base-seed-17": "pass",
+                "base-seed-18": "pass",
+                "base-seed-19": "pass",
+                "sensitivity-dt-6.25e-05": "pass",
+                "sensitivity-dt-0.00025": "pass",
+                "sensitivity-normal-0.05": "pass",
+                "sensitivity-normal-0.2": "pass",
+                "refined-centres": "fail"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 3be006e",
+              "cases": {
+                "base-seed-0": "pass",
+                "base-seed-1": "pass",
+                "base-seed-2": "pass",
+                "base-seed-3": "pass",
+                "base-seed-4": "pass",
+                "base-seed-5": "pass",
+                "base-seed-6": "pass",
+                "base-seed-7": "pass",
+                "base-seed-8": "pass",
+                "base-seed-9": "pass",
+                "base-seed-10": "pass",
+                "base-seed-11": "pass",
+                "base-seed-12": "pass",
+                "base-seed-13": "pass",
+                "base-seed-14": "pass",
+                "base-seed-15": "pass",
+                "base-seed-16": "pass",
+                "base-seed-17": "pass",
+                "base-seed-18": "pass",
+                "base-seed-19": "pass",
+                "sensitivity-dt-6.25e-05": "pass",
+                "sensitivity-dt-0.00025": "pass",
+                "sensitivity-normal-0.05": "pass",
+                "sensitivity-normal-0.2": "pass",
+                "refined-centres": "fail"
+              }
+            }
+          ]
+        }
+      ]
     },
     "tofu-sequential-cut": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 0c5edcd",

@@ -381,9 +381,17 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="banana-force.html">Banana single-cut force: 20 samplings and 64× particles</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 16236ef</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · All 20 samples and four sensitivity cases passed. The individual pre-board peaks averaged 0.8469 N. All four force-curve sensitivity values matched. The 64× particle case is pending.</p>
+<p class="task-register-engines">DexLab CPU TLMPM · 16236ef / 3be006e</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All 25 cases ran. The 20 samples and four sensitivity cases passed on both sources. The 64× knife was still 0.065 mm above the board at 0.5 s, failing both versions.</p>
 <p><a href="historical-retests.html#banana-force-retest">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Banana cutting force · 25 matched cases</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 16236ef</th><td>24 / 25</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 3be006e</th><td>24 / 25</td><td>0</td></tr>
+</tbody></table>
+<p>One point per pass over 20 matched samples, four one-factor variations and one 64× case. Both 64× runs missed board support. The new replay also exceeded the original checkpoint segment count.</p>
 </div>
 </article>
 <article class="task-register-entry">
