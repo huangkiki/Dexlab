@@ -163,7 +163,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">苹果抓梗 · SDF 接触</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两个引擎均通过 14 秒标准场景及已配对复测的两组扰动。MuJoCo 的三档步长全部通过。其余扰动及 PhysX 路径待完成。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两个引擎均通过 14 秒标准场景。已复测的三组扰动并列 3/3。MuJoCo 的三档步长全部通过。其余扰动及 PhysX 路径待完成。</p>
 <p><a href="historical-retests.html#apple-stem-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -182,6 +182,14 @@ AMP 记录器一致性失败 <amp-lift>
 </tbody></table>
 <p>同一标准任务、输入参数和判据。0.5、0.25、0.125 ms 每档通过得 1 分。两套运行环境的依赖版本随批次变化。</p>
 </div>
+<div class="task-register-ranking">
+<table><caption>苹果抓梗 · 已配对的 3 组扰动</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>3 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>3 / 3</td><td>0</td></tr>
+</tbody></table>
+<p>10 组冻结扰动中已有 3 组完成双引擎复测。相同苹果质量、初始位置与转角，通过 14 秒抓梗任务和原判据各得 1 分。两边沿用各自步长和控制设置。</p>
+</div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">
 <div><h3><a href="visual-comparisons.html#pinch">夹具夹持、抬升与释放</a></h3>
@@ -193,7 +201,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry" id="experiment-highlight-libero">
 <div><h3><a href="libero-workflow.html">LIBERO 原生抓取：诊断与改进</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 与 2.3.7 · robosuite 1.4.0</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 新版已复跑四项各 50 条示范。奶油奶酪、字母汤罐均 50/50，烧烤酱、沙拉酱均 48/50。后两项相同示范的旧版均为 49/50。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 新版已复跑五项各 50 条示范。奶油奶酪、字母汤罐各 50/50，烧烤酱、沙拉酱各 48/50，番茄蘸酱 45/50。共同比较见各任务排名。</p>
 <p><a href="historical-retests.html#libero-goal-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -227,6 +235,14 @@ AMP 记录器一致性失败 <amp-lift>
 <tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>48 / 50</td><td>0</td></tr>
 </tbody></table>
 <p>同一示范、初始状态、动作和控制间隔。终态满足原生入篮目标得 1 分。</p>
+</div>
+<div class="task-register-ranking">
+<table><caption>LIBERO 番茄蘸酱 · 50 条共同示范</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 2.3.7</th><td>48 / 50</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>45 / 50</td><td>0</td></tr>
+</tbody></table>
+<p>相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。</p>
 </div>
 </article>
 <article class="task-register-entry">

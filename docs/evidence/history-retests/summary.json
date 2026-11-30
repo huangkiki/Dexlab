@@ -337,8 +337,8 @@
         "en": "MuJoCo 4.0.1 and 2.3.7 · robosuite 1.4.0"
       },
       "outcome": {
-        "zh": "新版已复跑四项各 50 条示范。奶油奶酪、字母汤罐均 50/50，烧烤酱、沙拉酱均 48/50。后两项相同示范的旧版均为 49/50。",
-        "en": "The new release replayed 50 demonstrations per task across four tasks. Cream cheese and alphabet soup reached 50/50, and BBQ sauce and salad dressing 48/50 each. The old release reached 49/50 on the same cases for both sauces."
+        "zh": "新版已复跑五项各 50 条示范。奶油奶酪、字母汤罐各 50/50，烧烤酱、沙拉酱各 48/50，番茄蘸酱 45/50。共同比较见各任务排名。",
+        "en": "The new release replayed 50 demonstrations per task across five tasks. Cream cheese and alphabet soup reached 50/50, BBQ sauce and salad dressing 48/50 each, and ketchup 45/50. Each ranking uses the matching historical cases."
       },
       "detail": "historical-retests.html#libero-goal-retest",
       "comparisons": [
@@ -827,6 +827,128 @@
               }
             }
           ]
+        },
+        {
+          "title": {
+            "zh": "LIBERO 番茄蘸酱 · 50 条共同示范",
+            "en": "LIBERO ketchup · 50 shared demonstrations"
+          },
+          "method": {
+            "zh": "相同初态、动作、模型和控制时钟。到回合结束时满足入篮目标得 1 分。",
+            "en": "Identical initial states, actions, models and control clocks. Each demonstration satisfying containment at the end is worth one point."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "fail",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "fail",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "fail",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "fail",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "pass",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "fail",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            },
+            {
+              "label": "MuJoCo 2.3.7",
+              "cases": {
+                "demo_0": "pass",
+                "demo_1": "pass",
+                "demo_2": "pass",
+                "demo_3": "pass",
+                "demo_4": "pass",
+                "demo_5": "pass",
+                "demo_6": "pass",
+                "demo_7": "pass",
+                "demo_8": "pass",
+                "demo_9": "pass",
+                "demo_10": "pass",
+                "demo_11": "pass",
+                "demo_12": "pass",
+                "demo_13": "pass",
+                "demo_14": "pass",
+                "demo_15": "pass",
+                "demo_16": "pass",
+                "demo_17": "pass",
+                "demo_18": "pass",
+                "demo_19": "pass",
+                "demo_20": "fail",
+                "demo_21": "pass",
+                "demo_22": "pass",
+                "demo_23": "pass",
+                "demo_24": "pass",
+                "demo_25": "pass",
+                "demo_26": "pass",
+                "demo_27": "pass",
+                "demo_28": "pass",
+                "demo_29": "fail",
+                "demo_30": "pass",
+                "demo_31": "pass",
+                "demo_32": "pass",
+                "demo_33": "pass",
+                "demo_34": "pass",
+                "demo_35": "pass",
+                "demo_36": "pass",
+                "demo_37": "pass",
+                "demo_38": "pass",
+                "demo_39": "pass",
+                "demo_40": "pass",
+                "demo_41": "pass",
+                "demo_42": "pass",
+                "demo_43": "pass",
+                "demo_44": "pass",
+                "demo_45": "pass",
+                "demo_46": "pass",
+                "demo_47": "pass",
+                "demo_48": "pass",
+                "demo_49": "pass"
+              }
+            }
+          ]
         }
       ]
     },
@@ -911,8 +1033,8 @@
     "apple": {
       "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
       "outcome": {
-        "zh": "两个引擎均通过 14 秒标准场景及已配对复测的两组扰动。MuJoCo 的三档步长全部通过。其余扰动及 PhysX 路径待完成。",
-        "en": "Both engines passed the 14-second standard scene and two paired perturbations. The current MuJoCo stack passed all three timesteps. Remaining perturbations and the PhysX path are pending."
+        "zh": "两个引擎均通过 14 秒标准场景。已复测的三组扰动并列 3/3。MuJoCo 的三档步长全部通过。其余扰动及 PhysX 路径待完成。",
+        "en": "Both engines passed the 14-second standard scene and tied at 3/3 on the completed perturbations. The current MuJoCo stack passed all three timesteps. Remaining perturbations and the PhysX path are pending."
       },
       "detail": "historical-retests.html#apple-stem-retest",
       "comparisons": [
@@ -964,6 +1086,34 @@
                 "500us": "pass",
                 "250us": "fail",
                 "125us": "pass"
+              }
+            }
+          ]
+        },
+        {
+          "title": {
+            "zh": "苹果抓梗 · 已配对的 3 组扰动",
+            "en": "Apple-stem grasp · 3 matched perturbations"
+          },
+          "method": {
+            "zh": "10 组冻结扰动中已有 3 组完成双引擎复测。相同苹果质量、初始位置与转角，通过 14 秒抓梗任务和原判据各得 1 分。两边沿用各自步长和控制设置。",
+            "en": "Both engines completed 3 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "regression-000": "pass",
+                "regression-002": "pass",
+                "regression-003": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "regression-000": "pass",
+                "regression-002": "pass",
+                "regression-003": "pass"
               }
             }
           ]
