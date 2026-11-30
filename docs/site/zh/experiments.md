@@ -419,8 +419,16 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">豆腐交叉浅切</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 5599c59</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 标准步长已复测通过。两道切口深约 6 mm，底部仍连通。半步长、未切和连续两刀回归待复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两档步长均通过。两道切口各约 6 mm，底部始终连通。未切对照和连续两刀回归仍在复测。</p>
 <p><a href="historical-retests.html#tofu-crossed-scoring-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>豆腐交叉浅切 · 两档共同步长</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · ee45965</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 5599c59</th><td>2 / 2</td><td>0</td></tr>
+</tbody></table>
+<p>5 mm 网格和 4.2 s 动作。切口够深且底部仍连通，每档得 1 分。</p>
 </div>
 </article>
 <article class="task-register-entry">

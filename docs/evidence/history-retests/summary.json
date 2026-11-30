@@ -2028,10 +2028,38 @@
     "tofu-scoring": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 5599c59",
       "outcome": {
-        "zh": "标准步长已复测通过。两道切口深约 6 mm，底部仍连通。半步长、未切和连续两刀回归待复测。",
-        "en": "The standard timestep passed. Both incisions were about 6 mm deep and the base remained connected. The half step, uncut control and two-cut regression are pending."
+        "zh": "两档步长均通过。两道切口各约 6 mm，底部始终连通。未切对照和连续两刀回归仍在复测。",
+        "en": "Both timesteps passed. Each cut was about 6 mm deep and the base stayed connected. The uncut control and two-cut regression are pending."
       },
-      "detail": "historical-retests.html#tofu-crossed-scoring-retest"
+      "detail": "historical-retests.html#tofu-crossed-scoring-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "豆腐交叉浅切 · 两档共同步长",
+            "en": "Crossed tofu scoring · two matched timesteps"
+          },
+          "method": {
+            "zh": "5 mm 网格和 4.2 s 动作。切口够深且底部仍连通，每档得 1 分。",
+            "en": "Same 5 mm grid and 4.2-second action. Each timestep scores one point if the shallow incisions pass the depth checks and the base stays connected."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · ee45965",
+              "cases": {
+                "physics-001-cross": "pass",
+                "physics-002-cross-half": "pass"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 5599c59",
+              "cases": {
+                "physics-001-cross": "pass",
+                "physics-002-cross-half": "pass"
+              }
+            }
+          ]
+        }
+      ]
     },
     "cloth-grasp": {
       "runtime": {

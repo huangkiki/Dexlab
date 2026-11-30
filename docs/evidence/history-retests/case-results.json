@@ -35940,6 +35940,396 @@
           ]
         }
       }
+    },
+    "latest_native_contact_replays": {
+      "scope": "Observation-only, same complete native trajectories and final goals",
+      "bounded_sha256": "52dd31a7f2eac5ccc4c87617f4b72cafeed1c1370c75ce9800352c7c553f3d20",
+      "cgroup_sha256": "0f7e1da817cbe58b7532c845ddf0b12778aeea98d8ca1b0e0bfa34214316663e",
+      "window_sha256": "915d2e71309bb62f94b8d170302202043b5075f967d68ae5923dfc6780f292c4",
+      "cases": {
+        "demo_21": {
+          "scope": "Native forces for a bounded interval of an exact original control replay",
+          "version": "4.0.1",
+          "motion_task": "libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+          "case": "demo_21",
+          "target_body": "tomato_sauce_1_main",
+          "target_weight_N": 0.5344795354645681,
+          "timestep_s": 0.002,
+          "time_basis": "force timestamp is the start of the just-finished solve; integration end is stored separately",
+          "original_run_sha256": "d036501f2eb4c5fb255fa948414e3b962133b49eea4e54d3e86e57dcf769293d",
+          "capture_run_sha256": "d17b19cdf9ff7c553a2fcdf520109d9205e62e10db2b43b6c661cd77b8ec79d0",
+          "readback_source_sha256": "d672c1f682891517c8242089fab7dab06a819e3a8ce9327071f3aa12a6ec08b8",
+          "native_substeps": 575,
+          "capture_sha256": "a8e819d881ee6ba960845f2a1b0380751140dbb5e09bda445cde1961f8276377",
+          "samples": [
+            {
+              "force_time_s": 3.0499999999998857,
+              "step_end_s": 3.0519999999998855,
+              "contact_forces_by_partner": {
+                "floor": {
+                  "world_force_on_target_N": [
+                    -24.303920021550244,
+                    2.263908056479148,
+                    40.54854701978995
+                  ],
+                  "solved_contacts": 39
+                },
+                "gripper0_right_gripper": {
+                  "world_force_on_target_N": [
+                    24.312387520391223,
+                    -2.264355179137879,
+                    -40.00826409698655
+                  ],
+                  "solved_contacts": 7
+                }
+              }
+            },
+            {
+              "force_time_s": 3.09999999999988,
+              "step_end_s": 3.10199999999988,
+              "contact_forces_by_partner": {
+                "floor": {
+                  "world_force_on_target_N": [
+                    -25.17968545549453,
+                    2.0515165287053283,
+                    37.19916781154421
+                  ],
+                  "solved_contacts": 30
+                },
+                "gripper0_right_gripper": {
+                  "world_force_on_target_N": [
+                    25.187152764891298,
+                    -2.051365730128996,
+                    -36.656916330836204
+                  ],
+                  "solved_contacts": 7
+                }
+              }
+            },
+            {
+              "force_time_s": 3.3499999999998527,
+              "step_end_s": 3.3519999999998524,
+              "contact_forces_by_partner": {
+                "floor": {
+                  "world_force_on_target_N": [
+                    -9.352466189098024,
+                    4.308451334103215,
+                    16.9277527091248
+                  ],
+                  "solved_contacts": 12
+                },
+                "gripper0_right_gripper": {
+                  "world_force_on_target_N": [
+                    8.5773855401354,
+                    1.035494443734918,
+                    -17.184430009153537
+                  ],
+                  "solved_contacts": 6
+                },
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    0.7729452692534795,
+                    -5.347234010592205,
+                    0.7930521477393393
+                  ],
+                  "solved_contacts": 1
+                }
+              }
+            },
+            {
+              "force_time_s": 3.499999999999836,
+              "step_end_s": 3.501999999999836,
+              "contact_forces_by_partner": {
+                "floor": {
+                  "world_force_on_target_N": [
+                    0.345396217237115,
+                    4.0660148345753875,
+                    4.080658670100799
+                  ],
+                  "solved_contacts": 1
+                },
+                "gripper0_right_gripper": {
+                  "world_force_on_target_N": [
+                    2.963361223836686,
+                    11.590738259890667,
+                    -10.907217558787922
+                  ],
+                  "solved_contacts": 2
+                },
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    -3.315214093259583,
+                    -15.689424602457025,
+                    7.350846405528557
+                  ],
+                  "solved_contacts": 5
+                }
+              }
+            },
+            {
+              "force_time_s": 3.6499999999998196,
+              "step_end_s": 3.6519999999998194,
+              "contact_forces_by_partner": {
+                "floor": {
+                  "world_force_on_target_N": [
+                    -0.16508165670037322,
+                    0.17942569880524273,
+                    0.4334132537273453
+                  ],
+                  "solved_contacts": 2
+                }
+              }
+            },
+            {
+              "force_time_s": 3.7499999999998086,
+              "step_end_s": 3.7519999999998084,
+              "contact_forces_by_partner": {
+                "floor": {
+                  "world_force_on_target_N": [
+                    -0.010099345309763863,
+                    -0.05328034211116624,
+                    0.44255216929340757
+                  ],
+                  "solved_contacts": 2
+                },
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    0.3178192375900539,
+                    -0.6555271257498112,
+                    0.5951446912112975
+                  ],
+                  "solved_contacts": 2
+                }
+              }
+            },
+            {
+              "force_time_s": 3.999999999999781,
+              "step_end_s": 4.001999999999781,
+              "contact_forces_by_partner": {
+                "floor": {
+                  "world_force_on_target_N": [
+                    0.00015956195321569853,
+                    -0.0003790611345608807,
+                    0.5343930771547166
+                  ],
+                  "solved_contacts": 6
+                }
+              }
+            }
+          ]
+        },
+        "demo_24": {
+          "scope": "Native forces for a bounded interval of an exact original control replay",
+          "version": "4.0.1",
+          "motion_task": "libero_object/pick_up_the_tomato_sauce_and_place_it_in_the_basket",
+          "case": "demo_24",
+          "target_body": "tomato_sauce_1_main",
+          "target_weight_N": 0.5344795354645681,
+          "timestep_s": 0.002,
+          "time_basis": "force timestamp is the start of the just-finished solve; integration end is stored separately",
+          "original_run_sha256": "4fcb4f94ccd45602c31ce91350f5ded88bb7fe8f88f464d89038199c2bfe1551",
+          "capture_run_sha256": "5a1c8ae4aa5a2e1934a5ffe9b786033953004535fafb4ea9c8286a9ff8eedffe",
+          "readback_source_sha256": "d672c1f682891517c8242089fab7dab06a819e3a8ce9327071f3aa12a6ec08b8",
+          "native_substeps": 650,
+          "capture_sha256": "b14a28c525874049ac7c150d12b9be4c2434b29a4576e00ddc2a24383f7574aa",
+          "samples": [
+            {
+              "force_time_s": 8.401999999999475,
+              "step_end_s": 8.403999999999476,
+              "contact_forces_by_partner": {
+                "gripper0_finger_joint1_tip": {
+                  "world_force_on_target_N": [
+                    12.742933687234752,
+                    21.61685904608988,
+                    -58.06121056345232
+                  ],
+                  "solved_contacts": 2
+                },
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    -7.65603422981695,
+                    -10.189327715616024,
+                    2.841061971819732
+                  ],
+                  "solved_contacts": 1
+                },
+                "gripper0_finger_joint2_tip": {
+                  "world_force_on_target_N": [
+                    -14.939950204922742,
+                    -18.10080716258373,
+                    7.562614884002546
+                  ],
+                  "solved_contacts": 1
+                },
+                "basket_1_main": {
+                  "world_force_on_target_N": [
+                    10.40501853308304,
+                    7.799468785965355,
+                    49.24645717026257
+                  ],
+                  "solved_contacts": 3
+                }
+              }
+            },
+            {
+              "force_time_s": 8.449999999999491,
+              "step_end_s": 8.451999999999492,
+              "contact_forces_by_partner": {
+                "gripper0_finger_joint1_tip": {
+                  "world_force_on_target_N": [
+                    15.467345448068114,
+                    4.605701580258808,
+                    -14.758413118999524
+                  ],
+                  "solved_contacts": 2
+                },
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    -3.4088539152453894,
+                    -3.418764294206944,
+                    1.326847720231923
+                  ],
+                  "solved_contacts": 1
+                },
+                "gripper0_finger_joint2_tip": {
+                  "world_force_on_target_N": [
+                    -15.319889377688506,
+                    -9.03779146001346,
+                    3.9822732113493635
+                  ],
+                  "solved_contacts": 1
+                },
+                "basket_1_main": {
+                  "world_force_on_target_N": [
+                    3.2674061788532667,
+                    7.850731127667911,
+                    10.019112444013237
+                  ],
+                  "solved_contacts": 1
+                }
+              }
+            },
+            {
+              "force_time_s": 8.499999999999508,
+              "step_end_s": 8.501999999999509,
+              "contact_forces_by_partner": {
+                "gripper0_finger_joint1_tip": {
+                  "world_force_on_target_N": [
+                    12.594076349240158,
+                    12.056590936181648,
+                    -7.294135927779
+                  ],
+                  "solved_contacts": 2
+                },
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    -2.3453846329481953,
+                    -3.2645863684119543,
+                    2.148140565640474
+                  ],
+                  "solved_contacts": 1
+                },
+                "gripper0_finger_joint2_tip": {
+                  "world_force_on_target_N": [
+                    -10.254305540623205,
+                    -8.819835226352481,
+                    5.701384496230487
+                  ],
+                  "solved_contacts": 1
+                }
+              }
+            },
+            {
+              "force_time_s": 8.699999999999575,
+              "step_end_s": 8.701999999999575,
+              "contact_forces_by_partner": {
+                "gripper0_finger_joint1_tip": {
+                  "world_force_on_target_N": [
+                    2.6588724373780335,
+                    2.530991065947838,
+                    -1.2348202419142242
+                  ],
+                  "solved_contacts": 2
+                },
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    -0.927792762016489,
+                    -0.7740658090409517,
+                    0.5997481318600084
+                  ],
+                  "solved_contacts": 1
+                },
+                "gripper0_finger_joint2_tip": {
+                  "world_force_on_target_N": [
+                    -1.7179638456632709,
+                    -1.7503412415456043,
+                    1.173961997227925
+                  ],
+                  "solved_contacts": 1
+                }
+              }
+            },
+            {
+              "force_time_s": 8.899999999999642,
+              "step_end_s": 8.901999999999642,
+              "contact_forces_by_partner": {
+                "basket_1_main": {
+                  "world_force_on_target_N": [
+                    0.12278474886527713,
+                    -0.155371205505122,
+                    0.32981978904055154
+                  ],
+                  "solved_contacts": 3
+                }
+              }
+            },
+            {
+              "force_time_s": 9.199999999999742,
+              "step_end_s": 9.201999999999742,
+              "contact_forces_by_partner": {
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    -0.23760329106088876,
+                    -0.14224974184404027,
+                    -0.017181254621675655
+                  ],
+                  "solved_contacts": 1
+                },
+                "basket_1_main": {
+                  "world_force_on_target_N": [
+                    0.23793763255330597,
+                    0.1435548559140536,
+                    0.55202795238133
+                  ],
+                  "solved_contacts": 1
+                }
+              }
+            },
+            {
+              "force_time_s": 9.447999999999825,
+              "step_end_s": 9.449999999999825,
+              "contact_forces_by_partner": {
+                "gripper0_rightfinger": {
+                  "world_force_on_target_N": [
+                    -0.09747798910930722,
+                    -0.03420537231721943,
+                    0.1293894703067693
+                  ],
+                  "solved_contacts": 1
+                },
+                "basket_1_main": {
+                  "world_force_on_target_N": [
+                    0.03961396921014883,
+                    0.08463143343054495,
+                    0.4722974421283943
+                  ],
+                  "solved_contacts": 1
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "rss_wiping_superdex_101_pair_01": {
@@ -50807,6 +51197,129 @@
           "det_f_range": [
             0.9619699395566835,
             1.0124474409873303
+          ],
+          "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
+        }
+      },
+      {
+        "source_frozen_for_retest": "ee45965bfa1e4c8549fc697cfd7597a6983d2fbf",
+        "source_sha256": {
+          "cutting.py": "df1fa57226783d7e414fa66e9a81accf929ec2c83e4963e824637911aae0c7e1",
+          "cutting_geometry.py": "8bd675ce801dd07d53800a60216db2dce6695e7e100b0caf421bd96e37be2846",
+          "tofu_cut.py": "d04f60183802d97540ab8abec3fa0ec7f6a3e9956d7a057a2cc2f8776e9e3f85",
+          "cutting_score.py": "4f69346aebde131a10b0951dbf8219972c68ab956da74d65d0cd89c93c4451b5"
+        },
+        "case": "physics-002-cross-half",
+        "historical_report_sha256": "5d7d9e7aeaf2da5d36d7c500185540c799c268f2c1e5bf97f3f7d80975261b6d",
+        "historical_manifest_sha256": "f7f7947791f5166c16f07d0f9100ace9039a0ed89e8714ac31770fb4a192bff5",
+        "retest_bounded_sha256": "2dd7abb25ac9d3ba127e1ca5c48ee9cecc4b07d3d0ce9de13a45571cb75c7938",
+        "retest_cgroup_sha256": "8ac90f982d75b0e8f344551f948846ae2a554d51718c2f77ccd74d1e554f6488",
+        "wall_s": 709.5125211100021,
+        "state_and_trace_sha256": {
+          "states.npz": "3f5a21c539a91b2dfaa8e11d1bcd717d58c7d359f519aa0ed593dcd4848e97cd",
+          "trace.npz": "1eb39a7595cf92e04441a06b8ced9c1da9d86c3cf71a537243b3b860e0f30a08"
+        },
+        "matching_trace_arrays": [
+          "blade_board_impulse_ns",
+          "blade_position_m",
+          "blade_velocity_m_s",
+          "blade_yaw_rad",
+          "board_impulse_ns",
+          "contact_work_j",
+          "cut_index",
+          "cutting_active",
+          "drive_force_n",
+          "external_impulse_ns",
+          "guide_reaction_torque_nm",
+          "labelled_particles",
+          "material_reaction_n",
+          "maximum_det_f",
+          "maximum_material_overlap_m",
+          "maximum_proxy_overlap_m",
+          "maximum_rigid_overlap_m",
+          "minimum_det_f",
+          "momentum_ns",
+          "momentum_residual_ns",
+          "target_edge_m",
+          "time_s"
+        ],
+        "new_trace_arrays": [],
+        "changed_or_missing_trace_arrays": [],
+        "state_sha256_matches": true,
+        "historical_passed": true,
+        "passed": true,
+        "score": {
+          "schema_version": 1,
+          "task": "tofu-scoring",
+          "mode": "full",
+          "passed": true,
+          "checks": {
+            "complete_duration": true,
+            "initially_connected": true,
+            "persistent_cut_labels": true,
+            "momentum_balance": true,
+            "frame_momentum_matches": true,
+            "external_impulse_matches": true,
+            "blade_reaction_feedback": true,
+            "positive_jacobian": true,
+            "bounded_overlap": true,
+            "blade_withdrawn": true,
+            "nonzero_material_reaction": true,
+            "one_component_at_scoring_events": true,
+            "uncut_connected_base": true,
+            "two_opposing_partial_cuts": true,
+            "shallow_measured_depth": true
+          },
+          "component_mass_fractions": [
+            1.0
+          ],
+          "progressive_components": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "scoring_side_counts": [
+            [
+              324,
+              324
+            ],
+            [
+              324,
+              324
+            ]
+          ],
+          "scoring_maximum_depth_m": [
+            0.005965845474885368,
+            0.005964191202951979
+          ],
+          "initial_components": 1,
+          "final_components": 1,
+          "mass_kg": 0.06682500000000002,
+          "particle_count": 3888,
+          "momentum_error_ns": 4.8382521947165635e-17,
+          "frame_momentum_error_ns": 0.0,
+          "external_impulse_error_ns": 2.710505431213761e-20,
+          "blade_impulse_error_ns": 6.939317420380856e-19,
+          "relative_motion_m": null,
+          "left_displacement_m": [
+            -8.718968138551712e-05,
+            7.224445093368431e-18,
+            -0.0004733661489568636
+          ],
+          "right_displacement_m": [
+            8.718968138556396e-05,
+            1.018703868402841e-17,
+            -0.0004733661489568705
+          ],
+          "piece_displacements_m": [],
+          "peak_material_reaction_n": 0.008679730589845627,
+          "maximum_proxy_overlap_m": 4.430628590097177e-05,
+          "det_f_range": [
+            0.9640404168999518,
+            1.0139708025578962
           ],
           "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
         }

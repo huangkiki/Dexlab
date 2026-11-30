@@ -419,8 +419,16 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="tofu-scoring.html">Crossed shallow tofu cuts</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 5599c59</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The standard timestep passed. Both incisions were about 6 mm deep and the base remained connected. The half step, uncut control and two-cut regression are pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both timesteps passed. Each cut was about 6 mm deep and the base stayed connected. The uncut control and two-cut regression are pending.</p>
 <p><a href="historical-retests.html#tofu-crossed-scoring-retest">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Crossed tofu scoring · two matched timesteps</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · ee45965</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 5599c59</th><td>2 / 2</td><td>0</td></tr>
+</tbody></table>
+<p>Same 5 mm grid and 4.2-second action. Each timestep scores one point if the shallow incisions pass the depth checks and the base stays connected.</p>
 </div>
 </article>
 <article class="task-register-entry">

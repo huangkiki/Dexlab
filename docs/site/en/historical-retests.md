@@ -103,7 +103,14 @@ The shallow-cut control formed two pieces after the first cut. During the second
 (tofu-crossed-scoring-retest)=
 ## Crossed shallow tofu cuts
 
-The standard 0.25 ms case ran on DexLab CPU TLMPM `ee45965` with the original 5 mm grid and 4.2 s action. Both cuts left the block in one piece. The measured incision depths were 5.977 mm and 5.967 mm. The independent score passed all original checks. The saved state hash and 22 shared time series matched the archived source `5599c59`. The half step, uncut control and two-cut regression are still in progress. [Original protocol and evidence](tofu-scoring.md)
+DexLab CPU TLMPM `ee45965` used the original 5 mm grid and 4.2-second action at both timesteps. Both sources scored **2/2**. The block started as one piece and its base stayed connected after both incisions.
+
+| Timestep | Incision depths | Maximum proxy overlap |
+| --- | ---: | ---: |
+| 0.25 ms | 5.977 / 5.967 mm | 0.182 mm |
+| 0.125 ms | 5.966 / 5.964 mm | 0.044 mm |
+
+Each saved state hash and all 22 shared time series match the corresponding archive from source `5599c59`. The uncut control and two-cut regression are still in progress. [Original protocol and evidence](tofu-scoring.md)
 
 (banana-three-cut-retest)=
 ## Three sequential banana cuts · Standard, half timestep and finer grid
@@ -181,12 +188,12 @@ Six ketchup demonstrations failed on at least one version. Poses use the 20 Hz c
 | `demo_29` · 2.3.7 | Both bottles had shifted about 14 mm by the first close. On the old retry at 4.70 s, the right pad applied 117.4 N downward and the floor supplied 118.0 N upward. Neither pad made contact at 5.10 s and the bottle finished 549 mm from the basket. The new retry had bilateral fingertip contact at 4.70 s and the 4.972 s sample showed no floor support. The fingers supplied 0.546 N upward at 5.10 s. The bottle then reached the goal at 9.55 s. |
 | `demo_46` · 4.0.1 | Both bottles had shifted about 18 mm at the first close at 3.00 s. The new bottle rose 96 mm and then fell. At the 7.50 s retry, the new gripper body applied 73.5 N downward against 74.0 N of floor support, then lifted the bottle. At 11.05 s the new bottle was 100 mm from the basket and the old one 37 mm. After opening, the new bottle contacted only the basket at 11.922 s and the floor at 12.314 s. It missed the goal and ended 208 mm away. Aligning object orientation and contacts from regrasp to placement would explain the growing offset. |
 
-The two tomato-sauce failures on the current release occurred during grasp acquisition and release.
+The two current tomato-sauce failures occurred during approach and placement. Force observations come from native substeps and the current observation-only replay reproduced the original trajectory and goal flags.
 
 | Demonstration | First observable deviation on 4.0.1 and task consequence |
 | --- | --- |
-| `demo_21` | After closing at 3.35 s, the bottle shifted 15.9 mm laterally by 3.75 s and rose only 2.8 mm. The hand continued lifting, and the bottle stayed on the floor 361 mm from the basket. On 2.3.7 the floor still supported the bottle at 3.50 s. At 3.60 s the two pads supplied 0.574 N upward against a weight of 0.506 N. The goal first passed at 6.60 s. New pad contacts from 3.35 to 3.75 s would distinguish pushing the bottle aside from losing support after gripping it. |
-| `demo_24` | The first close produced no sustained carry in either run. At the 3.95 s opening, the new bottle was 11.8 mm above its start and the old bottle was back at floor height. After closing again at 4.85 s, both lifted it about 19 cm. On 4.0.1, the bottle center was 176.7 mm high at the 8.50 s opening and still 175.8 mm at the 9.45 s end, with the goal false. On 2.3.7, pad contact persisted at 8.75 s, then disappeared by the first goal at 8.90 s. New measured finger positions and native contacts after opening would identify what kept the bottle high. |
+| `demo_21` | During approach, the gripper body was already pressing down with 36.7 N at 3.100 s while the floor pushed up with 37.2 N. At the 3.35 s close, the bottle was still loaded against the floor and had no sustained bilateral grip. By 3.75 s it had shifted sideways 15.9 mm and risen only 2.8 mm. At 4.000 s only the floor supported it. The bottle ended 361 mm from the basket. On 2.3.7 the two pads supplied 0.574 N upward at 3.60 s and the bottle reached the goal at 6.60 s. Contact locations and the approach path would identify what first put the bottle under the gripper body. |
+| `demo_24` | Neither run sustained the first lift. Both lifted the bottle by about 19 cm after retrying at 4.85 s. In 4.0.1 it met the basket at 8.402 s, before the 8.50 s open command, with an upward force of 49.2 N from the basket. Contact persisted after opening. At 9.448 s the basket and right finger still supported the bottle with 0.472 N and 0.129 N upward, against a 0.534 N bottle weight. Its center ended at 175.8 mm with the goal false. On 2.3.7 the pads detached and the goal was first met at 8.90 s. Bottle orientation and the basket contact coordinates would identify where the bottle caught. |
 
 All scores here use final goals. The new force data come from replays with verified original trajectories and goals. Force timestamps are native solve times. [Original workflow and held-out physics scores](libero-workflow.md)
 
