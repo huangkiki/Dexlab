@@ -1,5 +1,7 @@
 # 当我们在讨论灵巧手仿真时，我们在讨论什么
 
+**2026-11-30 专题增补：[机器人世界模型：从动作预测到可信训练环境](https://huangkiki.github.io/Dexlab/zh-cn/latest/robot-world-models.html)。** 补齐 Cosmos 各分支、Uranus 同类环境、模型内策略学习、结构化状态与评测；[证据目录](https://huangkiki.github.io/Dexlab/zh-cn/latest/robot-world-model-catalogue.html)逐项记录输入输出、固定版本、结果分母和公开状态。TensorOrbit 的代码策略修改与神经策略 RL 分开解释。
+
 **2026-11-19 专题增补：[Felis：六电机主动脊柱是机制，事件触发的策略合同才是可迁移部分](https://huangkiki.github.io/Dexlab/zh-cn/latest/dexterous-hand-simulation.html#felis-policy-contract)。** 该项目公开推理代码与三个训练好的策略，不是训练框架。DexLab 暂观察欠驱动机构，先借鉴其观测、reset、release 和控制器边界。
 
 **2026-11-18 专题增补：[RaiSim：CPU 快速训练不等于全局物理更准](https://huangkiki.github.io/Dexlab/zh-cn/latest/_static/research/dexterous-simulation.html#raisim-physics-boundary)。** RaiSim 的论文影响力和真机迁移证据主要来自高频机器人控制，不是所有接触任务上的精度排名。DexLab 可把它作为独立求解器对照，但暂不应把所有任务迁移过去。

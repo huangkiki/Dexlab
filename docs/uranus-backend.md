@@ -1,5 +1,7 @@
 # Uranus: a generative observation backend (candidate)
 
+See the [robot world model survey](https://huangkiki.github.io/Dexlab/en/latest/robot-world-models.html) and [pinned-source catalogue](https://huangkiki.github.io/Dexlab/en/latest/robot-world-model-catalogue.html) for peer environments and learning routes. This page retains Uranus-specific interfaces, candidate integration and validation status.
+
 [English](https://huangkiki.github.io/Dexlab/en/latest/uranus-backend.html) | [简体中文](https://huangkiki.github.io/Dexlab/zh-cn/latest/uranus-backend.html)
 
 > **Status: documented candidate backend. No DexLab runner exists and no formal cohort has included it.** This page defines the interface, evaluation method and evidence boundary; paper results are not DexLab reproductions.

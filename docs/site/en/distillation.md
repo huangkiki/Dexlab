@@ -5,6 +5,8 @@ Deep technical distillations of external papers and projects: what the external 
 ```{toctree}
 :hidden:
 
+robot-world-models
+robot-world-model-catalogue
 neural-actuator
 mask-conditioned-gcrl
 physcapbench

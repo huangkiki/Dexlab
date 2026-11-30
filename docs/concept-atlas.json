@@ -83,6 +83,72 @@
   },
   "concepts": [
     {
+      "id": "robot-world-models",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "robot-world-models.html",
+      "distillation": true,
+      "updated": "2026-11-30",
+      "topic": "skills-evaluation",
+      "name": {
+        "zh": "机器人世界模型：从动作预测到可信训练环境",
+        "en": "Robot world models: from action prediction to trustworthy training environments"
+      },
+      "tags": {
+        "zh": [
+          "世界模型",
+          "策略学习",
+          "动作响应"
+        ],
+        "en": [
+          "world models",
+          "policy learning",
+          "action response"
+        ]
+      },
+      "aliases": {
+        "zh": [
+          "Cosmos",
+          "Uranus",
+          "GE-Sim",
+          "WoVR",
+          "VLAW",
+          "TensorOrbit"
+        ],
+        "en": [
+          "Cosmos",
+          "Uranus",
+          "GE-Sim",
+          "WoVR",
+          "VLAW",
+          "TensorOrbit"
+        ]
+      },
+      "summary": {
+        "zh": "比较机器人动作条件环境、策略优化与结构化状态，保留固定来源、独立验证和公开实现边界。",
+        "en": "Compare action-conditioned environments, policy optimization and structured states, preserving pinned sources, independent validation and release boundaries."
+      },
+      "relations": [
+        {
+          "type": "related",
+          "target": "task-success"
+        },
+        {
+          "type": "related",
+          "target": "evidence-boundary"
+        },
+        {
+          "type": "related",
+          "target": "readback"
+        },
+        {
+          "type": "related",
+          "target": "contact"
+        }
+      ]
+    },
+    {
       "id": "complementarity-contact-models",
       "group": "synthesis",
       "level": "core",

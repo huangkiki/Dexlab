@@ -1,5 +1,7 @@
 # What are we discussing when we discuss dexterous-hand simulation?
 
+**2026-11-30 addition: [Robot world models: from action prediction to trustworthy training environments](https://huangkiki.github.io/Dexlab/en/latest/robot-world-models.html).** The survey covers Cosmos branches, Uranus peers, model-based policy learning, structured states and evaluation. The [evidence catalogue](https://huangkiki.github.io/Dexlab/en/latest/robot-world-model-catalogue.html) records interfaces, pinned sources, result denominators and release status, separating TensorOrbit code-policy revision from neural-policy RL.
+
 **2026-11-19 addition: [Felis: a six-motor actuated spine is the mechanism; an event-triggered policy contract is the reusable lesson](https://huangkiki.github.io/Dexlab/en/latest/dexterous-hand-simulation.html#felis-policy-contract).** The project exposes inference code and three trained policies, not a training framework. DexLab should observe the underactuated mechanism while borrowing its explicit observation, reset, release and controller boundaries.
 
 **2026-11-18 addition: [RaiSim: fast CPU training is not evidence of universal physical accuracy](https://huangkiki.github.io/Dexlab/en/latest/_static/research/dexterous-simulation.html#raisim-physics-boundary).** RaiSim's publication footprint and hardware-transfer evidence come mainly from high-rate robot control, not from an all-task accuracy ranking. DexLab can use it as an independent solver probe without migrating every task.

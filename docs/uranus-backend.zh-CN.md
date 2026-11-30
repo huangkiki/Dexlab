@@ -1,5 +1,7 @@
 # Uranus：生成式环境后端（候选）
 
+同类环境与策略训练路线见[机器人世界模型调研](https://huangkiki.github.io/Dexlab/zh-cn/latest/robot-world-models.html)及[固定来源目录](https://huangkiki.github.io/Dexlab/zh-cn/latest/robot-world-model-catalogue.html)。这里继续只记录 Uranus 的接口、候选接入与验证状态。
+
 [English](https://huangkiki.github.io/Dexlab/en/latest/uranus-backend.html) | [简体中文](https://huangkiki.github.io/Dexlab/zh-cn/latest/uranus-backend.html)
 
 > **状态：文档化候选后端，尚未实现 DexLab runner，也未进入任何正式 cohort。** 本页定义接口、评测方法和证据边界；文中论文结果不是 DexLab 复现结果。
