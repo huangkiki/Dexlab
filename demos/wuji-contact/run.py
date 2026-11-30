@@ -49,6 +49,7 @@ def record(output, robot_root, protocol_path, case):
     asset_sha = scene.verify_assets(robot_root, Path(__file__).with_name("assets.json"))
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
+    package = "mujoco-core" if mujoco.__version__ == "4.0.1" else "mujoco"
     source = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
               for p in (Path(__file__), Path(scene.__file__), Path(preflight.__file__), Path(control.__file__),
                         Path(plan_wuji_pinch.__file__), protocol_path)}
@@ -56,7 +57,7 @@ def record(output, robot_root, protocol_path, case):
                     asset_manifest_sha256=asset_sha, version=mujoco.__version__, config=config,
                     runtime=dict(python=platform.python_version(), platform=platform.platform(),
                                  native_core=mujoco.mj_versionString(),
-                                 packages={name: version(name) for name in ("mujoco", "numpy", "scipy", "h5py")},
+                                 packages={name: version(name) for name in (package, "numpy", "scipy", "h5py")},
                                  native_binary_sha256={
                                      str(path.relative_to(Path(mujoco.__file__).parent)):
                                      hashlib.sha256(path.read_bytes()).hexdigest()

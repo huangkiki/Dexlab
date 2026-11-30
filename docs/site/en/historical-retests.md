@@ -19,6 +19,28 @@ A joint response pass requires both the original static and transient checks. Th
 
 Across the three impact cohorts, the 63 new runs exactly match the historical trajectory file and model XML SHA256 hashes. The independent discrete-update audit recomputed both one-step and complete rollouts for 54 of those trajectories, passing 54/54 on both. The original overlap, stiffness and contact-phase findings therefore apply to the reproduced trajectories.
 
+(incline-retest)=
+## RaiSim 2.19.0 incline
+
+The 2.18.1 cohort's nine scored cases and one collision-disabled control were repeated. Static and nominal zero-friction cases each passed 3/3. Frictional sliding passed 0/3. The total is 6/9, and the disabled-collision control was rejected as expected. All ten state files and all ten contact files match the 2.18.1 SHA256 hashes. [Frozen comparison](incline-latest.md) · [RaiSim release](https://github.com/raisimTech/raisim2Lib/releases/tag/v2.19.0)
+
+In the three frictional sliding cases, the cube begins at rest and accumulates angular impulse from contact as it starts sliding. Rotation first crosses the 0.01 rad limit at 0.055–0.056 s. Speed and position subsequently diverge from the translational reference, and peak rotation reaches 0.8337–0.8346 rad. The identical state and contact records carry over the original contact chronology. The precise mechanism of the contact distribution remains unresolved. [Case-level measurements and diagnosis](https://github.com/huangkiki/Dexlab/issues/431)
+
+(pinch-and-friction)=
+## Guided jaw loading and planar sliding
+
+| Task | Tested version | Retest outcome |
+| --- | --- | --- |
+| Guided-jaw load | MuJoCo 4.0.1 | Three passes, nine physical failures and six invalid records across 18 cases |
+| Planar sliding and friction | MuJoCo 4.0.1, SuperDex 1.0.1 FP64 | Both configurations passed 8/8 on the shared sliding and control cases |
+
+The guided-jaw criteria cover sustained bilateral contact, hold displacement, speed and impulse consistency. The original analysis distinguishes intermittent contact under low squeeze, creep under high squeeze, and impulse inconsistencies in borderline cases. [Original guided-jaw protocol and case analysis](https://github.com/huangkiki/Dexlab/blob/main/docs/pinch-load-results.md) · [Planar friction protocol](https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/FRICTION_RESPONSE.md)
+
+(wuji-hold-release)=
+## Wuji two-finger hold and release
+
+Both runs used MuJoCo 4.0.1. The fixed-wrist hand closes on the synthetic sphere and the preparation force is removed at 1.0 s. Both runs sustain bilateral contact throughout the two-second hold. With point contact, displacement first crosses 2 mm at 1.3595 s while sphere speed is 12.00 mm/s. Peak displacement reaches 2.734 mm. With torsional contact, peak displacement is 1.025 mm and hold and subsequent release both pass. The unload and no-contact controls have their own criteria. [Original task and control definitions](wuji-contact-report.md)
+
 ## 2026-11-30 · Tofu halving
 
 DexLab CPU TLMPM source `140970f` replayed five cases. Full cut, half timestep and finer grid each produced two pieces with 50% of the mass each. Following the one-sided probe impulse at 2.4 s the relative displacements were 3.221, 4.187 and 2.863 mm.

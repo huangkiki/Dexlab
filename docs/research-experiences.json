@@ -459,6 +459,21 @@
         }
       },
       {
+        "id": "planar-friction",
+        "group": "rigid-contact",
+        "title": {
+          "zh": "平面滑动与摩擦",
+          "en": "Planar sliding and friction"
+        },
+        "engines": "MuJoCo · SuperDex",
+        "historical_runtime": "MuJoCo 3.14.0 · SuperDex 1.0.0 FP64",
+        "finding": {
+          "zh": "原 16 个平面运动与对照工况通过。",
+          "en": "All 16 historical planar cases and controls passed."
+        },
+        "link": "https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/FRICTION_RESPONSE.md"
+      },
+      {
         "id": "impact",
         "title": {
           "zh": "碰撞与接触起始",

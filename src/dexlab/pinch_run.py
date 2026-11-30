@@ -138,9 +138,14 @@ def main():
     args = parser.parse_args()
     import mujoco as mj
     p = json.loads(args.manifest.read_text())
-    if len(p['cases']) != 18 or p['version'] != mj.mj_versionString():
+    version = p['version']
+    if len(p['cases']) != 18 or version != mj.mj_versionString():
         raise ValueError('Budget/version mismatch')
-    identity = mujoco_profile_identity(package_identity('mujoco'), mj.mj_versionString(),profile='qualification-3.15.0')
+    packages = {'3.15.0': 'mujoco', '4.0.1': 'mujoco-core'}
+    if version not in packages:
+        raise ValueError(f'Unsupported pinch runtime {version}')
+    identity = mujoco_profile_identity(package_identity(packages[version]), mj.mj_versionString(),
+                                       profile=f'qualification-{version}')
     args.output.mkdir(parents=True,exist_ok=False)
     (args.output/'manifest.json').write_bytes(args.manifest.read_bytes())
     start = time.perf_counter()

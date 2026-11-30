@@ -31,9 +31,9 @@ AMP 记录器一致性失败 <amp-lift>
 <div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry" id="experiment-highlight-incline">
 <div><h3><a href="visual-comparisons.html#incline">斜面静止与滑动</a></h3>
-<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 · Genesis 1.5.0 · Newton Physics 1.8.0 · PhysX 5.9.1 · Drake 1.59.0 · Chaos UE 5.8.4 · Bullet 3.2.7 · SOFA 26.06.00 · RaiSim 2.18.1</p></div>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 · Genesis 1.5.0 · Newton Physics 1.8.0 · PhysX 5.9.1 · Drake 1.59.0 · Chaos UE 5.8.4 · Bullet 3.2.7 · SOFA 26.06.00 · RaiSim 2.19.0</p></div>
 <div class="task-register-result"><p><strong>近期复测</strong> · 10 个实测版本各跑 9 个计分工况，另加 1 个禁碰撞对照。</p>
-<p><a href="incline-latest.html">复测记录与判据</a></p>
+<p><a href="historical-retests.html#incline-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
 <table><caption>斜面复测排名</caption>
@@ -42,7 +42,7 @@ AMP 记录器一致性失败 <amp-lift>
 <tr><td>2</td><th scope="row">PhysX 5.9.1</th><td>7 / 9</td><td>1</td></tr>
 <tr><td>3</td><th scope="row">Genesis 1.5.0</th><td>6 / 9</td><td>0</td></tr>
 <tr><td>3</td><th scope="row">Drake 1.59.0</th><td>6 / 9</td><td>0</td></tr>
-<tr><td>3</td><th scope="row">RaiSim 2.18.1</th><td>6 / 9</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">RaiSim 2.19.0</th><td>6 / 9</td><td>0</td></tr>
 <tr><td>6</td><th scope="row">Chaos UE 5.8.4</th><td>5 / 9</td><td>0</td></tr>
 <tr><td>7</td><th scope="row">MuJoCo 4.0.1</th><td>3 / 9</td><td>0</td></tr>
 <tr><td>7</td><th scope="row">Bullet 3.2.7</th><td>3 / 9</td><td>0</td></tr>
@@ -74,6 +74,21 @@ AMP 记录器一致性失败 <amp-lift>
 <tr><td>2</td><th scope="row">SuperDex 1.0.1 FP64 · load damping</th><td>0 / 3</td><td>0</td></tr>
 </tbody></table>
 <p>同一 0.2 kg 方块、目标刚度和阻尼。静态与瞬态门槛都通过才得 1 分。</p>
+</div>
+</article>
+<article class="task-register-entry">
+<div><h3><a href="https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/FRICTION_RESPONSE.md">平面滑动与摩擦</a></h3>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 同一组 8 个滑动与对照工况，两个配置均通过 8/8。</p>
+<p><a href="historical-retests.html#pinch-and-friction">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>平面摩擦 · 8 个共同工况</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>8 / 8</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>8 / 8</td><td>0</td></tr>
+</tbody></table>
+<p>按原平面运动判据，每通过一例得 1 分。同分并列。</p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -126,8 +141,9 @@ AMP 记录器一致性失败 <amp-lift>
 <div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry">
 <div><h3><a href="wuji-contact.html">Wuji 双指夹球</a></h3>
-<p class="task-register-engines">MuJoCo 3.17.0 CPU FP64</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 加入抗扭接触后，两秒保持段最大角速度由 29.336 降至 0.025 rad/s，随后释放通过。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 CPU FP64</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两秒保持的最大位移，点接触 2.734 mm，抗扭接触 1.025 mm。后者通过 2 mm 保持门槛与释放复验。</p>
+<p><a href="historical-retests.html#wuji-hold-release">复测记录与判据</a></p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -138,8 +154,9 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">
 <div><h3><a href="visual-comparisons.html#pinch">夹具夹持、抬升与释放</a></h3>
-<p class="task-register-engines">Genesis 1.4.3（力限夹持） · MuJoCo 3.15.0（独立加载协议）</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · Genesis 力限夹持中 0.4 N 滑脱，0.8 N 保持并释放。独立的 MuJoCo 加载夹持实验 3/18 通过、9 例物理失败、6 例记录无效。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · Genesis 1.4.3（独立的历史力限夹持）</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · MuJoCo 引导夹爪加载复测 18 例，3 例通过、9 例物理失败、6 例记录无效。Genesis 独立工况保留历史版。</p>
+<p><a href="historical-retests.html#pinch-and-friction">复测记录与判据</a></p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">

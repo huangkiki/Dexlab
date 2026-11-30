@@ -29,8 +29,10 @@ def task_rankings(comparisons, language):
     zh = language == "zh"
     for comparison in comparisons:
         profiles = comparison["profiles"]
+        if len(profiles) < 2:
+            raise ValueError("A task ranking requires at least two profiles")
         cases = set(profiles[0]["cases"])
-        if len(profiles) < 2 or not cases or any(set(p["cases"]) != cases for p in profiles):
+        if not cases or any(set(p["cases"]) != cases for p in profiles):
             raise ValueError("Only profiles with the same complete case set can be ranked")
         if any(status not in ("pass", "fail", "invalid")
                for p in profiles for status in p["cases"].values()):
@@ -59,9 +61,16 @@ def task_rankings(comparisons, language):
         yield "</div>"
 
 
-def incline_catalogue_result(report):
+def incline_catalogue_result(report, profile_updates):
     profiles = []
-    for profile in report["profiles"]:
+    if profile_updates.keys() - {profile["engine"] for profile in report["profiles"]}:
+        raise ValueError("Incline update refers to an unknown profile")
+    for frozen in report["profiles"]:
+        profile = profile_updates.get(frozen["engine"], frozen)
+        if profile["engine"] != frozen["engine"]:
+            raise ValueError("Incline update changed the engine identity")
+        cases = [dict(row, timestep=row["timestep_s"]) for row in profile["cases"]]
+        incline_case_cells(cases, profile["engine"])
         version = f'UE {profile["version"]}' if profile["engine"] == "Chaos" else profile["version"]
         profiles.append({
             "label": f'{profile["engine"]} {version}',
@@ -79,7 +88,7 @@ def incline_catalogue_result(report):
             "zh": "10 个实测版本各跑 9 个计分工况，另加 1 个禁碰撞对照。",
             "en": "All 10 tested versions ran nine scored cases plus one collision-disabled control each.",
         },
-        "detail": "incline-latest.html",
+        "detail": "historical-retests.html#incline-retest" if profile_updates else "incline-latest.html",
         "comparisons": [{
             "title": {"zh": "斜面复测排名", "en": "Incline retest ranking"},
             "method": note,
@@ -88,12 +97,14 @@ def incline_catalogue_result(report):
     }
 
 
-def catalogue(index, language, latest_incline, updates):
+def catalogue(index, language, latest_incline, retests):
     rows = index["catalogue"]
     ids = {row["id"] for row in rows}
     if len(ids) != len(rows) or {row["group"] for row in rows} != set(CATALOGUE_GROUPS):
         raise ValueError("Expected unique catalogue entries in the published task groups")
-    updates = updates | {"six-engine-incline": incline_catalogue_result(latest_incline)}
+    updates = retests["tasks"] | {
+        "six-engine-incline": incline_catalogue_result(latest_incline, retests.get("incline_profiles", {})),
+    }
     if updates.keys() - ids:
         raise ValueError("Retest refers to an unknown catalogue task")
     zh = language == "zh"
@@ -692,7 +703,7 @@ def update(root=ROOT, check_only=False):
         replace_block(root / readme, ENGINE_MARKERS, f"\n{readme_summary}\n")
         replace_block(root / f"docs/site/{lang}/index.md", ENGINE_MARKERS, home_summary)
         replace_block(root / f"docs/site/{lang}/experiments.md", MARKERS,
-                      catalogue(index, lang, latest, retests["tasks"]))
+                      catalogue(index, lang, latest, retests))
         save(
             root / f"docs/site/{lang}/visual-comparisons.md",
             comparisons(index, manifest["experiences"], lang, root),

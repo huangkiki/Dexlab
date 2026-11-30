@@ -31,9 +31,9 @@ AMP recorder parity failure <amp-lift>
 <div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry" id="experiment-highlight-incline">
 <div><h3><a href="visual-comparisons.html#incline">Resting and sliding on an incline</a></h3>
-<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 · Genesis 1.5.0 · Newton Physics 1.8.0 · PhysX 5.9.1 · Drake 1.59.0 · Chaos UE 5.8.4 · Bullet 3.2.7 · SOFA 26.06.00 · RaiSim 2.18.1</p></div>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 · Genesis 1.5.0 · Newton Physics 1.8.0 · PhysX 5.9.1 · Drake 1.59.0 · Chaos UE 5.8.4 · Bullet 3.2.7 · SOFA 26.06.00 · RaiSim 2.19.0</p></div>
 <div class="task-register-result"><p><strong>Recent retest</strong> · All 10 tested versions ran nine scored cases plus one collision-disabled control each.</p>
-<p><a href="incline-latest.html">Retest evidence and criteria</a></p>
+<p><a href="historical-retests.html#incline-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
 <table><caption>Incline retest ranking</caption>
@@ -42,7 +42,7 @@ AMP recorder parity failure <amp-lift>
 <tr><td>2</td><th scope="row">PhysX 5.9.1</th><td>7 / 9</td><td>1</td></tr>
 <tr><td>3</td><th scope="row">Genesis 1.5.0</th><td>6 / 9</td><td>0</td></tr>
 <tr><td>3</td><th scope="row">Drake 1.59.0</th><td>6 / 9</td><td>0</td></tr>
-<tr><td>3</td><th scope="row">RaiSim 2.18.1</th><td>6 / 9</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">RaiSim 2.19.0</th><td>6 / 9</td><td>0</td></tr>
 <tr><td>6</td><th scope="row">Chaos UE 5.8.4</th><td>5 / 9</td><td>0</td></tr>
 <tr><td>7</td><th scope="row">MuJoCo 4.0.1</th><td>3 / 9</td><td>0</td></tr>
 <tr><td>7</td><th scope="row">Bullet 3.2.7</th><td>3 / 9</td><td>0</td></tr>
@@ -74,6 +74,21 @@ AMP recorder parity failure <amp-lift>
 <tr><td>2</td><th scope="row">SuperDex 1.0.1 FP64 · load damping</th><td>0 / 3</td><td>0</td></tr>
 </tbody></table>
 <p>Same 0.2 kg block, target stiffness and damping. One point only when both static and transient criteria pass.</p>
+</div>
+</article>
+<article class="task-register-entry">
+<div><h3><a href="https://github.com/huangkiki/Dexlab/blob/main/demos/contact-benchmark/FRICTION_RESPONSE.md">Planar sliding and friction</a></h3>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both configurations passed the same eight sliding and control cases.</p>
+<p><a href="historical-retests.html#pinch-and-friction">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Planar friction · eight matched cases</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>8 / 8</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>8 / 8</td><td>0</td></tr>
+</tbody></table>
+<p>One point per case that passes the original planar criteria. Ties share rank.</p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -126,8 +141,9 @@ AMP recorder parity failure <amp-lift>
 <div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry">
 <div><h3><a href="wuji-contact.html">Wuji two-finger sphere hold</a></h3>
-<p class="task-register-engines">MuJoCo 3.17.0 CPU FP64</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · Torsional contact reduced peak angular speed from 29.336 to 0.025 rad/s over the two-second hold. Release passed.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 CPU FP64</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Maximum displacement over the two-second hold was 2.734 mm for point contact and 1.025 mm for torsional contact. The latter met the 2 mm hold limit and passed release.</p>
+<p><a href="historical-retests.html#wuji-hold-release">Retest evidence and criteria</a></p>
 </div>
 </article>
 <article class="task-register-entry">
@@ -138,8 +154,9 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry" id="experiment-highlight-pinch">
 <div><h3><a href="visual-comparisons.html#pinch">Fixture pinch, lift &amp; release</a></h3>
-<p class="task-register-engines">Genesis 1.4.3 (force-limited grasp) · MuJoCo 3.15.0 (separate load protocol)</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · The Genesis fixture slipped at 0.4 N and held and released at 0.8 N. A separate MuJoCo load protocol has 3/18 passes, nine physical failures and six invalid records.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · Genesis 1.4.3 (separate historical force-limited grasp)</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The MuJoCo guided-jaw load retest had three passes, nine physical failures and six invalid records in 18 runs. Genesis retains its historical result.</p>
+<p><a href="historical-retests.html#pinch-and-friction">Retest evidence and criteria</a></p>
 </div>
 </article>
 <article class="task-register-entry" id="experiment-highlight-libero">

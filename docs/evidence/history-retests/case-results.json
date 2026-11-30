@@ -13852,5 +13852,2584 @@
         "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
       }
     }
-  ]
+  ],
+  "raisim_2_19_0": {
+    "score": {
+      "engine": "raisim",
+      "manifest_sha256": "0debc35631d476096676e0d14af2722ed17c787f90df0e005ffa768da0d72870",
+      "cases": [
+        {
+          "id": "static-d0.9-h0.002",
+          "regime": "static",
+          "timestep": 0.002,
+          "hashes": {
+            "states.csv": "cc81a29472f7f9cdeed4b59658f654311812a6abf4cdd9330584c3e978bc3ddb",
+            "readback.json": "a204c78e2e5d846cb3feff884ef86041d609d681111b1c9dcf56c53c430825f1",
+            "contacts.csv": "d3457548b30de7eb52f2b31a6cac4eb0f8a5feb61be86d5cfd22f3d536ec37aa",
+            "solver.csv": "5599cd750c5f39a4cdc02057bce807785158e9196536249b6c652c4014fd8ae7"
+          },
+          "status": "pass",
+          "metrics": {
+            "static_displacement_m": 5.390958804691812e-06,
+            "static_speed_m_s": 1.179694954590582e-07,
+            "sliding_velocity_rmse_m_s": 7.693314506738106e-08,
+            "sliding_position_rmse_m": 5.271345131845389e-08,
+            "acceleration_error_m_s2": 6.5111762676521e-08,
+            "rotation_rad": 1.059484087739044e-05,
+            "penetration_m": 1.8978724506169692e-05,
+            "force_balance_rmse_n": 6.065421744302161e-07
+          },
+          "checks": {
+            "rotation_rad": true,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "static_displacement_m": true,
+            "static_speed_m_s": true,
+            "continuous_support": true
+          },
+          "passed": true,
+          "acceleration_reference_m_s2": 0.0,
+          "acceleration_fitted_m_s2": 6.5111762676521e-08,
+          "full_velocity_rmse_m_s": 0.00016052963353269922,
+          "full_position_rmse_m": 5.2773960322282835e-06,
+          "impulse_residual_max_ns": 1.385579482530025e-16
+        },
+        {
+          "id": "static-d0.9-h0.001",
+          "regime": "static",
+          "timestep": 0.001,
+          "hashes": {
+            "states.csv": "7222bcab36e46d65082e1e1b415cfc45a10eea9a7f6d0d1d121fc77425eb37ec",
+            "readback.json": "bb05ba7b76302af41da356116e8ace02da22f8bf02943b693bc2fbc681aefae5",
+            "contacts.csv": "101692878272fb09e1f01ccbb80709940438d5ce6bead79b631db58776de7764",
+            "solver.csv": "11fc77971d930ddd2c482da1cf6cf78ac68be55d500312c3a1afcbbc69204bc1"
+          },
+          "status": "pass",
+          "metrics": {
+            "static_displacement_m": 1.6517983139488795e-06,
+            "static_speed_m_s": 1.3046437563153035e-07,
+            "sliding_velocity_rmse_m_s": 8.503995389220282e-08,
+            "sliding_position_rmse_m": 5.8203737881138605e-08,
+            "acceleration_error_m_s2": 7.196963468152541e-08,
+            "rotation_rad": 1.3059879580199042e-05,
+            "penetration_m": 4.833564586300548e-06,
+            "force_balance_rmse_n": 1.4799950028580235e-07
+          },
+          "checks": {
+            "rotation_rad": true,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "static_displacement_m": true,
+            "static_speed_m_s": true,
+            "continuous_support": true
+          },
+          "passed": true,
+          "acceleration_reference_m_s2": 0.0,
+          "acceleration_fitted_m_s2": 7.196963468152541e-08,
+          "full_velocity_rmse_m_s": 5.68520614023876e-05,
+          "full_position_rmse_m": 1.5347195861888545e-06,
+          "impulse_residual_max_ns": 6.945897980535959e-17
+        },
+        {
+          "id": "static-d0.9-h0.0005",
+          "regime": "static",
+          "timestep": 0.0005,
+          "hashes": {
+            "states.csv": "7574cc1227a39d1fcc486ca23963dab2e7483af1db51bd340423bddb8597a29c",
+            "readback.json": "9feac20b384643d8fb0b36cdd2c784a505792518c75b3427b32e461015183e45",
+            "contacts.csv": "01609dda599cb8f71fd8f9b10a2312920ac6d2b423b024dbdc7768d5ac1548af",
+            "solver.csv": "0fdcc72df010b0098c9c6f21e367dd9e5b3da594f070dbdc2a0f249f481f8ff9"
+          },
+          "status": "pass",
+          "metrics": {
+            "static_displacement_m": 4.897948160915009e-07,
+            "static_speed_m_s": 5.646540887322418e-08,
+            "sliding_velocity_rmse_m_s": 3.679797016401668e-08,
+            "sliding_position_rmse_m": 2.51712176391217e-08,
+            "acceleration_error_m_s2": 3.114305412481008e-08,
+            "rotation_rad": 5.7705792873350416e-06,
+            "penetration_m": 1.2402605369318809e-06,
+            "force_balance_rmse_n": 3.649014124043573e-08
+          },
+          "checks": {
+            "rotation_rad": true,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "static_displacement_m": true,
+            "static_speed_m_s": true,
+            "continuous_support": true
+          },
+          "passed": true,
+          "acceleration_reference_m_s2": 0.0,
+          "acceleration_fitted_m_s2": 3.114305412481008e-08,
+          "full_velocity_rmse_m_s": 2.0173873124157418e-05,
+          "full_position_rmse_m": 4.378290819301379e-07,
+          "impulse_residual_max_ns": 3.51221640940985e-17
+        },
+        {
+          "id": "sliding-d0.9-h0.002",
+          "regime": "sliding",
+          "timestep": 0.002,
+          "hashes": {
+            "states.csv": "12e40fa21bd87e39056449b2cfec65465efb825960440bbc8c5570c5bca12ff1",
+            "readback.json": "1114c7a15c6c548eea5c066a793b61407103302d931267cabc4b4f348f66fcb7",
+            "contacts.csv": "550227f1f33ff61a2413deeb706787f5549d7fb2862f796067de32f13467dfdc",
+            "solver.csv": "5c3161c30e3c148c49b7a7d4e8dcfc8d56560cf6b1d6c1d4d11cb994179e8d5d"
+          },
+          "status": "fail",
+          "metrics": {
+            "static_displacement_m": 3.2928247703558067,
+            "static_speed_m_s": 3.2844690907258745,
+            "sliding_velocity_rmse_m_s": 0.026496297853820176,
+            "sliding_position_rmse_m": 0.016852209033440452,
+            "acceleration_error_m_s2": 0.030384683717378902,
+            "rotation_rad": 0.8346378881816895,
+            "penetration_m": 1.6071763108950476e-05,
+            "force_balance_rmse_n": 0.0020243649929444275
+          },
+          "checks": {
+            "rotation_rad": false,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "sliding_velocity_rmse_m_s": false,
+            "sliding_position_rmse_m": false,
+            "acceleration_error_m_s2": true,
+            "continuous_support": true
+          },
+          "passed": false,
+          "acceleration_reference_m_s2": 1.608844063366257,
+          "acceleration_fitted_m_s2": 1.639228747083636,
+          "full_velocity_rmse_m_s": 0.04033285145759397,
+          "full_position_rmse_m": 0.03508968054123415,
+          "impulse_residual_max_ns": 1.0970772750765118e-16
+        },
+        {
+          "id": "sliding-d0.9-h0.001",
+          "regime": "sliding",
+          "timestep": 0.001,
+          "hashes": {
+            "states.csv": "ccd86fbb5d54edf2f5f5f0290272655b61e05e5f4570724a45e393d693718bb2",
+            "readback.json": "533ee82a240e94bc283a70cc3e3e81f304d0224a80beef777b41bbe0feb9e7d8",
+            "contacts.csv": "d80af96134bc76aa0951e08d8c32a4548eddb85200e03a61d682164f00f360f3",
+            "solver.csv": "aecad579c567e1152b7c21521f6dd81b53d507ae7a485d1314e054128c1499c2"
+          },
+          "status": "fail",
+          "metrics": {
+            "static_displacement_m": 3.290784459819125,
+            "static_speed_m_s": 3.2840791918367143,
+            "sliding_velocity_rmse_m_s": 0.02631939403948002,
+            "sliding_position_rmse_m": 0.016051598679658174,
+            "acceleration_error_m_s2": 0.030190095001010553,
+            "rotation_rad": 0.8339797315563622,
+            "penetration_m": 4.047810982156508e-06,
+            "force_balance_rmse_n": 0.0020109097603835334
+          },
+          "checks": {
+            "rotation_rad": false,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "sliding_velocity_rmse_m_s": false,
+            "sliding_position_rmse_m": false,
+            "acceleration_error_m_s2": true,
+            "continuous_support": true
+          },
+          "passed": false,
+          "acceleration_reference_m_s2": 1.608844063366257,
+          "acceleration_fitted_m_s2": 1.6390341583672676,
+          "full_velocity_rmse_m_s": 0.0401022842998502,
+          "full_position_rmse_m": 0.03396991685189949,
+          "impulse_residual_max_ns": 1.304310539226272e-16
+        },
+        {
+          "id": "sliding-d0.9-h0.0005",
+          "regime": "sliding",
+          "timestep": 0.0005,
+          "hashes": {
+            "states.csv": "612637997cb3f270e6569e15bb6eb2f8595bf825b99de5d519f527426a4cdc97",
+            "readback.json": "85ddf3fe29ba4d2413f516fedd0e0c0b108d25aa3e54f8de67ea70ec574399c4",
+            "contacts.csv": "c2613cb66edd78ffc24b36fc3241952456bc93fe45590d4dfc7f84e8e3d4e13e",
+            "solver.csv": "93991379f55d9781702135f660bdf375169495acaa1a077a0c79267616390e13"
+          },
+          "status": "fail",
+          "metrics": {
+            "static_displacement_m": 3.2898653701241285,
+            "static_speed_m_s": 3.28400526814438,
+            "sliding_velocity_rmse_m_s": 0.02629422936101339,
+            "sliding_position_rmse_m": 0.01568942073540044,
+            "acceleration_error_m_s2": 0.030164344007168165,
+            "rotation_rad": 0.8337350084494948,
+            "penetration_m": 1.012700760354146e-06,
+            "force_balance_rmse_n": 0.002009153153065258
+          },
+          "checks": {
+            "rotation_rad": false,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "sliding_velocity_rmse_m_s": false,
+            "sliding_position_rmse_m": false,
+            "acceleration_error_m_s2": true,
+            "continuous_support": true
+          },
+          "passed": false,
+          "acceleration_reference_m_s2": 1.608844063366257,
+          "acceleration_fitted_m_s2": 1.6390084073734252,
+          "full_velocity_rmse_m_s": 0.040050408656558,
+          "full_position_rmse_m": 0.033451098417869786,
+          "impulse_residual_max_ns": 1.136650327107337e-16
+        },
+        {
+          "id": "frictionless-d0.9-h0.002",
+          "regime": "frictionless",
+          "timestep": 0.002,
+          "hashes": {
+            "states.csv": "85aed0bba94f50cbddd83ce000146183c7b615e42f65e087be8d07bce81c6ec6",
+            "readback.json": "851a27e82ca62eb553753485d9e206711101a7671840ed11425eb7aea34226f0",
+            "contacts.csv": "c0d7e0b8018ab7d3be87fe5b7b1916ce956d9927741d2f6b5a5dd9f395857399",
+            "solver.csv": "1c75235c4e835734688ccf93340bd22a3f855bf3d1f48b94e630993288dfc73b"
+          },
+          "status": "pass",
+          "metrics": {
+            "static_displacement_m": 5.083102616546711,
+            "static_speed_m_s": 5.0780296649114645,
+            "sliding_velocity_rmse_m_s": 4.876594687148161e-15,
+            "sliding_position_rmse_m": 0.0021995841738217483,
+            "acceleration_error_m_s2": 3.9968028886505635e-15,
+            "rotation_rad": 5.527507362065157e-07,
+            "penetration_m": 1.8951464711793042e-05,
+            "force_balance_rmse_n": 8.832466653311342e-07
+          },
+          "checks": {
+            "rotation_rad": true,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "sliding_velocity_rmse_m_s": true,
+            "sliding_position_rmse_m": true,
+            "acceleration_error_m_s2": true,
+            "continuous_support": true
+          },
+          "passed": true,
+          "acceleration_reference_m_s2": 2.5390148324557287,
+          "acceleration_fitted_m_s2": 2.5390148324557327,
+          "full_velocity_rmse_m_s": 4.36467009180798e-15,
+          "full_position_rmse_m": 0.0029281391472159766,
+          "impulse_residual_max_ns": 1.345325895201183e-16
+        },
+        {
+          "id": "frictionless-d0.9-h0.001",
+          "regime": "frictionless",
+          "timestep": 0.001,
+          "hashes": {
+            "states.csv": "550f16561a8a0d20bda60d3e21fe7e07e532ce65cd44d2e6436166a12ef4c538",
+            "readback.json": "32f5481d034994715c385cca1c1b32153c07dbac558afd842bc6267eb0b57f36",
+            "contacts.csv": "eb5ea6c08eaf8a57ce6f5e248fe82cda545155e5a1cf0fcdabe929deb2f60801",
+            "solver.csv": "5af2101665b1c0ebf8afad563084d3aff5c51946cd2e17508da9a345ac3c8f2c"
+          },
+          "status": "pass",
+          "metrics": {
+            "static_displacement_m": 5.080567410236518,
+            "static_speed_m_s": 5.078029664911472,
+            "sliding_velocity_rmse_m_s": 1.3954595370094695e-13,
+            "sliding_position_rmse_m": 0.0010996088953128297,
+            "acceleration_error_m_s2": 2.19824158875781e-13,
+            "rotation_rad": 6.664001874625056e-08,
+            "penetration_m": 4.737866177946526e-06,
+            "force_balance_rmse_n": 1.5150523352821023e-07
+          },
+          "checks": {
+            "rotation_rad": true,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "sliding_velocity_rmse_m_s": true,
+            "sliding_position_rmse_m": true,
+            "acceleration_error_m_s2": true,
+            "continuous_support": true
+          },
+          "passed": true,
+          "acceleration_reference_m_s2": 2.5390148324557287,
+          "acceleration_fitted_m_s2": 2.5390148324559485,
+          "full_velocity_rmse_m_s": 1.192639461321776e-13,
+          "full_position_rmse_m": 0.0014649849724027008,
+          "impulse_residual_max_ns": 2.0515315865641372e-16
+        },
+        {
+          "id": "frictionless-d0.9-h0.0005",
+          "regime": "frictionless",
+          "timestep": 0.0005,
+          "hashes": {
+            "states.csv": "a695d1ad1b28a206c29abb24e9c98c8f1e225ee69aec9976e435768ccdba1dd2",
+            "readback.json": "c838cb0ba9596eda60c6c6a5b1825b48bd9eef715a8871f6061a77445de4da76",
+            "contacts.csv": "5b2552d45da323fabd301e4f13b4c02183ca5f6b4c36120f21782777087160c0",
+            "solver.csv": "7e6b83a5f9d7272cef9baa92b4039fc2375697198318400d3a772c80ef9fc5eb"
+          },
+          "status": "pass",
+          "metrics": {
+            "static_displacement_m": 5.079298854950833,
+            "static_speed_m_s": 5.078029664911452,
+            "sliding_velocity_rmse_m_s": 2.468162578869505e-13,
+            "sliding_position_rmse_m": 0.0005497586442646965,
+            "acceleration_error_m_s2": 2.8377300509419e-13,
+            "rotation_rad": 1.3657139822709086e-07,
+            "penetration_m": 1.1844665444848967e-06,
+            "force_balance_rmse_n": 3.7737618952807484e-08
+          },
+          "checks": {
+            "rotation_rad": true,
+            "penetration_m": true,
+            "force_balance_rmse_n": true,
+            "sliding_velocity_rmse_m_s": true,
+            "sliding_position_rmse_m": true,
+            "acceleration_error_m_s2": true,
+            "continuous_support": true
+          },
+          "passed": true,
+          "acceleration_reference_m_s2": 2.5390148324557287,
+          "acceleration_fitted_m_s2": 2.5390148324560124,
+          "full_velocity_rmse_m_s": 2.1329079595362977e-13,
+          "full_position_rmse_m": 0.0007327214347262602,
+          "impulse_residual_max_ns": 1.1433448917747012e-16
+        },
+        {
+          "id": "negative-no-floor-1ms",
+          "regime": "static",
+          "timestep": 0.001,
+          "hashes": {
+            "states.csv": "13d48ac824d77f3221ad8fed4371edf685cf071a698f8cd2f9858c503f8634df",
+            "readback.json": "041dae2126efdd408c40ee19393c0473e6fbbc0caba605490d3b51fff2832b21",
+            "contacts.csv": "ed0fd181a381f8e42b5c0516bfebcab5bccdd754e6812254311528c08cbec40d",
+            "solver.csv": "28b783193fe6f89b0534ff88adee081ef2ede2d99ddef6d88d88a57cf08efc98"
+          },
+          "status": "negative-rejected"
+        }
+      ]
+    },
+    "first_crossings": {
+      "sliding-d0.9-h0.002": {
+        "first_crossings": [
+          {
+            "metric": "rotation_rad",
+            "time_s": 0.056000000000000036,
+            "value": 0.010705881110235247,
+            "limit": 0.01,
+            "instant_only": false,
+            "contact_count": 4,
+            "normal_force_n": 0.5142932908676315,
+            "tangent_force_n": -0.2538141858506196,
+            "tangent_speed_m_s": 0.09310579286313388,
+            "tangent_displacement_m": 0.0027066423006347094,
+            "measured_step_s": 0.002
+          },
+          {
+            "metric": "sliding_velocity_rmse_m_s",
+            "time_s": 0.8220000000000006,
+            "value": 0.010021571542095042,
+            "limit": 0.01,
+            "instant_only": true,
+            "contact_count": 4,
+            "normal_force_n": 0.5142833294493531,
+            "tangent_force_n": -0.25521369334390825,
+            "tangent_speed_m_s": 1.353521271698922,
+            "tangent_displacement_m": 0.5591226424890655,
+            "measured_step_s": 0.002
+          },
+          {
+            "metric": "sliding_position_rmse_m",
+            "time_s": 1.254000000000001,
+            "value": 0.010022986075616469,
+            "limit": 0.01,
+            "instant_only": true,
+            "contact_count": 4,
+            "normal_force_n": 0.5143020493954739,
+            "tangent_force_n": -0.25519527967065797,
+            "tangent_speed_m_s": 2.061637528341865,
+            "tangent_displacement_m": 1.2974953911752525,
+            "measured_step_s": 0.002
+          }
+        ],
+        "metrics": {
+          "static_displacement_m": 3.2928247703558067,
+          "static_speed_m_s": 3.2844690907258745,
+          "sliding_velocity_rmse_m_s": 0.026496297853820176,
+          "sliding_position_rmse_m": 0.016852209033440452,
+          "acceleration_error_m_s2": 0.030384683717378902,
+          "rotation_rad": 0.8346378881816895,
+          "penetration_m": 1.6071763108950476e-05,
+          "force_balance_rmse_n": 0.0020243649929444275
+        },
+        "failed_gates": [
+          "rotation_rad",
+          "sliding_velocity_rmse_m_s",
+          "sliding_position_rmse_m"
+        ]
+      },
+      "sliding-d0.9-h0.001": {
+        "first_crossings": [
+          {
+            "metric": "rotation_rad",
+            "time_s": 0.05500000000000004,
+            "value": 0.010245087753914365,
+            "limit": 0.01,
+            "instant_only": false,
+            "contact_count": 4,
+            "normal_force_n": 0.5142978713222517,
+            "tangent_force_n": -0.2538235818998475,
+            "tangent_speed_m_s": 0.09141999810787532,
+            "tangent_displacement_m": 0.002562518679103334,
+            "measured_step_s": 0.001
+          },
+          {
+            "metric": "sliding_velocity_rmse_m_s",
+            "time_s": 0.8240000000000006,
+            "value": 0.01001264884083275,
+            "limit": 0.01,
+            "instant_only": true,
+            "contact_count": 4,
+            "normal_force_n": 0.5143029716843279,
+            "tangent_force_n": -0.25523568110610656,
+            "tangent_speed_m_s": 1.3566353361295755,
+            "tangent_displacement_m": 0.5610856219236845,
+            "measured_step_s": 0.001
+          },
+          {
+            "metric": "sliding_position_rmse_m",
+            "time_s": 1.2819999999999696,
+            "value": 0.010023724444612192,
+            "limit": 0.01,
+            "instant_only": true,
+            "contact_count": 4,
+            "normal_force_n": 0.5142906940748867,
+            "tangent_force_n": -0.25520327854150243,
+            "tangent_speed_m_s": 2.10728924652627,
+            "tangent_displacement_m": 1.3546886519114456,
+            "measured_step_s": 0.001
+          }
+        ],
+        "metrics": {
+          "static_displacement_m": 3.290784459819125,
+          "static_speed_m_s": 3.2840791918367143,
+          "sliding_velocity_rmse_m_s": 0.02631939403948002,
+          "sliding_position_rmse_m": 0.016051598679658174,
+          "acceleration_error_m_s2": 0.030190095001010553,
+          "rotation_rad": 0.8339797315563622,
+          "penetration_m": 4.047810982156508e-06,
+          "force_balance_rmse_n": 0.0020109097603835334
+        },
+        "failed_gates": [
+          "rotation_rad",
+          "sliding_velocity_rmse_m_s",
+          "sliding_position_rmse_m"
+        ]
+      },
+      "sliding-d0.9-h0.0005": {
+        "first_crossings": [
+          {
+            "metric": "rotation_rad",
+            "time_s": 0.05500000000000004,
+            "value": 0.01016019214686605,
+            "limit": 0.01,
+            "instant_only": false,
+            "contact_count": 4,
+            "normal_force_n": 0.5142954827889514,
+            "tangent_force_n": -0.25382231402028244,
+            "tangent_speed_m_s": 0.09139234274397766,
+            "tangent_displacement_m": 0.0025373328768315277,
+            "measured_step_s": 0.0005
+          },
+          {
+            "metric": "sliding_velocity_rmse_m_s",
+            "time_s": 0.8239999999999646,
+            "value": 0.010003061282904069,
+            "limit": 0.01,
+            "instant_only": true,
+            "contact_count": 4,
+            "normal_force_n": 0.5142997465399097,
+            "tangent_force_n": -0.2552357108669057,
+            "tangent_speed_m_s": 1.3565909252443296,
+            "tangent_displacement_m": 0.560717983126919,
+            "measured_step_s": 0.0005
+          },
+          {
+            "metric": "sliding_position_rmse_m",
+            "time_s": 1.2949999999999129,
+            "value": 0.010011888737483599,
+            "limit": 0.01,
+            "instant_only": true,
+            "contact_count": 4,
+            "normal_force_n": 0.5142929964797277,
+            "tangent_force_n": -0.25520669710381977,
+            "tangent_speed_m_s": 2.1285425885327864,
+            "tangent_displacement_m": 1.381648297457142,
+            "measured_step_s": 0.0005
+          }
+        ],
+        "metrics": {
+          "static_displacement_m": 3.2898653701241285,
+          "static_speed_m_s": 3.28400526814438,
+          "sliding_velocity_rmse_m_s": 0.02629422936101339,
+          "sliding_position_rmse_m": 0.01568942073540044,
+          "acceleration_error_m_s2": 0.030164344007168165,
+          "rotation_rad": 0.8337350084494948,
+          "penetration_m": 1.012700760354146e-06,
+          "force_balance_rmse_n": 0.002009153153065258
+        },
+        "failed_gates": [
+          "rotation_rad",
+          "sliding_velocity_rmse_m_s",
+          "sliding_position_rmse_m"
+        ]
+      }
+    },
+    "matching_prior_state_files": 10,
+    "matching_prior_contact_files": 10,
+    "official_sdk_sha256": "bde8a3832e0abd3579e5adbbaf74d9706d14d116d54b362cc47e6f624facef05"
+  },
+  "guided_jaw_load": {
+    "protocol": {
+      "schema_version": 1,
+      "engine": "mujoco",
+      "version": "4.0.1",
+      "cube_mass_kg": 0.064,
+      "side_m": 0.04,
+      "jaw_mass_kg": 0.1,
+      "jaw_half_size_m": [
+        0.01,
+        0.1,
+        6
+      ],
+      "gravity_m_s2": 9.81,
+      "friction": 0.5,
+      "preload_s": 0.5,
+      "ramp_s": 0.2,
+      "duration_s": 1.5,
+      "score_start_s": 0.6,
+      "solref": [
+        0.02,
+        1
+      ],
+      "solver_iterations": 100,
+      "solver_tolerance": 1e-10,
+      "integrator": "Euler",
+      "cone": "elliptic",
+      "impratio": 1,
+      "limits": {
+        "static_displacement_m": 0.001,
+        "static_speed_m_s": 0.001,
+        "sliding_velocity_rmse_m_s": 0.01,
+        "sliding_position_rmse_m": 0.01,
+        "acceleration_error_m_s2": 0.05,
+        "rotation_rad": 0.01,
+        "penetration_m": 0.001,
+        "lateral_drift_m": 0.001,
+        "normal_command_relative_rmse": 0.05,
+        "contact_loss_fraction": 0,
+        "force_balance_rmse_n": 0.01,
+        "impulse_residual_n_s": 1e-09,
+        "position_update_residual_m": 1e-10,
+        "friction_bound_slack_n": 1e-08,
+        "preload_speed_m_s": 0.001,
+        "angular_impulse_residual_n_m_s": 1e-09
+      },
+      "cases": [
+        {
+          "id": "R0.5-d0.9-h0.002",
+          "capacity_ratio": 0.5,
+          "impedance": 0.9,
+          "timestep": 0.002
+        },
+        {
+          "id": "R0.5-d0.9-h0.001",
+          "capacity_ratio": 0.5,
+          "impedance": 0.9,
+          "timestep": 0.001
+        },
+        {
+          "id": "R0.5-d0.9-h0.0005",
+          "capacity_ratio": 0.5,
+          "impedance": 0.9,
+          "timestep": 0.0005
+        },
+        {
+          "id": "R0.5-d0.99-h0.002",
+          "capacity_ratio": 0.5,
+          "impedance": 0.99,
+          "timestep": 0.002
+        },
+        {
+          "id": "R0.5-d0.99-h0.001",
+          "capacity_ratio": 0.5,
+          "impedance": 0.99,
+          "timestep": 0.001
+        },
+        {
+          "id": "R0.5-d0.99-h0.0005",
+          "capacity_ratio": 0.5,
+          "impedance": 0.99,
+          "timestep": 0.0005
+        },
+        {
+          "id": "R1.0-d0.9-h0.002",
+          "capacity_ratio": 1,
+          "impedance": 0.9,
+          "timestep": 0.002
+        },
+        {
+          "id": "R1.0-d0.9-h0.001",
+          "capacity_ratio": 1,
+          "impedance": 0.9,
+          "timestep": 0.001
+        },
+        {
+          "id": "R1.0-d0.9-h0.0005",
+          "capacity_ratio": 1,
+          "impedance": 0.9,
+          "timestep": 0.0005
+        },
+        {
+          "id": "R1.0-d0.99-h0.002",
+          "capacity_ratio": 1,
+          "impedance": 0.99,
+          "timestep": 0.002
+        },
+        {
+          "id": "R1.0-d0.99-h0.001",
+          "capacity_ratio": 1,
+          "impedance": 0.99,
+          "timestep": 0.001
+        },
+        {
+          "id": "R1.0-d0.99-h0.0005",
+          "capacity_ratio": 1,
+          "impedance": 0.99,
+          "timestep": 0.0005
+        },
+        {
+          "id": "R2.0-d0.9-h0.002",
+          "capacity_ratio": 2,
+          "impedance": 0.9,
+          "timestep": 0.002
+        },
+        {
+          "id": "R2.0-d0.9-h0.001",
+          "capacity_ratio": 2,
+          "impedance": 0.9,
+          "timestep": 0.001
+        },
+        {
+          "id": "R2.0-d0.9-h0.0005",
+          "capacity_ratio": 2,
+          "impedance": 0.9,
+          "timestep": 0.0005
+        },
+        {
+          "id": "R2.0-d0.99-h0.002",
+          "capacity_ratio": 2,
+          "impedance": 0.99,
+          "timestep": 0.002
+        },
+        {
+          "id": "R2.0-d0.99-h0.001",
+          "capacity_ratio": 2,
+          "impedance": 0.99,
+          "timestep": 0.001
+        },
+        {
+          "id": "R2.0-d0.99-h0.0005",
+          "capacity_ratio": 2,
+          "impedance": 0.99,
+          "timestep": 0.0005
+        }
+      ]
+    },
+    "passed_cases": 3,
+    "failed_cases": 9,
+    "invalid_cases": 6,
+    "scorer_sha256": "42bb282f1666d9f15e7b8dabc2ce891226edaefef78189148b2e041f6c84fda5",
+    "cases": [
+      {
+        "id": "R0.5-d0.9-h0.002",
+        "metrics": {
+          "static_displacement_m": 2.439201926888188,
+          "static_speed_m_s": 5.103791566580853,
+          "sliding_velocity_rmse_m_s": 0.16797595710037505,
+          "sliding_position_rmse_m": 0.006637946322260238,
+          "acceleration_error_m_s2": 0.041298080759907485,
+          "rotation_rad": 0.0,
+          "penetration_m": 0.0004461424181733657,
+          "lateral_drift_m": 6.471668230918865e-16,
+          "normal_command_relative_rmse": 5.084853429275639,
+          "contact_loss_fraction": 0.926,
+          "force_balance_rmse_n": 0.9215879704814779,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 8.452929577813496e-18
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": false,
+          "contact_loss_fraction": false,
+          "force_balance_rmse_n": false,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "sliding_velocity_rmse_m_s": false,
+          "sliding_position_rmse_m": true,
+          "acceleration_error_m_s2": true
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 2.022687572988957e-15,
+        "angular_impulse_peak_nms": 1.264997252988319e-18,
+        "onset_state": [
+          0.5000000000000003,
+          8.044163881110652e-05,
+          8.044163881110618e-05,
+          1.2545336415575301e-18,
+          -9.599862606807835e-38,
+          -1.2201427357688156e-36,
+          1.0,
+          9.994663762436119e-19,
+          0.0,
+          0.0,
+          1.3659948154618557e-08,
+          1.3659948156621307e-08,
+          8.452929577813496e-18,
+          -8.995822256936537e-37,
+          -5.547524834895886e-35,
+          2.436807753881819e-34,
+          -1.7877557791914474e-17,
+          -8.755259426918717e-19
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.16797595710037505,
+        "initial_rest_position_rmse_m": 0.006637946322260238,
+        "measured_normal_capacity_mean_n": 0.29732391972641353,
+        "full_stage_normal_command_relative_rmse": [
+          4.856486484711484,
+          4.856486484711497
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "12d97388b123c1492069baeeb0258c57bec57e1e1e89bc6424abd1a095a98d56",
+        "xml_sha256": "c3e173431119b1b4d303ecb0709fc64d5f2dd3c9ed18757090d7b6448d2bceee"
+      },
+      {
+        "id": "R0.5-d0.9-h0.001",
+        "metrics": {
+          "static_displacement_m": 2.448181790623853,
+          "static_speed_m_s": 5.14353587364707,
+          "sliding_velocity_rmse_m_s": 0.11660477408574738,
+          "sliding_position_rmse_m": 0.0033076193316051183,
+          "acceleration_error_m_s2": 0.014754323918191758,
+          "rotation_rad": 0.0,
+          "penetration_m": 0.00012951201056343034,
+          "lateral_drift_m": 1.540018929252981e-16,
+          "normal_command_relative_rmse": 5.437907482166159,
+          "contact_loss_fraction": 0.923,
+          "force_balance_rmse_n": 0.9855761212903772,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 3.515576190465863e-18
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": false,
+          "contact_loss_fraction": false,
+          "force_balance_rmse_n": false,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "sliding_velocity_rmse_m_s": false,
+          "sliding_position_rmse_m": true,
+          "acceleration_error_m_s2": true
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 1.1032841307212493e-15,
+        "angular_impulse_peak_nms": 1.1299599969871369e-18,
+        "onset_state": [
+          0.5000000000000003,
+          8.044178849330351e-05,
+          8.044178849330327e-05,
+          -5.220280267745986e-19,
+          -8.81179162913912e-38,
+          1.3195480677186175e-36,
+          1.0,
+          9.054437287848124e-19,
+          0.0,
+          0.0,
+          8.332049890966978e-09,
+          8.332049889690318e-09,
+          3.515576190465863e-18,
+          1.2522000653348828e-37,
+          6.510726109995381e-35,
+          2.112125045700761e-34,
+          1.762337410729244e-17,
+          -1.0220607867420423e-19
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.11660477408574738,
+        "initial_rest_position_rmse_m": 0.0033076193316051183,
+        "measured_normal_capacity_mean_n": 0.3308531249966608,
+        "full_stage_normal_command_relative_rmse": [
+          5.185666620361501,
+          5.185666620361507
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "cadf8c73e6dcbb9ae6637413e1d9f45af9ac9551d01fe0205465620e84fe6cd3",
+        "xml_sha256": "5cc870014649cee5b0b4b2778817ca68ef8bc59c5a6d5d5bdf2f057a89150053"
+      },
+      {
+        "id": "R0.5-d0.9-h0.0005",
+        "metrics": {
+          "static_displacement_m": 2.447878166148165,
+          "static_speed_m_s": 4.927872856208163,
+          "sliding_velocity_rmse_m_s": 0.06216876878156749,
+          "sliding_position_rmse_m": 0.0008549892994281405,
+          "acceleration_error_m_s2": 0.032716859295730316,
+          "rotation_rad": 0.0,
+          "penetration_m": 8.044184880643367e-05,
+          "lateral_drift_m": 2.159013449578469e-16,
+          "normal_command_relative_rmse": 5.224414495339404,
+          "contact_loss_fraction": 0.9225,
+          "force_balance_rmse_n": 0.9468822688168901,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 4.420925732339013e-18
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": false,
+          "contact_loss_fraction": false,
+          "force_balance_rmse_n": false,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "sliding_velocity_rmse_m_s": false,
+          "sliding_position_rmse_m": true,
+          "acceleration_error_m_s2": true
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 6.175615574477433e-16,
+        "angular_impulse_peak_nms": 9.668461871172153e-19,
+        "onset_state": [
+          0.5000000000000003,
+          8.044184880643341e-05,
+          8.044184880643269e-05,
+          1.7329671825843462e-18,
+          5.719265634012046e-38,
+          1.3120803431560226e-36,
+          1.0,
+          1.104056479556355e-18,
+          0.0,
+          0.0,
+          6.1222725961493065e-09,
+          6.122272594080442e-09,
+          -4.420925732339013e-18,
+          2.5351902161296177e-37,
+          -3.623892818663059e-36,
+          -1.537571093470468e-34,
+          -1.478486037517286e-17,
+          -7.4431910985041e-20
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.06216876878156749,
+        "initial_rest_position_rmse_m": 0.0008549892994281405,
+        "measured_normal_capacity_mean_n": 0.3196876069412358,
+        "full_stage_normal_command_relative_rmse": [
+          4.984093159353669,
+          4.984093159353664
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "62a3dcb68a0a3d98ac57f9108e8922bc6113a0220eb2f17e5ac6c5f45708741f",
+        "xml_sha256": "c175e7acc48d0c96e024d228ea81a7c5fbf1f1cda232328a734ec78b7beb8a92"
+      },
+      {
+        "id": "R0.5-d0.99-h0.002",
+        "metrics": {
+          "static_displacement_m": 2.4514496947345985,
+          "static_speed_m_s": 4.916502391403486,
+          "sliding_velocity_rmse_m_s": 0.10227804810778314,
+          "sliding_position_rmse_m": 0.0015764717990111258,
+          "acceleration_error_m_s2": 0.01561994637331221,
+          "rotation_rad": 0.0,
+          "penetration_m": 0.00020656393084385533,
+          "lateral_drift_m": 2.1099784613721584e-15,
+          "normal_command_relative_rmse": 5.209648655826596,
+          "contact_loss_fraction": 0.926,
+          "force_balance_rmse_n": 0.9442060815366926,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 3.2132637033470727e-18
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": false,
+          "contact_loss_fraction": false,
+          "force_balance_rmse_n": false,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "sliding_velocity_rmse_m_s": false,
+          "sliding_position_rmse_m": true,
+          "acceleration_error_m_s2": true
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 1.9948156758098063e-15,
+        "angular_impulse_peak_nms": 4.0783939841272323e-17,
+        "onset_state": [
+          0.5000000000000003,
+          8.044173729961757e-06,
+          8.044173729961135e-06,
+          9.556337198113817e-20,
+          2.3398434958920507e-38,
+          2.8171946437014217e-37,
+          1.0,
+          1.1252195423545273e-19,
+          0.0,
+          0.0,
+          1.029610983678665e-09,
+          1.0296109775640397e-09,
+          3.2132637033470727e-18,
+          9.024673739594254e-38,
+          1.8727021282601192e-37,
+          3.953023526705224e-36,
+          1.2762803431073692e-19,
+          -1.0031397233246818e-19
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.10227804810778314,
+        "initial_rest_position_rmse_m": 0.0015764717990111258,
+        "measured_normal_capacity_mean_n": 0.31563617115788395,
+        "full_stage_normal_command_relative_rmse": [
+          4.967258220800097,
+          4.967258220800165
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "2f9f2441199f079fdbd7830f33f641092511387a3af90763c8cf2cc07baa4f38",
+        "xml_sha256": "b2f95419564737487adea8ac708e51c8903872f0d3c3fc369ef53aa7f86c3ba5"
+      },
+      {
+        "id": "R0.5-d0.99-h0.001",
+        "metrics": {
+          "static_displacement_m": 2.452502393254172,
+          "static_speed_m_s": 5.0609759971792165,
+          "sliding_velocity_rmse_m_s": 0.08229712353038411,
+          "sliding_position_rmse_m": 0.0009461898820201116,
+          "acceleration_error_m_s2": 9.971785238338526e-05,
+          "rotation_rad": 0.0,
+          "penetration_m": 0.00011485500508789317,
+          "lateral_drift_m": 1.1963725247443328e-15,
+          "normal_command_relative_rmse": 5.262522719856604,
+          "contact_loss_fraction": 0.923,
+          "force_balance_rmse_n": 0.9537890718899573,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 3.3526429636640795e-18
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": false,
+          "contact_loss_fraction": false,
+          "force_balance_rmse_n": false,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "sliding_velocity_rmse_m_s": false,
+          "sliding_position_rmse_m": true,
+          "acceleration_error_m_s2": true
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 9.818534874028728e-16,
+        "angular_impulse_peak_nms": 2.15937676364521e-17,
+        "onset_state": [
+          0.5000000000000003,
+          8.044186384705805e-06,
+          8.044186384706213e-06,
+          -4.5394222306806445e-19,
+          -6.691453398566562e-39,
+          1.589799572294212e-37,
+          1.0,
+          5.356438777269099e-20,
+          0.0,
+          0.0,
+          5.635327529451277e-10,
+          5.635327568892568e-10,
+          -3.3526429636640795e-18,
+          -3.1904287825631284e-38,
+          -2.6537454449576238e-37,
+          9.523890505016193e-36,
+          9.844410959804239e-20,
+          -2.5154230871986677e-20
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.08229712353038411,
+        "initial_rest_position_rmse_m": 0.0009461898820201116,
+        "measured_normal_capacity_mean_n": 0.32754904121401834,
+        "full_stage_normal_command_relative_rmse": [
+          5.0187948433731036,
+          5.018794843373194
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "efffa0b2da81047220d9701a16fa3f7fd6bacdd2dd0f59670a39c14b4f273991",
+        "xml_sha256": "741ac2ac1b1081bdb99035ef3f6b453653cbad90862806e0c9d02173e241742d"
+      },
+      {
+        "id": "R0.5-d0.99-h0.0005",
+        "metrics": {
+          "static_displacement_m": 2.4534337325170266,
+          "static_speed_m_s": 4.924233408704957,
+          "sliding_velocity_rmse_m_s": 0.046300972097321785,
+          "sliding_position_rmse_m": 0.0005479658619182743,
+          "acceleration_error_m_s2": 0.00405859615617743,
+          "rotation_rad": 0.0,
+          "penetration_m": 2.6707826804825722e-05,
+          "lateral_drift_m": 2.198382015214439e-15,
+          "normal_command_relative_rmse": 5.055857005727773,
+          "contact_loss_fraction": 0.9225,
+          "force_balance_rmse_n": 0.9163326065854672,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 4.747339073814119e-19
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": false,
+          "contact_loss_fraction": false,
+          "force_balance_rmse_n": false,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "sliding_velocity_rmse_m_s": false,
+          "sliding_position_rmse_m": true,
+          "acceleration_error_m_s2": true
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 5.169475958410885e-16,
+        "angular_impulse_peak_nms": 7.003344533926805e-18,
+        "onset_state": [
+          0.5000000000000003,
+          8.04419129664314e-06,
+          8.044191296643205e-06,
+          -4.231849053715293e-19,
+          -2.8803234404262553e-40,
+          -7.747705871101837e-38,
+          1.0,
+          4.315370369766236e-20,
+          0.0,
+          0.0,
+          3.756797643493592e-10,
+          3.756797644349214e-10,
+          -4.747339073814119e-19,
+          1.2977441606815034e-38,
+          -1.6831888436323616e-37,
+          4.85184465822502e-36,
+          8.975090424876431e-20,
+          -5.865911437430596e-20
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.046300972097321785,
+        "initial_rest_position_rmse_m": 0.0005479658619182743,
+        "measured_normal_capacity_mean_n": 0.31526327199523596,
+        "full_stage_normal_command_relative_rmse": [
+          4.824884098190998,
+          4.824884098191059
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "e11e0c5a1ed78a81d909a4a95925fcaad018cbc92941bc9397c8f7dea81fec82",
+        "xml_sha256": "6279a8688da09870e101c405d2e4bdeda0c0ace015ab5f9c19636c03a01ecb2e"
+      },
+      {
+        "id": "R1.0-d0.9-h0.002",
+        "passed": false,
+        "status": "invalid evidence",
+        "error": "Impulse mismatch/state injection",
+        "trace_sha256": "a46f583d89753b1f73cfb9130b3499263af67ac9c98ca1f97dd89eff5e54f82b",
+        "xml_sha256": "c3e173431119b1b4d303ecb0709fc64d5f2dd3c9ed18757090d7b6448d2bceee"
+      },
+      {
+        "id": "R1.0-d0.9-h0.001",
+        "passed": false,
+        "status": "invalid evidence",
+        "error": "Impulse mismatch/state injection",
+        "trace_sha256": "07a3afa9cfd3c260cbe3060663522d0263c43886d0dc502ab44037b409c8c15d",
+        "xml_sha256": "5cc870014649cee5b0b4b2778817ca68ef8bc59c5a6d5d5bdf2f057a89150053"
+      },
+      {
+        "id": "R1.0-d0.9-h0.0005",
+        "passed": false,
+        "status": "invalid evidence",
+        "error": "Impulse mismatch/state injection",
+        "trace_sha256": "338bbf89329c232584dc4a1e2d7f1b8e1101be2a8d605d14eaff2c1ab542d9e5",
+        "xml_sha256": "c175e7acc48d0c96e024d228ea81a7c5fbf1f1cda232328a734ec78b7beb8a92"
+      },
+      {
+        "id": "R1.0-d0.99-h0.002",
+        "passed": false,
+        "status": "invalid evidence",
+        "error": "Impulse mismatch/state injection",
+        "trace_sha256": "3627dfce693c916edea56027fef6858ce6364b3b02f8f6b3a8ccb6e7d4faff57",
+        "xml_sha256": "b2f95419564737487adea8ac708e51c8903872f0d3c3fc369ef53aa7f86c3ba5"
+      },
+      {
+        "id": "R1.0-d0.99-h0.001",
+        "passed": false,
+        "status": "invalid evidence",
+        "error": "Impulse mismatch/state injection",
+        "trace_sha256": "8f8547c9ad976b5f0da1c4c4832218fb998ce75714120fdf72f8272c76705665",
+        "xml_sha256": "741ac2ac1b1081bdb99035ef3f6b453653cbad90862806e0c9d02173e241742d"
+      },
+      {
+        "id": "R1.0-d0.99-h0.0005",
+        "passed": false,
+        "status": "invalid evidence",
+        "error": "Impulse mismatch/state injection",
+        "trace_sha256": "86306ba4bc579ced493a4ef183f761af176dcf54a2953d4646021a6b043f7110",
+        "xml_sha256": "6279a8688da09870e101c405d2e4bdeda0c0ace015ab5f9c19636c03a01ecb2e"
+      },
+      {
+        "id": "R2.0-d0.9-h0.002",
+        "metrics": {
+          "static_displacement_m": 0.0019965603847500136,
+          "static_speed_m_s": 0.002011050000000005,
+          "sliding_velocity_rmse_m_s": 0.0020110499016557063,
+          "sliding_position_rmse_m": 0.001210689534508122,
+          "acceleration_error_m_s2": 6.422775668619036e-10,
+          "rotation_rad": 0.0,
+          "penetration_m": 0.00032176800000118763,
+          "lateral_drift_m": 1.3868353109242794e-16,
+          "normal_command_relative_rmse": 5.111576111919378e-10,
+          "contact_loss_fraction": 0.0,
+          "force_balance_rmse_n": 2.930059035363608e-09,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 2.9536158234525303e-17
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": true,
+          "contact_loss_fraction": true,
+          "force_balance_rmse_n": true,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "static_displacement_m": false,
+          "static_speed_m_s": false
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 6.236676461024792e-14,
+        "angular_impulse_peak_nms": 1.7169320454862178e-16,
+        "onset_state": [
+          0.5000000000000003,
+          0.000321766555244437,
+          0.0003217665552444279,
+          5.2012696405031265e-18,
+          2.0326720758359232e-37,
+          1.857020641405537e-35,
+          1.0,
+          1.8241052840645854e-17,
+          0.0,
+          0.0,
+          5.4639792582408266e-08,
+          5.463979256108379e-08,
+          2.9536158234525303e-17,
+          -1.68401943147594e-36,
+          -3.4080056633324428e-34,
+          -7.755764328341483e-36,
+          -9.08908371300777e-17,
+          3.925394984622279e-18
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.0020110499016557063,
+        "initial_rest_position_rmse_m": 0.001210689534508122,
+        "measured_normal_capacity_mean_n": 1.255680000157753,
+        "full_stage_normal_command_relative_rmse": [
+          1.8574259237246462e-08,
+          1.8574259988601142e-08
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "bcdef340990dd6680aa03ae102514f04b1fff7345dc3c643cf53ed817cdb9299",
+        "xml_sha256": "c3e173431119b1b4d303ecb0709fc64d5f2dd3c9ed18757090d7b6448d2bceee"
+      },
+      {
+        "id": "R2.0-d0.9-h0.001",
+        "metrics": {
+          "static_displacement_m": 0.0019945493347500883,
+          "static_speed_m_s": 0.002011050000000202,
+          "sliding_velocity_rmse_m_s": 0.0020110497919346372,
+          "sliding_position_rmse_m": 0.0012086256946403106,
+          "acceleration_error_m_s2": 1.3587951935794396e-09,
+          "rotation_rad": 0.0,
+          "penetration_m": 0.00032176800000140925,
+          "lateral_drift_m": 1.2662615765751491e-16,
+          "normal_command_relative_rmse": 2.582711740413647e-10,
+          "contact_loss_fraction": 0.0,
+          "force_balance_rmse_n": 6.011748941741464e-09,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 3.942494716699284e-18
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": true,
+          "contact_loss_fraction": true,
+          "force_balance_rmse_n": true,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "static_displacement_m": false,
+          "static_speed_m_s": false
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 3.041864063035789e-14,
+        "angular_impulse_peak_nms": 1.5813377083453985e-16,
+        "onset_state": [
+          0.5000000000000003,
+          0.00032176715397321887,
+          0.00032176715397322337,
+          -1.7461130267011156e-18,
+          3.3535948136507536e-37,
+          -9.838003157031966e-36,
+          1.0,
+          9.03128016629105e-18,
+          0.0,
+          0.0,
+          3.3328199526127275e-08,
+          3.3328199543900065e-08,
+          3.942494716699284e-18,
+          -8.65941534098362e-37,
+          -1.4630855472965447e-34,
+          -2.041495738268757e-33,
+          -3.5144999155411547e-17,
+          -7.964566203454442e-19
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.0020110497919346372,
+        "initial_rest_position_rmse_m": 0.0012086256946403106,
+        "measured_normal_capacity_mean_n": 1.2556800000781845,
+        "full_stage_normal_command_relative_rmse": [
+          1.1665283639559913e-08,
+          1.166528428930527e-08
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "b2781ed2849d8cfb97a5152d2c9292ef3f24ac6364a926cd2897eed8bd285daa",
+        "xml_sha256": "5cc870014649cee5b0b4b2778817ca68ef8bc59c5a6d5d5bdf2f057a89150053"
+      },
+      {
+        "id": "R2.0-d0.9-h0.0005",
+        "metrics": {
+          "static_displacement_m": 0.001993543809751169,
+          "static_speed_m_s": 0.0020110500000027837,
+          "sliding_velocity_rmse_m_s": 0.002011049710295005,
+          "sliding_position_rmse_m": 0.001207593707959552,
+          "acceleration_error_m_s2": 1.89191592926191e-09,
+          "rotation_rad": 0.0,
+          "penetration_m": 0.0003217680000012681,
+          "lateral_drift_m": 1.497713642018686e-16,
+          "normal_command_relative_rmse": 1.6726874315491696e-10,
+          "contact_loss_fraction": 0.0,
+          "force_balance_rmse_n": 8.248399585845425e-09,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 2.487649853052685e-18
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": true,
+          "contact_loss_fraction": true,
+          "force_balance_rmse_n": true,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "static_displacement_m": false,
+          "static_speed_m_s": false
+        },
+        "passed": false,
+        "status": "evaluated",
+        "impulse_peak_ns": 1.5298262656671113e-14,
+        "angular_impulse_peak_nms": 2.7170520975483916e-17,
+        "onset_state": [
+          0.5000000000000003,
+          0.00032176739522574,
+          0.00032176739522573976,
+          1.2538369630409253e-18,
+          4.064244361419627e-37,
+          -9.599496793815146e-37,
+          1.0,
+          2.9714259202111998e-18,
+          0.0,
+          0.0,
+          2.4489090389586876e-08,
+          2.448909039111468e-08,
+          2.487649853052685e-18,
+          -2.282920566565272e-36,
+          -2.4387773022919564e-36,
+          1.3509253336719868e-34,
+          1.0636219223236472e-18,
+          -1.882996333789069e-18
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.002011049710295005,
+        "initial_rest_position_rmse_m": 0.001207593707959552,
+        "measured_normal_capacity_mean_n": 1.2556800000450623,
+        "full_stage_normal_command_relative_rmse": [
+          8.731252370815296e-09,
+          8.73125254208674e-09
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "7346dd8faca085911ea546516e9895da6f522279e9ea97164d20afef38471fb5",
+        "xml_sha256": "c175e7acc48d0c96e024d228ea81a7c5fbf1f1cda232328a734ec78b7beb8a92"
+      },
+      {
+        "id": "R2.0-d0.99-h0.002",
+        "metrics": {
+          "static_displacement_m": 0.00019951214784749908,
+          "static_speed_m_s": 0.0002011050000000002,
+          "sliding_velocity_rmse_m_s": 0.000201104971443815,
+          "sliding_position_rmse_m": 0.0001209392341107432,
+          "acceleration_error_m_s2": 1.8619688291724593e-10,
+          "rotation_rad": 0.0,
+          "penetration_m": 3.2176800000108413e-05,
+          "lateral_drift_m": 5.5099651687506454e-17,
+          "normal_command_relative_rmse": 3.624909835412393e-11,
+          "contact_loss_fraction": 0.0,
+          "force_balance_rmse_n": 7.571179666684215e-10,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 1.0188316031561319e-17
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": true,
+          "contact_loss_fraction": true,
+          "force_balance_rmse_n": true,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "static_displacement_m": true,
+          "static_speed_m_s": true
+        },
+        "passed": true,
+        "status": "evaluated",
+        "impulse_peak_ns": 5.904693102159946e-14,
+        "angular_impulse_peak_nms": 1.600815543115538e-17,
+        "onset_state": [
+          0.5000000000000003,
+          3.217669491985825e-05,
+          3.217669491985249e-05,
+          1.8789063745299917e-18,
+          5.2968933430763805e-39,
+          1.0210023670463406e-36,
+          1.0,
+          1.1191863886047157e-18,
+          0.0,
+          0.0,
+          4.118443923586934e-09,
+          4.118443856544152e-09,
+          -1.0188316031561319e-17,
+          -3.3166430874419154e-37,
+          -7.263330305003102e-37,
+          1.0640793261210237e-34,
+          1.9511498192351536e-17,
+          -1.1236016157737464e-19
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.000201104971443815,
+        "initial_rest_position_rmse_m": 0.0001209392341107432,
+        "measured_normal_capacity_mean_n": 1.255680000009855,
+        "full_stage_normal_command_relative_rmse": [
+          1.424324323828882e-09,
+          1.4243164523476716e-09
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "f64289342db2e48af2052b4c6077bcf4e5c756ca42fb263c6812247f34a33025",
+        "xml_sha256": "b2f95419564737487adea8ac708e51c8903872f0d3c3fc369ef53aa7f86c3ba5"
+      },
+      {
+        "id": "R2.0-d0.99-h0.001",
+        "metrics": {
+          "static_displacement_m": 0.00019931104284763178,
+          "static_speed_m_s": 0.00020110500000038376,
+          "sliding_velocity_rmse_m_s": 0.00020110494619887578,
+          "sliding_position_rmse_m": 0.00012073286808292226,
+          "acceleration_error_m_s2": 3.507872115516203e-10,
+          "rotation_rad": 0.0,
+          "penetration_m": 3.217680000017556e-05,
+          "lateral_drift_m": 8.649669952727766e-17,
+          "normal_command_relative_rmse": 1.893729585122091e-11,
+          "contact_loss_fraction": 0.0,
+          "force_balance_rmse_n": 1.3865460090794186e-09,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 1.3093728035151397e-20
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": true,
+          "contact_loss_fraction": true,
+          "force_balance_rmse_n": true,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "static_displacement_m": true,
+          "static_speed_m_s": true
+        },
+        "passed": true,
+        "status": "evaluated",
+        "impulse_peak_ns": 3.184366332816605e-14,
+        "angular_impulse_peak_nms": 4.778716903902637e-18,
+        "onset_state": [
+          0.5000000000000003,
+          3.2176745538829306e-05,
+          3.2176745538832884e-05,
+          -1.7339837333569156e-18,
+          6.617836792169165e-39,
+          5.126424799427388e-37,
+          1.0,
+          6.501452487078447e-19,
+          0.0,
+          0.0,
+          2.2541310072101234e-09,
+          2.25413103855118e-09,
+          -1.3093728035151397e-20,
+          -3.6400812610371942e-37,
+          -1.8763389640892218e-35,
+          -1.1104500911970474e-34,
+          -9.686498339142364e-19,
+          3.7852111773807727e-19
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.00020110494619887578,
+        "initial_rest_position_rmse_m": 0.00012073286808292226,
+        "measured_normal_capacity_mean_n": 1.2556800000023092,
+        "full_stage_normal_command_relative_rmse": [
+          8.083367280235695e-10,
+          8.083845660665785e-10
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "3e2a7d7c2f6fcc2c9ccd8706fe2d2b200ded752e0e309ec4b6f11f99fd0f4ca4",
+        "xml_sha256": "741ac2ac1b1081bdb99035ef3f6b453653cbad90862806e0c9d02173e241742d"
+      },
+      {
+        "id": "R2.0-d0.99-h0.0005",
+        "metrics": {
+          "static_displacement_m": 0.00019921049034756158,
+          "static_speed_m_s": 0.00020110500000062985,
+          "sliding_velocity_rmse_m_s": 0.00020110492862481012,
+          "sliding_position_rmse_m": 0.00012062967841571483,
+          "acceleration_error_m_s2": 4.6535974512090453e-10,
+          "rotation_rad": 0.0,
+          "penetration_m": 3.217680000023801e-05,
+          "lateral_drift_m": 1.8356022989892426e-17,
+          "normal_command_relative_rmse": 1.2897009909460943e-11,
+          "contact_loss_fraction": 0.0,
+          "force_balance_rmse_n": 1.8145142667569606e-09,
+          "friction_bound_slack_n": 0.0,
+          "preload_speed_m_s": 2.879594600987849e-17
+        },
+        "checks": {
+          "rotation_rad": true,
+          "penetration_m": true,
+          "lateral_drift_m": true,
+          "normal_command_relative_rmse": true,
+          "contact_loss_fraction": true,
+          "force_balance_rmse_n": true,
+          "friction_bound_slack_n": true,
+          "preload_speed_m_s": true,
+          "static_displacement_m": true,
+          "static_speed_m_s": true
+        },
+        "passed": true,
+        "status": "evaluated",
+        "impulse_peak_ns": 1.9177453028373924e-14,
+        "angular_impulse_peak_nms": 1.5760895233786342e-18,
+        "onset_state": [
+          0.5000000000000003,
+          3.217676518658489e-05,
+          3.217676518657682e-05,
+          2.866688264635697e-18,
+          2.767953106826878e-38,
+          -9.322682332224385e-37,
+          1.0,
+          6.780842382932718e-19,
+          0.0,
+          0.0,
+          1.5027191142711152e-09,
+          1.502719090842423e-09,
+          2.879594600987849e-17,
+          1.782102500801369e-37,
+          7.835503031852086e-36,
+          1.3540110401840485e-34,
+          5.04952208246974e-19,
+          -9.461356488834029e-20
+        ],
+        "initial_rest_velocity_rmse_m_s": 0.00020110492862481012,
+        "initial_rest_position_rmse_m": 0.00012062967841571483,
+        "measured_normal_capacity_mean_n": 1.255679999997905,
+        "full_stage_normal_command_relative_rmse": [
+          5.530214745528927e-10,
+          5.530081215172347e-10
+        ],
+        "scope": "Specified Coulomb fixture; measured-force capacity is diagnostic, not an independent prediction",
+        "trace_sha256": "df5170fa9ad0e08ae39607c98d0464432545aab1aa5536e1f896bae0e4b70c7c",
+        "xml_sha256": "6279a8688da09870e101c405d2e4bdeda0c0ace015ab5f9c19636c03a01ecb2e"
+      }
+    ]
+  },
+  "planar_friction": {
+    "protocol": {
+      "schema_version": 1,
+      "scope": "Predeclared development diagnosis, not held-out calibration or speed benchmark",
+      "engines": [
+        "mujoco",
+        "superdex"
+      ],
+      "max_runs": 16,
+      "wall_budget_s": 1800,
+      "defaults": {
+        "mass": 0.2,
+        "half_size": 0.02,
+        "friction": 0.3,
+        "initial_speed": 0.25,
+        "gravity": 9.81,
+        "timestep": 0.0005,
+        "settle": 0.2,
+        "duration": 0.5
+      },
+      "cases": [
+        {
+          "name": "dev-friction-forward"
+        },
+        {
+          "name": "dev-friction-reverse",
+          "initial_speed": -0.25
+        },
+        {
+          "name": "dev-friction-slow",
+          "initial_speed": 0.005
+        },
+        {
+          "name": "dev-friction-slow-reverse",
+          "initial_speed": -0.005
+        },
+        {
+          "name": "dev-friction-frictionless",
+          "friction": 0
+        },
+        {
+          "name": "dev-friction-rest",
+          "initial_speed": 0
+        },
+        {
+          "name": "dev-friction-mass-transfer",
+          "mass": 0.4
+        },
+        {
+          "name": "dev-friction-half-step",
+          "timestep": 0.00025
+        }
+      ],
+      "parameters": "Existing nominal native profiles unchanged. Engineering fixture, no hardware material fit. Initial velocity assigned once after native settling; compare observed initial states, not seed equality.",
+      "diagnostics": "Frozen contact_plane.LIMITS unchanged; contact_friction speed partitions fixed before all runs. No automatic parameter tuning.",
+      "excluded": "PhysX historical runtime is not admitted to this latest-stable development batch; this does not establish cross-engine material equivalence."
+    },
+    "cases": [
+      {
+        "engine": "mujoco",
+        "case": "dev-friction-forward",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 2.0906244147095993e-05,
+            "penetration_p95_m": 4.917577268059858e-06,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 5.6621374255882984e-14,
+            "maximum_momentum_residual_weight_ratio": 3.0408854018054295e-11,
+            "maximum_position_reference_error_m": 6.03899991596657e-05,
+            "maximum_velocity_reference_error_m_s": 0.004876601181808354,
+            "maximum_transverse_drift_m": 2.289225597660413e-18,
+            "maximum_surface_clearance_m": 1.789473594815058e-05,
+            "maximum_orientation_change_rad": 0.0007828041672320001,
+            "normal_force_range_n": [
+              0.0,
+              7.959470723034279
+            ],
+            "maximum_tangential_force_n": 2.3878412169102834,
+            "travel_x_m": 0.01056304158698724,
+            "final_speed_m_s": 4.763179174243934e-15
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "4.0.1"
+      },
+      {
+        "engine": "superdex",
+        "case": "dev-friction-forward",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 0.0,
+            "penetration_p95_m": 0.0,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 4.781068519310594e-06,
+            "maximum_momentum_residual_weight_ratio": 0.0009534400944073805,
+            "maximum_position_reference_error_m": 7.749925468533876e-05,
+            "maximum_velocity_reference_error_m_s": 0.002953951692925838,
+            "maximum_transverse_drift_m": 4.146326065736291e-08,
+            "maximum_surface_clearance_m": 6.333695485617394e-05,
+            "maximum_orientation_change_rad": 0.0006610036503093755,
+            "normal_force_range_n": [
+              1.731518121998144,
+              2.162566136228758
+            ],
+            "maximum_tangential_force_n": 0.6487698178681676,
+            "travel_x_m": 0.01054564769841034,
+            "final_speed_m_s": 0.0
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "engine": "mujoco",
+        "case": "dev-friction-reverse",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 2.0906244147095993e-05,
+            "penetration_p95_m": 4.917577268059858e-06,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 1.84297022087776e-14,
+            "maximum_momentum_residual_weight_ratio": 3.03975276710213e-11,
+            "maximum_position_reference_error_m": 6.0389999159676105e-05,
+            "maximum_velocity_reference_error_m_s": 0.0048766011818078825,
+            "maximum_transverse_drift_m": 1.668502306881797e-18,
+            "maximum_surface_clearance_m": 1.789473594814711e-05,
+            "maximum_orientation_change_rad": 0.0007828041672320001,
+            "normal_force_range_n": [
+              0.0,
+              7.959470723034113
+            ],
+            "maximum_tangential_force_n": 2.387841216910234,
+            "travel_x_m": -0.010563041586987232,
+            "final_speed_m_s": 4.179731165061906e-15
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "4.0.1"
+      },
+      {
+        "engine": "superdex",
+        "case": "dev-friction-reverse",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 0.0,
+            "penetration_p95_m": 0.0,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 4.7810685066540515e-06,
+            "maximum_momentum_residual_weight_ratio": 0.000953440094402557,
+            "maximum_position_reference_error_m": 7.749925468621827e-05,
+            "maximum_velocity_reference_error_m_s": 0.002953951692925838,
+            "maximum_transverse_drift_m": 4.1463260656675946e-08,
+            "maximum_surface_clearance_m": 6.333695485617394e-05,
+            "maximum_orientation_change_rad": 0.0006610036503093755,
+            "normal_force_range_n": [
+              1.731518121998211,
+              2.162566136228905
+            ],
+            "maximum_tangential_force_n": 0.648769817868205,
+            "travel_x_m": -0.010545647698409467,
+            "final_speed_m_s": 0.0
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "engine": "mujoco",
+        "case": "dev-friction-slow",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 3.4384764560219105e-06,
+            "penetration_p95_m": 3.3449444767803815e-06,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 3.3306690738754696e-16,
+            "maximum_momentum_residual_weight_ratio": 3.050420641617282e-11,
+            "maximum_position_reference_error_m": 5.841948921778263e-06,
+            "maximum_velocity_reference_error_m_s": 0.002079532653205733,
+            "maximum_transverse_drift_m": 1.8119504551248402e-21,
+            "maximum_surface_clearance_m": -3.3291525456669024e-06,
+            "maximum_orientation_change_rad": 5.466187905400848e-06,
+            "normal_force_range_n": [
+              1.9619999978479932,
+              1.9620000022094064
+            ],
+            "maximum_tangential_force_n": 0.3937253069470317,
+            "travel_x_m": 1.0037825907086205e-05,
+            "final_speed_m_s": 3.3574855716827993e-15
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "4.0.1"
+      },
+      {
+        "engine": "superdex",
+        "case": "dev-friction-slow",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 0.0,
+            "penetration_p95_m": 0.0,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 4.82953535874131e-06,
+            "maximum_momentum_residual_weight_ratio": 0.0009097216447309039,
+            "maximum_position_reference_error_m": 5.775500135253418e-06,
+            "maximum_velocity_reference_error_m_s": 0.0018579310144657653,
+            "maximum_transverse_drift_m": 7.003944321722538e-09,
+            "maximum_surface_clearance_m": 6.333671355641945e-05,
+            "maximum_orientation_change_rad": 0.0002444037784070039,
+            "normal_force_range_n": [
+              1.9161143212747747,
+              2.0082088341769895
+            ],
+            "maximum_tangential_force_n": 0.5890485502517182,
+            "travel_x_m": 1.4997922427372361e-06,
+            "final_speed_m_s": 0.0
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "engine": "mujoco",
+        "case": "dev-friction-slow-reverse",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 3.4384764560219105e-06,
+            "penetration_p95_m": 3.3449444767803815e-06,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 3.3306690738754696e-16,
+            "maximum_momentum_residual_weight_ratio": 3.050422477222147e-11,
+            "maximum_position_reference_error_m": 5.841948921778263e-06,
+            "maximum_velocity_reference_error_m_s": 0.002079532653205733,
+            "maximum_transverse_drift_m": 1.860731659022122e-21,
+            "maximum_surface_clearance_m": -3.3291525456669024e-06,
+            "maximum_orientation_change_rad": 5.466187905400848e-06,
+            "normal_force_range_n": [
+              1.9619999978479925,
+              1.9620000022094066
+            ],
+            "maximum_tangential_force_n": 0.3937253069470316,
+            "travel_x_m": -1.0037825907086215e-05,
+            "final_speed_m_s": 3.357764142134235e-15
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "4.0.1"
+      },
+      {
+        "engine": "superdex",
+        "case": "dev-friction-slow-reverse",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 0.0,
+            "penetration_p95_m": 0.0,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 4.8295356553929025e-06,
+            "maximum_momentum_residual_weight_ratio": 0.0009097216447377941,
+            "maximum_position_reference_error_m": 5.775500135252434e-06,
+            "maximum_velocity_reference_error_m_s": 0.0018579310144657272,
+            "maximum_transverse_drift_m": 7.003944320389751e-09,
+            "maximum_surface_clearance_m": 6.333671355642292e-05,
+            "maximum_orientation_change_rad": 0.0002444037784070039,
+            "normal_force_range_n": [
+              1.9161143212738854,
+              2.008208834177799
+            ],
+            "maximum_tangential_force_n": 0.5890485502517182,
+            "travel_x_m": -1.499792242737557e-06,
+            "final_speed_m_s": 0.0
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "engine": "mujoco",
+        "case": "dev-friction-frictionless",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 3.329152545725883e-06,
+            "penetration_p95_m": 3.30452125099287e-06,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 4.087730154367364e-12,
+            "maximum_momentum_residual_weight_ratio": 3.0524003343762354e-11,
+            "maximum_position_reference_error_m": 1.2274762755976054e-05,
+            "maximum_velocity_reference_error_m_s": 4.905000000485216e-05,
+            "maximum_transverse_drift_m": 8.012744785498216e-22,
+            "maximum_surface_clearance_m": -3.3031352143393644e-06,
+            "maximum_orientation_change_rad": 0.0,
+            "normal_force_range_n": [
+              1.9619727266376348,
+              1.9621993964129358
+            ],
+            "maximum_tangential_force_n": 1.962199396412936e-05,
+            "travel_x_m": 0.12498772523723856,
+            "final_speed_m_s": 0.24995094999999515
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "4.0.1"
+      },
+      {
+        "engine": "superdex",
+        "case": "dev-friction-frictionless",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 0.0,
+            "penetration_p95_m": 0.0,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 1.1535106203552914e-10,
+            "maximum_momentum_residual_weight_ratio": 2.9105463876602653e-08,
+            "maximum_position_reference_error_m": 5.578870698741412e-15,
+            "maximum_velocity_reference_error_m_s": 1.942890293094024e-15,
+            "maximum_transverse_drift_m": 0.0,
+            "maximum_surface_clearance_m": 6.334016770855044e-05,
+            "maximum_orientation_change_rad": 0.0,
+            "normal_force_range_n": [
+              1.96132335576988,
+              1.9631519406871984
+            ],
+            "maximum_tangential_force_n": 0.0,
+            "travel_x_m": 0.1250000000000001,
+            "final_speed_m_s": 0.2500000000000002
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "engine": "mujoco",
+        "case": "dev-friction-rest",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 3.329152545725883e-06,
+            "penetration_p95_m": 3.329152545701597e-06,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 2.469136006766348e-13,
+            "maximum_momentum_residual_weight_ratio": 3.058398477275755e-11,
+            "maximum_position_reference_error_m": 0.0,
+            "maximum_velocity_reference_error_m_s": 0.0,
+            "maximum_transverse_drift_m": 0.0,
+            "maximum_surface_clearance_m": -3.3291525456669024e-06,
+            "maximum_orientation_change_rad": 0.0,
+            "normal_force_range_n": [
+              1.9619999999404756,
+              1.9620000000596285
+            ],
+            "maximum_tangential_force_n": 0.0,
+            "travel_x_m": 0.0,
+            "final_speed_m_s": 3.0325900869343704e-15
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "4.0.1"
+      },
+      {
+        "engine": "superdex",
+        "case": "dev-friction-rest",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 0.0,
+            "penetration_p95_m": 0.0,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 0.0007620641093732949,
+            "maximum_momentum_residual_weight_ratio": 0.0007620641093737734,
+            "maximum_position_reference_error_m": 0.0,
+            "maximum_velocity_reference_error_m_s": 0.0,
+            "maximum_transverse_drift_m": 0.0,
+            "maximum_surface_clearance_m": 6.333105347815227e-05,
+            "maximum_orientation_change_rad": 0.0,
+            "normal_force_range_n": [
+              1.9634951697825915,
+              1.9634951697825915
+            ],
+            "maximum_tangential_force_n": 0.0,
+            "travel_x_m": 0.0,
+            "final_speed_m_s": 0.0
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "engine": "mujoco",
+        "case": "dev-friction-mass-transfer",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 2.0906244147099462e-05,
+            "penetration_p95_m": 4.917577268059858e-06,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 5.684341886080802e-14,
+            "maximum_momentum_residual_weight_ratio": 3.0389794438648685e-11,
+            "maximum_position_reference_error_m": 6.0389999159702126e-05,
+            "maximum_velocity_reference_error_m_s": 0.004876601181807633,
+            "maximum_transverse_drift_m": 4.993631293739536e-18,
+            "maximum_surface_clearance_m": 1.789473594814711e-05,
+            "maximum_orientation_change_rad": 0.0007828041672320001,
+            "normal_force_range_n": [
+              0.0,
+              15.918941446068477
+            ],
+            "maximum_tangential_force_n": 4.775682433820542,
+            "travel_x_m": 0.010563041586987206,
+            "final_speed_m_s": 4.7616517653665435e-15
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "4.0.1"
+      },
+      {
+        "engine": "superdex",
+        "case": "dev-friction-mass-transfer",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 0.0,
+            "penetration_p95_m": 0.0,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 5.25548089025385e-06,
+            "maximum_momentum_residual_weight_ratio": 0.0008616800661440212,
+            "maximum_position_reference_error_m": 7.980155069504252e-05,
+            "maximum_velocity_reference_error_m_s": 0.0033156260418783223,
+            "maximum_transverse_drift_m": 5.02394889999403e-08,
+            "maximum_surface_clearance_m": 5.707382430545846e-05,
+            "maximum_orientation_change_rad": 0.0008104722204380253,
+            "normal_force_range_n": [
+              3.4265221190275135,
+              4.375589830414807
+            ],
+            "maximum_tangential_force_n": 1.312676894078662,
+            "travel_x_m": 0.010544579437349079,
+            "final_speed_m_s": 0.0
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "1.0.1"
+      },
+      {
+        "engine": "mujoco",
+        "case": "dev-friction-half-step",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 7.552735934716892e-06,
+            "penetration_p95_m": 3.5998494885870758e-06,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 2.5664855796136976e-09,
+            "maximum_momentum_residual_weight_ratio": 1.981282259976899e-06,
+            "maximum_position_reference_error_m": 3.017149828821175e-05,
+            "maximum_velocity_reference_error_m_s": 0.003779172115491558,
+            "maximum_transverse_drift_m": 1.1717927148015058e-18,
+            "maximum_surface_clearance_m": 7.915953534016335e-06,
+            "maximum_orientation_change_rad": 0.0003234072066824823,
+            "normal_force_range_n": [
+              0.0,
+              8.018501819432895
+            ],
+            "maximum_tangential_force_n": 2.4055505458298683,
+            "travel_x_m": 0.010594458432713087,
+            "final_speed_m_s": 1.1634776176955174e-15
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "4.0.1"
+      },
+      {
+        "engine": "superdex",
+        "case": "dev-friction-half-step",
+        "result": {
+          "passed": true,
+          "checks": {
+            "complete_shapes": true,
+            "finite_states_and_forces": true,
+            "complete_contact_coverage": true,
+            "native_steps_completed": true,
+            "uniform_time_grid": true,
+            "declared_initial_velocity": true,
+            "unit_quaternions": true,
+            "no_tensile_normal_force": true,
+            "support_matches_weight": true,
+            "momentum_balance": true,
+            "bounded_penetration": true,
+            "surface_contact_geometry": true,
+            "no_transverse_drift": true,
+            "initially_level_reference_applicable": true,
+            "no_tipping_reference_applicable": true,
+            "coulomb_position": true,
+            "coulomb_velocity": true,
+            "native_run_completed": true,
+            "source_unchanged": true,
+            "archived_source_hashes_match": true,
+            "clean_shutdown": true,
+            "declared_limits": true,
+            "artifact_hashes_match": true,
+            "contact_ledger_matches": true,
+            "native_mass_matches": true,
+            "native_inertia_matches": true,
+            "native_friction_matches": true
+          },
+          "metrics": {
+            "maximum_penetration_m": 0.0,
+            "penetration_p95_m": 0.0,
+            "penetration_over_limit_sample_duration_s": 0.0,
+            "support_relative_error": 4.196356731878126e-06,
+            "maximum_momentum_residual_weight_ratio": 0.0009193267756651163,
+            "maximum_position_reference_error_m": 5.091459534019467e-05,
+            "maximum_velocity_reference_error_m_s": 0.003284670315809035,
+            "maximum_transverse_drift_m": 1.2716787333602168e-07,
+            "maximum_surface_clearance_m": 6.334380492880806e-05,
+            "maximum_orientation_change_rad": 0.000739819112983078,
+            "normal_force_range_n": [
+              1.5674601744304217,
+              2.4198086357426454
+            ],
+            "maximum_tangential_force_n": 0.7259425719893456,
+            "travel_x_m": 0.010573302380453235,
+            "final_speed_m_s": 0.0
+          },
+          "scope": "Nominal planar contact; no matched compliance or hardware accuracy claim"
+        },
+        "version": "1.0.1"
+      }
+    ]
+  },
+  "wuji_hold_release": {
+    "engine": "MuJoCo",
+    "version": "4.0.1",
+    "profiles": [
+      {
+        "profile": "v3",
+        "first_hold_limit_crossing_s": 1.3595,
+        "report": {
+          "case": "hold-release",
+          "observations_sha256": "256e8bd3ac52f266154e922e8d1b8e789a440375b7ac3414e00e8ca9c9f6dcd3",
+          "manifest_sha256": "1453b26e56c3292af61865d6fe499f72b8fb557be98fde07d088469922544236",
+          "scorer_sha256": "caae860b30f1cc0fb4665f8bfdcd2b79a826925ac3903bc736bc95c1bd63f012",
+          "record_integrity_pass": true,
+          "numerical_balance_pass": true,
+          "hold_pass": false,
+          "release_pass": false,
+          "qualification_pass": false,
+          "unload": null,
+          "metrics": {
+            "hold_max_displacement_m": 0.0027337908151316604,
+            "hold_max_speed_m_s": 0.025110045466881482,
+            "bilateral_fraction": 1.0,
+            "hold_mean_pad_normals_n": [
+              0.7581041379076233,
+              0.7721715096019988
+            ],
+            "other_support_max_n": 0.0,
+            "impulse_error_max_ns": 1.6546129959897577e-17,
+            "impulse_error_total_ns": [
+              -2.7887141055982544e-18,
+              1.48095752843273e-17,
+              -8.002453011160953e-15
+            ],
+            "angular_impulse_error_max_nms": null,
+            "release_drop_m": 6.045561938265565,
+            "release_no_contact": true,
+            "release_max_single_contact_n": 0.0,
+            "release_conditions_met": true,
+            "max_penetration_m": 2.040573459556605e-05,
+            "saturation_fraction": 0.0,
+            "solver_iterations_max": 5,
+            "solver_last_gradient_max": 5.9958915492547505e-06,
+            "physics_wall_s": 272.60543176019564
+          },
+          "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
+        }
+      },
+      {
+        "profile": "v4",
+        "first_hold_limit_crossing_s": null,
+        "report": {
+          "case": "hold-release",
+          "observations_sha256": "a29fbe24efb87df936ed129e9daf28f1b8fccd29216546286912e4400116b66f",
+          "manifest_sha256": "f1333d273066b48898a1e74bb64c31071de4c4362c045b3291cc5a1153e92cac",
+          "scorer_sha256": "caae860b30f1cc0fb4665f8bfdcd2b79a826925ac3903bc736bc95c1bd63f012",
+          "record_integrity_pass": true,
+          "numerical_balance_pass": true,
+          "hold_pass": true,
+          "release_pass": true,
+          "qualification_pass": true,
+          "unload": null,
+          "metrics": {
+            "hold_max_displacement_m": 0.0010250080566824406,
+            "hold_max_speed_m_s": 0.0005392718399444273,
+            "bilateral_fraction": 1.0,
+            "hold_mean_pad_normals_n": [
+              0.8145568431246492,
+              0.8288021682574064
+            ],
+            "other_support_max_n": 0.0,
+            "impulse_error_max_ns": 1.6493816106540388e-17,
+            "impulse_error_total_ns": [
+              -1.260972719156588e-17,
+              -5.963386011621014e-19,
+              -7.756431924165648e-15
+            ],
+            "angular_impulse_error_max_nms": 8.484518850960477e-22,
+            "release_drop_m": 5.95598740614726,
+            "release_no_contact": true,
+            "release_max_single_contact_n": 0.0,
+            "release_conditions_met": true,
+            "max_penetration_m": 2.0452089171873675e-05,
+            "saturation_fraction": 0.0,
+            "solver_iterations_max": 6,
+            "solver_last_gradient_max": 7.73073543678618e-06,
+            "physics_wall_s": 274.0801347360248
+          },
+          "scope": "Synthetic fixed-wrist native contact qualification. Task failure alone is not solver failure or hardware validation."
+        }
+      }
+    ]
+  }
 }

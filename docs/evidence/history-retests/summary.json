@@ -229,6 +229,135 @@
         "en": "Five cases retested. All three full cuts formed two equal-mass pieces. Partial and uncut controls remained connected."
       },
       "detail": "historical-retests.html"
+    },
+    "pinch-load": {
+      "runtime": {
+        "zh": "MuJoCo 4.0.1 · Genesis 1.4.3（独立的历史力限夹持）",
+        "en": "MuJoCo 4.0.1 · Genesis 1.4.3 (separate historical force-limited grasp)"
+      },
+      "outcome": {
+        "zh": "MuJoCo 引导夹爪加载复测 18 例，3 例通过、9 例物理失败、6 例记录无效。Genesis 独立工况保留历史版。",
+        "en": "The MuJoCo guided-jaw load retest had three passes, nine physical failures and six invalid records in 18 runs. Genesis retains its historical result."
+      },
+      "detail": "historical-retests.html#pinch-and-friction"
+    },
+    "planar-friction": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
+      "outcome": {
+        "zh": "同一组 8 个滑动与对照工况，两个配置均通过 8/8。",
+        "en": "Both configurations passed the same eight sliding and control cases."
+      },
+      "detail": "historical-retests.html#pinch-and-friction",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "平面摩擦 · 8 个共同工况",
+            "en": "Planar friction · eight matched cases"
+          },
+          "method": {
+            "zh": "按原平面运动判据，每通过一例得 1 分。同分并列。",
+            "en": "One point per case that passes the original planar criteria. Ties share rank."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "dev-friction-forward": "pass",
+                "dev-friction-reverse": "pass",
+                "dev-friction-slow": "pass",
+                "dev-friction-slow-reverse": "pass",
+                "dev-friction-frictionless": "pass",
+                "dev-friction-rest": "pass",
+                "dev-friction-mass-transfer": "pass",
+                "dev-friction-half-step": "pass"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "dev-friction-forward": "pass",
+                "dev-friction-reverse": "pass",
+                "dev-friction-slow": "pass",
+                "dev-friction-slow-reverse": "pass",
+                "dev-friction-frictionless": "pass",
+                "dev-friction-rest": "pass",
+                "dev-friction-mass-transfer": "pass",
+                "dev-friction-half-step": "pass"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "wuji": {
+      "runtime": "MuJoCo 4.0.1 CPU FP64",
+      "outcome": {
+        "zh": "两秒保持的最大位移，点接触 2.734 mm，抗扭接触 1.025 mm。后者通过 2 mm 保持门槛与释放复验。",
+        "en": "Maximum displacement over the two-second hold was 2.734 mm for point contact and 1.025 mm for torsional contact. The latter met the 2 mm hold limit and passed release."
+      },
+      "detail": "historical-retests.html#wuji-hold-release"
+    }
+  },
+  "incline_profiles": {
+    "RaiSim": {
+      "engine": "RaiSim",
+      "version": "2.19.0",
+      "cases": [
+        {
+          "id": "static-d0.9-h0.002",
+          "regime": "static",
+          "status": "pass",
+          "timestep_s": 0.002
+        },
+        {
+          "id": "static-d0.9-h0.001",
+          "regime": "static",
+          "status": "pass",
+          "timestep_s": 0.001
+        },
+        {
+          "id": "static-d0.9-h0.0005",
+          "regime": "static",
+          "status": "pass",
+          "timestep_s": 0.0005
+        },
+        {
+          "id": "sliding-d0.9-h0.002",
+          "regime": "sliding",
+          "status": "fail",
+          "timestep_s": 0.002
+        },
+        {
+          "id": "sliding-d0.9-h0.001",
+          "regime": "sliding",
+          "status": "fail",
+          "timestep_s": 0.001
+        },
+        {
+          "id": "sliding-d0.9-h0.0005",
+          "regime": "sliding",
+          "status": "fail",
+          "timestep_s": 0.0005
+        },
+        {
+          "id": "frictionless-d0.9-h0.002",
+          "regime": "frictionless",
+          "status": "pass",
+          "timestep_s": 0.002
+        },
+        {
+          "id": "frictionless-d0.9-h0.001",
+          "regime": "frictionless",
+          "status": "pass",
+          "timestep_s": 0.001
+        },
+        {
+          "id": "frictionless-d0.9-h0.0005",
+          "regime": "frictionless",
+          "status": "pass",
+          "timestep_s": 0.0005
+        }
+      ]
     }
   }
 }
