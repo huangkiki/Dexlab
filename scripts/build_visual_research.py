@@ -140,16 +140,18 @@ def catalogue(index, language, latest_incline, retests):
                 link = link[language]
             alias = HIGHLIGHT_ANCHORS.get(row["id"])
             anchor = f' id="experiment-highlight-{alias}"' if alias else ""
-            status = ("近期复测" if zh else "Recent retest") if current else (
-                "历史证据" if zh else "Historical evidence"
-            )
+            if current:
+                default_label = {"zh": "近期复测", "en": "Recent retest"}
+                status = current.get("label", default_label)[language]
+            else:
+                status = "历史证据" if zh else "Historical evidence"
             finding = (current["outcome"] if current else row["finding"])[language]
             lines.extend([
                 f'<article class="task-register-entry"{anchor}>',
                 '<div><h3><a href="' + html.escape(link) + '">'
                 + html.escape(row["title"][language]) + "</a></h3>",
                 '<p class="task-register-engines">' + html.escape(engine) + "</p></div>",
-                '<div class="task-register-result"><p><strong>' + status + "</strong> · "
+                '<div class="task-register-result"><p><strong>' + html.escape(status) + "</strong> · "
                 + html.escape(finding) + "</p>",
             ])
             if current:

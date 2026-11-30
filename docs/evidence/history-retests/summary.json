@@ -2192,6 +2192,44 @@
         "en": "Three 0.20-second probes completed. On a fresh unrecorded repeat, the same foot-force observation also exceeded the tolerance at 0.02 s. No 60-second score is available."
       },
       "detail": "historical-retests.html#amp-lift-modern-probe"
+    },
+    "garment-fold": {
+      "runtime": "MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64",
+      "label": {
+        "zh": "首轮实测",
+        "en": "Native pilot"
+      },
+      "outcome": {
+        "zh": "同一件 T 恤、同一桌面和同一动作。MuJoCo 折完且松手后仍然对齐，Newton 穿入桌面，SuperDex 自交后中止。",
+        "en": "Same T-shirt, tabletop and motion. MuJoCo finished and stayed aligned after release. Newton penetrated the table, and SuperDex stopped after self-crossing."
+      },
+      "detail": "garment-fold.html",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "T 恤折半 · 同一完整工况",
+            "en": "T-shirt half-fold · one matched case"
+          },
+          "method": {
+            "zh": "同时通过抬升、翻折、松手、对齐、停稳和几何检查得 1 分。SuperDex 提前中止，见实验详情。",
+            "en": "One point for passing lift, carry, release, alignment, settling and geometry checks. See the report for the early SuperDex stop."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "fold": "pass"
+              }
+            },
+            {
+              "label": "Newton Physics 1.8.0 · VBD",
+              "cases": {
+                "fold": "fail"
+              }
+            }
+          ]
+        }
+      ]
     }
   },
   "incline_profiles": {

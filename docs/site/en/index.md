@@ -202,6 +202,8 @@
             <div><dt>Scope</dt><dd>Material responses are not cross-engine calibrated</dd></div>
           </dl>
           <a href="cloth-comparison-report.html">Open cloth configurations, failures and evidence limits →</a>
+          <br>
+          <a href="garment-fold.html">See the three-engine T-shirt fold →</a>
         </div>
       </article>
 

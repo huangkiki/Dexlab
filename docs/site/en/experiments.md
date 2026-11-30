@@ -14,6 +14,7 @@ Wuji grasp and torsional contact <wuji-contact>
 Sponge wiping and grasp-assistance comparison <rss-wiping>
 RoboDojo bread-slip diagnosis <robodojo-bread-slip>
 Cloth engine comparison <cloth-comparison>
+T-shirt half-fold <garment-fold>
 Cutting & pushing <cutting-experiments>
 Native LIBERO workflow <libero-workflow>
 AMP recorder parity failure <amp-lift>
@@ -350,6 +351,21 @@ AMP recorder parity failure <amp-lift>
 <tr><td>7</td><th scope="row">Newton 1.8.0 · VBD</th><td>1 / 3</td><td>0</td></tr>
 </tbody></table>
 <p>Same extension, sag and sphere drape at a 0.5 ms timestep. One point per case. Each engine uses its original material settings. Historical held-out runs are reported separately.</p>
+</div>
+</article>
+<article class="task-register-entry">
+<div><h3><a href="garment-fold.html">T-shirt half-fold</a></h3>
+<p class="task-register-engines">MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>Native pilot</strong> · Same T-shirt, tabletop and motion. MuJoCo finished and stayed aligned after release. Newton penetrated the table, and SuperDex stopped after self-crossing.</p>
+<p><a href="garment-fold.html">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>T-shirt half-fold · one matched case</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>1 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">Newton Physics 1.8.0 · VBD</th><td>0 / 1</td><td>0</td></tr>
+</tbody></table>
+<p>One point for passing lift, carry, release, alignment, settling and geometry checks. See the report for the early SuperDex stop.</p>
 </div>
 </article>
 <article class="task-register-entry">

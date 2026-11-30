@@ -711,6 +711,21 @@
         }
       },
       {
+        "id": "garment-fold",
+        "link": "garment-fold.html",
+        "engines": "MuJoCo · Newton Physics · SuperDex",
+        "title": {
+          "zh": "T 恤折半",
+          "en": "T-shirt half-fold"
+        },
+        "finding": {
+          "zh": "同一件 T 恤、同一桌面和同一动作。MuJoCo 折完且松手后仍然对齐，Newton 穿入桌面，SuperDex 自交后中止。",
+          "en": "Same T-shirt, tabletop and motion. MuJoCo finished and stayed aligned after release. Newton penetrated the table, and SuperDex stopped after self-crossing."
+        },
+        "group": "deformables",
+        "historical_runtime": "MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64"
+      },
+      {
         "id": "cloth-grasp",
         "link": "experiments.html#cloth-grasp-replay",
         "engines": "MuJoCo",

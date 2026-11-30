@@ -39,8 +39,9 @@ class MuJoCoCloth:
     def __init__(self, case, dt, *, device="cpu", iterations=50):
         import mujoco
 
-        identity = mujoco_profile_identity(package_identity("mujoco"),
-                                           mujoco.mj_versionString())
+        native_version = mujoco.mj_versionString()
+        package = "mujoco-core" if native_version == "4.0.1" else "mujoco"
+        identity = mujoco_profile_identity(package_identity(package), native_version)
         if device != "cpu":
             raise ValueError("This adapter uses native CPU MuJoCo, not MuJoCo Warp")
         self.mj = mujoco
@@ -64,6 +65,10 @@ class MuJoCoCloth:
         obstacle = '<geom type="plane" size="1 1 .1"/>' if case.experiment in ("drape", "folded-drop") else ""
         if case.experiment == "drape":
             obstacle += f'<geom type="sphere" pos="0 0 {case.sphere_height}" size="{case.sphere_radius}"/>'
+        if case.experiment == "garment-fold":
+            center = " ".join(map(str, case.table_center))
+            half_size = " ".join(map(str, case.table_half_size))
+            obstacle = f'<geom name="table" type="box" pos="{center}" size="{half_size}"/>'
         self.xml = f'''<mujoco model="cloth-{case.name}">
           <default><geom friction=".5 .005 .0001" solref=".005 1" solimp=".9 .95 .001"/></default>
           <option timestep="{dt}" gravity="{" ".join(map(str, case.gravity))}"
@@ -88,7 +93,7 @@ class MuJoCoCloth:
         mujoco.mj_forward(self.model, self.data)
         self.metadata = {
             "engine": "mujoco",
-            "version": version("mujoco"),
+            "version": identity["version"],
             "solver": "Newton",
             "integrator": integrator,
             "device": "cpu",
@@ -143,8 +148,10 @@ class NewtonCloth:
 
         identity = package_identity("newton")
         warp_identity = package_identity("warp-lang")
-        if (identity["version"], warp_identity["version"]) != ("1.7.0.dev0", "1.17.0"):
-            raise ValueError("Use the pinned Newton and Warp optional requirements")
+        expected_versions = (("1.8.0", "1.19.0") if case.experiment == "garment-fold"
+                             else ("1.7.0.dev0", "1.17.0"))
+        if (identity["version"], warp_identity["version"]) != expected_versions:
+            raise ValueError(f"Use Newton {expected_versions[0]} and Warp {expected_versions[1]}")
         self.wp = wp
         self.dt = dt
         self.case = case
@@ -165,6 +172,12 @@ class NewtonCloth:
                 radius=case.sphere_radius,
                 xform=wp.transform((0, 0, case.sphere_height), wp.quat_identity()),
                 cfg=shape,
+            )
+        if case.experiment == "garment-fold":
+            hx, hy, hz = case.table_half_size
+            builder.add_shape_box(
+                -1, xform=wp.transform(case.table_center, wp.quat_identity()),
+                hx=hx, hy=hy, hz=hz, cfg=shape, label="table",
             )
         common = dict(
             pos=wp.vec3(0),

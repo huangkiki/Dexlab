@@ -196,6 +196,8 @@
             <div><dt>适用范围</dt><dd>材料未做跨求解器等效标定</dd></div>
           </dl>
           <a href="cloth-comparison-report.html">查看布料配置、失败与证据边界 →</a>
+          <br>
+          <a href="garment-fold.html">查看 T 恤折半的三引擎实测 →</a>
         </div>
       </article>
 

@@ -67,6 +67,16 @@ class SuperDexCloth:
                 name="sphere", is_static=True,
                 shape=physics.create_sphere_shape([0, 0, case.sphere_height], case.sphere_radius),
             ))
+        if case.experiment == "garment-fold":
+            import trimesh
+
+            box = trimesh.creation.box(extents=2 * np.array(case.table_half_size))
+            self.scene.create_rigid_actor(physics.RigidActorParams(
+                name="table", is_static=True,
+                shape=physics.create_tri_mesh_shape(
+                    (box.vertices + case.table_center).ravel(), box.faces.ravel(),
+                ),
+            ))
         self.scene.step(0)
         self.positions = self._positions()
         self.velocities = np.zeros_like(self.positions)

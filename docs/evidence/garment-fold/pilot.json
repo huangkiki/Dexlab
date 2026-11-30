@@ -1,0 +1,1362 @@
+{
+  "protocol": "assisted-single-panel-tshirt-half-fold-v1",
+  "scope": "Native pilot with one common positive and two controls; material not calibrated.",
+  "table": {
+    "asset": "NVIDIA USDCraft-10K R099_01 Rectangular Oak Dining Table",
+    "sha256": "ac2007bbef473a6d69e653afc17581ca3ee2e90c820d6bb66b168d6508e70c66",
+    "units": "metres",
+    "center_m": [
+      0,
+      0,
+      0.7325
+    ],
+    "half_size_m": [
+      0.8,
+      0.45,
+      0.0175
+    ]
+  },
+  "cases": {
+    "mujoco": {
+      "states_and_assist_exact_before_release": true,
+      "last_common_state_s": 3.0,
+      "runs": {
+        "fold": {
+          "native": {
+            "engine": "mujoco",
+            "version": "4.0.1",
+            "solver": "Newton",
+            "integrator": "discrete",
+            "device": "cpu",
+            "precision": "float64",
+            "iterations": 50,
+            "tolerance": 1e-10,
+            "material": {
+              "young_Pa": 20000,
+              "poisson": 0,
+              "thickness_m": 0.0005,
+              "elastic2d": "both",
+              "damping": 0.001
+            },
+            "contact": {
+              "radius_m": 0.0015,
+              "friction": [
+                0.5,
+                0.005,
+                0.0001
+              ],
+              "solref": [
+                0.005,
+                1
+              ],
+              "solimp": [
+                0.9,
+                0.95,
+                0.001
+              ],
+              "selfcollide": "auto"
+            },
+            "mass_distribution": "triangle-area lumped; pinned vertices fixed to world",
+            "nominal_mass_kg": 0.029484,
+            "dynamic_mass_kg": 0.029483999999999996
+          },
+          "observations": 4501,
+          "requirement_audit": {
+            "case": "fold",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": true,
+              "align": true,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": true,
+            "events": {
+              "first_hem_lift_s": 0.865,
+              "first_hem_over_chest_s": 2.052,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.23662951578795455,
+              "minimum_hem_forward_coordinate_at_release_m": 0.2421974513314113,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.005343833245191652,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.0001305629438430083,
+              "final_window_max_height_m": 0.0074948356096515845,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "raw_record_sha256": "e7769331a5662fef14382a9f7d9a1b0ffb1418146180942f68f2b4b848892f33",
+          "chronology": {
+            "first_hem_lift": {
+              "time_s": 0.865,
+              "deepest_vertex": 73,
+              "deepest_rest_position_m": [
+                -0.06,
+                0.06,
+                0.752
+              ],
+              "deepest_position_m": [
+                -0.06004529913834859,
+                0.06003243447203763,
+                0.7514779906903407
+              ],
+              "deepest_velocity_m_s": [
+                -0.0005210371779412012,
+                0.00028334074424568134,
+                0.0005907588951771337
+              ],
+              "hem_min_x_m": -0.23392809605288614,
+              "hem_min_clearance_m": 0.04003655615794588,
+              "preceding_assist_norm_n": [
+                0.029355317068048205,
+                0.030003258714896185,
+                0.0015908080802673414,
+                0.0015908183793551171
+              ]
+            },
+            "first_carry": {
+              "time_s": 2.052,
+              "deepest_vertex": 163,
+              "deepest_rest_position_m": [
+                0.15,
+                0.0,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.15377540233532264,
+                -5.388664980354933e-05,
+                0.7514375349425158
+              ],
+              "deepest_velocity_m_s": [
+                -0.0046456240368031925,
+                -0.007427324886616081,
+                0.006785469542857751
+              ],
+              "hem_min_x_m": 0.12009063605555609,
+              "hem_min_clearance_m": 0.20138722364299255,
+              "preceding_assist_norm_n": [
+                0.07915706388629014,
+                0.08378437234928669,
+                0.009016019769348895,
+                0.011662950439173167
+              ]
+            }
+          },
+          "resource_cgroup_sha256": "853820e9cbd6dbe33b0f3d60b90f540b2f02b73cd4bce7b51572f9b962707ed0",
+          "source_sha256": {
+            "garment_fold.py": "40930c5e061fbcfeb9cd888763c1d86f0640293ab8723d0c5403637ebacbb4b8",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        },
+        "no-drive": {
+          "native": {
+            "engine": "mujoco",
+            "version": "4.0.1",
+            "solver": "Newton",
+            "integrator": "discrete",
+            "device": "cpu",
+            "precision": "float64",
+            "iterations": 50,
+            "tolerance": 1e-10,
+            "material": {
+              "young_Pa": 20000,
+              "poisson": 0,
+              "thickness_m": 0.0005,
+              "elastic2d": "both",
+              "damping": 0.001
+            },
+            "contact": {
+              "radius_m": 0.0015,
+              "friction": [
+                0.5,
+                0.005,
+                0.0001
+              ],
+              "solref": [
+                0.005,
+                1
+              ],
+              "solimp": [
+                0.9,
+                0.95,
+                0.001
+              ],
+              "selfcollide": "auto"
+            },
+            "mass_distribution": "triangle-area lumped; pinned vertices fixed to world",
+            "nominal_mass_kg": 0.029484,
+            "dynamic_mass_kg": 0.029483999999999996
+          },
+          "observations": 4501,
+          "requirement_audit": {
+            "case": "no-drive",
+            "checks": {
+              "lift": false,
+              "carry": false,
+              "release": true,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": null,
+              "first_hem_over_chest_s": null,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.0014985767811080963,
+              "minimum_hem_forward_coordinate_at_release_m": -0.23999999999486418,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.30989321194714303,
+              "final_window_min_folded_mass_fraction": 0.0,
+              "final_window_max_mass_weighted_rms_speed_m_s": 5.842477416568044e-13,
+              "final_window_max_height_m": 0.0014992883939828339,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "raw_record_sha256": "e1b51fa6d2126e45f9e746757cd20fda1a1b8bc83faf4f7f58c3414ae5bab26c",
+          "chronology": {},
+          "resource_cgroup_sha256": "853820e9cbd6dbe33b0f3d60b90f540b2f02b73cd4bce7b51572f9b962707ed0",
+          "source_sha256": {
+            "garment_fold.py": "40930c5e061fbcfeb9cd888763c1d86f0640293ab8723d0c5403637ebacbb4b8",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        },
+        "no-release": {
+          "native": {
+            "engine": "mujoco",
+            "version": "4.0.1",
+            "solver": "Newton",
+            "integrator": "discrete",
+            "device": "cpu",
+            "precision": "float64",
+            "iterations": 50,
+            "tolerance": 1e-10,
+            "material": {
+              "young_Pa": 20000,
+              "poisson": 0,
+              "thickness_m": 0.0005,
+              "elastic2d": "both",
+              "damping": 0.001
+            },
+            "contact": {
+              "radius_m": 0.0015,
+              "friction": [
+                0.5,
+                0.005,
+                0.0001
+              ],
+              "solref": [
+                0.005,
+                1
+              ],
+              "solimp": [
+                0.9,
+                0.95,
+                0.001
+              ],
+              "selfcollide": "auto"
+            },
+            "mass_distribution": "triangle-area lumped; pinned vertices fixed to world",
+            "nominal_mass_kg": 0.029484,
+            "dynamic_mass_kg": 0.029483999999999996
+          },
+          "observations": 4501,
+          "requirement_audit": {
+            "case": "no-release",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": false,
+              "align": true,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.865,
+              "first_hem_over_chest_s": 2.052,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.23662951578795455,
+              "minimum_hem_forward_coordinate_at_release_m": 0.2421974513314113,
+              "post_release_max_assist_n": 0.01349178922328957,
+              "final_window_max_pair_rms_error_m": 0.005323839522966555,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.0008725358533918303,
+              "final_window_max_height_m": 0.010260920385314454,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "raw_record_sha256": "6a6356d53c63854831cbc67dd47f4acf186bc769a275453a6110eba36a2f0749",
+          "chronology": {
+            "first_hem_lift": {
+              "time_s": 0.865,
+              "deepest_vertex": 73,
+              "deepest_rest_position_m": [
+                -0.06,
+                0.06,
+                0.752
+              ],
+              "deepest_position_m": [
+                -0.06004529913834859,
+                0.06003243447203763,
+                0.7514779906903407
+              ],
+              "deepest_velocity_m_s": [
+                -0.0005210371779412012,
+                0.00028334074424568134,
+                0.0005907588951771337
+              ],
+              "hem_min_x_m": -0.23392809605288614,
+              "hem_min_clearance_m": 0.04003655615794588,
+              "preceding_assist_norm_n": [
+                0.029355317068048205,
+                0.030003258714896185,
+                0.0015908080802673414,
+                0.0015908183793551171
+              ]
+            },
+            "first_carry": {
+              "time_s": 2.052,
+              "deepest_vertex": 163,
+              "deepest_rest_position_m": [
+                0.15,
+                0.0,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.15377540233532264,
+                -5.388664980354933e-05,
+                0.7514375349425158
+              ],
+              "deepest_velocity_m_s": [
+                -0.0046456240368031925,
+                -0.007427324886616081,
+                0.006785469542857751
+              ],
+              "hem_min_x_m": 0.12009063605555609,
+              "hem_min_clearance_m": 0.20138722364299255,
+              "preceding_assist_norm_n": [
+                0.07915706388629014,
+                0.08378437234928669,
+                0.009016019769348895,
+                0.011662950439173167
+              ]
+            }
+          },
+          "resource_cgroup_sha256": "853820e9cbd6dbe33b0f3d60b90f540b2f02b73cd4bce7b51572f9b962707ed0",
+          "source_sha256": {
+            "garment_fold.py": "40930c5e061fbcfeb9cd888763c1d86f0640293ab8723d0c5403637ebacbb4b8",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        }
+      }
+    },
+    "newton": {
+      "states_and_assist_exact_before_release": true,
+      "last_common_state_s": 3.0,
+      "runs": {
+        "fold": {
+          "native": {
+            "engine": "newton",
+            "version": "1.8.0",
+            "warp": "1.19.0",
+            "solver": "vbd",
+            "device": "cpu",
+            "precision": "float32",
+            "iterations": 10,
+            "material": {
+              "tri_ke": 5.0,
+              "tri_ka": 5.0,
+              "tri_kd": 0.01,
+              "edge_ke": 0.0001,
+              "edge_kd": 0.0
+            },
+            "parameter_provenance": "nominal, adapted from official cloth_hanging example; not calibrated",
+            "contact": {
+              "radius_m": 0.0015,
+              "ke": 100.0,
+              "kd": 100.0,
+              "mu": 0.5,
+              "self_contact": true
+            },
+            "cloth_method": "vbd",
+            "nominal_mass_kg": 0.029484,
+            "dynamic_mass_kg": 0.02948399819433689,
+            "mass_distribution": "triangle-area lumped; pinned masses zero",
+            "particle_velocity_limit_m_s": 100000.0,
+            "reference_source_commit": "2dee323416ab34763d8680fa5108a28ea688efff"
+          },
+          "observations": 4501,
+          "requirement_audit": {
+            "case": "fold",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": true,
+              "align": false,
+              "settle": false,
+              "table": false,
+              "surface": false
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.866,
+              "first_hem_over_chest_s": 2.053,
+              "first_table_depth_violation_s": 2.2920000000000003,
+              "first_sampled_surface_violation_s": 2.47
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.23668581247329712,
+              "minimum_hem_forward_coordinate_at_release_m": 0.23941797018051147,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.2953423936561635,
+              "final_window_min_folded_mass_fraction": 0.06611570247933882,
+              "final_window_max_mass_weighted_rms_speed_m_s": 1.5617176716960162,
+              "final_window_max_height_m": 0.17628061771392822,
+              "max_table_penetration_m": 0.012245595455169678,
+              "maximum_sampled_crossing_pairs": 14,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "raw_record_sha256": "1bac9b2fda6adc14778da6521c328cf33a967d30dff53c0e65a7a30d970cc183",
+          "chronology": {
+            "first_hem_lift": {
+              "time_s": 0.866,
+              "deepest_vertex": 27,
+              "deepest_rest_position_m": [
+                -0.18,
+                0.0,
+                0.752
+              ],
+              "deepest_position_m": [
+                -0.18060843646526337,
+                7.238604302983731e-05,
+                0.7514837384223938
+              ],
+              "deepest_velocity_m_s": [
+                -0.007361173164099455,
+                -0.00033715329482220113,
+                5.960464113741182e-05
+              ],
+              "hem_min_x_m": -0.2338108867406845,
+              "hem_min_clearance_m": 0.04015660285949707,
+              "preceding_assist_norm_n": [
+                0.030645381249794174,
+                0.03171013589578922,
+                0.0016238191884906576,
+                0.0016214475965379783
+              ]
+            },
+            "first_carry": {
+              "time_s": 2.053,
+              "deepest_vertex": 101,
+              "deepest_rest_position_m": [
+                0.03,
+                -0.09,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.030690569430589676,
+                -0.08991777896881104,
+                0.7514611482620239
+              ],
+              "deepest_velocity_m_s": [
+                0.0020489096641540527,
+                -0.002302229404449463,
+                -0.0014305113581940532
+              ],
+              "hem_min_x_m": 0.12031038105487823,
+              "hem_min_clearance_m": 0.20141440629959106,
+              "preceding_assist_norm_n": [
+                0.07592577125838088,
+                0.07770816633640357,
+                0.0017050144328085266,
+                0.0026901393032500976
+              ]
+            },
+            "first_table_violation": {
+              "time_s": 2.2920000000000003,
+              "deepest_vertex": 116,
+              "deepest_rest_position_m": [
+                0.06,
+                0.03,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.06148982793092728,
+                0.029317203909158707,
+                0.7476875185966492
+              ],
+              "deepest_velocity_m_s": [
+                0.4831850230693817,
+                -0.17374566197395325,
+                -3.79854416847229
+              ],
+              "hem_min_x_m": 0.19091615080833435,
+              "hem_min_clearance_m": 0.14277523756027222,
+              "preceding_assist_norm_n": [
+                0.04678421596142952,
+                0.038919529771637706,
+                0.0033435445425641854,
+                0.0034740787912955393
+              ]
+            },
+            "first_sampled_surface_violation": {
+              "time_s": 2.47,
+              "deepest_vertex": 141,
+              "deepest_rest_position_m": [
+                0.12,
+                -0.15,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.1135704293847084,
+                -0.14362843334674835,
+                0.7513877153396606
+              ],
+              "deepest_velocity_m_s": [
+                -0.15332549810409546,
+                0.06459653377532959,
+                0.017404556274414062
+              ],
+              "hem_min_x_m": 0.22333061695098877,
+              "hem_min_clearance_m": 0.09368258714675903,
+              "preceding_assist_norm_n": [
+                0.011578750505467583,
+                0.028514450924245715,
+                0.040732790457423534,
+                0.011817879108036706
+              ]
+            }
+          },
+          "resource_cgroup_sha256": "36655de9bc878d864abf3b25b1fca4748eea11afe2147b60f319c1533fa68124",
+          "source_sha256": {
+            "garment_fold.py": "40930c5e061fbcfeb9cd888763c1d86f0640293ab8723d0c5403637ebacbb4b8",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        },
+        "no-drive": {
+          "native": {
+            "engine": "newton",
+            "version": "1.8.0",
+            "warp": "1.19.0",
+            "solver": "vbd",
+            "device": "cpu",
+            "precision": "float32",
+            "iterations": 10,
+            "material": {
+              "tri_ke": 5.0,
+              "tri_ka": 5.0,
+              "tri_kd": 0.01,
+              "edge_ke": 0.0001,
+              "edge_kd": 0.0
+            },
+            "parameter_provenance": "nominal, adapted from official cloth_hanging example; not calibrated",
+            "contact": {
+              "radius_m": 0.0015,
+              "ke": 100.0,
+              "kd": 100.0,
+              "mu": 0.5,
+              "self_contact": true
+            },
+            "cloth_method": "vbd",
+            "nominal_mass_kg": 0.029484,
+            "dynamic_mass_kg": 0.02948399819433689,
+            "mass_distribution": "triangle-area lumped; pinned masses zero",
+            "particle_velocity_limit_m_s": 100000.0,
+            "reference_source_commit": "2dee323416ab34763d8680fa5108a28ea688efff"
+          },
+          "observations": 4501,
+          "requirement_audit": {
+            "case": "no-drive",
+            "checks": {
+              "lift": false,
+              "carry": false,
+              "release": true,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": null,
+              "first_hem_over_chest_s": null,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.0014964938163757324,
+              "minimum_hem_forward_coordinate_at_release_m": -0.24000005424022675,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.3098932543001814,
+              "final_window_min_folded_mass_fraction": 0.0,
+              "final_window_max_mass_weighted_rms_speed_m_s": 6.09216051717227e-06,
+              "final_window_max_height_m": 0.0014990568161010742,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "raw_record_sha256": "f7a6a18b60b94020be87d4d6d7fbc45e94acff4e8e118f1d66c54ea0262f7fa6",
+          "chronology": {},
+          "resource_cgroup_sha256": "36655de9bc878d864abf3b25b1fca4748eea11afe2147b60f319c1533fa68124",
+          "source_sha256": {
+            "garment_fold.py": "40930c5e061fbcfeb9cd888763c1d86f0640293ab8723d0c5403637ebacbb4b8",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        },
+        "no-release": {
+          "native": {
+            "engine": "newton",
+            "version": "1.8.0",
+            "warp": "1.19.0",
+            "solver": "vbd",
+            "device": "cpu",
+            "precision": "float32",
+            "iterations": 10,
+            "material": {
+              "tri_ke": 5.0,
+              "tri_ka": 5.0,
+              "tri_kd": 0.01,
+              "edge_ke": 0.0001,
+              "edge_kd": 0.0
+            },
+            "parameter_provenance": "nominal, adapted from official cloth_hanging example; not calibrated",
+            "contact": {
+              "radius_m": 0.0015,
+              "ke": 100.0,
+              "kd": 100.0,
+              "mu": 0.5,
+              "self_contact": true
+            },
+            "cloth_method": "vbd",
+            "nominal_mass_kg": 0.029484,
+            "dynamic_mass_kg": 0.02948399819433689,
+            "mass_distribution": "triangle-area lumped; pinned masses zero",
+            "particle_velocity_limit_m_s": 100000.0,
+            "reference_source_commit": "2dee323416ab34763d8680fa5108a28ea688efff"
+          },
+          "observations": 4501,
+          "requirement_audit": {
+            "case": "no-release",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": false,
+              "align": false,
+              "settle": false,
+              "table": false,
+              "surface": false
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.866,
+              "first_hem_over_chest_s": 2.053,
+              "first_table_depth_violation_s": 2.2920000000000003,
+              "first_sampled_surface_violation_s": 2.47
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.23668581247329712,
+              "minimum_hem_forward_coordinate_at_release_m": 0.23941797018051147,
+              "post_release_max_assist_n": 0.40111277678152285,
+              "final_window_max_pair_rms_error_m": 0.09363244482420686,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 1.5734332670483426,
+              "final_window_max_height_m": 0.17239505052566528,
+              "max_table_penetration_m": 0.013844549655914307,
+              "maximum_sampled_crossing_pairs": 17,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "raw_record_sha256": "63dc82a385586aab2deae78822d8645367d2439157a6f61d0d07c9b78d94d9eb",
+          "chronology": {
+            "first_hem_lift": {
+              "time_s": 0.866,
+              "deepest_vertex": 27,
+              "deepest_rest_position_m": [
+                -0.18,
+                0.0,
+                0.752
+              ],
+              "deepest_position_m": [
+                -0.18060843646526337,
+                7.238604302983731e-05,
+                0.7514837384223938
+              ],
+              "deepest_velocity_m_s": [
+                -0.007361173164099455,
+                -0.00033715329482220113,
+                5.960464113741182e-05
+              ],
+              "hem_min_x_m": -0.2338108867406845,
+              "hem_min_clearance_m": 0.04015660285949707,
+              "preceding_assist_norm_n": [
+                0.030645381249794174,
+                0.03171013589578922,
+                0.0016238191884906576,
+                0.0016214475965379783
+              ]
+            },
+            "first_carry": {
+              "time_s": 2.053,
+              "deepest_vertex": 101,
+              "deepest_rest_position_m": [
+                0.03,
+                -0.09,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.030690569430589676,
+                -0.08991777896881104,
+                0.7514611482620239
+              ],
+              "deepest_velocity_m_s": [
+                0.0020489096641540527,
+                -0.002302229404449463,
+                -0.0014305113581940532
+              ],
+              "hem_min_x_m": 0.12031038105487823,
+              "hem_min_clearance_m": 0.20141440629959106,
+              "preceding_assist_norm_n": [
+                0.07592577125838088,
+                0.07770816633640357,
+                0.0017050144328085266,
+                0.0026901393032500976
+              ]
+            },
+            "first_table_violation": {
+              "time_s": 2.2920000000000003,
+              "deepest_vertex": 116,
+              "deepest_rest_position_m": [
+                0.06,
+                0.03,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.06148982793092728,
+                0.029317203909158707,
+                0.7476875185966492
+              ],
+              "deepest_velocity_m_s": [
+                0.4831850230693817,
+                -0.17374566197395325,
+                -3.79854416847229
+              ],
+              "hem_min_x_m": 0.19091615080833435,
+              "hem_min_clearance_m": 0.14277523756027222,
+              "preceding_assist_norm_n": [
+                0.04678421596142952,
+                0.038919529771637706,
+                0.0033435445425641854,
+                0.0034740787912955393
+              ]
+            },
+            "first_sampled_surface_violation": {
+              "time_s": 2.47,
+              "deepest_vertex": 141,
+              "deepest_rest_position_m": [
+                0.12,
+                -0.15,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.1135704293847084,
+                -0.14362843334674835,
+                0.7513877153396606
+              ],
+              "deepest_velocity_m_s": [
+                -0.15332549810409546,
+                0.06459653377532959,
+                0.017404556274414062
+              ],
+              "hem_min_x_m": 0.22333061695098877,
+              "hem_min_clearance_m": 0.09368258714675903,
+              "preceding_assist_norm_n": [
+                0.011578750505467583,
+                0.028514450924245715,
+                0.040732790457423534,
+                0.011817879108036706
+              ]
+            }
+          },
+          "resource_cgroup_sha256": "36655de9bc878d864abf3b25b1fca4748eea11afe2147b60f319c1533fa68124",
+          "source_sha256": {
+            "garment_fold.py": "40930c5e061fbcfeb9cd888763c1d86f0640293ab8723d0c5403637ebacbb4b8",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        }
+      }
+    },
+    "superdex": {
+      "states_and_assist_exact_before_release": true,
+      "last_common_state_s": 2.986,
+      "runs": {
+        "fold": {
+          "native": {
+            "engine": "superdex",
+            "version": "1.0.1",
+            "solver": "experimental-shell",
+            "integrator": "backward_euler",
+            "precision": "float64",
+            "device": "cpu",
+            "iterations": 10,
+            "solver_parameters": {
+              "nonlinear_type": "NonLinearSolverType.NEWTON",
+              "nonlinear_abs_tol": 0.001,
+              "nonlinear_rel_tol": 1e-06,
+              "linear_type": "LinearSolverType.AUTO",
+              "linear_abs_tol": 1e-09,
+              "linear_rel_tol": 1e-05,
+              "linear_max_iter": -1
+            },
+            "material": {
+              "membrane_lambda": 0.0,
+              "membrane_mu": 5.0,
+              "bending_alpha": 0.0,
+              "bending_beta": 2.0833333333333336e-07,
+              "density": 0.18,
+              "mass_damping_coefficient": 0.0,
+              "stiffness_damping_coefficient": 0.001
+            },
+            "material_conversion": {
+              "young_Pa": 20000,
+              "poisson": 0,
+              "thickness_m": 0.0005,
+              "density_kg_m3": 360.0,
+              "method": "official shell_material_params_from3d_isotropic; not cross-solver calibrated"
+            },
+            "contact": {
+              "penalty_coefficient_Pa_per_m": 1000000000.0,
+              "threshold_m": 0.0015,
+              "smoothing_half_distance_m": 0.000375,
+              "mu": 0.5,
+              "friction_falloff_velocity_m_s": 0.01,
+              "self_contact": true,
+              "point_cloud_radius_m": 0.003,
+              "self_contact_exclusion_ratio": 1.5,
+              "contact_element_type": "ActorBoundaryElementType.P1Q3",
+              "collider_triangle_element_type": "None"
+            },
+            "nominal_mass_kg": 0.029484,
+            "native_mass_kg": 0.029484000000000225,
+            "dynamic_mass_kg": 0.0,
+            "mass_distribution": "native shell FEM; total mass checked; free nominal mass excludes fixed vertices",
+            "velocity_observation": "backward difference of native node positions; no public node velocity getter",
+            "convergence_counts": {
+              "CONVERGED": 2773,
+              "STOPPED": 213,
+              "DIVERGED": 1
+            },
+            "scope": "experimental triangle shell API, not tetrahedral SoftActorParams"
+          },
+          "observations": 2987,
+          "requirement_audit": {
+            "case": "fold",
+            "valid": false,
+            "passed": false,
+            "failure": {
+              "step": 2986,
+              "error": "SuperDex shell nonlinear solver diverged",
+              "rejected_assist_n": [
+                [
+                  -0.3382726900232852,
+                  -0.027913539489036982,
+                  -0.5543396264904795
+                ],
+                [
+                  0.1853870262052773,
+                  0.2763886829637299,
+                  -0.5583376634657011
+                ],
+                [
+                  0.0006983797655369939,
+                  -4.73887976608911e-05,
+                  0.001607120484482527
+                ],
+                [
+                  -0.00039790167466846604,
+                  -0.00035757552903728507,
+                  0.0016002888444548447
+                ]
+              ]
+            },
+            "last_state_s": 2.986,
+            "rejected_step_end_s": 2.987,
+            "minimum_table_distance_m_before_abort": -0.005513826608438244,
+            "minimum_hem_clearance_m_at_abort": 0.008946190548307809,
+            "minimum_hem_forward_m_at_abort": 0.24372455406318905,
+            "maximum_particle_speed_m_s_at_abort": 9.316094265277934
+          },
+          "raw_record_sha256": "8dafc786427af71885976cf351c90e08a4871b80b72e6e6d927d8d8d043def28",
+          "chronology": {
+            "first_hem_lift": {
+              "time_s": 0.99,
+              "deepest_vertex": 54,
+              "deepest_rest_position_m": [
+                -0.12,
+                0.15,
+                0.752
+              ],
+              "deepest_position_m": [
+                -0.12246759042987476,
+                0.15066392932617367,
+                0.7505209440472321
+              ],
+              "deepest_velocity_m_s": [
+                -0.0472401328081018,
+                0.012921159346979127,
+                0.0030294232395977616
+              ],
+              "hem_min_x_m": -0.2369909513341381,
+              "hem_min_clearance_m": 0.04095313726314964,
+              "preceding_assist_norm_n": [
+                0.65,
+                0.65,
+                0.0017847094642233856,
+                0.0017500348870319999
+              ]
+            },
+            "first_carry": {
+              "time_s": 2.0420000000000003,
+              "deepest_vertex": 99,
+              "deepest_rest_position_m": [
+                0.03,
+                -0.15,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.029732279400805972,
+                -0.14978734502128094,
+                0.7503139614060349
+              ],
+              "deepest_velocity_m_s": [
+                0.0015864296775067177,
+                0.000866413792849352,
+                -0.003685496034466773
+              ],
+              "hem_min_x_m": 0.12050029266956269,
+              "hem_min_clearance_m": 0.2000669798368615,
+              "preceding_assist_norm_n": [
+                0.6499999999999999,
+                0.65,
+                0.002764917736351612,
+                0.0019968928741905517
+              ]
+            },
+            "first_table_violation": {
+              "time_s": 2.789,
+              "deepest_vertex": 21,
+              "deepest_rest_position_m": [
+                -0.21,
+                0.15,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.20448383665091066,
+                0.11013456832149462,
+                0.7473874905826482
+              ],
+              "deepest_velocity_m_s": [
+                1.7695515140662699,
+                1.7392080080171624,
+                -0.8230597314727861
+              ],
+              "hem_min_x_m": 0.21751202750627718,
+              "hem_min_clearance_m": 0.016907532008997528,
+              "preceding_assist_norm_n": [
+                0.6499999999999999,
+                0.6500000000000001,
+                0.0017089445349858848,
+                0.0016273474649138061
+              ]
+            },
+            "first_sampled_surface_violation": {
+              "time_s": 2.24,
+              "deepest_vertex": 108,
+              "deepest_rest_position_m": [
+                0.03,
+                0.12,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.030781798423998093,
+                0.11930260133023365,
+                0.7503421943766484
+              ],
+              "deepest_velocity_m_s": [
+                -0.0022381040376065475,
+                -3.207223864265529e-05,
+                0.00031704532088561166
+              ],
+              "hem_min_x_m": 0.18710306038017405,
+              "hem_min_clearance_m": 0.14982374435784496,
+              "preceding_assist_norm_n": [
+                0.65,
+                0.65,
+                0.0015308031447793461,
+                0.0019520204294353057
+              ]
+            }
+          },
+          "resource_cgroup_sha256": "2047ed333eabaf64d5b111a86cc989e9a753543f9c1c4e48321e455fc0ddfbc6",
+          "source_sha256": {
+            "garment_fold.py": "e1fd3ebe0332eef998f4cb186d15f6accce3b13465ab20dbdbb895d7b9cb1976",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        },
+        "no-drive": {
+          "native": {
+            "engine": "superdex",
+            "version": "1.0.1",
+            "solver": "experimental-shell",
+            "integrator": "backward_euler",
+            "precision": "float64",
+            "device": "cpu",
+            "iterations": 10,
+            "solver_parameters": {
+              "nonlinear_type": "NonLinearSolverType.NEWTON",
+              "nonlinear_abs_tol": 0.001,
+              "nonlinear_rel_tol": 1e-06,
+              "linear_type": "LinearSolverType.AUTO",
+              "linear_abs_tol": 1e-09,
+              "linear_rel_tol": 1e-05,
+              "linear_max_iter": -1
+            },
+            "material": {
+              "membrane_lambda": 0.0,
+              "membrane_mu": 5.0,
+              "bending_alpha": 0.0,
+              "bending_beta": 2.0833333333333336e-07,
+              "density": 0.18,
+              "mass_damping_coefficient": 0.0,
+              "stiffness_damping_coefficient": 0.001
+            },
+            "material_conversion": {
+              "young_Pa": 20000,
+              "poisson": 0,
+              "thickness_m": 0.0005,
+              "density_kg_m3": 360.0,
+              "method": "official shell_material_params_from3d_isotropic; not cross-solver calibrated"
+            },
+            "contact": {
+              "penalty_coefficient_Pa_per_m": 1000000000.0,
+              "threshold_m": 0.0015,
+              "smoothing_half_distance_m": 0.000375,
+              "mu": 0.5,
+              "friction_falloff_velocity_m_s": 0.01,
+              "self_contact": true,
+              "point_cloud_radius_m": 0.003,
+              "self_contact_exclusion_ratio": 1.5,
+              "contact_element_type": "ActorBoundaryElementType.P1Q3",
+              "collider_triangle_element_type": "None"
+            },
+            "nominal_mass_kg": 0.029484,
+            "native_mass_kg": 0.029484000000000225,
+            "dynamic_mass_kg": 0.0,
+            "mass_distribution": "native shell FEM; total mass checked; free nominal mass excludes fixed vertices",
+            "velocity_observation": "backward difference of native node positions; no public node velocity getter",
+            "convergence_counts": {
+              "CONVERGED": 4500
+            },
+            "scope": "experimental triangle shell API, not tetrahedral SoftActorParams"
+          },
+          "observations": 4501,
+          "requirement_audit": {
+            "case": "no-drive",
+            "checks": {
+              "lift": false,
+              "carry": false,
+              "release": true,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": null,
+              "first_hem_over_chest_s": null,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.0006389153858507024,
+              "minimum_hem_forward_coordinate_at_release_m": -0.23999999993520987,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.3098932118404832,
+              "final_window_min_folded_mass_fraction": 0.0,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.0,
+              "final_window_max_height_m": 0.0006389153904950984,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "raw_record_sha256": "a0c38183c5a802907f1601d0e1dbc87cd5314fa0c02d972fb35479cccc3bbfd3",
+          "chronology": {},
+          "resource_cgroup_sha256": "36655de9bc878d864abf3b25b1fca4748eea11afe2147b60f319c1533fa68124",
+          "source_sha256": {
+            "garment_fold.py": "40930c5e061fbcfeb9cd888763c1d86f0640293ab8723d0c5403637ebacbb4b8",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        },
+        "no-release": {
+          "native": {
+            "engine": "superdex",
+            "version": "1.0.1",
+            "solver": "experimental-shell",
+            "integrator": "backward_euler",
+            "precision": "float64",
+            "device": "cpu",
+            "iterations": 10,
+            "solver_parameters": {
+              "nonlinear_type": "NonLinearSolverType.NEWTON",
+              "nonlinear_abs_tol": 0.001,
+              "nonlinear_rel_tol": 1e-06,
+              "linear_type": "LinearSolverType.AUTO",
+              "linear_abs_tol": 1e-09,
+              "linear_rel_tol": 1e-05,
+              "linear_max_iter": -1
+            },
+            "material": {
+              "membrane_lambda": 0.0,
+              "membrane_mu": 5.0,
+              "bending_alpha": 0.0,
+              "bending_beta": 2.0833333333333336e-07,
+              "density": 0.18,
+              "mass_damping_coefficient": 0.0,
+              "stiffness_damping_coefficient": 0.001
+            },
+            "material_conversion": {
+              "young_Pa": 20000,
+              "poisson": 0,
+              "thickness_m": 0.0005,
+              "density_kg_m3": 360.0,
+              "method": "official shell_material_params_from3d_isotropic; not cross-solver calibrated"
+            },
+            "contact": {
+              "penalty_coefficient_Pa_per_m": 1000000000.0,
+              "threshold_m": 0.0015,
+              "smoothing_half_distance_m": 0.000375,
+              "mu": 0.5,
+              "friction_falloff_velocity_m_s": 0.01,
+              "self_contact": true,
+              "point_cloud_radius_m": 0.003,
+              "self_contact_exclusion_ratio": 1.5,
+              "contact_element_type": "ActorBoundaryElementType.P1Q3",
+              "collider_triangle_element_type": "None"
+            },
+            "nominal_mass_kg": 0.029484,
+            "native_mass_kg": 0.029484000000000225,
+            "dynamic_mass_kg": 0.0,
+            "mass_distribution": "native shell FEM; total mass checked; free nominal mass excludes fixed vertices",
+            "velocity_observation": "backward difference of native node positions; no public node velocity getter",
+            "convergence_counts": {
+              "CONVERGED": 2773,
+              "STOPPED": 213,
+              "DIVERGED": 1
+            },
+            "scope": "experimental triangle shell API, not tetrahedral SoftActorParams"
+          },
+          "observations": 2987,
+          "requirement_audit": {
+            "case": "no-release",
+            "valid": false,
+            "passed": false,
+            "failure": {
+              "step": 2986,
+              "error": "SuperDex shell nonlinear solver diverged",
+              "rejected_assist_n": [
+                [
+                  -0.3382726900232852,
+                  -0.027913539489036982,
+                  -0.5543396264904795
+                ],
+                [
+                  0.1853870262052773,
+                  0.2763886829637299,
+                  -0.5583376634657011
+                ],
+                [
+                  0.0006983797655369939,
+                  -4.73887976608911e-05,
+                  0.001607120484482527
+                ],
+                [
+                  -0.00039790167466846604,
+                  -0.00035757552903728507,
+                  0.0016002888444548447
+                ]
+              ]
+            },
+            "last_state_s": 2.986,
+            "rejected_step_end_s": 2.987,
+            "minimum_table_distance_m_before_abort": -0.005513826608438244,
+            "minimum_hem_clearance_m_at_abort": 0.008946190548307809,
+            "minimum_hem_forward_m_at_abort": 0.24372455406318905,
+            "maximum_particle_speed_m_s_at_abort": 9.316094265277934
+          },
+          "raw_record_sha256": "8dafc786427af71885976cf351c90e08a4871b80b72e6e6d927d8d8d043def28",
+          "chronology": {
+            "first_hem_lift": {
+              "time_s": 0.99,
+              "deepest_vertex": 54,
+              "deepest_rest_position_m": [
+                -0.12,
+                0.15,
+                0.752
+              ],
+              "deepest_position_m": [
+                -0.12246759042987476,
+                0.15066392932617367,
+                0.7505209440472321
+              ],
+              "deepest_velocity_m_s": [
+                -0.0472401328081018,
+                0.012921159346979127,
+                0.0030294232395977616
+              ],
+              "hem_min_x_m": -0.2369909513341381,
+              "hem_min_clearance_m": 0.04095313726314964,
+              "preceding_assist_norm_n": [
+                0.65,
+                0.65,
+                0.0017847094642233856,
+                0.0017500348870319999
+              ]
+            },
+            "first_carry": {
+              "time_s": 2.0420000000000003,
+              "deepest_vertex": 99,
+              "deepest_rest_position_m": [
+                0.03,
+                -0.15,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.029732279400805972,
+                -0.14978734502128094,
+                0.7503139614060349
+              ],
+              "deepest_velocity_m_s": [
+                0.0015864296775067177,
+                0.000866413792849352,
+                -0.003685496034466773
+              ],
+              "hem_min_x_m": 0.12050029266956269,
+              "hem_min_clearance_m": 0.2000669798368615,
+              "preceding_assist_norm_n": [
+                0.6499999999999999,
+                0.65,
+                0.002764917736351612,
+                0.0019968928741905517
+              ]
+            },
+            "first_table_violation": {
+              "time_s": 2.789,
+              "deepest_vertex": 21,
+              "deepest_rest_position_m": [
+                -0.21,
+                0.15,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.20448383665091066,
+                0.11013456832149462,
+                0.7473874905826482
+              ],
+              "deepest_velocity_m_s": [
+                1.7695515140662699,
+                1.7392080080171624,
+                -0.8230597314727861
+              ],
+              "hem_min_x_m": 0.21751202750627718,
+              "hem_min_clearance_m": 0.016907532008997528,
+              "preceding_assist_norm_n": [
+                0.6499999999999999,
+                0.6500000000000001,
+                0.0017089445349858848,
+                0.0016273474649138061
+              ]
+            },
+            "first_sampled_surface_violation": {
+              "time_s": 2.24,
+              "deepest_vertex": 108,
+              "deepest_rest_position_m": [
+                0.03,
+                0.12,
+                0.752
+              ],
+              "deepest_position_m": [
+                0.030781798423998093,
+                0.11930260133023365,
+                0.7503421943766484
+              ],
+              "deepest_velocity_m_s": [
+                -0.0022381040376065475,
+                -3.207223864265529e-05,
+                0.00031704532088561166
+              ],
+              "hem_min_x_m": 0.18710306038017405,
+              "hem_min_clearance_m": 0.14982374435784496,
+              "preceding_assist_norm_n": [
+                0.65,
+                0.65,
+                0.0015308031447793461,
+                0.0019520204294353057
+              ]
+            }
+          },
+          "resource_cgroup_sha256": "2047ed333eabaf64d5b111a86cc989e9a753543f9c1c4e48321e455fc0ddfbc6",
+          "source_sha256": {
+            "garment_fold.py": "e1fd3ebe0332eef998f4cb186d15f6accce3b13465ab20dbdbb895d7b9cb1976",
+            "cloth_engines.py": "8d5db05d49224e4be65760a17ceac0484e8d6767070cc90009a22a6455444bd5",
+            "cloth_superdex.py": "1ba19447f964607de5bc1d1f001f14074d47f7b9f00602ffaf5b11ec3e383735",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e"
+          }
+        }
+      }
+    }
+  },
+  "garment": {
+    "vertices": 217,
+    "triangles": 364,
+    "mass_kg": 0.029484
+  }
+}

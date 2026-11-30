@@ -14,6 +14,7 @@ Wuji 抓持与抗扭接触 <wuji-contact>
 海绵擦拭与辅助保持对照 <rss-wiping>
 RoboDojo 面包脱落诊断 <robodojo-bread-slip>
 布料引擎对比 <cloth-comparison>
+T 恤折半 <garment-fold>
 切割与推动 <cutting-experiments>
 LIBERO 原生流程 <libero-workflow>
 AMP 记录器一致性失败 <amp-lift>
@@ -350,6 +351,21 @@ AMP 记录器一致性失败 <amp-lift>
 <tr><td>7</td><th scope="row">Newton 1.8.0 · VBD</th><td>1 / 3</td><td>0</td></tr>
 </tbody></table>
 <p>同一拉伸、下垂和覆球工况，步长 0.5 ms。每通过一个工况得 1 分。材料沿用各引擎原配置。历史留出批次另行报告。</p>
+</div>
+</article>
+<article class="task-register-entry">
+<div><h3><a href="garment-fold.html">T 恤折半</a></h3>
+<p class="task-register-engines">MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64</p></div>
+<div class="task-register-result"><p><strong>首轮实测</strong> · 同一件 T 恤、同一桌面和同一动作。MuJoCo 折完且松手后仍然对齐，Newton 穿入桌面，SuperDex 自交后中止。</p>
+<p><a href="garment-fold.html">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>T 恤折半 · 同一完整工况</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>1 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">Newton Physics 1.8.0 · VBD</th><td>0 / 1</td><td>0</td></tr>
+</tbody></table>
+<p>同时通过抬升、翻折、松手、对齐、停稳和几何检查得 1 分。SuperDex 提前中止，见实验详情。</p>
 </div>
 </article>
 <article class="task-register-entry">
