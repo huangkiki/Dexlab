@@ -96,7 +96,9 @@ DexLab CPU TLMPM `ee45965` replayed the original five-second action on a 5 mm gr
 
 Both runs exceeded the 1 mm independent-motion threshold. Each saved-state SHA256 matches its archive and all 21 original time-series arrays match element by element. The new traces also record blade yaw.
 
-The uncut control replayed the same five seconds with the blade edge fixed at 36.0 mm above the board. Peak blade reaction was zero and no particles were labelled for cutting. A one-sided probe at 4.20 s produced 0.234 mm of relative displacement while the block remained one connected piece. Both versions were rejected by the full-cut criteria, as expected. The saved state and all 21 shared trace channels match the archive. The shallow-cut and fine-grid banana cases await retesting. [Original five-case cohort and criteria](tofu-comparison.md)
+The uncut control replayed the same five seconds with the blade edge fixed at 36.0 mm above the board. Peak blade reaction was zero and no particles were labelled for cutting. A one-sided probe at 4.20 s produced 0.234 mm of relative displacement while the block remained one connected piece. Both versions were rejected by the full-cut criteria, as expected. The saved state and all 21 shared trace channels match the archive.
+
+The shallow-cut control formed two pieces after the first cut. During the second stroke, the first material reaction appeared at 2.6765 s. The blade edge stopped 12.0 mm above the board at 3.3028 s, and the material remained in two pieces. The probe produced 0.717 mm of relative motion, below the 1 mm threshold. Both versions were rejected by the full-cut criteria. Their saved states and all 21 shared trace channels match. The fine-grid banana case is pending. [Original five-case cohort and criteria](tofu-comparison.md)
 
 (banana-three-cut-retest)=
 ## Three sequential banana cuts · Standard, half timestep and finer grid
@@ -238,7 +240,7 @@ All six missed the 90% cleaning and 20 mm return thresholds. Material-point velo
 
 MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run, both finger pads supported the stem throughout the 11–14 s hold. MuJoCo recorded 0.121 mm peak penetration and 0.251 mm peak wrist-relative displacement during the hold. SuperDex recorded 0.452 mm and 0.040 mm, respectively. The scene and grasp objective were shared. Each engine retained its drive and contact settings, with timesteps of 0.5 and 2 ms, respectively. <a href="experiments.html#apple-replays">Original grasp evidence and replays</a>
 
-Seven of the ten paired perturbations are complete. Both engine configurations passed the 14 s run and final three seconds of bilateral stem support in all seven cases, tying at **7/7**. The remaining three cases and the separate PhysX path are pending.
+Eight of the ten paired perturbations are complete. Both engine configurations passed the 14 s run and final three seconds of bilateral stem support in all eight cases, tying at **8/8**. The remaining two cases and the separate PhysX path are pending.
 
 | Case | Apple mass | Initial horizontal offsets and yaw | Minimum hold clearance, MuJoCo / SuperDex |
 | --- | ---: | --- | ---: |
@@ -249,6 +251,7 @@ Seven of the ten paired perturbations are complete. Both engine configurations p
 | `regression-004` | 218.5 g | −1.42 mm, +2.16 mm, +7.59° | 125.4 / 115.0 mm |
 | `regression-005` | 198.0 g | +1.03 mm, +0.39 mm, +3.06° | 125.2 / 115.2 mm |
 | `regression-006` | 170.0 g | −3.59 mm, −2.75 mm, +3.80° | 125.9 / 115.6 mm |
+| `regression-007` | 183.0 g | −4.70 mm, +3.23 mm, +1.30° | 124.7 / 115.4 mm |
 
 ### Three MuJoCo timesteps
 
@@ -276,6 +279,8 @@ Both RaiSim releases used CPU FP64 physics, the same MuJoCo policy weights from 
 In the 2.19.0 fall-and-get-up clip, the policy began driving the robot from the reference start. Between 0.62 and 0.68 s, trunk height fell from 44.4 to 38.7 cm. Its height error rose from 18.6 to 24.3 cm, and the maximum limb height error increased from 27.1 to 39.4 cm. The termination score rose from 0.428 at 0.66 s to **0.682** on the next step, crossing **0.5** and ending the clip at 0.68 s, or 0.404% of the reference. The combined height errors were enough to trigger termination while individually below their scales of 25 and 40 cm. The tilt term contributed less than 0.001. Identifying what drove the pose away from the reference requires aligning foot contacts, joint targets and measured joint response before the deviation.
 
 The same-policy replay reproduced both first terminations on 2.16.0. In fall-and-get-up, the trunk dropped from 42.7 to 37.9 cm between 0.58 and 0.62 s. Its height error reached **25.1 cm** and the score reached **0.621**, ending the clip at 0.369%. In fight, the trunk dropped from 43.2 to 31.8 cm between 196.22 and 196.50 s. Its height error reached **25.1 cm** and the score reached **0.569**, ending the clip at 80.237%. Trunk height was the largest term at both terminations. Per-foot contacts and joint tracking over these intervals would identify what caused the trunk to drop.
+
+The archived first RaiSim 2.16.0 evaluation scored 5/6. The two current runs use the same actor file. The archived evaluation records a different file checksum. The ranking uses the paired current runs on both versions. [Archived first evaluation](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/evidence/baseline.json)
 
 The original report covers continued training through update 15,000. [Reference motions, historical training and termination criteria](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md)
 

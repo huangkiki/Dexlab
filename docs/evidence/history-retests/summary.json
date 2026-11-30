@@ -1449,8 +1449,8 @@
     "apple": {
       "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
       "outcome": {
-        "zh": "两个引擎均通过 14 秒标准场景和各自三档步长。已配对的扰动按原判据计分，MuJoCo 7/7，SuperDex 7/7。PhysX 路径待复测。",
-        "en": "Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 7/7 and SuperDex 7/7. The PhysX path awaits retesting."
+        "zh": "两个引擎均通过 14 秒标准场景和各自三档步长。已配对的扰动按原判据计分，MuJoCo 8/8，SuperDex 8/8。PhysX 路径待复测。",
+        "en": "Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 8/8 and SuperDex 8/8. The PhysX path awaits retesting."
       },
       "detail": "historical-retests.html#apple-stem-retest",
       "comparisons": [
@@ -1508,12 +1508,12 @@
         },
         {
           "title": {
-            "zh": "苹果抓梗 · 已配对的 7 组扰动",
-            "en": "Apple-stem grasp · 7 matched perturbations"
+            "zh": "苹果抓梗 · 已配对的 8 组扰动",
+            "en": "Apple-stem grasp · 8 matched perturbations"
           },
           "method": {
-            "zh": "10 组冻结扰动中已有 7 组完成双引擎复测。相同苹果质量、初始位置与转角，每个通过原判据的 14 秒抓梗任务得 1 分。两边沿用各自步长和控制设置。",
-            "en": "Both engines completed 7 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings."
+            "zh": "10 组冻结扰动中已有 8 组完成双引擎复测。相同苹果质量、初始位置与转角，每个通过原判据的 14 秒抓梗任务得 1 分。两边沿用各自步长和控制设置。",
+            "en": "Both engines completed 8 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings."
           },
           "profiles": [
             {
@@ -1525,7 +1525,8 @@
                 "regression-003": "pass",
                 "regression-004": "pass",
                 "regression-005": "pass",
-                "regression-006": "pass"
+                "regression-006": "pass",
+                "regression-007": "pass"
               }
             },
             {
@@ -1537,7 +1538,8 @@
                 "regression-003": "pass",
                 "regression-004": "pass",
                 "regression-005": "pass",
-                "regression-006": "pass"
+                "regression-006": "pass",
+                "regression-007": "pass"
               }
             }
           ]
@@ -1630,8 +1632,8 @@
     "tofu-sequential-cut": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 0c5edcd",
       "outcome": {
-        "zh": "两档细网格全切都完成 2→3 块。新版和历史源码均 2/2。半步长组的探测相对位移为 2.939 mm，峰值代理重叠为 0.044 mm。未切对照全程无刀反力，只保留一块。同批浅切和香蕉细网格待复核。",
-        "en": "Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. The uncut control retained a single piece with zero blade reaction. The shallow cut and fine-grid banana await matched verification."
+        "zh": "两档细网格全切都完成 2→3 块。新版和历史源码均 2/2。半步长组的探测相对位移为 2.939 mm，峰值代理重叠为 0.044 mm。未切和第二刀浅切按预期各保留一块和两块。同批香蕉细网格待复核。",
+        "en": "Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. The uncut and shallow second-cut controls retained one and two pieces, respectively. The fine-grid banana case awaits matched verification."
       },
       "detail": "historical-retests.html#tofu-sequential-retest",
       "comparisons": [

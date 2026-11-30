@@ -43270,5 +43270,313 @@
     "cgroup_sha256": "01fad3f8f4edb90dd92faeeebe24dbb4409ce9156878aaa987a60e8d256ea6da",
     "generated_model_sha256": "582916f52a2a5ca318a2c2dc1aced6068f1b960df70b807f599223716d2e83b7",
     "primary_reference": "https://mujoco.readthedocs.io/en/4.0.1/changelog.html"
+  },
+  "tofu_sequential_shallow_control": {
+    "scope": "Matched shallow second-cut control, expected rejection by the full-cut criteria",
+    "source_frozen_for_retest": "ee45965bfa1e4c8549fc697cfd7597a6983d2fbf",
+    "source_sha256": {
+      "cutting.py": "df1fa57226783d7e414fa66e9a81accf929ec2c83e4963e824637911aae0c7e1",
+      "cutting_geometry.py": "8bd675ce801dd07d53800a60216db2dce6695e7e100b0caf421bd96e37be2846",
+      "tofu_cut.py": "d04f60183802d97540ab8abec3fa0ec7f6a3e9956d7a057a2cc2f8776e9e3f85",
+      "cutting_score.py": "4f69346aebde131a10b0951dbf8219972c68ab956da74d65d0cd89c93c4451b5"
+    },
+    "case": "physics-004-tofu-partial",
+    "historical_report_sha256": "05d2571bd0f07024de96e8817d4f8330e447df38dbf5b5202f1c7e059c4ca50e",
+    "historical_manifest_sha256": "ef19a5776116bb70d7718b2ff9f09e450acc6e097d0e55e6f7c9ce5172e283b9",
+    "retest_bounded_sha256": "3026432579123f2975e0a323be1aa451cbc203e0b90428c9b2ad2ca047e5770c",
+    "retest_cgroup_sha256": "ac9520b0a02cdd2ef38dd81913093466dbafe4a18ea7f69faabc4d54c5894d2a",
+    "wall_s": 541.5114850299979,
+    "state_and_trace_sha256": {
+      "states.npz": "d5cff6d00ea48655f478c47c0e596a1ee11cb2c8f519853dd2028d4d3bfe5aca",
+      "trace.npz": "e2c599110280ce2fa02de3242112dbd3fa87aa2b728c4a5eb5e9c3af862edf3b"
+    },
+    "matching_trace_arrays": [
+      "blade_board_impulse_ns",
+      "blade_position_m",
+      "blade_velocity_m_s",
+      "board_impulse_ns",
+      "contact_work_j",
+      "cut_index",
+      "cutting_active",
+      "drive_force_n",
+      "external_impulse_ns",
+      "guide_reaction_torque_nm",
+      "labelled_particles",
+      "material_reaction_n",
+      "maximum_det_f",
+      "maximum_material_overlap_m",
+      "maximum_proxy_overlap_m",
+      "maximum_rigid_overlap_m",
+      "minimum_det_f",
+      "momentum_ns",
+      "momentum_residual_ns",
+      "target_edge_m",
+      "time_s"
+    ],
+    "new_trace_arrays": [
+      "blade_yaw_rad"
+    ],
+    "changed_or_missing_trace_arrays": [],
+    "state_sha256_matches": true,
+    "historical_passed": false,
+    "passed": false,
+    "score": {
+      "schema_version": 1,
+      "task": "tofu-sequential",
+      "mode": "partial",
+      "passed": false,
+      "checks": {
+        "complete_duration": true,
+        "initially_connected": true,
+        "persistent_cut_labels": true,
+        "momentum_balance": true,
+        "frame_momentum_matches": true,
+        "external_impulse_matches": true,
+        "blade_reaction_feedback": true,
+        "positive_jacobian": true,
+        "bounded_overlap": true,
+        "blade_withdrawn": true,
+        "independent_motion": false,
+        "nonzero_material_reaction": true,
+        "three_mechanical_components": false,
+        "piece_mass_inventory": false,
+        "progressive_separation": false
+      },
+      "component_mass_fractions": [
+        0.6666666666666666,
+        0.3333333333333333
+      ],
+      "progressive_components": [
+        2,
+        2
+      ],
+      "scoring_side_counts": [],
+      "scoring_maximum_depth_m": [],
+      "initial_components": 1,
+      "final_components": 2,
+      "mass_kg": 0.08910000000000003,
+      "particle_count": 5184,
+      "momentum_error_ns": 5.1580918355997873e-17,
+      "frame_momentum_error_ns": 0.0,
+      "external_impulse_error_ns": 4.336808689942018e-19,
+      "blade_impulse_error_ns": 5.549759870410176e-18,
+      "relative_motion_m": 0.0007170216512740063,
+      "left_displacement_m": [
+        -0.0010746994053977346,
+        6.551392016333705e-18,
+        -4.375861567910977e-05
+      ],
+      "right_displacement_m": [
+        -0.00035767775412372835,
+        8.533072653821073e-20,
+        -4.4170336182504204e-05
+      ],
+      "piece_displacements_m": [
+        [
+          -0.0010746994053977346,
+          6.551392016333705e-18,
+          -4.375861567910977e-05
+        ],
+        [
+          -0.000580262390968219,
+          4.326769780937522e-18,
+          -7.237962818628339e-05
+        ],
+        [
+          -0.00013509311727923773,
+          -4.1561083278611006e-18,
+          -1.5961044178725015e-05
+        ]
+      ],
+      "cut_planes_m_in_execution_order": [
+        0.015033569381013105,
+        -0.015015017219142765
+      ],
+      "cut_geometry_complete": true,
+      "peak_material_reaction_n": 0.024715729323618724,
+      "motion_protocol": "impulse",
+      "leftward_knife_impulse_ns": null,
+      "maximum_proxy_overlap_m": 0.000206799577726613,
+      "det_f_range": [
+        0.9579554426161243,
+        1.035384885334054
+      ],
+      "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
+    },
+    "chronology": {
+      "probe_time_s": 4.2,
+      "cuts": [
+        {
+          "cut_number": 1,
+          "first_nonzero_material_reaction_s": 0.5875,
+          "minimum_edge_height_m": 0.0,
+          "time_of_minimum_edge_height_s": 1.08725,
+          "peak_material_reaction_N": 0.024715729323618724,
+          "maximum_marked_particles": 3456
+        },
+        {
+          "cut_number": 2,
+          "first_nonzero_material_reaction_s": 2.6765,
+          "minimum_edge_height_m": 0.012025244780832629,
+          "time_of_minimum_edge_height_s": 3.30275,
+          "peak_material_reaction_N": 0.01104141659614218,
+          "maximum_marked_particles": 4464
+        }
+      ]
+    }
+  },
+  "apple_stem_perturbation_007": {
+    "scope": "One completed paired perturbation from the fixed ten-case regression suite",
+    "case": "regression-007",
+    "suite_sha256": "550b4fcf8c89277695a39e201fb84eb8e826affd1c70b041082a30882ac20d68",
+    "runner_sha256": "dde2549352b15c51093bc2081b8519288eb73dd56b377d7111edbba6538fe007",
+    "run_manifest_sha256": "65ff0d5acc2531e62742111a1bda6d5a144539cf18893be54fce6ef100638972",
+    "paired_bounded_sha256": "44cb8d500b8f46f72d4f79dc4754771b789c8bd19ae8edb9d2aec8dc5e6b3154",
+    "paired_cgroup_sha256": "f5f758e5589e9b21db1b12eada99604cf36c0eeb77e9dd47f85db81c38b55307",
+    "hold_window_s": [
+      11,
+      14
+    ],
+    "records": [
+      {
+        "job": "regression-007-mujoco-500us",
+        "backend": "mujoco",
+        "native_version": "4.0.1",
+        "precision": "CPU FP64",
+        "steps": 28000,
+        "parameters": {
+          "gap": 0.001,
+          "stiffness": 30.0,
+          "friction_velocity": 2e-05,
+          "roll": -20.0,
+          "yaw": 0.0,
+          "height_offset": 0.0015,
+          "timestep": 0.0005,
+          "mujoco_height_offset": 0.00725,
+          "mujoco_friction": 1.0,
+          "mujoco_pinch_gain": 2.0,
+          "apple_x_offset": -0.004695271,
+          "apple_y_offset": 0.003227793,
+          "apple_yaw": 1.301482754,
+          "apple_mass": 0.1829805
+        },
+        "independent_score": {
+          "passed": true,
+          "backend": "mujoco",
+          "scope": "14 s stem grasp; 11-14 s hold",
+          "checks": {
+            "completed": true,
+            "uniform_step_coverage": true,
+            "finite_records": true,
+            "official_wheel": true,
+            "native_sdf_apple_and_pads": true,
+            "free_apple_no_attachment": true,
+            "original_apple_mass": true,
+            "no_apple_actuation": true,
+            "fixed_base": true,
+            "no_solver_warnings": true,
+            "bounded_penetration": true,
+            "full_hold": true,
+            "lifted": true,
+            "hand_supports_weight": true,
+            "no_table_support": true,
+            "no_other_support": true,
+            "retained": true,
+            "contact_step_times_valid": true,
+            "contact_ledger_matches_hand_force": true,
+            "two_sdf_pads_throughout_hold": true,
+            "no_fruit_support_during_hold": true,
+            "only_two_pads_support": true,
+            "momentum_balance": true
+          },
+          "metrics": {
+            "maximum_penetration_mm": 0.09679077876488969,
+            "maximum_wrist_relative_displacement_mm": 0.7745534627672577,
+            "maximum_wrist_relative_rotation_deg": 0.9158732407460705,
+            "minimum_clearance_mm": 124.71009208710664,
+            "mean_hand_support_weight_ratio": 1.0000334807755493,
+            "maximum_off_stem_contact_n": 0.0,
+            "maximum_momentum_residual_weight_ratio": 8.848274345152145e-06
+          },
+          "limits": "Known-pose scripted control. Rigid stem; no fracture or hardware validation. SDF discretization and contact-point classification are approximate."
+        },
+        "result_sha256": "be00fa745d3ba12b96f545e2b1d5a0bd6a9db4f29b8d1525f2abbcac43b28000",
+        "raw_artifacts_sha256": {
+          "engine.json": "ada6fa5823109eba3edd0a2db8f8d2da9d61bd05bcd502b86fb3d8f5a8d93bd9",
+          "sdf-dynamics.npz": "c91a02e22ad05d48c1b1dbbfa8c72945aeac47c6134f1186eb1da63ebd83c2c5",
+          "sdf-contacts.npz": "b649a5dce7330511fb7236ffb536037af2646ecaec7f7c5f1cdf6ee19d2f76cd",
+          "timing.json": "e20502c9a9a96da6adec2863a5ec666e70a586a6178a662525f56a8629435421",
+          "jitter-diagnostics.json": "e4d9b65c41ea7a1b26b12e1806009a05e78e1987fba54c95877870ef21dda341"
+        }
+      },
+      {
+        "job": "regression-007-superdex-2000us",
+        "backend": "superdex",
+        "native_version": "1.0.1",
+        "precision": "CPU FP64",
+        "steps": 7000,
+        "parameters": {
+          "gap": 0.001,
+          "stiffness": 30.0,
+          "friction_velocity": 2e-05,
+          "roll": -20.0,
+          "yaw": 0.0,
+          "height_offset": 0.0015,
+          "timestep": 0.002,
+          "linear_solver": "GMRES",
+          "apple_x_offset": -0.004695271,
+          "apple_y_offset": 0.003227793,
+          "apple_yaw": 1.301482754,
+          "apple_mass": 0.1829805
+        },
+        "independent_score": {
+          "passed": true,
+          "backend": "superdex",
+          "scope": "14 s stem grasp; 11-14 s hold",
+          "checks": {
+            "completed": true,
+            "uniform_step_coverage": true,
+            "finite_records": true,
+            "fp64": true,
+            "native_sdf_apple_and_pads": true,
+            "free_apple_no_attachment": true,
+            "original_apple_mass": true,
+            "fixed_base": true,
+            "no_solver_warnings": true,
+            "bounded_penetration": true,
+            "full_hold": true,
+            "lifted": true,
+            "hand_supports_weight": true,
+            "no_table_support": true,
+            "no_other_support": true,
+            "retained": true,
+            "contact_step_times_valid": true,
+            "contact_ledger_matches_hand_force": true,
+            "two_sdf_pads_throughout_hold": true,
+            "no_fruit_support_during_hold": true,
+            "only_two_pads_support": true,
+            "momentum_balance": true
+          },
+          "metrics": {
+            "maximum_penetration_mm": 0.4527020924387404,
+            "maximum_wrist_relative_displacement_mm": 0.05656645429750606,
+            "maximum_wrist_relative_rotation_deg": 0.5330579871480816,
+            "minimum_clearance_mm": 115.35498442605218,
+            "mean_hand_support_weight_ratio": 0.999856673658792,
+            "maximum_off_stem_contact_n": 0.0,
+            "maximum_momentum_residual_weight_ratio": 0.004580035173612184
+          },
+          "limits": "Known-pose scripted control. Rigid stem; no fracture or hardware validation. SDF discretization and contact-point classification are approximate."
+        },
+        "result_sha256": "cfeb5e7c33d7e179e481a79a4f1c6f8b923c7292bd30daa3aec60258097ff329",
+        "raw_artifacts_sha256": {
+          "engine.json": "be40038a01bf95d5c8b66c91bd0e86e1a616d5c1dad60f06795b27ccf88d352a",
+          "sdf-dynamics.npz": "04b569972ad78843612bf51677409bdf574631980d7f60c230a8dcdd0aa88de4",
+          "sdf-contacts.npz": "f390cbef905997428c9336c23f6d4e4dad9857c01dccf035fcc31e4b9a86110a",
+          "timing.json": "2509c35b9ca284aedb3ac31c88de88e49d088e37b7bc0f4f1d5d9986d8b19fbe",
+          "jitter-diagnostics.json": "312761315c0800ce2d05aba96b0624ca4a8f1f64ada0d677027e14539f26c7bd"
+        }
+      }
+    ]
   }
 }
