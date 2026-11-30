@@ -63,7 +63,7 @@ All three negative controls on the torsional configuration lost the sphere as ex
 
 The zero-friction control reads back the engine's numerical friction floor of 1e-5. The sphere slips down while both pads are still in contact, then separates. Like a smooth bead between two fingers, it needs enough upward contact force to support its weight. These measurements apply to the fixed wrist and synthetic sphere. Each sphere fell before the commanded release and earned no release credit.
 
-Two single-finger unload records also survived. After the 3.200 s command, the index and thumb forces dropped below 0.02 N at 3.3345 s and 3.349 s, respectively. The sphere subsequently crossed 2 mm at 3.3545 s and 3.3645 s. Both passed the independent unload check. The host shut down before final resource telemetry was written for that batch, so both records remain unqualified.
+The index-finger unload reran on the same MuJoCo 4.0.1 configuration, passed the independent check and retained final resource telemetry. After the 3.200 s command, the index force dropped below 0.02 N at 3.3345 s, and the sphere crossed 2 mm at 3.3545 s. The archived thumb case also passed independent rescoring, with force below 0.02 N at 3.349 s and displacement exceeding 2 mm at 3.3645 s. Final resource telemetry is missing from the archived thumb batch, and that case is queued for a fresh run.
 
 ## 2026-11-30 · Tofu halving
 
@@ -166,6 +166,15 @@ Both RaiSim releases used CPU FP64 physics, the same MuJoCo policy weights from 
 
 In the 2.19.0 fall-and-get-up clip, the policy began driving the robot from the reference start. Between 0.62 and 0.68 s, trunk height fell from 44.4 to 38.7 cm. Its height error rose from 18.6 to 24.3 cm, and the maximum limb height error increased from 27.1 to 39.4 cm. The termination score rose from 0.428 at 0.66 s to **0.682** on the next step, crossing **0.5** and ending the clip at 0.68 s, or 0.404% of the reference. The combined height errors were enough to trigger termination while individually below their scales of 25 and 40 cm. The tilt term contributed less than 0.001. Identifying what drove the pose away from the reference requires aligning foot contacts, joint targets and measured joint response before the deviation.
 
+The same-policy replay reproduced both first terminations on 2.16.0. In fall-and-get-up, the trunk dropped from 42.7 to 37.9 cm between 0.58 and 0.62 s. Its height error reached **25.1 cm** and the score reached **0.621**, ending the clip at 0.369%. In fight, the trunk dropped from 43.2 to 31.8 cm between 196.22 and 196.50 s. Its height error reached **25.1 cm** and the score reached **0.569**, ending the clip at 80.237%. Trunk height was the largest term at both terminations. Per-foot contacts and joint tracking over these intervals would identify what caused the trunk to drop.
+
 The original report covers continued training through update 15,000. [Reference motions, historical training and termination criteria](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md)
+
+(retest-runtime-readiness)=
+## Retests awaiting runtime qualification
+
+- **Formal cloth cases.** The formal 105-case run requires observed solver settings and independent task qualification on the new release. All seven development drape configurations exceeded the original 1.5 mm penetration limit. Historical scores remain available for the held-out cases. [Cloth development retest](#cloth-development-retest)
+- **AMP box lift.** MjLab 1.6.1 requires the 3.11 series of MuJoCo and MuJoCo Warp. The published MuJoCo Warp 4.0.1 requires MuJoCo Core 4.0 or later and carries an Alpha classifier. The historical recorder probe first exceeded its parity threshold at 0.04 s, and the full episodes still await retesting. [Original probe](amp-lift.md) · [MjLab dependencies](https://pypi.org/pypi/mjlab/1.6.1/json) · [MuJoCo Warp dependencies](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
+- **PhysX tasks through Isaac Sim.** The incline already has an independent native PhysX 5.9.1 retest. The historical indentation, apple-stem grasp and cloth paths use Isaac Sim. The Isaac Sim 6.2 and Isaac Lab 3.0 combination still needs native readback verification. Isaac Lab 3.0 changes the quaternion ordering used for poses. [Native incline](incline-latest.md) · [Isaac Lab 3.0 compatibility changes](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
 
 <a href="experiments.html#tasks-deformables">Cloth development ranks</a> · <a href="experiments.html#tasks-rigid-contact">Rigid-contact ranks</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)
