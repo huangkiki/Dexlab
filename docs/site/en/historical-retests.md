@@ -57,4 +57,25 @@ DexLab CPU TLMPM `b85979b` ran the original 7.0 s case with a 0.25 ms timestep a
 
 MuJoCo 4.0.1 and robosuite 1.4.0 replayed all 187 actions from the original official `demo_1` state. The independent check matched that state, the action sequence, and the per-action native goal records. The object ended in the basket. This previously exposed demonstration establishes full replay for the new build. Substep contact forces and the held-out scores still require retesting on the new build. [Original workflow and held-out physics scores](libero-workflow.md)
 
-<a href="experiments.html#tasks-rigid-contact">Within-task rankings</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)
+(cloth-development-retest)=
+## Cloth extension, sag and sphere drape · Development retest
+
+MuJoCo 4.0.1, SuperDex 1.0.1 FP64 and five Newton Physics 1.8.0 configurations ran the same three development cases at a 0.5 ms timestep. All 21 trajectories were complete and independently rescored. Extension passed 7/7, sag 6/7 and sphere drape 0/7. Newton used Warp 1.19.0. Each engine retained its original nominal material settings. Held-out cases and the PhysX cloth path still await retesting. [Original cloth experiments](cloth-comparison.md)
+
+In the drape, the cloth starts 49 mm above the ball's collision envelope. Gravity accelerates the cloth until its triangles enter that envelope. Each configuration first failed the **1.5 mm sphere penetration limit**. The self-crossing audit samples at 100 Hz.
+
+| Configuration | First penetration beyond limit (s) | Peak penetration (mm) | First sampled self-crossing (s) |
+| --- | ---: | ---: | ---: |
+| MuJoCo | 0.1025 | 3.682 | 0.180 |
+| SuperDex | 0.1015 | 3.914 | 0.180 |
+| Newton XPBD | 0.1050 | 7.302 | — |
+| Newton VBD | 0.1050 | 8.547 | — |
+| Newton SemiImplicit | 0.1165 | 31.806 | 0.190 |
+| Newton Featherstone | 0.1165 | 9.004 | 0.190 |
+| Newton Style3D | 0.1130 | 8.594 | — |
+
+At the first failure, the deepest triangle had vertices inside the collision envelope in both MuJoCo and SuperDex. In SemiImplicit and Featherstone, the closest vertex of the deepest triangle was still 2.78 mm outside. A card can touch a ball through its middle while every corner clears the surface. The measured quantities here are triangle and vertex distances. Both runs later developed self-crossings. SemiImplicit also reached the native particle speed limit at 1.584 s. XPBD, VBD and Style3D retained 6.83–7.63 mm of penetration at the final frame with zero sampled self-crossings. Resolving the cause requires aligning native contact positions, normal forces and velocities around the first failing frame.
+
+Newton VBD was the sole sag failure. Gravity folded the hanging cloth around its fixed edge. A nonadjacent triangle crossing first appeared in the sampled states at 0.930 s. The audit found 23 crossing frames while fixed-edge displacement stayed below 0.013 µm. The first observed failure is in cloth self-contact. Distinguishing missed contact candidates from residual intersection after the solve requires native contact pairs and forces near those triangles.
+
+<a href="experiments.html#tasks-deformables">Cloth development ranks</a> · <a href="experiments.html#tasks-rigid-contact">Rigid-contact ranks</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

@@ -57,4 +57,25 @@ DexLab CPU TLMPM `b85979b` 按原工况运行 7.0 s，步长 0.25 ms，网格间
 
 MuJoCo 4.0.1 与 robosuite 1.4.0 从官方示范 `demo_1` 的原始状态起步，按顺序执行全部 187 条动作。独立检查核对了原始状态、动作序列和每步的原生目标记录，回合结束时物体在篮内。这个已公开的示范用于新版运行验证。子步接触力和留出集评分仍需用新版运行复测。[原生流程、历史留出与物理评分](libero-workflow.md)
 
-<a href="experiments.html#tasks-rigid-contact">任务内排名</a> · <a href="experience.html#normal-response">原接触响应协议与分析</a> · [双球历史结果](results.md) · [逐工况评分、输入和记录哈希](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)
+(cloth-development-retest)=
+## 拉伸、下垂与覆球 · 布料开发复测
+
+MuJoCo 4.0.1、SuperDex 1.0.1 FP64 和 Newton Physics 1.8.0 的五种配置都跑了相同的三个开发工况，步长为 0.5 ms。21 个轨迹均完整并独立复算，拉伸通过 7/7，下垂通过 6/7，覆球通过 0/7。Newton 使用 Warp 1.19.0。材料沿用各引擎的名义设置。历史留出集和 PhysX 布料路径另行复测。[原始布料实验](cloth-comparison.md)
+
+覆球时，布面从球面上方 49 mm 自由落下。重力加速后，三角面开始进入球体的碰撞包络。所有配置最先越过的判据都是 **1.5 mm 球面穿透上限**。自交按 100 Hz 采样。
+
+| 配置 | 首次穿透超限（s） | 峰值穿透（mm） | 首次采样到自交（s） |
+| --- | ---: | ---: | ---: |
+| MuJoCo | 0.1025 | 3.682 | 0.180 |
+| SuperDex | 0.1015 | 3.914 | 0.180 |
+| Newton XPBD | 0.1050 | 7.302 | — |
+| Newton VBD | 0.1050 | 8.547 | — |
+| Newton SemiImplicit | 0.1165 | 31.806 | 0.190 |
+| Newton Featherstone | 0.1165 | 9.004 | 0.190 |
+| Newton Style3D | 0.1130 | 8.594 | — |
+
+MuJoCo 和 SuperDex 首次超限时，最深三角面的节点也已越过球面。SemiImplicit 和 Featherstone 在首次超限时，最深三角面的节点仍在碰撞包络外至少 2.78 mm。就像一张小硬纸片的三个角都在球外，纸片中间仍能切进球面。这里直接测得的是三角面距离。两组之后都出现自交，SemiImplicit 还在 1.584 s 达到引擎读回的粒子速度上限。XPBD、VBD 和 Style3D 的末帧仍有 6.83–7.63 mm 穿透，这三组的采样帧没有自交。要判定穿透来自接触覆盖、力传递还是积分，需要对齐首次超限前后的原生接触位置、法向力和速度读回。
+
+下垂的唯一未通过工况是 Newton VBD。布的一边固定，另一边在重力作用下翻卷，0.930 s 首次采样到不相邻三角面自交。23 帧检测到交叉，最大固定边偏差仍小于 0.013 µm。最早可观测的失败在布面自身接触。区分接触候选漏检和求解后残余穿透，需要看相交三角面附近的原生自接触对与反力。
+
+<a href="experiments.html#tasks-deformables">布料开发工况排名</a> · <a href="experiments.html#tasks-rigid-contact">刚体接触排名</a> · <a href="experience.html#normal-response">原接触响应协议与分析</a> · [双球历史结果](results.md) · [逐工况评分、输入和记录哈希](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

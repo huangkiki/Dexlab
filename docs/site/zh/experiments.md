@@ -197,8 +197,22 @@ AMP 记录器一致性失败 <amp-lift>
 <div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry">
 <div><h3><a href="cloth-comparison.html">布条下垂与覆盖球体</a></h3>
-<p class="task-register-engines">MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · Newton Physics 1.7.0.dev0 · PhysX（Isaac Sim 5.1.0.0 路径）</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 原 15 工况批次，MuJoCo 4/15、SuperDex 7/15、Newton 五配置为 8/15 或 9/15。另有独立的 PhysX 表面布料试验。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64 · Newton Physics 1.8.0 / Warp 1.19.0</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 7 个配置各跑 3 个开发工况，合计通过 13/21。拉伸 7/7，下垂 6/7，覆球 0/7。历史留出集和 PhysX 路径待复测。</p>
+<p><a href="historical-retests.html#cloth-development-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>布料复测 · 3 个开发工况</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 · XPBD</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 · SemiImplicit</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 · Featherstone</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 · Style3D</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>7</td><th scope="row">Newton 1.8.0 · VBD</th><td>1 / 3</td><td>0</td></tr>
+</tbody></table>
+<p>同一拉伸、下垂和覆球工况，步长 0.5 ms。每通过一个工况得 1 分。材料沿用各引擎原配置。历史留出批次另行报告。</p>
 </div>
 </article>
 <article class="task-register-entry">

@@ -16590,5 +16590,1882 @@
     "initial_time_s": 0.25000000000000017,
     "final_time_s": 9.599999999999875,
     "substep_force_qualification": "pending"
+  },
+  "cloth_development": {
+    "basis": "three previously exposed cases, seven native solver configurations",
+    "suite_sha256": "ce9f994f6ea2bf415299103c3fc68f1939a6d3b5bcc2676590e231aa6ad788b0",
+    "candidate_adapter_sha256": "502a3fc55cc725f622aa1d2535b843668e94636dfdf029593a8961b7b8d77162",
+    "timestep_s": 0.0005,
+    "effective_limits": {
+      "memory.max": "17179869184",
+      "memory.high": "16106127360",
+      "memory.swap.max": "0",
+      "cpu.max": "400000 100000",
+      "pids.max": "128",
+      "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+    },
+    "results": [
+      {
+        "profile": "MuJoCo 4.0.1",
+        "case": "dev-extension",
+        "trial_input": {
+          "name": "dev-extension",
+          "experiment": "extension",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "6d70cd89f50ce98c6742b3217901b18e352a14bda61457f23bb02b61da6133f4",
+        "engine_version": "4.0.1",
+        "warp_version": null,
+        "precision": "float64",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.005248876335194108,
+              "tip_extension_m": 0.0010265200401978897,
+              "tip_sag_m": 4.4408920985006264e-17,
+              "center_sag_m": 5.551115123125783e-17,
+              "speed_rms_m_s": 0.002248488006736163,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 2.938827421261614e-05,
+              "tip_extension_m": 3.7483245451219725e-06,
+              "tip_sag_m": -1.1102230246251566e-17,
+              "center_sag_m": -1.1102230246251565e-16,
+              "speed_rms_m_s": 2.837200253161738e-05,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "MuJoCo 4.0.1",
+        "case": "dev-sag",
+        "trial_input": {
+          "name": "dev-sag",
+          "experiment": "sag",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "55f6113c458cbac35f277f6523b0b1e3b793c1b48d7708c2760a7aa64943b998",
+        "engine_version": "4.0.1",
+        "warp_version": null,
+        "precision": "float64",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.12779680684455474,
+              "tip_extension_m": 0.0,
+              "tip_sag_m": 0.21243516495526654,
+              "center_sag_m": 0.10882007310803793,
+              "speed_rms_m_s": 1.5321375042752492,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.06436418587493087,
+              "tip_extension_m": -0.32449281886158143,
+              "tip_sag_m": 0.15126921802142523,
+              "center_sag_m": 0.09119153419671988,
+              "speed_rms_m_s": 0.6883738173498196,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "MuJoCo 4.0.1",
+        "case": "dev-drape",
+        "trial_input": {
+          "name": "dev-drape",
+          "experiment": "drape",
+          "length": 0.2,
+          "width": 0.2,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.18,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "d96b85e83848e723aa19eba78bcbc22316d45a2c0e92e508cb1af69cf1770edf",
+        "engine_version": "4.0.1",
+        "warp_version": null,
+        "precision": "float64",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": false,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": false,
+            "no_sampled_surface_crossings": false,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.17958787219260808,
+              "tip_extension_m": 0.0,
+              "tip_sag_m": 0.13171412836343474,
+              "center_sag_m": 0.05068073354654745,
+              "speed_rms_m_s": 1.1946053366248477,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.003682398287757016
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.03990999388430616,
+              "tip_extension_m": -0.03525839928945894,
+              "tip_sag_m": 0.12436131335748132,
+              "center_sag_m": 0.045605343946325094,
+              "speed_rms_m_s": 0.021103086423499912,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 1.8257017126752095e-05
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 2,
+            "frames_with_crossings": 1,
+            "first_crossing_time_s": 0.18,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        },
+        "drape_chronology": {
+          "profile": "mujoco",
+          "first_positive_depth_s": 0.1,
+          "initial_gap_m": 0.04899999999999999,
+          "peak_sphere_penetration_m": 0.003682398287757016,
+          "first_sampled_surface_crossing_s": 0.18,
+          "peak_crossing_pairs": 2,
+          "final_penetration_m": 1.8257017126752095e-05,
+          "first_penetration_limit_s": 0.10250000000000001,
+          "triangle": 23,
+          "first_penetration_m": 0.0016680500237937768,
+          "face_vertex_min_signed_distance_m": -0.0015838331117132287,
+          "face_average_vertical_speed_m_s": -0.7522198357871085
+        }
+      },
+      {
+        "profile": "SuperDex 1.0.1 FP64",
+        "case": "dev-extension",
+        "trial_input": {
+          "name": "dev-extension",
+          "experiment": "extension",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "e2b0e7ebb2ed11c722e525ca35f6e1a8c3ef9c1b7f01e4a758323ba9ba1264b9",
+        "engine_version": "1.0.1",
+        "warp_version": null,
+        "precision": "float64",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.0052514391231619495,
+              "tip_extension_m": 0.0010268357931633109,
+              "tip_sag_m": 0.0,
+              "center_sag_m": 0.0,
+              "speed_rms_m_s": 0.0022651532218541633,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 2.9511223914147067e-05,
+              "tip_extension_m": 3.5030712778799654e-06,
+              "tip_sag_m": 0.0,
+              "center_sag_m": 0.0,
+              "speed_rms_m_s": 5.5598528457923016e-05,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "SuperDex 1.0.1 FP64",
+        "case": "dev-sag",
+        "trial_input": {
+          "name": "dev-sag",
+          "experiment": "sag",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "8599ea74c472cff69c112bd6e400625bbe36fbcfeba32d3fd48f7aadfc693691",
+        "engine_version": "1.0.1",
+        "warp_version": null,
+        "precision": "float64",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.1398588275026802,
+              "tip_extension_m": 6.126530754935189e-10,
+              "tip_sag_m": 0.21141858663995133,
+              "center_sag_m": 0.11026068867781208,
+              "speed_rms_m_s": 1.6074047730007808,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.09924534275832353,
+              "tip_extension_m": -0.2953472005764417,
+              "tip_sag_m": 0.1675318680740056,
+              "center_sag_m": 0.09531880893039685,
+              "speed_rms_m_s": 0.7622801188799695,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "SuperDex 1.0.1 FP64",
+        "case": "dev-drape",
+        "trial_input": {
+          "name": "dev-drape",
+          "experiment": "drape",
+          "length": 0.2,
+          "width": 0.2,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.18,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "45951a4bcbe1350a95264c22a88c22e47419ed28b2a403695c778854f146ea94",
+        "engine_version": "1.0.1",
+        "warp_version": null,
+        "precision": "float64",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": false,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": false,
+            "no_sampled_surface_crossings": false,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.11749155485135909,
+              "tip_extension_m": 9.959356463862256e-07,
+              "tip_sag_m": 0.13615071694023556,
+              "center_sag_m": 0.050650278538120874,
+              "speed_rms_m_s": 1.7300154903315854,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0039144167410488165
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.03982376108975627,
+              "tip_extension_m": -0.04073204505914518,
+              "tip_sag_m": 0.1282181010831173,
+              "center_sag_m": 0.046036912377948325,
+              "speed_rms_m_s": 0.04081121879309027,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.002600621911450156
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 6,
+            "frames_with_crossings": 3,
+            "first_crossing_time_s": 0.18,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        },
+        "drape_chronology": {
+          "profile": "superdex-shell",
+          "first_positive_depth_s": 0.1,
+          "initial_gap_m": 0.04899999999999999,
+          "peak_sphere_penetration_m": 0.0039144167410488165,
+          "first_sampled_surface_crossing_s": 0.18,
+          "peak_crossing_pairs": 6,
+          "final_penetration_m": 0.002600621911450156,
+          "first_penetration_limit_s": 0.1015,
+          "triangle": 23,
+          "first_penetration_m": 0.0016311973113955422,
+          "face_vertex_min_signed_distance_m": -0.0016297753729303532,
+          "face_average_vertical_speed_m_s": -0.9065900131241533
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · XPBD",
+        "case": "dev-extension",
+        "trial_input": {
+          "name": "dev-extension",
+          "experiment": "extension",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "1c19e8627bf4eadb6a3a8f940b9fde81ed799378f8a085718f36bf870c8928f9",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.002055764445444419,
+              "tip_extension_m": 0.00028761178255080623,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 0.0007197970518788649,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 2.0027049619786297e-05,
+              "tip_extension_m": 2.6077032088678285e-07,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 0.00022989575897811357,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · XPBD",
+        "case": "dev-sag",
+        "trial_input": {
+          "name": "dev-sag",
+          "experiment": "sag",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "dc3b438c29f1e1139369ac5eacd6eab03df0fa0152cc6dc48ab31039adbe74e1",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.08679699057004364,
+              "tip_extension_m": 1.4901161138336505e-09,
+              "tip_sag_m": 0.203453366458416,
+              "center_sag_m": 0.10275100469589232,
+              "speed_rms_m_s": 1.5469737068190996,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.020745132793885235,
+              "tip_extension_m": -0.32996001541614534,
+              "tip_sag_m": 0.14088164269924164,
+              "center_sag_m": 0.09036031663417815,
+              "speed_rms_m_s": 0.8042805772345489,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · XPBD",
+        "case": "dev-drape",
+        "trial_input": {
+          "name": "dev-drape",
+          "experiment": "drape",
+          "length": 0.2,
+          "width": 0.2,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.18,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "340d030d70fcbd294992d902aad41fadd27fdcb2d114a527407a5e57678f3ce0",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": false,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": false,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.1901898536648563,
+              "tip_extension_m": 1.4901161138336505e-09,
+              "tip_sag_m": 0.12987361915409562,
+              "center_sag_m": 0.04900000274181365,
+              "speed_rms_m_s": 1.0903055743021617,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.007301549720715006
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.09411949405627307,
+              "tip_extension_m": -0.03110207915306092,
+              "tip_sag_m": 0.11882175981998441,
+              "center_sag_m": 0.04900000274181365,
+              "speed_rms_m_s": 0.012022023494301025,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0068272041064233666
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        },
+        "drape_chronology": {
+          "profile": "newton-xpbd",
+          "first_positive_depth_s": 0.1,
+          "initial_gap_m": 0.04900000715255737,
+          "peak_sphere_penetration_m": 0.007301549720715006,
+          "first_sampled_surface_crossing_s": null,
+          "peak_crossing_pairs": 0,
+          "final_penetration_m": 0.0068272041064233666,
+          "first_penetration_limit_s": 0.105,
+          "triangle": 23,
+          "first_penetration_m": 0.0016858239361288788,
+          "face_vertex_min_signed_distance_m": -2.7418136649970393e-09,
+          "face_average_vertical_speed_m_s": -0.5962252418200175
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · VBD",
+        "case": "dev-extension",
+        "trial_input": {
+          "name": "dev-extension",
+          "experiment": "extension",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "69bb4cada5b09e90fedef09a7fb3a6fbb8d84a88b9eb75b79e02398b53216ce6",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.00417008704644517,
+              "tip_extension_m": 0.0007571697235107366,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 0.0014610931918901332,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 1.800416646546843e-06,
+              "tip_extension_m": -3.576278687078549e-08,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 3.216203170399452e-05,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · VBD",
+        "case": "dev-sag",
+        "trial_input": {
+          "name": "dev-sag",
+          "experiment": "sag",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "061aec8e5b07338e2e6d812bd2dfe38395190a20195fa30a1e7d297fbae8a087",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": false,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": false,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.26683888827478186,
+              "tip_extension_m": 1.4901161138336505e-09,
+              "tip_sag_m": 0.20999201238155366,
+              "center_sag_m": 0.10737476050853728,
+              "speed_rms_m_s": 1.724502727320559,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.05121198713580677,
+              "tip_extension_m": -0.12127787973731756,
+              "tip_sag_m": 0.18549526035785674,
+              "center_sag_m": 0.0968570590019226,
+              "speed_rms_m_s": 0.17764264207386699,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 2,
+            "frames_with_crossings": 23,
+            "first_crossing_time_s": 0.93,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · VBD",
+        "case": "dev-drape",
+        "trial_input": {
+          "name": "dev-drape",
+          "experiment": "drape",
+          "length": 0.2,
+          "width": 0.2,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.18,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "97e439cdd2974d00783769fec2480048bd1639d06b1c7b2975896a724f4d1279",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": false,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": false,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.2981914577354209,
+              "tip_extension_m": 1.4901161138336505e-09,
+              "tip_sag_m": 0.1369296333938837,
+              "center_sag_m": 0.05211522459983825,
+              "speed_rms_m_s": 1.475533048612771,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 8.381273597478887e-06,
+              "sphere_penetration_m": 0.008546557301495644
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.042678757282115676,
+              "tip_extension_m": -0.06272971791913733,
+              "tip_sag_m": 0.11819585554301737,
+              "center_sag_m": 0.05211522459983825,
+              "speed_rms_m_s": 0.009469720783095941,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 8.381273597478887e-06,
+              "sphere_penetration_m": 0.007630257462169221
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        },
+        "drape_chronology": {
+          "profile": "newton-vbd",
+          "first_positive_depth_s": 0.1,
+          "initial_gap_m": 0.04900000715255737,
+          "peak_sphere_penetration_m": 0.008546557301495644,
+          "first_sampled_surface_crossing_s": null,
+          "peak_crossing_pairs": 0,
+          "final_penetration_m": 0.007630257462169221,
+          "first_penetration_limit_s": 0.105,
+          "triangle": 23,
+          "first_penetration_m": 0.0016803650189064698,
+          "face_vertex_min_signed_distance_m": -0.00013021296789287456,
+          "face_average_vertical_speed_m_s": -0.6414055625597636
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · SemiImplicit",
+        "case": "dev-extension",
+        "trial_input": {
+          "name": "dev-extension",
+          "experiment": "extension",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "2f5cde29f4cc0fcf906c3824a4e2dbfef6355d792017e56f263284a26209bb6c",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.0054400567101386965,
+              "tip_extension_m": 0.0010512962937354986,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 0.0032045824836508317,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.00032299766397692053,
+              "tip_extension_m": 4.037320613860529e-05,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 0.0006604813783509353,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · SemiImplicit",
+        "case": "dev-sag",
+        "trial_input": {
+          "name": "dev-sag",
+          "experiment": "sag",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "f1364fff428d5f5f9455de37f06fde2db4d87ea693bc383f6517690c6bc91bfc",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.10511277303378264,
+              "tip_extension_m": 1.4901161138336505e-09,
+              "tip_sag_m": 0.21287430375814437,
+              "center_sag_m": 0.1091200441122055,
+              "speed_rms_m_s": 1.4101818164147766,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.04685159907608183,
+              "tip_extension_m": -0.25229550898075104,
+              "tip_sag_m": 0.19612134844064713,
+              "center_sag_m": 0.10243295431137084,
+              "speed_rms_m_s": 0.5759797649177594,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · SemiImplicit",
+        "case": "dev-drape",
+        "trial_input": {
+          "name": "dev-drape",
+          "experiment": "drape",
+          "length": 0.2,
+          "width": 0.2,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.18,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "dc06b9b7fa363659497f3397c6887ba1159f9e8033bab4d8d427d4b30b7bf7d9",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": false,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": false,
+            "no_sampled_surface_crossings": false,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": false
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 6344.392479948313,
+              "tip_extension_m": 128.67019653320312,
+              "tip_sag_m": 15.246263961791993,
+              "center_sag_m": 43.66064422607422,
+              "speed_rms_m_s": 100000.00241651552,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 65.14527947998047,
+              "sphere_penetration_m": 0.03180576219987778
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 3861.512326587481,
+              "tip_extension_m": 100.87977142333985,
+              "tip_sag_m": -96.50563842773437,
+              "center_sag_m": -106.71640045166015,
+              "speed_rms_m_s": 99999.99895301003,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 5.851753784179688,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 826,
+            "frames_with_crossings": 281,
+            "first_crossing_time_s": 0.19,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        },
+        "speed_limit": {
+          "native_limit_m_s": 100000.0,
+          "first_observed_time_s": 1.584,
+          "peak_m_s": 100000.0182586821
+        },
+        "drape_chronology": {
+          "profile": "newton-semi_implicit",
+          "first_positive_depth_s": 0.1,
+          "initial_gap_m": 0.04900000715255737,
+          "peak_sphere_penetration_m": 0.03180576219987778,
+          "first_sampled_surface_crossing_s": 0.19,
+          "peak_crossing_pairs": 826,
+          "final_penetration_m": 0.0,
+          "first_penetration_limit_s": 0.1165,
+          "triangle": 23,
+          "first_penetration_m": 0.0017441096898091202,
+          "face_vertex_min_signed_distance_m": 0.0027775588037192434,
+          "face_average_vertical_speed_m_s": -0.5355232382814089
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · Featherstone",
+        "case": "dev-extension",
+        "trial_input": {
+          "name": "dev-extension",
+          "experiment": "extension",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "d5a55715d2de005c201ebcb2e69f9ede573b004f7b018dfbec922ae90a62d3d4",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.0054400567101386965,
+              "tip_extension_m": 0.0010512962937354986,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 0.0032045824836508317,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.00032299766397692053,
+              "tip_extension_m": 4.037320613860529e-05,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 0.0006604813783509353,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · Featherstone",
+        "case": "dev-sag",
+        "trial_input": {
+          "name": "dev-sag",
+          "experiment": "sag",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "0d406455a33f7b9c09d2801e64fc05918291de34244b8503fc4113d2aa5c318e",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.10511277303378264,
+              "tip_extension_m": 1.4901161138336505e-09,
+              "tip_sag_m": 0.21287430375814437,
+              "center_sag_m": 0.1091200441122055,
+              "speed_rms_m_s": 1.4101818164147766,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.04685159907608183,
+              "tip_extension_m": -0.25229550898075104,
+              "tip_sag_m": 0.19612134844064713,
+              "center_sag_m": 0.10243295431137084,
+              "speed_rms_m_s": 0.5759797649177594,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · Featherstone",
+        "case": "dev-drape",
+        "trial_input": {
+          "name": "dev-drape",
+          "experiment": "drape",
+          "length": 0.2,
+          "width": 0.2,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.18,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "e1d9e9f3dae9475a619db84290e576b676032c59e0dfb341c4d7a6b2e5bb3664",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": false,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": false,
+            "no_sampled_surface_crossings": false,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 3.0096553707416644,
+              "tip_extension_m": 0.14753226637840272,
+              "tip_sag_m": 0.1740898433094844,
+              "center_sag_m": 0.17913767946418374,
+              "speed_rms_m_s": 8.585129561058594,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0007172050643712282,
+              "sphere_penetration_m": 0.009003665225664183
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.0950256866129695,
+              "tip_extension_m": 0.10803968012332917,
+              "tip_sag_m": 0.16155502155423163,
+              "center_sag_m": 0.17902013305108994,
+              "speed_rms_m_s": 0.3847484842099417,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 2.3127485997974893e-05,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 162,
+            "frames_with_crossings": 281,
+            "first_crossing_time_s": 0.19,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        },
+        "drape_chronology": {
+          "profile": "newton-featherstone",
+          "first_positive_depth_s": 0.1,
+          "initial_gap_m": 0.04900000715255737,
+          "peak_sphere_penetration_m": 0.009003665225664183,
+          "first_sampled_surface_crossing_s": 0.19,
+          "peak_crossing_pairs": 162,
+          "final_penetration_m": 0.0,
+          "first_penetration_limit_s": 0.1165,
+          "triangle": 23,
+          "first_penetration_m": 0.0017441096898091202,
+          "face_vertex_min_signed_distance_m": 0.0027775588037192434,
+          "face_average_vertical_speed_m_s": -0.5355232382814089
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · Style3D",
+        "case": "dev-extension",
+        "trial_input": {
+          "name": "dev-extension",
+          "experiment": "extension",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "12810d337be2e83af3da673ee6f33ba70d477b82daefc4abb90589868d70e297",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.005264222635446902,
+              "tip_extension_m": 0.0010297313332557623,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 0.0022037113388434773,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 2.3484234937587445e-05,
+              "tip_extension_m": 2.5302171707097807e-06,
+              "tip_sag_m": -1.1920928966180355e-08,
+              "center_sag_m": -1.1920928966180355e-08,
+              "speed_rms_m_s": 1.322626957584513e-05,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · Style3D",
+        "case": "dev-sag",
+        "trial_input": {
+          "name": "dev-sag",
+          "experiment": "sag",
+          "length": 0.2,
+          "width": 0.1,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.3,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "d5544a5dbbaa14ef990c5b2b57486caecfc33bacd5a2b3cddaa0d455448b150f",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": true,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": true,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.07173952217791535,
+              "tip_extension_m": 1.4901161138336505e-09,
+              "tip_sag_m": 0.2080262318253517,
+              "center_sag_m": 0.10591449141502379,
+              "speed_rms_m_s": 1.038716155984695,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.03724607238454891,
+              "tip_extension_m": -0.20026273429393768,
+              "tip_sag_m": 0.20392749458551407,
+              "center_sag_m": 0.1029467761516571,
+              "speed_rms_m_s": 0.0030794787000256443,
+              "maximum_pin_error_m": 1.2036781337118375e-08,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.0
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        }
+      },
+      {
+        "profile": "Newton 1.8.0 · Style3D",
+        "case": "dev-drape",
+        "trial_input": {
+          "name": "dev-drape",
+          "experiment": "drape",
+          "length": 0.2,
+          "width": 0.2,
+          "nx": 9,
+          "ny": 5,
+          "areal_density": 0.2,
+          "height": 0.18,
+          "force": 0.005,
+          "radius": 0.001,
+          "duration": 3.0,
+          "sphere_radius": 0.06,
+          "sphere_height": 0.07
+        },
+        "trajectory_sha256": "eaf727d344b601f38bb260a100a6c1ca4d06d2f17683ca4533f99bfdf082c232",
+        "engine_version": "1.8.0",
+        "warp_version": "1.19.0",
+        "precision": "float32",
+        "device": "cpu",
+        "result": {
+          "protocol_checks_passed": false,
+          "checks": {
+            "complete_time_grid": true,
+            "finite_states": true,
+            "fixed_boundary_within_1_um": true,
+            "obstacle_penetration_below_1_5_mm": false,
+            "no_sampled_surface_crossings": true,
+            "no_sampled_degenerate_triangles": true,
+            "successful_runtime": true,
+            "exact_record_hash": true,
+            "declared_mesh": true,
+            "prescribed_loads": true,
+            "frozen_source": true,
+            "source_snapshot_matches": true,
+            "declared_initial_state": true,
+            "no_native_velocity_clipping": true
+          },
+          "metrics": {
+            "maximum": {
+              "maximum_absolute_edge_strain": 0.16537752367784697,
+              "tip_extension_m": 6.908178329462222e-06,
+              "tip_sag_m": 0.13537761710584162,
+              "center_sag_m": 0.04927546560764312,
+              "speed_rms_m_s": 1.000203807579098,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.008593521844765098
+            },
+            "final": {
+              "maximum_absolute_edge_strain": 0.04765129949548541,
+              "tip_extension_m": -0.029754469543695455,
+              "tip_sag_m": 0.13088803954422473,
+              "center_sag_m": 0.04927546560764312,
+              "speed_rms_m_s": 0.00039637707824251544,
+              "maximum_pin_error_m": 0.0,
+              "ground_penetration_m": 0.0,
+              "sphere_penetration_m": 0.007630489659518951
+            }
+          },
+          "self_intersection_audit": {
+            "scope": "nonadjacent zero-thickness surface crossings; shared-vertex pairs excluded; no continuous-time or thickness-overlap guarantee",
+            "epsilon_m": 1e-09,
+            "requested_sample_interval_s": 0.01,
+            "maximum_observed_interval_s": 0.010000000000000231,
+            "audited_frame_count": 301,
+            "candidate_topology_pairs": 1723,
+            "maximum_crossing_pairs": 0,
+            "frames_with_crossings": 0,
+            "first_crossing_time_s": null,
+            "maximum_degenerate_triangles": 0
+          },
+          "material_accuracy": "uncalibrated; no shared stiffness equivalence claimed",
+          "verifier_sha256": {
+            "cloth.py": "d660ef36da2447bf30c81124152314989462eacf5880e6ae7a971ab972b6f35f",
+            "cloth_self_contact.py": "f3db2860947a403296f8bb4b1562047de4665e554f005c71d4d0e686918ebb4e",
+            "cloth_benchmark.py": "e342fcd01671a3b0b3f91ed4dd98ee48c1957e05b062e23337d9b90d37890917"
+          },
+          "scope": "Recorded nominal cloth experiment; no real-material accuracy claim"
+        },
+        "drape_chronology": {
+          "profile": "newton-style3d",
+          "first_positive_depth_s": 0.1085,
+          "initial_gap_m": 0.04900000715255737,
+          "peak_sphere_penetration_m": 0.008593521844765098,
+          "first_sampled_surface_crossing_s": null,
+          "peak_crossing_pairs": 0,
+          "final_penetration_m": 0.007630489659518951,
+          "first_penetration_limit_s": 0.113,
+          "triangle": 23,
+          "first_penetration_m": 0.0015400767033814586,
+          "face_vertex_min_signed_distance_m": 5.9130191802925225e-06,
+          "face_average_vertical_speed_m_s": -0.33096704880639055
+        }
+      }
+    ]
   }
 }

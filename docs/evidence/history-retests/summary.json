@@ -341,6 +341,84 @@
         "en": "Cream-cheese demo_1 executed all 187 actions and reached its final native goal. Substep force, timestep and held-out results retain their historical evidence."
       },
       "detail": "historical-retests.html#libero-goal-retest"
+    },
+    "cloth": {
+      "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64 · Newton Physics 1.8.0 / Warp 1.19.0",
+      "outcome": {
+        "zh": "7 个配置各跑 3 个开发工况，合计通过 13/21。拉伸 7/7，下垂 6/7，覆球 0/7。历史留出集和 PhysX 路径待复测。",
+        "en": "Seven configurations replayed three development cases each. They passed 13/21 overall: extension 7/7, sag 6/7 and sphere drape 0/7. Held-out and PhysX reruns are pending."
+      },
+      "detail": "historical-retests.html#cloth-development-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "布料复测 · 3 个开发工况",
+            "en": "Cloth retest · 3 development cases"
+          },
+          "method": {
+            "zh": "同一拉伸、下垂和覆球工况，步长 0.5 ms。每通过一个工况得 1 分。材料沿用各引擎原配置。历史留出批次另行报告。",
+            "en": "Same extension, sag and sphere drape at a 0.5 ms timestep. One point per case. Each engine uses its original material settings. Historical held-out runs are reported separately."
+          },
+          "profiles": [
+            {
+              "label": "MuJoCo 4.0.1",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "SuperDex 1.0.1 FP64",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · XPBD",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · VBD",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "fail",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · SemiImplicit",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · Featherstone",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            },
+            {
+              "label": "Newton 1.8.0 · Style3D",
+              "cases": {
+                "dev-extension": "pass",
+                "dev-sag": "pass",
+                "dev-drape": "fail"
+              }
+            }
+          ]
+        }
+      ]
     }
   },
   "incline_profiles": {

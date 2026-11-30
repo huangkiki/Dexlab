@@ -197,8 +197,22 @@ AMP recorder parity failure <amp-lift>
 <div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry">
 <div><h3><a href="cloth-comparison.html">Cloth sag and sphere drape</a></h3>
-<p class="task-register-engines">MuJoCo 3.11.0 · SuperDex 1.0.0 FP64 · Newton Physics 1.7.0.dev0 · PhysX via Isaac Sim 5.1.0.0</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · In the 15-case historical batch, MuJoCo passed 4/15, SuperDex 7/15, and the five Newton configurations 8/15 or 9/15. PhysX surface cloth has a separate study.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64 · Newton Physics 1.8.0 / Warp 1.19.0</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Seven configurations replayed three development cases each. They passed 13/21 overall: extension 7/7, sag 6/7 and sphere drape 0/7. Held-out and PhysX reruns are pending.</p>
+<p><a href="historical-retests.html#cloth-development-retest">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Cloth retest · 3 development cases</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 · XPBD</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 · SemiImplicit</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 · Featherstone</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">Newton 1.8.0 · Style3D</th><td>2 / 3</td><td>0</td></tr>
+<tr><td>7</td><th scope="row">Newton 1.8.0 · VBD</th><td>1 / 3</td><td>0</td></tr>
+</tbody></table>
+<p>Same extension, sag and sphere drape at a 0.5 ms timestep. One point per case. Each engine uses its original material settings. Historical held-out runs are reported separately.</p>
 </div>
 </article>
 <article class="task-register-entry">
