@@ -1380,12 +1380,40 @@
       "detail": "historical-retests.html#banana-force-retest"
     },
     "tofu-sequential-cut": {
-      "runtime": "DexLab CPU TLMPM @ ee45965",
+      "runtime": "DexLab CPU TLMPM · ee45965 / 0c5edcd",
       "outcome": {
-        "zh": "细网格全切标准组已复测，逐刀得到 2 块和 3 块，三块等重，单侧探测后的相对位移为 2.398 mm。共有的 21 项时序读数与旧记录逐值相同。同批其余四例待复核。",
-        "en": "The standard fine-grid case passed, forming two and then three equal-mass pieces with 2.398 mm of relative motion after the probe. All 21 shared time-series channels match the archive. The other four cases await retest verification."
+        "zh": "两档细网格全切都完成 2→3 块。新版和历史源码均 2/2。半步长组的探测相对位移为 2.939 mm，峰值代理重叠为 0.044 mm。同批还有三例待复核。",
+        "en": "Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. Three other cases await matched verification."
       },
-      "detail": "historical-retests.html#tofu-sequential-retest"
+      "detail": "historical-retests.html#tofu-sequential-retest",
+      "comparisons": [
+        {
+          "title": {
+            "zh": "豆腐连续两刀 · 2 档共同步长",
+            "en": "Two tofu cuts · two matched timesteps"
+          },
+          "method": {
+            "zh": "同一 5 mm 网格、5 s 动作和原始验收，0.25、0.125 ms 每档通过得 1 分。速度探测、重叠与切割连通性均纳入判据。",
+            "en": "One point per pass at 0.25 and 0.125 ms with the same 5 mm grid, five-second action and acceptance. The checks include probe motion, overlap and cut connectivity."
+          },
+          "profiles": [
+            {
+              "label": "DexLab CPU TLMPM · ee45965",
+              "cases": {
+                "physics-001-tofu-fine": "pass",
+                "physics-002-tofu-half": "pass"
+              }
+            },
+            {
+              "label": "DexLab CPU TLMPM · 0c5edcd",
+              "cases": {
+                "physics-001-tofu-fine": "pass",
+                "physics-002-tofu-half": "pass"
+              }
+            }
+          ]
+        }
+      ]
     },
     "rss-wiping": {
       "runtime": "SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0",

@@ -87,9 +87,14 @@ The partial-cut blade entered the block and stopped at mid-depth. The transfer g
 (tofu-sequential-retest)=
 ## Two tofu cuts · Fine-grid full cut
 
-DexLab CPU TLMPM `ee45965` retained the 5 mm grid, 0.25 ms timestep and original five-second action. The first cut produced two pieces and the second produced three, each with one-third of the mass. After the blade withdrew, the one-sided probe produced **2.398 mm** of relative motion, above the 1 mm threshold. Peak proxy overlap was 0.194 mm.
+DexLab CPU TLMPM `ee45965` replayed the original five-second action on a 5 mm grid at two timesteps. Both runs produced two pieces after the first cut and three after the second. Each final piece had one-third of the mass. **The current and archived source `0c5edcd` each passed 2/2 matched runs.**
 
-The saved-state SHA256 matches the archive and all 21 original time-series arrays match element by element. The new trace also records blade yaw. The half-step, uncut, shallow-cut and fine-grid banana cases still await verification within this cohort. [Original five-case cohort and criteria](tofu-comparison.md)
+| Timestep | Relative motion after the one-sided probe | Peak proxy overlap |
+| --- | ---: | ---: |
+| 0.25 ms | 2.398 mm | 0.194 mm |
+| 0.125 ms | 2.939 mm | 0.044 mm |
+
+Both runs exceeded the 1 mm independent-motion threshold. Each saved-state SHA256 matches its archive and all 21 original time-series arrays match element by element. The new traces also record blade yaw. The uncut, shallow-cut and fine-grid banana cases still await verification within this cohort. [Original five-case cohort and criteria](tofu-comparison.md)
 
 (banana-three-cut-retest)=
 ## Three sequential banana cuts · Standard, half timestep and finer grid

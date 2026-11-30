@@ -362,9 +362,17 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">历史：豆腐连续两刀与三列对比</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ ee45965</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 细网格全切标准组已复测，逐刀得到 2 块和 3 块，三块等重，单侧探测后的相对位移为 2.398 mm。共有的 21 项时序读数与旧记录逐值相同。同批其余四例待复核。</p>
+<p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 0c5edcd</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两档细网格全切都完成 2→3 块。新版和历史源码均 2/2。半步长组的探测相对位移为 2.939 mm，峰值代理重叠为 0.044 mm。同批还有三例待复核。</p>
 <p><a href="historical-retests.html#tofu-sequential-retest">复测记录与判据</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>豆腐连续两刀 · 2 档共同步长</caption>
+<thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · ee45965</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 0c5edcd</th><td>2 / 2</td><td>0</td></tr>
+</tbody></table>
+<p>同一 5 mm 网格、5 s 动作和原始验收，0.25、0.125 ms 每档通过得 1 分。速度探测、重叠与切割连通性均纳入判据。</p>
 </div>
 </article>
 <article class="task-register-entry">

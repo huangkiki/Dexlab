@@ -362,9 +362,17 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="cutting-comparison.html">Historical: Two tofu cuts: three-method view</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ ee45965</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The standard fine-grid case passed, forming two and then three equal-mass pieces with 2.398 mm of relative motion after the probe. All 21 shared time-series channels match the archive. The other four cases await retest verification.</p>
+<p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 0c5edcd</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both fine-grid full cuts formed two and then three pieces. The current and archived sources each passed 2/2. The half timestep produced 2.939 mm of relative probe motion and 0.044 mm of peak proxy overlap. Three other cases await matched verification.</p>
 <p><a href="historical-retests.html#tofu-sequential-retest">Retest evidence and criteria</a></p>
+</div>
+<div class="task-register-ranking">
+<table><caption>Two tofu cuts · two matched timesteps</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · ee45965</th><td>2 / 2</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">DexLab CPU TLMPM · 0c5edcd</th><td>2 / 2</td><td>0</td></tr>
+</tbody></table>
+<p>One point per pass at 0.25 and 0.125 ms with the same 5 mm grid, five-second action and acceptance. The checks include probe motion, overlap and cut connectivity.</p>
 </div>
 </article>
 <article class="task-register-entry">
