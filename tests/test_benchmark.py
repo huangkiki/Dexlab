@@ -1,18 +1,22 @@
 """Evidence integrity, paired sampling and failure accounting for benchmarks."""
 
-import copy
 import argparse
-from unittest.mock import patch
+import copy
 import json
+import os
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from dexlab.benchmark import (
     DEFAULT_SUITE,
     run_suite,
     aggregate,
     collect_report,
+    execute_episode,
     load_receipt,
     read_suite,
     select_cases,
@@ -28,6 +32,42 @@ class BenchmarkTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.spec = read_suite(DEFAULT_SUITE)
+
+    def test_worker_keeps_dispatch_files_out_of_native_output(self):
+        directory = self.root / "case"
+        directory.mkdir()
+        job = {"backend": "mujoco", "case": {"split": "regression"}, "parameters": {}}
+        job_path = directory / "job.json"
+        write_json(job_path, job)
+        write_json(self.root / "run.json", {"jobs": [job], "source_hashes": {}})
+        log = directory / "episode.log"
+        log.write_text("original dispatch log")
+
+        def make(_task, *, sim_backend, env_cfg_override):
+            native = Path(env_cfg_override["output"])
+            self.assertEqual(list(native.iterdir()), [])
+            self.assertEqual(sim_backend, "mujoco")
+            write_json(native / "engine.json", {"physics_step_seconds": 1.0})
+            return SimpleNamespace(
+                init_state=lambda: SimpleNamespace(terminated=[True]), close=lambda: None
+            )
+
+        modules = {
+            "unilab.base": SimpleNamespace(registry=SimpleNamespace(make=make)),
+            "dexlab.tasks.apple_stem": SimpleNamespace(TASK="apple-stem"),
+        }
+        with (
+            patch.dict(sys.modules, modules),
+            patch.dict(os.environ, {}),
+            patch("dexlab.benchmark.source_hashes", return_value={}),
+        ):
+            execute_episode(job_path)
+
+        self.assertEqual(json.loads(job_path.read_text()), job)
+        self.assertEqual(log.read_text(), "original dispatch log")
+        self.assertTrue((directory / "engine.json").is_file())
+        self.assertTrue((directory / "timing.json").is_file())
+        self.assertFalse((directory / ".native").exists())
 
     def test_unqualified_heldout_dispatch_fails_before_output_or_worker(self):
         args = argparse.Namespace(suite=DEFAULT_SUITE, split="test", case=None,

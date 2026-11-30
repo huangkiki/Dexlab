@@ -163,6 +163,7 @@ def environment() -> dict:
         "unilab",
         "unisim-core",
         "mujoco",
+        "mujoco-core",
         "superdex-physics",
         "superdex-physics-fp64",
         "superdex-robotics-fp64",
@@ -217,11 +218,16 @@ def execute_episode(job_path: Path) -> None:
     check_admission()
     if source_hashes() != expected_source:
         raise RuntimeError("Source changed after benchmark was frozen")
+    # The native runner requires empty output. The dispatcher already wrote job.json
+    # and opened episode.log, so only publish the files after the episode closes.
+    directory = job_path.parent
+    native_output = directory / ".native"
+    native_output.mkdir()
     env = registry.make(
         TASK,
         sim_backend=job["backend"],
         env_cfg_override={
-            "output": str(job_path.parent),
+            "output": str(native_output),
             "headless": True,
             "parameters": job["parameters"],
         },
@@ -239,9 +245,9 @@ def execute_episode(job_path: Path) -> None:
                 "Source changed during this episode; refusing mixed-code evidence"
             )
         check_admission()
-        engine = json.loads((job_path.parent / "engine.json").read_text())
+        engine = json.loads((native_output / "engine.json").read_text())
         write_json(
-            job_path.parent / "timing.json",
+            native_output / "timing.json",
             {
                 "preparation_seconds": preparation,
                 "physics_step_seconds": engine["physics_step_seconds"],
@@ -255,6 +261,12 @@ def execute_episode(job_path: Path) -> None:
         )
     finally:
         env.close()
+    artifacts = list(native_output.iterdir())
+    if any((directory / artifact.name).exists() for artifact in artifacts):
+        raise FileExistsError("Native evidence conflicts with the batch runner's files")
+    for artifact in artifacts:
+        artifact.rename(directory / artifact.name)
+    native_output.rmdir()
 
 
 def score_job(directory: Path, job: dict, returncode: int, elapsed: float) -> dict:

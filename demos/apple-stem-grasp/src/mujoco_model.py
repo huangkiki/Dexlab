@@ -161,7 +161,11 @@ def build_model(prefab, links, scene, apple, directory):
         filename = assets_dir / (name + ".obj")
         mesh.export(filename)
         ET.SubElement(
-            asset, "mesh", name=name, file=str(filename.resolve()), inertia="shell"
+            asset,
+            "mesh",
+            name=name,
+            file=filename.relative_to(directory).as_posix(),
+            inertia="shell",
         )
 
     # Small triangles avoid sparse mesh-SDF seeds across a large tabletop.
