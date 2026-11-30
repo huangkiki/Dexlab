@@ -318,8 +318,9 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="amp-lift.html">AMP 抬箱</a></h3>
-<p class="task-register-engines">MuJoCo Warp 3.8.0.3 · MuJoCo 3.10.0 · Warp 1.15.0</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 两个短探针执行完成，记录前后状态一致性未通过。完整抬箱回合未运行。</p>
+<p class="task-register-engines">MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 原策略的原生短探针已完成 10 个控制步（0.20 s）。带记录器探针与一致性验收待完成，60 秒回合暂无成绩。</p>
+<p><a href="historical-retests.html#amp-lift-modern-probe">复测记录与判据</a></p>
 </div>
 </article>
 </div>

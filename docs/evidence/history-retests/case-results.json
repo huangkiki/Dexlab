@@ -54115,5 +54115,91 @@
         }
       }
     ]
+  },
+  "amp_mjlab_1_6_1_native_probe": {
+    "scope": "Frozen actor and original short native probe. Physical task success is not scored on this duration.",
+    "source_commit": "4889389118e0c88d3945dff54d2cd3f992ed815e",
+    "checkpoint_sha256": "9699eb8268ee2d05eebc841bb776eb9b0db9fe308f6050eeb80163bc9560690e",
+    "completed_actions": 10,
+    "physics_substeps_per_action": 4,
+    "start_s": 0.0,
+    "control_step_end_s": [
+      0.019999999552965164,
+      0.03999999538064003,
+      0.059999991208314896,
+      0.07999999821186066,
+      0.10000000894069672,
+      0.12000001966953278,
+      0.14000000059604645,
+      0.15999998152256012,
+      0.1799999624490738,
+      0.19999994337558746
+    ],
+    "native_runtime": {
+      "mujoco_version": "3.11.0",
+      "mujoco_sha256": "7b47f06aa840d4f8fa3c66c2027d52de570bac6d11b9ddd19d55ae1469d40e22",
+      "package_code_sha256": {
+        "mujoco": "f18d6be058574753f90af7d489b54f2293301ed0238c8ea8ab792ea956457f11",
+        "mujoco-warp": "c38c47e834e1e4d91d8ee2afe76d1fdce7cb776baa4232aac14fedf88348c785",
+        "mjlab": "85eb1711f32360b11f52cbd520c1851d4a62453a47c3a2ef7dc91a691fce5d91"
+      },
+      "torch_cuda": "13.0",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpu_capability": [
+        8,
+        9
+      ]
+    },
+    "runtime_packages": {
+      "mujoco": "3.11.0",
+      "mujoco-warp": "3.11.0",
+      "warp-lang": "1.15.0",
+      "torch": "2.13.0",
+      "torchvision": "0.28.0",
+      "numpy": "2.5.1",
+      "mjlab": "1.6.1",
+      "rsl-rl-lib": "5.4.2"
+    },
+    "effective_conditions": {
+      "worlds": 1,
+      "physics_dt_s": 0.005,
+      "decimation": 4,
+      "control_dt_s": 0.02,
+      "episode_s": 60.0,
+      "policy_observation_corruption": false,
+      "virtual_pd_enabled": false,
+      "assistance_scale": 0.0,
+      "reset_height_fraction": 0.0,
+      "rsi_fraction": 0.25,
+      "render_mode": null,
+      "seed": 137,
+      "clip_actions": 1.5,
+      "max_episode_length": 3000,
+      "hand_geom_ids": [
+        56,
+        53,
+        68,
+        65
+      ],
+      "negative_control": false
+    },
+    "wall_s": 205.5165592350022,
+    "bounded_sha256": "fe98431b9513c6223fdceddc988b822ebe0cf3790f95c6c6a78a81e193f3a4b2",
+    "invocation_sha256": "0e648ac75d679c90b029a873960e6d007ff03dc07d1a7c3be557c96543237d81",
+    "compatibility_shim_sha256": "edc3eb4ca6dfd28721d061b64e7b9f7603726927e6a415cf035c576a04bce581",
+    "evidence_sha256": {
+      "initial-state.npz": "3606a11e7d52340c07434bd3dd7944350304a382f568ba42ec9b75c373c36c32",
+      "actions/action-000000.npz": "a2c8353cbfcaa86618b94896610bad134739dfe1c76e362b2c7549ca84d6c948",
+      "actions/action-000001.npz": "d783a34bd296103bafcddd274b12c8dd7ad7b533bf38dd434e3ec1592da041fc",
+      "actions/action-000002.npz": "9809d271cbe14ad95826a128b2aec64655effa6d0d61525dbc6d65f400dd83cb",
+      "actions/action-000003.npz": "b73391f98dc38b3505765048280657f26925f24958b6ce0d33a4ead3cb693ea8",
+      "actions/action-000004.npz": "212868d69946566d9102db7cc250266ad5a0f5ce670e6700fbdb3847029e3884",
+      "actions/action-000005.npz": "d666ede8f7a7440ea53336e847045c2ae6ff5704b43620eccd59a4d83f311c04",
+      "actions/action-000006.npz": "7b06abc49a47b4d1993b179320b06b0d8a05992d248add6672b2a5547a0e3561",
+      "actions/action-000007.npz": "fa4808fec03d24441c990272c8dba0064599a95d7cece31c5396eba1c4242d30",
+      "actions/action-000008.npz": "53b8a1a2f6e641431bea01f9a1cfbc8a81b40dc54162e29c67df2b49b2aa1400",
+      "actions/action-000009.npz": "55f96878bc1df9492762ceb53b140f7acdaeca6ee5419b17bad002fbf7551021"
+    },
+    "task_success": null
   }
 }

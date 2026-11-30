@@ -343,11 +343,16 @@ The archived first RaiSim 2.16.0 evaluation scored 5/6. The two current runs use
 
 The original report covers continued training through update 15,000. [Reference motions, historical training and termination criteria](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md)
 
+(amp-lift-modern-probe)=
+## AMP box lift · MjLab 1.6.1 native probe
+
+MjLab 1.6.1 with MuJoCo and MuJoCo Warp 3.11.0 ran the original G1 policy for 10 control steps. The native clock reached 0.20 s after 40 physics substeps. The original checkpoint, 5 ms physics step, four substeps per action and 60-second episode configuration were preserved. The compatibility shim supplies the old collision-mask defaults explicitly. The recorder-enabled probe and parity check are pending. The 60-second episodes still have no score. [Original AMP probe and criteria](amp-lift.md) · [MjLab 1.6.1 dependencies](https://pypi.org/pypi/mjlab/1.6.1/json)
+
 (retest-runtime-readiness)=
 ## Retests awaiting runtime qualification
 
 - **Formal cloth cases.** The formal 105-case run requires observed solver settings and independent task qualification on the new release. All seven development drape configurations exceeded the original 1.5 mm penetration limit. Historical scores remain available for the held-out cases. [Cloth development retest](#cloth-development-retest)
-- **AMP box lift.** MjLab 1.6.1 requires the 3.11 series of MuJoCo and MuJoCo Warp. The published MuJoCo Warp 4.0.1 requires MuJoCo Core 4.0 or later and carries an Alpha classifier. The historical recorder probe first exceeded its parity threshold at 0.04 s, and the full episodes still await retesting. [Original probe](amp-lift.md) · [MjLab dependencies](https://pypi.org/pypi/mjlab/1.6.1/json) · [MuJoCo Warp dependencies](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
+- **AMP box lift.** The latest MjLab release still pins the MuJoCo and MuJoCo Warp 3.11 series. The native short probe completed and the recorder parity check is pending. [Native probe](#amp-lift-modern-probe) · [MuJoCo Warp 4.0.1 dependency metadata](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
 - **PhysX tasks through Isaac Sim.** The incline already has an independent native PhysX 5.9.1 retest. The historical indentation, apple-stem grasp and cloth paths use Isaac Sim. The Isaac Sim 6.2 and Isaac Lab 3.0 combination still needs native readback verification. Isaac Lab 3.0 changes the quaternion ordering used for poses. [Native incline](incline-latest.md) · [Isaac Lab 3.0 compatibility changes](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
 
 <a href="experiments.html#tasks-deformables">Cloth development ranks</a> · <a href="experiments.html#tasks-rigid-contact">Rigid-contact ranks</a> · <a href="experience.html#normal-response">Original response protocols and analysis</a> · [Historical impact reports](results.md) · [Per-case scores, inputs and record hashes](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

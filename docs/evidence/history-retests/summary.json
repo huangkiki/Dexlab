@@ -2126,6 +2126,14 @@
         "en": "Standard tofu and banana both passed. They formed three and four pieces and moved by 10.906 and 10.209 mm relative to the other pieces. Half steps, no-push controls and viscosity are pending."
       },
       "detail": "historical-retests.html#cut-push-retest"
+    },
+    "amp-lift": {
+      "runtime": "MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0",
+      "outcome": {
+        "zh": "原策略的原生短探针已完成 10 个控制步（0.20 s）。带记录器探针与一致性验收待完成，60 秒回合暂无成绩。",
+        "en": "The pinned actor completed the 10-step, 0.20-second native probe. The recorded probe and recorder parity are pending. No 60-second episode score is available."
+      },
+      "detail": "historical-retests.html#amp-lift-modern-probe"
     }
   },
   "incline_profiles": {

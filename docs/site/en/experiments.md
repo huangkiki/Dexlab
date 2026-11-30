@@ -318,8 +318,9 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="amp-lift.html">AMP box lift</a></h3>
-<p class="task-register-engines">MuJoCo Warp 3.8.0.3 · MuJoCo 3.10.0 · Warp 1.15.0</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · Both short probes ran. Recorded and unrecorded states disagreed beyond tolerance. Full lift episodes remain unrun.</p>
+<p class="task-register-engines">MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The pinned actor completed the 10-step, 0.20-second native probe. The recorded probe and recorder parity are pending. No 60-second episode score is available.</p>
+<p><a href="historical-retests.html#amp-lift-modern-probe">Retest evidence and criteria</a></p>
 </div>
 </article>
 </div>

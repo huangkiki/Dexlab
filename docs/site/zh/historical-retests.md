@@ -344,11 +344,16 @@ SuperDex 1.0.1 和历史 1.0.0 均使用 CPU FP64。同一标准场景用 2、1�
 
 第 15,000 次更新的续训结果见原报告。[参考动作、历史训练和终止判据](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.zh-CN.md)
 
+(amp-lift-modern-probe)=
+## AMP 抬箱 · MjLab 1.6.1 原生探针
+
+MjLab 1.6.1 配合 MuJoCo 和 MuJoCo Warp 3.11.0，已用原 G1 策略走完 10 个控制步。40 个物理子步后，原生时钟到 0.20 s。沿用原权重、5 ms 物理步长、每动作 4 个子步和 60 秒回合配置，兼容层显式填入历史碰撞掩码默认值。带记录器的探针与一致性验收待完成，60 秒回合暂无成绩。[原 AMP 探针与判据](amp-lift.md) · [MjLab 1.6.1 依赖](https://pypi.org/pypi/mjlab/1.6.1/json)
+
 (retest-runtime-readiness)=
 ## 需要先解决运行条件的复测
 
 - **布料正式留出集。** 原任务要求在新版上核对实际求解配置和独立验收后，才能派发 105 条正式工况。七种配置的开发覆球都超过原有 1.5 mm 穿透上限，正式集目前保留历史成绩。[布料开发结果](#cloth-development-retest)
-- **AMP 抬箱。** MjLab 1.6.1 仍将 MuJoCo 和 MuJoCo Warp 限在 3.11 系列。已发布的 MuJoCo Warp 4.0.1 依赖 MuJoCo Core 4.0 或更新版本，包元数据标为 Alpha。原任务只保留了旧版记录器探针，其首次一致性越界在 0.04 s，完整回合待复测。[原探针](amp-lift.md) · [MjLab 依赖](https://pypi.org/pypi/mjlab/1.6.1/json) · [MuJoCo Warp 依赖](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
+- **AMP 抬箱。** 最新 MjLab 仍将 MuJoCo 和 MuJoCo Warp 限在 3.11 系列。原生短探针已完成，记录器一致性待验收。[原生探针](#amp-lift-modern-probe) · [MuJoCo Warp 4.0.1 依赖](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
 - **通过 Isaac Sim 运行的 PhysX 任务。** 斜面已有 PhysX 5.9.1 的独立原生复测。压入、抓梗和布料的历史记录使用 Isaac Sim 路径。Isaac Sim 6.2 与 Isaac Lab 3.0 的环境尚需通过原生读回检查，其中 Isaac Lab 的姿态四元数顺序已变更。[原生斜面](incline-latest.md) · [Isaac Lab 3.0 兼容性变更](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
 
 <a href="experiments.html#tasks-deformables">布料开发工况排名</a> · <a href="experiments.html#tasks-rigid-contact">刚体接触排名</a> · <a href="experience.html#normal-response">原接触响应协议与分析</a> · [双球历史结果](results.md) · [逐工况评分、输入和记录哈希](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)
