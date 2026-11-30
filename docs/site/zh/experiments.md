@@ -275,8 +275,9 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="banana-force.html">香蕉单刀测力：20 次采样与 64× 粒子</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 3be006e</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 20 次基准记账合格；64× 在 0.5 s 内未接触砧板，RMSE 为 2.051，不能支持收敛或真实力精度。</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 16236ef</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 20 次采样全部通过。碰砧板前各次材料峰值为 0.8469 ± 0.1511 N，均值曲线峰值为 0.6661 N。敏感性与 64 倍粒子工况待复测。</p>
+<p><a href="historical-retests.html#banana-force-retest">复测记录与判据</a></p>
 </div>
 </article>
 <article class="task-register-entry">

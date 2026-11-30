@@ -84,6 +84,13 @@ DexLab CPU TLMPM `b85979b` retained the original 7.0 s action. Standard, half-ti
 
 With the grid fixed, halving the timestep reduced peak overlap by 0.223 mm. With the timestep fixed, refining the grid increased peak overlap by 0.391 mm. These measurements apply to the specified synthetic material and load. Three cases remain in the retest. [Original protocol and historical controls](banana-cutting.md)
 
+(banana-force-retest)=
+## Single banana cut · Force across 20 particle samples
+
+DexLab CPU TLMPM `16236ef` reran the original 20 particle samples. All 20 passed the force-channel, momentum, material-then-board contact and cut progression checks. The samples have distinct hashes.
+
+Before the blade reached the board, the individual material-force peaks averaged **0.8469 ± 0.1511 N**. Averaging the 20 curves at each time gave a peak of **0.6661 N**. Individual curves can peak at different times, so these statistics answer different questions. All six published force and impulse statistics reproduced exactly. The four timestep and normal-scale sensitivity cases and the 64× particle case are pending. [Original force protocol and curves](banana-force.md)
+
 (libero-goal-retest)=
 ## LIBERO object placement · Final native goal
 

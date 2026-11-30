@@ -275,8 +275,9 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="banana-force.html">Banana single-cut force: 20 samplings and 64× particles</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 3be006e</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · Twenty baseline runs qualify numerically; the 64× case misses support contact within 0.5 s and gives 2.051 RMSE, so convergence and real-force accuracy remain unsupported.</p>
+<p class="task-register-engines">DexLab CPU TLMPM @ 16236ef</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · All 20 samples passed. Individual material peaks before board contact averaged 0.8469 ± 0.1511 N, and the mean curve peaked at 0.6661 N. Sensitivity and the 64× particle case are pending.</p>
+<p><a href="historical-retests.html#banana-force-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
 <article class="task-register-entry">

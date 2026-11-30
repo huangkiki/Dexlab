@@ -705,6 +705,14 @@
         "en": "The fixed MuJoCo policy completed 5/6 clips with 57.1 mm mean body position error. The fall-and-get-up clip terminated shortly after reset."
       },
       "detail": "historical-retests.html#bumi-fixed-actor-retest"
+    },
+    "banana-force": {
+      "runtime": "DexLab CPU TLMPM @ 16236ef",
+      "outcome": {
+        "zh": "20 次采样全部通过。碰砧板前各次材料峰值为 0.8469 ± 0.1511 N，均值曲线峰值为 0.6661 N。敏感性与 64 倍粒子工况待复测。",
+        "en": "All 20 samples passed. Individual material peaks before board contact averaged 0.8469 ± 0.1511 N, and the mean curve peaked at 0.6661 N. Sensitivity and the 64× particle case are pending."
+      },
+      "detail": "historical-retests.html#banana-force-retest"
     }
   },
   "incline_profiles": {
