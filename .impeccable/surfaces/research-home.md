@@ -10,7 +10,7 @@ OWN-WORLD: Keep the article's warm paper, charcoal text, muted green links, seri
 
 STORY: The architecture shows the path from tasks to scoring. The three opening cases trace failures to simulation numerics, a scene constraint and the evaluation procedure. The conclusion connects agent learning with evidence for improving simulation. The five representative experiments keep each recorded view beside its control variable, native readback, criterion and scope.
 
-FIRST VIEWPORT: A horizontal masthead with an oversized DexLab title and a two-line research motto. The architecture fits the same content width as the cases and concept field. Mobile preserves the order and fits the diagram within the page.
+FIRST VIEWPORT: A horizontal masthead with an oversized DexLab title and a two-line research motto. The architecture fits the same content width as the cases and concept field. The incline retest versions sit to the right of the motto on desktop and below the diagram on narrow screens.
 
 FORM: User-directed editorial scroll, matching the existing article. No concept tournament or generated comp. Seed: none (user-pinned).
 

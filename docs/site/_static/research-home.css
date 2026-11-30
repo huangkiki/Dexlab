@@ -115,7 +115,6 @@ main > section > h1 {
 
 .story-hero {
   max-width: 44rem;
-  margin-bottom: clamp(24px, 4vw, 42px);
 }
 
 .story-hero h1 {
@@ -144,31 +143,71 @@ main > section > h1 {
   font-weight: 600;
 }
 
+.home-intro {
+  display: grid;
+  gap: clamp(16px, 4vw, 24px);
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
 .home-engine-retest {
-  margin-bottom: 28px;
-  padding-inline-start: 16px;
-  border-inline-start: 3px solid var(--accent);
+  padding-block: 12px 0;
+  border-top: 1px solid var(--rule);
 }
 
 .home-engine-retest h2 {
-  margin: 0 0 8px;
-  font-size: 1.15rem;
-  line-height: 1.4;
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
 }
 
 .home-engine-versions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  margin: 0 0 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 12px;
+  margin: 0;
   padding: 0;
   list-style: none;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
-.home-engine-retest p {
-  margin: 8px 0 0;
-  font-size: .9rem;
+.home-engine-versions span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.home-opening .home-engine-retest p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
   line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .home-intro {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 380px);
+    grid-template-areas: "title versions" "diagram diagram";
+    gap: 32px 36px;
+    align-items: end;
+  }
+
+  .story-hero {
+    grid-area: title;
+  }
+
+  .home-overview {
+    grid-area: diagram;
+  }
+
+  .home-engine-retest {
+    grid-area: versions;
+  }
 }
 
 .home-opening .opening {
@@ -215,7 +254,7 @@ main > section > h1 {
 }
 
 .home-opening .home-overview {
-  margin: 0 0 clamp(32px, 5vw, 56px);
+  margin: 0;
 }
 
 .home-overview > a {
@@ -295,6 +334,10 @@ main > section > h1 {
 }
 
 @media (max-width: 480px) {
+  .home-opening {
+    margin-top: 36px;
+  }
+
   .home-opening p {
     font-size: 16px;
   }

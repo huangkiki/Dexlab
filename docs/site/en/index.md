@@ -3,32 +3,11 @@
 ```{raw} html
 <div class="home story-home" id="top">
 <div class="home-opening">
+<div class="home-intro">
   <header class="story-hero" aria-labelledby="home-heading">
     <h1 id="home-heading">DexLab<span>.</span></h1>
     <p class="hero-thesis">Agents and simulation,<br><strong>improving together through experiments.</strong></p>
   </header>
-
-<!-- stable-engines:start -->
-  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
-    <h2 id="home-engine-heading">10 physics engines · latest stable releases tested</h2>
-    <ul class="home-engine-versions">
-      <li>MuJoCo <strong>4.0.1</strong></li>
-      <li>SuperDex <strong>1.0.1</strong></li>
-      <li>Genesis <strong>1.5.0</strong></li>
-      <li>Newton Physics <strong>1.8.0</strong></li>
-      <li>PhysX <strong>5.9.1</strong></li>
-    </ul>
-    <ul class="home-engine-versions">
-      <li>Drake <strong>1.59.0</strong></li>
-      <li>Chaos <strong>UE 5.8.4</strong></li>
-      <li>Bullet <strong>3.2.7</strong></li>
-      <li>SOFA <strong>26.06.00</strong></li>
-      <li>RaiSim <strong>2.18.1</strong></li>
-    </ul>
-    <p><strong>Incline retest covers 10/10 engines · 90 scored cases · 10 disabled-collision controls</strong></p>
-    <p>Stable versions checked on 2026-11-27 · <a href="visual-comparisons.html#incline-results">See ranking</a> · <a href="incline-latest.html">See case results</a></p>
-  </aside>
-<!-- stable-engines:end -->
 
   <figure id="architecture" class="home-overview" data-home-reveal aria-label="DexLab architecture">
     <a id="architecture-heading" href="../../zh-cn/latest/_static/images/dexlab-architecture.png" target="_blank" rel="noopener" aria-label="Open the original DexLab architecture image">
@@ -37,8 +16,28 @@
         <img src="../../zh-cn/latest/_static/images/dexlab-architecture.png" width="1804" height="872" loading="eager" decoding="async" alt="DexLab architecture, from tasks, systems under test, execution and simulation backends to evidence and scoring, with results feeding back into system improvements.">
       </picture>
     </a>
-    <figcaption>Platform architecture overview. <a href="coverage.html">See validation by task and engine.</a></figcaption>
+    <figcaption>Architecture. <a href="coverage.html">Task and engine validation.</a></figcaption>
   </figure>
+
+<!-- stable-engines:start -->
+  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
+    <h2 id="home-engine-heading">Incline retest · 10 physics engines</h2>
+    <ul class="home-engine-versions" role="list">
+      <li>MuJoCo <span>4.0.1</span></li>
+      <li>SuperDex <span>1.0.1</span></li>
+      <li>Genesis <span>1.5.0</span></li>
+      <li>Newton Physics <span>1.8.0</span></li>
+      <li>PhysX <span>5.9.1</span></li>
+      <li>Drake <span>1.59.0</span></li>
+      <li>Chaos <span>UE 5.8.4</span></li>
+      <li>Bullet <span>3.2.7</span></li>
+      <li>SOFA <span>26.06.00</span></li>
+      <li>RaiSim <span>2.18.1</span></li>
+    </ul>
+    <p><span>Stable versions verified <time datetime="2026-11-27">2026-11-27</time></span> <span><a href="visual-comparisons.html#incline-results">See ranking</a> · <a href="incline-latest.html">See case results</a></span></p>
+  </aside>
+<!-- stable-engines:end -->
+</div>
 
   <div class="experiment-intro" data-home-reveal>
     <p class="opening"><strong>A task can fail<br>for reasons beyond the policy.</strong></p>

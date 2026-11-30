@@ -317,29 +317,33 @@ def stable_engine_summary(report, language, *, website):
     checked = report["stable_versions_verified_at"][:10]
     cases = sum(len(row["cases"]) for row in profiles)
     zh = language == "zh"
-    heading = f"{count} 个物理引擎 · 最新稳定版实测" if zh else f"{count} physics engines · latest stable releases tested"
-    coverage = (f"斜面实验已复测 {count}/{count} 个引擎 · {cases} 个计分工况 · {count} 个禁碰撞对照"
-                if zh else f"Incline retest covers {count}/{count} engines · {cases} scored cases · {count} disabled-collision controls")
-    date = f"版本核验于 {checked}" if zh else f"Stable versions checked on {checked}"
+    heading = f"斜面复测 · {count} 个物理引擎" if zh else f"Incline retest · {count} physics engines"
+    coverage = (f"{cases} 个计分工况，{count} 个禁碰撞对照。稳定版核验于 {checked}。"
+                if zh else f"{cases} scored cases and {count} disabled-collision controls. Stable versions verified on {checked}.")
     ranking, details = ("查看排名", "查看逐例结果") if zh else ("See ranking", "See case results")
     paths = ("visual-comparisons.html#incline-results", "incline-latest.html")
-    rows = [versions[:5], versions[5:]]
     if website:
         lines = ['  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">',
-                 f'    <h2 id="home-engine-heading">{heading}</h2>']
-        for row in rows:
-            lines.append('    <ul class="home-engine-versions">')
-            lines.extend(f"      <li>{html.escape(name)} <strong>{html.escape(version)}</strong></li>"
-                         for name, version in row)
-            lines.append("    </ul>")
+                 f'    <h2 id="home-engine-heading">{heading}</h2>',
+                 '    <ul class="home-engine-versions" role="list">']
+        lines.extend(f"      <li>{html.escape(name)} <span>{html.escape(version)}</span></li>"
+                     for name, version in versions)
+        lines.append("    </ul>")
         links = " · ".join(f'<a href="{path}">{label}</a>' for label, path in zip((ranking, details), paths))
-        lines.extend([f"    <p><strong>{coverage}</strong></p>", f"    <p>{date} · {links}</p>", "  </aside>"])
+        date = "稳定版核验" if zh else "Stable versions verified"
+        lines.extend([
+            f'    <p><span>{date} <time datetime="{checked}">{checked}</time></span> <span>{links}</span></p>',
+            "  </aside>",
+        ])
         return "\n".join(lines)
     route = "zh-cn" if zh else "en"
     base = f"https://huangkiki.github.io/Dexlab/{route}/latest/"
     links = " · ".join(f"[{label}]({base}{path})" for label, path in zip((ranking, details), paths))
-    entries = "<br>\n".join(" · ".join(f"{name} **{version}**" for name, version in row) for row in rows)
-    return f"## {heading}\n\n{entries}\n\n**{coverage}**<br>\n{date} · {links}"
+    engine, version = ("引擎", "实测版本") if zh else ("Engine", "Tested version")
+    entries = [f"| {engine} | {version} | {engine} | {version} |", "| --- | --- | --- | --- |"]
+    for first, second in zip(versions[:5], versions[5:], strict=True):
+        entries.append(f"| {first[0]} | {first[1]} | {second[0]} | {second[1]} |")
+    return "\n".join([f"## {heading}", "", *entries, "", f"{coverage} {links}"])
 
 
 def comparison_table(case, language, root):

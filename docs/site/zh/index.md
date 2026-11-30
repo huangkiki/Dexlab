@@ -3,32 +3,11 @@
 ```{raw} html
 <div class="home story-home" id="top">
 <div class="home-opening">
+<div class="home-intro">
   <header class="story-hero" aria-labelledby="home-heading">
     <h1 id="home-heading">DexLab<span>.</span></h1>
     <p class="hero-thesis">让智能体与仿真，<br><strong>在实验中共同进化。</strong></p>
   </header>
-
-<!-- stable-engines:start -->
-  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
-    <h2 id="home-engine-heading">10 个物理引擎 · 最新稳定版实测</h2>
-    <ul class="home-engine-versions">
-      <li>MuJoCo <strong>4.0.1</strong></li>
-      <li>SuperDex <strong>1.0.1</strong></li>
-      <li>Genesis <strong>1.5.0</strong></li>
-      <li>Newton Physics <strong>1.8.0</strong></li>
-      <li>PhysX <strong>5.9.1</strong></li>
-    </ul>
-    <ul class="home-engine-versions">
-      <li>Drake <strong>1.59.0</strong></li>
-      <li>Chaos <strong>UE 5.8.4</strong></li>
-      <li>Bullet <strong>3.2.7</strong></li>
-      <li>SOFA <strong>26.06.00</strong></li>
-      <li>RaiSim <strong>2.18.1</strong></li>
-    </ul>
-    <p><strong>斜面实验已复测 10/10 个引擎 · 90 个计分工况 · 10 个禁碰撞对照</strong></p>
-    <p>版本核验于 2026-11-27 · <a href="visual-comparisons.html#incline-results">查看排名</a> · <a href="incline-latest.html">查看逐例结果</a></p>
-  </aside>
-<!-- stable-engines:end -->
 
   <figure class="home-overview" data-home-reveal id="architecture" aria-label="DexLab 架构图">
     <a id="architecture-heading" href="_static/images/dexlab-architecture.png" target="_blank" rel="noopener" aria-label="打开 DexLab 架构图原图">
@@ -39,6 +18,26 @@
     </a>
     <figcaption>平台架构示意。<a href="coverage.html">查看各任务和引擎的验证状态。</a></figcaption>
   </figure>
+
+<!-- stable-engines:start -->
+  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
+    <h2 id="home-engine-heading">斜面复测 · 10 个物理引擎</h2>
+    <ul class="home-engine-versions" role="list">
+      <li>MuJoCo <span>4.0.1</span></li>
+      <li>SuperDex <span>1.0.1</span></li>
+      <li>Genesis <span>1.5.0</span></li>
+      <li>Newton Physics <span>1.8.0</span></li>
+      <li>PhysX <span>5.9.1</span></li>
+      <li>Drake <span>1.59.0</span></li>
+      <li>Chaos <span>UE 5.8.4</span></li>
+      <li>Bullet <span>3.2.7</span></li>
+      <li>SOFA <span>26.06.00</span></li>
+      <li>RaiSim <span>2.18.1</span></li>
+    </ul>
+    <p><span>稳定版核验 <time datetime="2026-11-27">2026-11-27</time></span> <span><a href="visual-comparisons.html#incline-results">查看排名</a> · <a href="incline-latest.html">查看逐例结果</a></span></p>
+  </aside>
+<!-- stable-engines:end -->
+</div>
 
   <div class="experiment-intro" data-home-reveal>
     <p class="opening"><strong>任务失败，<br>并不一定是策略的问题。</strong></p>
