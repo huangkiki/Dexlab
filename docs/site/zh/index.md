@@ -32,9 +32,9 @@
       <li>Chaos <span>UE 5.8.4</span></li>
       <li>Bullet <span>3.2.7</span></li>
       <li>SOFA <span>26.06.00</span></li>
-      <li>RaiSim <span>2.18.1</span></li>
+      <li>RaiSim <span>2.19.0</span></li>
     </ul>
-    <p><span>稳定版核验 <time datetime="2026-11-27">2026-11-27</time></span> <span><a href="visual-comparisons.html#incline-results">查看排名</a> · <a href="incline-latest.html">查看逐例结果</a></span></p>
+    <p><span>结果更新 <time datetime="2026-11-30">2026-11-30</time></span> <span><a href="visual-comparisons.html#incline-results">查看排名</a> · <a href="incline-latest.html">查看逐例结果</a></span></p>
   </aside>
 <!-- stable-engines:end -->
 </div>

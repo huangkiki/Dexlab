@@ -34,7 +34,7 @@
 
 <div class="comparison-matrix">
 <table id="incline-results">
-<caption>最新版斜面九例排名（2026-11-27）</caption>
+<caption>最新版斜面九例排名（2026-11-30）</caption>
 <thead><tr>
 <th scope="col">名次与引擎配置</th>
 <th scope="col">总分</th>
@@ -67,7 +67,7 @@
 <td><span class="matrix-result fail">0 / 3</span></td>
 <td><span class="matrix-result pass">3 / 3</span></td>
 </tr>
-<tr><th scope="row"><strong>3. RaiSim</strong><small>2.18.1 · Native C++ CPU FP64 bisection</small></th>
+<tr><th scope="row"><strong>3. RaiSim</strong><small>2.19.0 · Native C++ CPU FP64 bisection</small></th>
 <td><span class="matrix-result mixed">6 / 9</span></td>
 <td><span class="matrix-result pass">3 / 3</span></td>
 <td><span class="matrix-result fail">0 / 3</span></td>

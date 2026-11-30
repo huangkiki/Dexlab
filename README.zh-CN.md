@@ -38,9 +38,9 @@
 | SuperDex | 1.0.1 | Chaos | UE 5.8.4 |
 | Genesis | 1.5.0 | Bullet | 3.2.7 |
 | Newton Physics | 1.8.0 | SOFA | 26.06.00 |
-| PhysX | 5.9.1 | RaiSim | 2.18.1 |
+| PhysX | 5.9.1 | RaiSim | 2.19.0 |
 
-90 个计分工况，10 个禁碰撞对照。稳定版核验于 2026-11-27。 [查看排名](https://huangkiki.github.io/Dexlab/zh-cn/latest/visual-comparisons.html#incline-results) · [查看逐例结果](https://huangkiki.github.io/Dexlab/zh-cn/latest/incline-latest.html)
+90 个计分工况，10 个禁碰撞对照。结果更新于 2026-11-30。 [查看排名](https://huangkiki.github.io/Dexlab/zh-cn/latest/visual-comparisons.html#incline-results) · [查看逐例结果](https://huangkiki.github.io/Dexlab/zh-cn/latest/incline-latest.html)
 
 <!-- stable-engines:end -->
 

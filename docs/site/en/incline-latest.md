@@ -1,12 +1,12 @@
 # Latest stable incline retest
 
-Versions were checked on 2026-11-27. Each engine reran nine conditions with its frozen profile and one control with support collision disabled.
+The ten engines were checked against stable releases and retested on 2026-11-27. RaiSim was retested on 2.19.0 on 2026-11-30. Each engine ran nine scored conditions and one control with support collision disabled.
 
 The same 4 cm, 64 g cube starts at rest for each 2 s run. Timesteps are 2, 1 and 0.5 ms. On a 15° incline it should stay put at friction 0.5 and accelerate freely at friction zero. On a 35° incline at friction 0.5 it should slide.
 
 The scorer verifies that the measured state and force agree before testing motion and load against the limits. Each pass earns one point. Valid failures and invalid records earn zero. Disabled-collision controls are scored separately.
 
-{ref}`Ten-engine ranking <incline>` · [Native time series and checksums](https://github.com/huangkiki/Dexlab/releases/download/milestone-2026-11-27-incline-stable-versions/dexlab-incline-native-2026-11-27.zip)
+{ref}`Ten-engine ranking <incline>` · [November 27 time series and checksums](https://github.com/huangkiki/Dexlab/releases/download/milestone-2026-11-27-incline-stable-versions/dexlab-incline-native-2026-11-27.zip) · <a href="historical-retests.html#incline-retest">RaiSim 2.19.0 retest evidence</a>
 
 ## Results by condition
 
@@ -16,7 +16,7 @@ The scorer verifies that the measured state and force agree before testing motio
 | PhysX 5.9.1 | Pass / Pass / Pass | Invalid / Pass / Pass | Pass / Pass / Fail | 7/9 |
 | Genesis 1.5.0 | Pass / Pass / Pass | Pass / Pass / Pass | Fail / Fail / Fail | 6/9 |
 | Drake 1.59.0 | Pass / Pass / Pass | Fail / Fail / Fail | Pass / Pass / Pass | 6/9 |
-| RaiSim 2.18.1 | Pass / Pass / Pass | Fail / Fail / Fail | Pass / Pass / Pass | 6/9 |
+| RaiSim 2.19.0 | Pass / Pass / Pass | Fail / Fail / Fail | Pass / Pass / Pass | 6/9 |
 | Chaos 5.8.4 | Fail / Fail / Fail | Fail / Pass / Pass | Pass / Pass / Pass | 5/9 |
 | MuJoCo 4.0.1 | Fail / Fail / Fail | Fail / Fail / Fail | Pass / Pass / Pass | 3/9 |
 | Bullet 3.2.7 | Pass / Pass / Fail | Fail / Fail / Fail | Fail / Pass / Fail | 3/9 |
@@ -129,6 +129,8 @@ Genesis reads back friction of 0.01 on the first supported step of each requeste
 | 15° · μ=0 · 0.5 ms | 1.6655 | Force balance (instantaneous) | 0.361772 / 0.01 N | 1 contacts · Fₙ 0.244675 N · Fₜ -6.93889e-18 N | Fail |
 
 ### RaiSim
+
+All ten state files and ten contact files from 2.19.0 match the SHA256 checksums of their 2.18.1 counterparts. Both releases scored 6/9 and have the same first crossings below.
 
 | Initial condition | Time (s) | First observation | Measured / limit | Synchronized state or force | Verdict |
 | --- | ---: | --- | ---: | --- | --- |

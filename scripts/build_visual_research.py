@@ -61,14 +61,24 @@ def task_rankings(comparisons, language):
         yield "</div>"
 
 
-def incline_catalogue_result(report, profile_updates):
-    profiles = []
+def incline_with_retests(report, retests):
+    profile_updates = retests.get("incline_profiles", {})
     if profile_updates.keys() - {profile["engine"] for profile in report["profiles"]}:
         raise ValueError("Incline update refers to an unknown profile")
-    for frozen in report["profiles"]:
-        profile = profile_updates.get(frozen["engine"], frozen)
-        if profile["engine"] != frozen["engine"]:
+    profiles = []
+    for profile in report["profiles"]:
+        replacement = profile_updates.get(profile["engine"], {})
+        if replacement.get("engine", profile["engine"]) != profile["engine"]:
             raise ValueError("Incline update changed the engine identity")
+        profiles.append(profile | replacement)
+    return report | {"profiles": profiles, "results_updated_at": (
+        retests["date"] if profile_updates else report["stable_versions_verified_at"]
+    )}
+
+
+def incline_catalogue_result(report):
+    profiles = []
+    for profile in report["profiles"]:
         cases = [dict(row, timestep=row["timestep_s"]) for row in profile["cases"]]
         incline_case_cells(cases, profile["engine"])
         version = f'UE {profile["version"]}' if profile["engine"] == "Chaos" else profile["version"]
@@ -88,7 +98,7 @@ def incline_catalogue_result(report, profile_updates):
             "zh": "10 个实测版本各跑 9 个计分工况，另加 1 个禁碰撞对照。",
             "en": "All 10 tested versions ran nine scored cases plus one collision-disabled control each.",
         },
-        "detail": "historical-retests.html#incline-retest" if profile_updates else "incline-latest.html",
+        "detail": "incline-latest.html",
         "comparisons": [{
             "title": {"zh": "斜面复测排名", "en": "Incline retest ranking"},
             "method": note,
@@ -103,7 +113,7 @@ def catalogue(index, language, latest_incline, retests):
     if len(ids) != len(rows) or {row["group"] for row in rows} != set(CATALOGUE_GROUPS):
         raise ValueError("Expected unique catalogue entries in the published task groups")
     updates = retests["tasks"] | {
-        "six-engine-incline": incline_catalogue_result(latest_incline, retests.get("incline_profiles", {})),
+        "six-engine-incline": incline_catalogue_result(latest_incline),
     }
     if updates.keys() - ids:
         raise ValueError("Retest refers to an unknown catalogue task")
@@ -405,12 +415,12 @@ def stable_engine_summary(report, language, *, website):
         raise ValueError("Expected ten versions in the published incline retest")
     versions = [(row["engine"], f'UE {row["version"]}' if row["engine"] == "Chaos" else row["version"])
                 for row in profiles]
-    checked = report["stable_versions_verified_at"][:10]
+    checked = report["results_updated_at"][:10]
     cases = sum(len(row["cases"]) for row in profiles)
     zh = language == "zh"
     heading = f"斜面复测 · {count} 个物理引擎" if zh else f"Incline retest · {count} physics engines"
-    coverage = (f"{cases} 个计分工况，{count} 个禁碰撞对照。稳定版核验于 {checked}。"
-                if zh else f"{cases} scored cases and {count} disabled-collision controls. Stable versions verified on {checked}.")
+    coverage = (f"{cases} 个计分工况，{count} 个禁碰撞对照。结果更新于 {checked}。"
+                if zh else f"{cases} scored cases and {count} disabled-collision controls. Results updated on {checked}.")
     ranking, details = ("查看排名", "查看逐例结果") if zh else ("See ranking", "See case results")
     paths = ("visual-comparisons.html#incline-results", "incline-latest.html")
     if website:
@@ -421,7 +431,7 @@ def stable_engine_summary(report, language, *, website):
                      for name, version in versions)
         lines.append("    </ul>")
         links = " · ".join(f'<a href="{path}">{label}</a>' for label, path in zip((ranking, details), paths))
-        date = "稳定版核验" if zh else "Stable versions verified"
+        date = "结果更新" if zh else "Results updated"
         lines.extend([
             f'    <p><span>{date} <time datetime="{checked}">{checked}</time></span> <span>{links}</span></p>',
             "  </aside>",
@@ -437,7 +447,7 @@ def stable_engine_summary(report, language, *, website):
     return "\n".join([f"## {heading}", "", *entries, "", f"{coverage} {links}"])
 
 
-def comparison_table(case, language, root):
+def comparison_table(case, language, root, latest_incline):
     zh = language == "zh"
     if case["id"] == "incline":
         caption = (
@@ -471,11 +481,9 @@ def comparison_table(case, language, root):
             ]),
         ]
         rows.extend(incline_extension_rows(root))
-        latest_results = root / "docs/evidence/incline-latest/summary.json"
-        if latest_results.is_file():
-            latest = json.loads(latest_results.read_text())
-            rows = list(latest_incline_rows(latest, {row[0] for row in rows}))
-            checked = latest["stable_versions_verified_at"][:10]
+        if latest_incline is not None:
+            rows = list(latest_incline_rows(latest_incline, {row[0] for row in rows}))
+            checked = latest_incline["results_updated_at"][:10]
             caption = f"最新版斜面九例排名（{checked}）" if zh else f"Latest stable incline results ({checked})"
         rows = ranked_incline_rows(rows)
         note = (
@@ -483,7 +491,7 @@ def comparison_table(case, language, root):
             if zh
             else "Each pass earns one point out of nine. Equal scores share a rank. † marks invalid records that count toward the denominator and earn zero points."
         )
-        if latest_results.is_file() and any(row["negative_control"] == "invalid" for row in latest["profiles"]):
+        if latest_incline is not None and any(row["negative_control"] == "invalid" for row in latest_incline["profiles"]):
             note += (
                 " Chaos 的禁碰撞对照在自由落体速度检查中判为无效，另行报告。"
                 if zh else " The Chaos disabled-collision control was invalidated by the separate free-fall velocity check."
@@ -552,9 +560,9 @@ def comparison_table(case, language, root):
     return "\n".join(lines)
 
 
-def comparisons(index, experiences, language, root):
+def comparisons(index, experiences, language, root, latest_incline):
     zh = language == "zh"
-    has_latest_incline = (root / "docs/evidence/incline-latest/summary.json").is_file()
+    has_latest_incline = latest_incline is not None
     lines = [
         "# "
         + ("对比实验：从画面到判据" if zh else "Comparative experiments: from visible motion to criteria"),
@@ -599,7 +607,7 @@ def comparisons(index, experiences, language, root):
         lines += [
             replay_guide(case, language),
             replay_html(case, language),
-            comparison_table(case, language, root),
+            comparison_table(case, language, root, latest_incline),
         ]
         if case["id"] == "incline":
             if has_latest_incline:
@@ -697,6 +705,7 @@ def update(root=ROOT, check_only=False):
 
     latest = json.loads((root / "docs/evidence/incline-latest/summary.json").read_text())
     retests = json.loads((root / "docs/evidence/history-retests/summary.json").read_text())
+    latest = incline_with_retests(latest, retests)
     for lang, readme in (("zh", "README.zh-CN.md"), ("en", "README.md")):
         readme_summary = stable_engine_summary(latest, lang, website=False)
         home_summary = stable_engine_summary(latest, lang, website=True)
@@ -706,7 +715,7 @@ def update(root=ROOT, check_only=False):
                       catalogue(index, lang, latest, retests))
         save(
             root / f"docs/site/{lang}/visual-comparisons.md",
-            comparisons(index, manifest["experiences"], lang, root),
+            comparisons(index, manifest["experiences"], lang, root, latest),
         )
     if check_only and stale:
         raise ValueError("Stale visual pages: " + ", ".join(stale))

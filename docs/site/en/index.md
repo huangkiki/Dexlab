@@ -32,9 +32,9 @@
       <li>Chaos <span>UE 5.8.4</span></li>
       <li>Bullet <span>3.2.7</span></li>
       <li>SOFA <span>26.06.00</span></li>
-      <li>RaiSim <span>2.18.1</span></li>
+      <li>RaiSim <span>2.19.0</span></li>
     </ul>
-    <p><span>Stable versions verified <time datetime="2026-11-27">2026-11-27</time></span> <span><a href="visual-comparisons.html#incline-results">See ranking</a> · <a href="incline-latest.html">See case results</a></span></p>
+    <p><span>Results updated <time datetime="2026-11-30">2026-11-30</time></span> <span><a href="visual-comparisons.html#incline-results">See ranking</a> · <a href="incline-latest.html">See case results</a></span></p>
   </aside>
 <!-- stable-engines:end -->
 </div>

@@ -29,9 +29,9 @@ The improved simulation helps the Agent learn new Skills. With those Skills, the
 | SuperDex | 1.0.1 | Chaos | UE 5.8.4 |
 | Genesis | 1.5.0 | Bullet | 3.2.7 |
 | Newton Physics | 1.8.0 | SOFA | 26.06.00 |
-| PhysX | 5.9.1 | RaiSim | 2.18.1 |
+| PhysX | 5.9.1 | RaiSim | 2.19.0 |
 
-90 scored cases and 10 disabled-collision controls. Stable versions verified on 2026-11-27. [See ranking](https://huangkiki.github.io/Dexlab/en/latest/visual-comparisons.html#incline-results) · [See case results](https://huangkiki.github.io/Dexlab/en/latest/incline-latest.html)
+90 scored cases and 10 disabled-collision controls. Results updated on 2026-11-30. [See ranking](https://huangkiki.github.io/Dexlab/en/latest/visual-comparisons.html#incline-results) · [See case results](https://huangkiki.github.io/Dexlab/en/latest/incline-latest.html)
 
 <!-- stable-engines:end -->
 

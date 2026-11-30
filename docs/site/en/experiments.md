@@ -33,7 +33,7 @@ AMP recorder parity failure <amp-lift>
 <div><h3><a href="visual-comparisons.html#incline">Resting and sliding on an incline</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 · Genesis 1.5.0 · Newton Physics 1.8.0 · PhysX 5.9.1 · Drake 1.59.0 · Chaos UE 5.8.4 · Bullet 3.2.7 · SOFA 26.06.00 · RaiSim 2.19.0</p></div>
 <div class="task-register-result"><p><strong>Recent retest</strong> · All 10 tested versions ran nine scored cases plus one collision-disabled control each.</p>
-<p><a href="historical-retests.html#incline-retest">Retest evidence and criteria</a></p>
+<p><a href="incline-latest.html">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
 <table><caption>Incline retest ranking</caption>
