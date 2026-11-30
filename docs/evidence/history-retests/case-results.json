@@ -52191,6 +52191,141 @@
           "momentum_ns": 6.808789643208968e-17,
           "momentum_residual_ns": 1.4040418133687282e-17
         }
+      },
+      {
+        "source_frozen_for_retest": "ee45965bfa1e4c8549fc697cfd7597a6983d2fbf",
+        "source_sha256": {
+          "cutting.py": "df1fa57226783d7e414fa66e9a81accf929ec2c83e4963e824637911aae0c7e1",
+          "cutting_geometry.py": "8bd675ce801dd07d53800a60216db2dce6695e7e100b0caf421bd96e37be2846",
+          "tofu_cut.py": "d04f60183802d97540ab8abec3fa0ec7f6a3e9956d7a057a2cc2f8776e9e3f85",
+          "cutting_score.py": "4f69346aebde131a10b0951dbf8219972c68ab956da74d65d0cd89c93c4451b5"
+        },
+        "case": "physics-003-tofu-half",
+        "historical_report_sha256": "be9798fda3aa964c768db0c61ddabd5599096b47bbd9f06b9e6f42908e26d71d",
+        "historical_manifest_sha256": "8e627ddb25af6058f0745e070278f9c5b1fd0e836337faf963651f27eb5fe791",
+        "retest_bounded_sha256": "457dff7aee3bbb66006d6818525238c4fd8374175adb61d53163d3159d282caf",
+        "retest_cgroup_sha256": "8330cddbf199c99f667683fc6454fd95be19c33421d0f416c70526cc884eaded",
+        "wall_s": 1292.3890517429973,
+        "state_and_trace_sha256": {
+          "states.npz": "2575d1b31dede406ddd9a24f44bc3410d3651ad8a49575c949e60f468fc5c0d0",
+          "trace.npz": "537f58a41c5031dcb27ad0102f283d2e766933d0604bffe85a5512126232feaa"
+        },
+        "matching_trace_arrays": [
+          "blade_board_impulse_ns",
+          "blade_position_m",
+          "blade_velocity_m_s",
+          "blade_yaw_rad",
+          "board_impulse_ns",
+          "contact_work_j",
+          "cut_index",
+          "cutting_active",
+          "drive_force_n",
+          "external_impulse_ns",
+          "guide_reaction_torque_nm",
+          "labelled_particles",
+          "material_reaction_n",
+          "maximum_det_f",
+          "maximum_material_overlap_m",
+          "maximum_proxy_overlap_m",
+          "maximum_rigid_overlap_m",
+          "minimum_det_f",
+          "momentum_ns",
+          "momentum_residual_ns",
+          "target_edge_m",
+          "time_s"
+        ],
+        "new_trace_arrays": [],
+        "changed_or_missing_trace_arrays": [],
+        "state_sha256_matches": true,
+        "historical_passed": true,
+        "passed": true,
+        "score": {
+          "schema_version": 1,
+          "task": "tofu-sequential",
+          "mode": "full",
+          "passed": true,
+          "checks": {
+            "complete_duration": true,
+            "initially_connected": true,
+            "persistent_cut_labels": true,
+            "momentum_balance": true,
+            "frame_momentum_matches": true,
+            "external_impulse_matches": true,
+            "blade_reaction_feedback": true,
+            "positive_jacobian": true,
+            "bounded_overlap": true,
+            "blade_withdrawn": true,
+            "independent_motion": true,
+            "nonzero_material_reaction": true,
+            "three_mechanical_components": true,
+            "piece_mass_inventory": true,
+            "progressive_separation": true,
+            "knife_supplies_push_impulse": true,
+            "no_new_cuts_during_push": true
+          },
+          "component_mass_fractions": [
+            0.3333333333333333,
+            0.3333333333333333,
+            0.3333333333333333
+          ],
+          "progressive_components": [
+            2,
+            3
+          ],
+          "scoring_side_counts": [],
+          "scoring_maximum_depth_m": [],
+          "initial_components": 1,
+          "final_components": 3,
+          "mass_kg": 0.08910000000000003,
+          "particle_count": 5184,
+          "momentum_error_ns": 4.401860820291148e-17,
+          "frame_momentum_error_ns": 0.0,
+          "external_impulse_error_ns": 2.710505431213761e-20,
+          "blade_impulse_error_ns": 5.502326025363935e-18,
+          "relative_motion_m": 0.011042661730442816,
+          "left_displacement_m": [
+            -0.01113600390820637,
+            3.1070423368913296e-18,
+            -3.0045534621976275e-05
+          ],
+          "right_displacement_m": [
+            -9.334217776355434e-05,
+            -9.848169733410001e-19,
+            -1.1321707847082932e-05
+          ],
+          "piece_displacements_m": [
+            [
+              -0.01113600390820637,
+              3.1070423368913296e-18,
+              -3.0045534621976275e-05
+            ],
+            [
+              -0.00013573914961062327,
+              -1.0189492639562847e-18,
+              -2.312046023860738e-05
+            ],
+            [
+              -5.094520591648541e-05,
+              -9.506846827257155e-19,
+              4.770445444415156e-07
+            ]
+          ],
+          "cut_planes_m_in_execution_order": [
+            0.015034786285312445,
+            -0.015006594173142053
+          ],
+          "cut_geometry_complete": true,
+          "peak_material_reaction_n": 0.07131560076793778,
+          "motion_protocol": "cut-push",
+          "push_direction_knife_impulse_ns": 0.09167997118862165,
+          "leftward_knife_impulse_ns": 0.09167997118862165,
+          "maximum_proxy_overlap_m": 4.4039277281450245e-05,
+          "det_f_range": [
+            0.9559004631143035,
+            1.0316212414679633
+          ],
+          "evidence_scope": "DexLab synthetic task values; independent CPU implementation, not measured food or author code"
+        }
       }
     ]
   },
@@ -54200,6 +54335,173 @@
       "actions/action-000008.npz": "53b8a1a2f6e641431bea01f9a1cfbc8a81b40dc54162e29c67df2b49b2aa1400",
       "actions/action-000009.npz": "55f96878bc1df9492762ceb53b140f7acdaeca6ee5419b17bad002fbf7551021"
     },
-    "task_success": null
+    "task_success": null,
+    "recorded_comparison": {
+      "completed_actions": 10,
+      "recorded_physics_substeps": 40,
+      "bounded_wall_s": 21.790811221995682,
+      "bounded_sha256": "9835d5457387477ec8055443a48cbc6acad22b1d304e388649360b4478f59544",
+      "recording_sha256": "cbc4b80a7b183e1d26bb260c504a674dda6df265ec6f4d05e27bd8aaa1eab311",
+      "qualification": {
+        "passed": false,
+        "protocol_sha256": "df1e8d31b44e6b796d267e847bbaa5987daf917a638df3ce65f1531bc3726506",
+        "error": "ValueError: Probe numerical values differ at actions/action-000000.npz.returned_observations.critic",
+        "task_success": null
+      },
+      "qualification_sha256": "3208e2457de8650add887dbca5d5a2b02f9550e1492eec0d1502c1ca379f6370",
+      "initial_and_control_readback": {
+        "absolute_tolerance": 1e-05,
+        "initial_state_exact": true,
+        "randomized_model_arrays_exact": true,
+        "probe_invocation_sha256s": [
+          "0e648ac75d679c90b029a873960e6d007ff03dc07d1a7c3be557c96543237d81",
+          "c231eef0a18cc861b69ca37626c49bd46fa10bb18a77128c081a94639b3addef"
+        ],
+        "reference": {
+          "id": "probe-native",
+          "seed": 137,
+          "actions": 10,
+          "record_substeps": false,
+          "disable_hand_contacts": false
+        },
+        "comparison": {
+          "id": "probe-recorded",
+          "seed": 137,
+          "actions": 10,
+          "record_substeps": true,
+          "disable_hand_contacts": false
+        },
+        "first_threshold_violation_by_signal": {
+          "returned_observations.critic": {
+            "control_index": 0,
+            "signal_time_s": 0.019999999552965164,
+            "control_end_s": 0.019999999552965164,
+            "index": [
+              0,
+              598
+            ],
+            "baseline": -2.340346097946167,
+            "comparison": -2.3403332233428955,
+            "absolute_difference": 1.2874603271484375e-05,
+            "meaning": "Foot-contact force history, signed log(1 + abs(F))",
+            "decoded_force_n": [
+              -9.384830109208536,
+              -9.384696409501506
+            ]
+          },
+          "observations.critic": {
+            "control_index": 1,
+            "signal_time_s": 0.01999999538064003,
+            "control_end_s": 0.03999999538064003,
+            "index": [
+              0,
+              598
+            ],
+            "baseline": -2.340346097946167,
+            "comparison": -2.3403332233428955,
+            "absolute_difference": 1.2874603271484375e-05,
+            "meaning": "Foot-contact force history, signed log(1 + abs(F))",
+            "decoded_force_n": [
+              -9.384830109208536,
+              -9.384696409501506
+            ]
+          },
+          "feedback.qvel": {
+            "control_index": 1,
+            "signal_time_s": 0.03999999538064003,
+            "control_end_s": 0.03999999538064003,
+            "index": [
+              32
+            ],
+            "baseline": -10.629602432250977,
+            "comparison": -10.629620552062988,
+            "absolute_difference": 1.811981201171875e-05,
+            "joint": "robot/right_wrist_roll_joint",
+            "joint_type": "mjJNT_HINGE"
+          },
+          "policy_action": {
+            "control_index": 3,
+            "signal_time_s": 0.05999999821186065,
+            "control_end_s": 0.07999999821186066,
+            "index": [
+              0,
+              26
+            ],
+            "baseline": 2.293015718460083,
+            "comparison": 2.2929983139038086,
+            "absolute_difference": 1.7404556274414062e-05
+          },
+          "executed_action": {
+            "control_index": 4,
+            "signal_time_s": 0.08000000894069671,
+            "control_end_s": 0.10000000894069672,
+            "index": [
+              0,
+              15
+            ],
+            "baseline": 1.4259949922561646,
+            "comparison": 1.4259778261184692,
+            "absolute_difference": 1.71661376953125e-05
+          },
+          "returned_observations.policy": {
+            "control_index": 4,
+            "signal_time_s": 0.10000000894069672,
+            "control_end_s": 0.10000000894069672,
+            "index": [
+              0,
+              466
+            ],
+            "baseline": 1.4259949922561646,
+            "comparison": 1.4259778261184692,
+            "absolute_difference": 1.71661376953125e-05
+          },
+          "observations.policy": {
+            "control_index": 5,
+            "signal_time_s": 0.10000001966953277,
+            "control_end_s": 0.12000001966953278,
+            "index": [
+              0,
+              466
+            ],
+            "baseline": 1.4259949922561646,
+            "comparison": 1.4259778261184692,
+            "absolute_difference": 1.71661376953125e-05
+          },
+          "feedback.qpos": {
+            "control_index": 8,
+            "signal_time_s": 0.1799999624490738,
+            "control_end_s": 0.1799999624490738,
+            "index": [
+              33
+            ],
+            "baseline": 0.30390241742134094,
+            "comparison": 0.30391305685043335,
+            "absolute_difference": 1.0639429092407227e-05
+          }
+        },
+        "maximum_absolute_differences": {
+          "policy_action": 0.00010514259338378906,
+          "executed_action": 6.699562072753906e-05,
+          "observations.policy": 6.699562072753906e-05,
+          "observations.critic": 6.699562072753906e-05,
+          "feedback.qpos": 1.233816146850586e-05,
+          "feedback.qvel": 0.000225067138671875,
+          "returned_observations.policy": 6.699562072753906e-05,
+          "returned_observations.critic": 0.000133514404296875
+        },
+        "control_end_times_s": [
+          0.019999999552965164,
+          0.03999999538064003,
+          0.059999991208314896,
+          0.07999999821186066,
+          0.10000000894069672,
+          0.12000001966953278,
+          0.14000000059604645,
+          0.15999998152256012,
+          0.1799999624490738,
+          0.19999994337558746
+        ]
+      }
+    }
   }
 }

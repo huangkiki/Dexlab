@@ -319,7 +319,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="amp-lift.html">AMP box lift</a></h3>
 <p class="task-register-engines">MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · The pinned actor completed the 10-step, 0.20-second native probe. The recorded probe and recorder parity are pending. No 60-second episode score is available.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both 0.20-second probes completed. A foot-force observation exceeded the 10⁻⁵ parity tolerance at the first control endpoint. No 60-second score is available.</p>
 <p><a href="historical-retests.html#amp-lift-modern-probe">Retest evidence and criteria</a></p>
 </div>
 </article>
@@ -387,7 +387,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
 <p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Standard tofu and banana both passed. They formed three and four pieces and moved by 10.906 and 10.209 mm relative to the other pieces. Half steps, no-push controls and viscosity are pending.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Standard tofu, standard banana and half-step tofu all passed. Relative push distances were 10.906, 10.209 and 11.043 mm. The remaining controls and viscosity cases are in progress.</p>
 <p><a href="historical-retests.html#cut-push-retest">Retest evidence and criteria</a></p>
 </div>
 </article>

@@ -139,7 +139,7 @@ DexLab CPU TLMPM `b85979b` 沿用 7.0 s 动作。标准、半步长和细网格�
 
 DexLab CPU TLMPM `ee45965` 用 5 mm 网格和 0.25 ms 步长复测标准豆腐。第一刀形成两块，第二刀形成三块。随后刀面推动目标块，相对另两块移动 10.906 mm，推的过程中没有新增切割标记。保存状态哈希和 22 条共有时序与历史源码 `052d193` 一致。
 
-标准香蕉也通过，逐刀形成 2、3、4 块，侧推相对位移 10.209 mm。状态哈希与存档不同。发生变化的时序中，刀位最大差为 1.73×10⁻¹⁷ m，材料力分量最大差为 2.74×10⁻¹⁴ N，验收相同。半步长、无侧推和黏性工况仍在复测。[原任务与判据](cut-push.md)
+标准香蕉也通过，逐刀形成 2、3、4 块，侧推相对位移 10.209 mm。状态哈希与存档不同。发生变化的时序中，刀位最大差为 1.73×10⁻¹⁷ m，材料力分量最大差为 2.74×10⁻¹⁴ N，验收相同。豆腐半步长也通过，侧推相对位移为 11.043 mm，沿侧推方向的刀具冲量为 0.091680 N·s，状态哈希与全部 22 条共有时序和旧版一致。香蕉半步长、无侧推与黏性工况仍在复测。[原任务与判据](cut-push.md)
 
 (banana-force-retest)=
 ## 香蕉单刀测力 · 20 次粒子采样
@@ -347,13 +347,15 @@ SuperDex 1.0.1 和历史 1.0.0 均使用 CPU FP64。同一标准场景用 2、1�
 (amp-lift-modern-probe)=
 ## AMP 抬箱 · MjLab 1.6.1 原生探针
 
-MjLab 1.6.1 配合 MuJoCo 和 MuJoCo Warp 3.11.0，已用原 G1 策略走完 10 个控制步。40 个物理子步后，原生时钟到 0.20 s。沿用原权重、5 ms 物理步长、每动作 4 个子步和 60 秒回合配置，兼容层显式填入历史碰撞掩码默认值。带记录器的探针与一致性验收待完成，60 秒回合暂无成绩。[原 AMP 探针与判据](amp-lift.md) · [MjLab 1.6.1 依赖](https://pypi.org/pypi/mjlab/1.6.1/json)
+MuJoCo 和 MuJoCo Warp 3.11.0 下，两次探针均完成 10 个控制步和 40 个物理子步。两次使用同一份策略权重与初态，随机化后的模型数组也逐值一致。兼容层显式填入原有的碰撞掩码默认值。
+
+在首个控制步末的 0.020 s，价值网络读到的一项足底接触力在对数变换后相差 1.287×10⁻⁵，超过原来的 10⁻⁵ 一致性门槛。还原到力约相差 0.000134 N。到 0.040 s，右腕滚转关节速度相差 1.812×10⁻⁵ rad/s。首次越限的实际执行指令从 0.080 s 开始。短探针的一致性未通过，60 秒回合暂无成绩。不开记录器的同设置复跑将测量基线自身的重复性。[原 AMP 探针与判据](amp-lift.md) · [MjLab 1.6.1 依赖](https://pypi.org/pypi/mjlab/1.6.1/json)
 
 (retest-runtime-readiness)=
 ## 需要先解决运行条件的复测
 
 - **布料正式留出集。** 原任务要求在新版上核对实际求解配置和独立验收后，才能派发 105 条正式工况。七种配置的开发覆球都超过原有 1.5 mm 穿透上限，正式集目前保留历史成绩。[布料开发结果](#cloth-development-retest)
-- **AMP 抬箱。** 最新 MjLab 仍将 MuJoCo 和 MuJoCo Warp 限在 3.11 系列。原生短探针已完成，记录器一致性待验收。[原生探针](#amp-lift-modern-probe) · [MuJoCo Warp 4.0.1 依赖](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
+- **AMP 抬箱。** 最新 MjLab 仍将 MuJoCo 和 MuJoCo Warp 限在 3.11 系列。两次短探针已完成，一致性未通过。[原生探针](#amp-lift-modern-probe) · [MuJoCo Warp 4.0.1 依赖](https://pypi.org/pypi/mujoco-warp/4.0.1/json)
 - **通过 Isaac Sim 运行的 PhysX 任务。** 斜面已有 PhysX 5.9.1 的独立原生复测。压入、抓梗和布料的历史记录使用 Isaac Sim 路径。Isaac Sim 6.2 与 Isaac Lab 3.0 的环境尚需通过原生读回检查，其中 Isaac Lab 的姿态四元数顺序已变更。[原生斜面](incline-latest.md) · [Isaac Lab 3.0 兼容性变更](https://github.com/isaac-sim/IsaacLab/releases/tag/v3.0.0)
 
 <a href="experiments.html#tasks-deformables">布料开发工况排名</a> · <a href="experiments.html#tasks-rigid-contact">刚体接触排名</a> · <a href="experience.html#normal-response">原接触响应协议与分析</a> · [双球历史结果](results.md) · [逐工况评分、输入和记录哈希](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/history-retests/case-results.json)

@@ -2122,16 +2122,16 @@
     "cut-push": {
       "runtime": "DexLab CPU TLMPM · ee45965 / 052d193",
       "outcome": {
-        "zh": "标准豆腐和香蕉均复测通过，分别切成三块和四块，侧推相对位移为 10.906 和 10.209 mm。半步长、无侧推和黏性工况待复测。",
-        "en": "Standard tofu and banana both passed. They formed three and four pieces and moved by 10.906 and 10.209 mm relative to the other pieces. Half steps, no-push controls and viscosity are pending."
+        "zh": "标准豆腐、标准香蕉和半步长豆腐均通过。侧推相对位移为 10.906、10.209、11.043 mm。其余对照和黏性工况仍在复测。",
+        "en": "Standard tofu, standard banana and half-step tofu all passed. Relative push distances were 10.906, 10.209 and 11.043 mm. The remaining controls and viscosity cases are in progress."
       },
       "detail": "historical-retests.html#cut-push-retest"
     },
     "amp-lift": {
       "runtime": "MjLab 1.6.1 · MuJoCo 3.11.0 · MuJoCo Warp 3.11.0",
       "outcome": {
-        "zh": "原策略的原生短探针已完成 10 个控制步（0.20 s）。带记录器探针与一致性验收待完成，60 秒回合暂无成绩。",
-        "en": "The pinned actor completed the 10-step, 0.20-second native probe. The recorded probe and recorder parity are pending. No 60-second episode score is available."
+        "zh": "两次 0.20 s 探针均完成。首个控制步末的足底力观测越过 10⁻⁵ 一致性门槛，60 秒回合暂无成绩。",
+        "en": "Both 0.20-second probes completed. A foot-force observation exceeded the 10⁻⁵ parity tolerance at the first control endpoint. No 60-second score is available."
       },
       "detail": "historical-retests.html#amp-lift-modern-probe"
     }
