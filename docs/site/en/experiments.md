@@ -163,7 +163,7 @@ AMP recorder parity failure <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">Apple-stem grasp · SDF contact</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 9/9 and SuperDex 9/9. The PhysX path awaits retesting.</p>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 9/10 and SuperDex 10/10. The PhysX path awaits retesting.</p>
 <p><a href="historical-retests.html#apple-stem-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -183,12 +183,12 @@ AMP recorder parity failure <amp-lift>
 <p>Same standard task, input parameters and scoring thresholds, with one point per pass at 0.5, 0.25 and 0.125 ms. Supporting package versions vary with the runtime stack.</p>
 </div>
 <div class="task-register-ranking">
-<table><caption>Apple-stem grasp · 9 matched perturbations</caption>
+<table><caption>Apple-stem grasp · 10 matched perturbations</caption>
 <thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
-<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>9 / 9</td><td>0</td></tr>
-<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>9 / 9</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>10 / 10</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>9 / 10</td><td>0</td></tr>
 </tbody></table>
-<p>Both engines completed 9 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings.</p>
+<p>Both engines completed 10 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings.</p>
 </div>
 <div class="task-register-ranking">
 <table><caption>Apple-stem grasp · Three SuperDex timesteps</caption>

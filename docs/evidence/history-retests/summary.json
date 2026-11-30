@@ -1693,8 +1693,8 @@
     "apple": {
       "runtime": "MuJoCo 4.0.1 · SuperDex 1.0.1 FP64",
       "outcome": {
-        "zh": "两个引擎均通过 14 秒标准场景和各自三档步长。已配对的扰动按原判据计分，MuJoCo 9/9，SuperDex 9/9。PhysX 路径待复测。",
-        "en": "Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 9/9 and SuperDex 9/9. The PhysX path awaits retesting."
+        "zh": "两个引擎均通过 14 秒标准场景和各自三档步长。已配对的扰动按原判据计分，MuJoCo 9/10，SuperDex 10/10。PhysX 路径待复测。",
+        "en": "Both engines passed the standard 14-second scene and their three timesteps. On matched perturbations, MuJoCo scored 9/10 and SuperDex 10/10. The PhysX path awaits retesting."
       },
       "detail": "historical-retests.html#apple-stem-retest",
       "comparisons": [
@@ -1752,12 +1752,12 @@
         },
         {
           "title": {
-            "zh": "苹果抓梗 · 已配对的 9 组扰动",
-            "en": "Apple-stem grasp · 9 matched perturbations"
+            "zh": "苹果抓梗 · 已配对的 10 组扰动",
+            "en": "Apple-stem grasp · 10 matched perturbations"
           },
           "method": {
-            "zh": "10 组冻结扰动中已有 9 组完成双引擎复测。相同苹果质量、初始位置与转角，每个通过原判据的 14 秒抓梗任务得 1 分。两边沿用各自步长和控制设置。",
-            "en": "Both engines completed 9 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings."
+            "zh": "10 组冻结扰动中已有 10 组完成双引擎复测。相同苹果质量、初始位置与转角，每个通过原判据的 14 秒抓梗任务得 1 分。两边沿用各自步长和控制设置。",
+            "en": "Both engines completed 10 of 10 frozen perturbations, with the same apple masses, positions and orientations. Passing the 14-second task and original criteria earns one point. Each configuration retains its original timestep and control settings."
           },
           "profiles": [
             {
@@ -1771,7 +1771,8 @@
                 "regression-005": "pass",
                 "regression-006": "pass",
                 "regression-007": "pass",
-                "regression-008": "pass"
+                "regression-008": "pass",
+                "regression-009": "fail"
               }
             },
             {
@@ -1785,7 +1786,8 @@
                 "regression-005": "pass",
                 "regression-006": "pass",
                 "regression-007": "pass",
-                "regression-008": "pass"
+                "regression-008": "pass",
+                "regression-009": "pass"
               }
             }
           ]

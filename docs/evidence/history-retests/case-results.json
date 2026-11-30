@@ -48023,5 +48023,1808 @@
         "changed_values": 8637
       }
     }
+  },
+  "apple_stem_perturbation_009": {
+    "scope": "One completed paired perturbation from the fixed ten-case regression suite",
+    "case": "regression-009",
+    "suite_sha256": "550b4fcf8c89277695a39e201fb84eb8e826affd1c70b041082a30882ac20d68",
+    "runner_sha256": "dde2549352b15c51093bc2081b8519288eb73dd56b377d7111edbba6538fe007",
+    "run_manifest_sha256": "2da925bd07a73511f857c7a3eb7a43119a063480b1423d99da0488f4dfa8b8db",
+    "paired_bounded_sha256": "9287cbee392ebd004b4a8ac804710c6aa510057d2a44aaa4d89257d470c6e278",
+    "paired_cgroup_sha256": "0c66c44d75a1587f1e5d3d71aea4a4148ca4483afc050427355c400c23a72ecd",
+    "hold_window_s": [
+      11,
+      14
+    ],
+    "records": [
+      {
+        "job": "regression-009-mujoco-500us",
+        "backend": "mujoco",
+        "native_version": "4.0.1",
+        "precision": "CPU FP64",
+        "steps": 28000,
+        "parameters": {
+          "gap": 0.001,
+          "stiffness": 30.0,
+          "friction_velocity": 2e-05,
+          "roll": -20.0,
+          "yaw": 0.0,
+          "height_offset": 0.0015,
+          "timestep": 0.0005,
+          "mujoco_height_offset": 0.00725,
+          "mujoco_friction": 1.0,
+          "mujoco_pinch_gain": 2.0,
+          "apple_x_offset": 0.001666847,
+          "apple_y_offset": -0.004024154,
+          "apple_yaw": 2.729097351,
+          "apple_mass": 0.220740009
+        },
+        "independent_score": {
+          "passed": false,
+          "backend": "mujoco",
+          "scope": "14 s stem grasp; 11-14 s hold",
+          "checks": {
+            "completed": true,
+            "uniform_step_coverage": true,
+            "finite_records": true,
+            "official_wheel": true,
+            "native_sdf_apple_and_pads": true,
+            "free_apple_no_attachment": true,
+            "original_apple_mass": true,
+            "no_apple_actuation": true,
+            "fixed_base": true,
+            "no_solver_warnings": true,
+            "bounded_penetration": true,
+            "full_hold": true,
+            "lifted": false,
+            "hand_supports_weight": false,
+            "no_table_support": false,
+            "no_other_support": true,
+            "retained": true,
+            "contact_step_times_valid": true,
+            "contact_ledger_matches_hand_force": true,
+            "two_sdf_pads_throughout_hold": false,
+            "no_fruit_support_during_hold": true,
+            "only_two_pads_support": true,
+            "momentum_balance": true
+          },
+          "metrics": {
+            "maximum_penetration_mm": 0.13715759974240466,
+            "maximum_wrist_relative_displacement_mm": 3.909509521951581e-05,
+            "maximum_wrist_relative_rotation_deg": 0.00014312401106444434,
+            "minimum_clearance_mm": -0.09306097136524416,
+            "mean_hand_support_weight_ratio": 0.0,
+            "maximum_off_stem_contact_n": 0.0,
+            "maximum_momentum_residual_weight_ratio": 0.00014182444037530502
+          },
+          "limits": "Known-pose scripted control. Rigid stem; no fracture or hardware validation. SDF discretization and contact-point classification are approximate."
+        },
+        "result_sha256": "70421cb76d778a49077d8a34ad079b6e8ba7c8f4b73879171f8c307bb5a96f57",
+        "raw_artifacts_sha256": {
+          "engine.json": "db7799b8c9fc602ca4300adc918ec07ae7d7f1e9e48b6ad92a6de4a5d245c18a",
+          "sdf-dynamics.npz": "f11ab6e9da358a1772eb28c4fb6db757fe47bb5e856259e732232d4b8145d55c",
+          "sdf-contacts.npz": "7f9e5e6f51dddd3bcac68e133453896a2e26ab7a20638915ea1b52ec20b93ddd",
+          "timing.json": "cdcfb03a45589de678d23ed9db4d552cec4ca77d2a47ab3fc1308ebb22d3d905",
+          "jitter-diagnostics.json": "ef035a5eb8b52250365c884600099fabf752e4e055861af49f68d3ef8b69c874"
+        }
+      },
+      {
+        "job": "regression-009-superdex-2000us",
+        "backend": "superdex",
+        "native_version": "1.0.1",
+        "precision": "CPU FP64",
+        "steps": 7000,
+        "parameters": {
+          "gap": 0.001,
+          "stiffness": 30.0,
+          "friction_velocity": 2e-05,
+          "roll": -20.0,
+          "yaw": 0.0,
+          "height_offset": 0.0015,
+          "timestep": 0.002,
+          "linear_solver": "GMRES",
+          "apple_x_offset": 0.001666847,
+          "apple_y_offset": -0.004024154,
+          "apple_yaw": 2.729097351,
+          "apple_mass": 0.220740009
+        },
+        "independent_score": {
+          "passed": true,
+          "backend": "superdex",
+          "scope": "14 s stem grasp; 11-14 s hold",
+          "checks": {
+            "completed": true,
+            "uniform_step_coverage": true,
+            "finite_records": true,
+            "fp64": true,
+            "native_sdf_apple_and_pads": true,
+            "free_apple_no_attachment": true,
+            "original_apple_mass": true,
+            "fixed_base": true,
+            "no_solver_warnings": true,
+            "bounded_penetration": true,
+            "full_hold": true,
+            "lifted": true,
+            "hand_supports_weight": true,
+            "no_table_support": true,
+            "no_other_support": true,
+            "retained": true,
+            "contact_step_times_valid": true,
+            "contact_ledger_matches_hand_force": true,
+            "two_sdf_pads_throughout_hold": true,
+            "no_fruit_support_during_hold": true,
+            "only_two_pads_support": true,
+            "momentum_balance": true
+          },
+          "metrics": {
+            "maximum_penetration_mm": 0.45973616145216534,
+            "maximum_wrist_relative_displacement_mm": 0.07943653858112033,
+            "maximum_wrist_relative_rotation_deg": 0.48497104478467107,
+            "minimum_clearance_mm": 115.23635062699067,
+            "mean_hand_support_weight_ratio": 0.9998901286844353,
+            "maximum_off_stem_contact_n": 0.0,
+            "maximum_momentum_residual_weight_ratio": 0.0009329218913020486
+          },
+          "limits": "Known-pose scripted control. Rigid stem; no fracture or hardware validation. SDF discretization and contact-point classification are approximate."
+        },
+        "result_sha256": "2229b223d3ea39258e5eea3f78e32e279b04ce6b5cb1dc96047034a0013db608",
+        "raw_artifacts_sha256": {
+          "engine.json": "7c278e65de9d74223e2469235d0ecb1f9e462f3df16b37597e9fb66a034bae23",
+          "sdf-dynamics.npz": "c913c63a5afcd7c1736c9a6e4251b9586be437eb5249600fa123315fa59bc9dc",
+          "sdf-contacts.npz": "f17f346c5ecf05c25102112983867806054e9456ff0aea89549e34074010a1f1",
+          "timing.json": "273ae5ae1fcca966c0b1e8d1de1aee0c5062734835ae02354012dbf4a8d74613",
+          "jitter-diagnostics.json": "457eb726dc8888852b4ffd438dab1ec02cebfd01e97614b8f7b928bf5a3c2141"
+        }
+      }
+    ],
+    "native_first_failure_and_comparison": {
+      "mujoco": {
+        "backend": "mujoco",
+        "version": "4.0.1",
+        "dt_s": 0.0005,
+        "score_sha256": "70421cb76d778a49077d8a34ad079b6e8ba7c8f4b73879171f8c307bb5a96f57",
+        "weight_N": 2.16545948829,
+        "first_pad_above_point_one_N_s": {
+          "r_thumb_pad": 5.509,
+          "r_index_finger_pad": 4.75
+        },
+        "first_bilateral_above_point_one_N_s": 5.509,
+        "longest_bilateral_window": {
+          "start_s": 5.5120000000000005,
+          "end_exclusive_s": 7.14,
+          "steps": 3256
+        },
+        "first_upward_hand_support_above_weight_s": 7.1005,
+        "first_clearance_above_1mm_s": null,
+        "first_clearance_above_70mm_s": null,
+        "maximum_clearance_3_11s_m": 0.000291213511567745,
+        "mean_hold_table_up_N": 2.1654594887963503,
+        "mean_hold_hand_up_N": 0.0,
+        "snapshots": [
+          {
+            "t_s": 0.0,
+            "apple_pose_xyzw": [
+              0.2992151262424275,
+              0.39751461758481127,
+              0.3447194249769584,
+              -0.017163936786822057,
+              -0.025826452081709722,
+              0.023790927488575964,
+              0.9992359007842356
+            ],
+            "wrist_pose_xyzw": [
+              0.309325292719585,
+              0.2899301586502905,
+              0.5105059098408371,
+              0.11299736326887076,
+              -0.7443482558100094,
+              0.6483802570825301,
+              0.11305004286806733
+            ],
+            "table_up_N": 4.86909147972327,
+            "hand_up_N": 0.0,
+            "clearance_m": -0.00152073584641077,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 2.5,
+            "apple_pose_xyzw": [
+              0.298881736966891,
+              0.39769472532778244,
+              0.34616060450259334,
+              -0.020921081341483103,
+              -0.029594232107295143,
+              0.02311078406854414,
+              0.9990757636141624
+            ],
+            "wrist_pose_xyzw": [
+              0.3117584391956914,
+              0.28864908787865123,
+              0.43445630539872826,
+              0.10914497800216341,
+              -0.7225104978461548,
+              0.6738700727195162,
+              0.10938500524296393
+            ],
+            "table_up_N": 2.070233604330626,
+            "hand_up_N": 0.0,
+            "clearance_m": -6.53705474963906e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 3.0,
+            "apple_pose_xyzw": [
+              0.2989593117532099,
+              0.3975127359431418,
+              0.3461420065591826,
+              -0.019069985358008943,
+              -0.02882957151545982,
+              0.023575654453461367,
+              0.9991243065713961
+            ],
+            "wrist_pose_xyzw": [
+              0.3122222892970875,
+              0.2883454856562443,
+              0.4361005994976834,
+              0.11052230738886151,
+              -0.72306730222119,
+              0.673037537418096,
+              0.10944847762394011
+            ],
+            "table_up_N": 2.1654596580794387,
+            "hand_up_N": 0.0,
+            "clearance_m": -3.521553641128161e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 4.5,
+            "apple_pose_xyzw": [
+              0.29895962700874723,
+              0.3975133329522173,
+              0.34614176942645286,
+              -0.019076240167904795,
+              -0.028826226872273878,
+              0.02357581877533595,
+              0.9991242797942791
+            ],
+            "wrist_pose_xyzw": [
+              0.31214350503022864,
+              0.28833976614729306,
+              0.43616902819229214,
+              0.11162191510306296,
+              -0.7233095522090964,
+              0.6725884777792135,
+              0.10949237101479717
+            ],
+            "table_up_N": 2.1654595020370775,
+            "hand_up_N": 0.0,
+            "clearance_m": -3.557892519179262e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 4.75,
+            "apple_pose_xyzw": [
+              0.29895954474143466,
+              0.3975133334585995,
+              0.3461417276240376,
+              -0.019076285479418188,
+              -0.02882706013596972,
+              0.02357576684542539,
+              0.9991242561132604
+            ],
+            "wrist_pose_xyzw": [
+              0.31213657677459844,
+              0.288339196805771,
+              0.4361780526057959,
+              0.11173065492620166,
+              -0.7233446823863006,
+              0.6725316521199853,
+              0.1094984388472581
+            ],
+            "table_up_N": 2.193164852498533,
+            "hand_up_N": -0.029905074625949036,
+            "clearance_m": -3.562750013780258e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.10283576466213538
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 2.0461302446325596e-05,
+                "nearest_fruit_contact_m": 0.009472265402524738,
+                "stem_force_world_N": [
+                  -0.07762224619156921,
+                  -0.06046211955793422,
+                  -0.029905074625949036
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 5.0,
+            "apple_pose_xyzw": [
+              0.29825173692103224,
+              0.3971715990331797,
+              0.34627118954935726,
+              -0.015286077414593636,
+              -0.031990742083273224,
+              0.034379219583274605,
+              0.9987797542597072
+            ],
+            "wrist_pose_xyzw": [
+              0.31213859528644716,
+              0.28840267386513285,
+              0.43625733523192917,
+              0.11183664212000355,
+              -0.7234788194273036,
+              0.6723669921908265,
+              0.10951525524628293
+            ],
+            "table_up_N": 2.1493376399259447,
+            "hand_up_N": -0.14236436859810753,
+            "clearance_m": -3.3533071099545175e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.21405177615848123
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 0.0001162528002114832,
+                "nearest_fruit_contact_m": 0.009595814783230317,
+                "stem_force_world_N": [
+                  0.028828309582755965,
+                  -0.15721426158507598,
+                  -0.14236436859810753
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 5.509,
+            "apple_pose_xyzw": [
+              0.2971480808695679,
+              0.3965947305144453,
+              0.3465004725926344,
+              -0.009235171221095856,
+              -0.039479690256199074,
+              0.04526640707445663,
+              0.9981518011106141
+            ],
+            "wrist_pose_xyzw": [
+              0.3121513506349398,
+              0.2883895421275698,
+              0.4362684540397413,
+              0.11196928696219245,
+              -0.723533369786703,
+              0.6722855956439653,
+              0.10951903702970882
+            ],
+            "table_up_N": 2.2073199644828616,
+            "hand_up_N": -0.06317832742555275,
+            "clearance_m": -3.860101513952774e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.12534883352097595,
+              "r_index_finger_pad": 0.4261352477837576
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 4.675032923805811e-05,
+                "nearest_fruit_contact_m": 0.00911848602235663,
+                "stem_force_world_N": [
+                  -0.03599780113426117,
+                  -0.40950025163700504,
+                  -0.032099419575983265
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 3.7231176522661766e-05,
+                "nearest_fruit_contact_m": 0.012363844866291836,
+                "stem_force_world_N": [
+                  -0.01362709948263998,
+                  0.12066786528167948,
+                  -0.031078907849569487
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 5.5120000000000005,
+            "apple_pose_xyzw": [
+              0.2971450707235238,
+              0.39658923391898765,
+              0.3465022081722278,
+              -0.00917799341455314,
+              -0.03951396011209343,
+              0.04526491172555869,
+              0.9981510402537388
+            ],
+            "wrist_pose_xyzw": [
+              0.3121506583355601,
+              0.2883896504485431,
+              0.436268410135726,
+              0.11197130286861803,
+              -0.7235335799392659,
+              0.6722850291822369,
+              0.10951906487736653
+            ],
+            "table_up_N": 2.203794316214721,
+            "hand_up_N": -0.05739346772692106,
+            "clearance_m": -3.8176539335965654e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.1452092508772185,
+              "r_index_finger_pad": 0.41699222543528947
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 7.99017995423487e-06,
+                "nearest_fruit_contact_m": 0.00919588678212671,
+                "stem_force_world_N": [
+                  -0.04029739507971811,
+                  -0.4141828532015849,
+                  -0.018573576475043402
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 3.876066469878901e-05,
+                "nearest_fruit_contact_m": 0.012047977009030826,
+                "stem_force_world_N": [
+                  -0.027710765985933906,
+                  0.13700624135281933,
+                  -0.03881989125187766
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 6.0,
+            "apple_pose_xyzw": [
+              0.2971679403217157,
+              0.39552033459904384,
+              0.3465494777360652,
+              -0.016961555475365778,
+              -0.04124608823735112,
+              -0.00750867234571325,
+              0.998976819391009
+            ],
+            "wrist_pose_xyzw": [
+              0.3122537958251595,
+              0.2884242302302067,
+              0.4363570243913759,
+              0.11195077606495656,
+              -0.7236833506676317,
+              0.6721300854214838,
+              0.10950150673042022
+            ],
+            "table_up_N": 2.4904945509927123,
+            "hand_up_N": -0.32020306552535144,
+            "clearance_m": -3.17476502670333e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 10.324097219576949,
+              "r_index_finger_pad": 10.607802218591484
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 2.410230685344356e-05,
+                "nearest_fruit_contact_m": 0.00884662688366084,
+                "stem_force_world_N": [
+                  -5.547041126244716,
+                  -8.293664912253007,
+                  3.399915051101684
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 3.172588486077564e-05,
+                "nearest_fruit_contact_m": 0.011997538431288946,
+                "stem_force_world_N": [
+                  4.96609684719117,
+                  7.939704025209798,
+                  -3.7201181166270363
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.0,
+            "apple_pose_xyzw": [
+              0.2971336437905213,
+              0.39548028124112156,
+              0.3465601299455774,
+              -0.01693765623676836,
+              -0.04163156280868698,
+              -0.008632665558555743,
+              0.9989521539416522
+            ],
+            "wrist_pose_xyzw": [
+              0.3122281071507203,
+              0.2883916868174703,
+              0.43634282971087013,
+              0.11217514833854367,
+              -0.7237580269778043,
+              0.672008101864453,
+              0.10952700812565187
+            ],
+            "table_up_N": 2.2697688101367786,
+            "hand_up_N": -0.10274517956620494,
+            "clearance_m": -3.3134349815222564e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 9.65753223131922,
+              "r_index_finger_pad": 10.71320566468345
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 4.26839691715333e-05,
+                "nearest_fruit_contact_m": 0.008824091058332088,
+                "stem_force_world_N": [
+                  -5.506009197572769,
+                  -7.917336830660032,
+                  3.1990502142742203
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 5.1229232805078296e-05,
+                "nearest_fruit_contact_m": 0.012025501659405628,
+                "stem_force_world_N": [
+                  4.957040960107903,
+                  7.577801784110065,
+                  -3.301795393840425
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.1345,
+            "apple_pose_xyzw": [
+              0.2947866743555388,
+              0.3938232784595262,
+              0.34649606471776356,
+              -0.03079572492216613,
+              -0.02181371287912375,
+              -0.0004162837066536774,
+              0.9992875521914709
+            ],
+            "wrist_pose_xyzw": [
+              0.31212397586910007,
+              0.28814168789755307,
+              0.4367886175082816,
+              0.11281569115260257,
+              -0.7237660581218137,
+              0.6718716409972506,
+              0.10965313932685294
+            ],
+            "table_up_N": 0.0,
+            "hand_up_N": 2.388738893319438,
+            "clearance_m": -5.050558817404349e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 6.82413580946162,
+              "r_index_finger_pad": 7.69352960644888
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 2.1032903266667623e-05,
+                "nearest_fruit_contact_m": 0.009766007064292018,
+                "stem_force_world_N": [
+                  -4.029341481953873,
+                  -5.785435858060048,
+                  3.034590181765661
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 4.852827101614579e-05,
+                "nearest_fruit_contact_m": 0.012062670092817217,
+                "stem_force_world_N": [
+                  3.728087655897768,
+                  5.568522979203633,
+                  -0.6458512884462226
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.140000000000001,
+            "apple_pose_xyzw": [
+              0.29448588047564234,
+              0.3936454155084185,
+              0.34656626098194654,
+              -0.03260074312013056,
+              -0.020076884357535022,
+              0.0011927632738303333,
+              0.9992660744657965
+            ],
+            "wrist_pose_xyzw": [
+              0.3121076185303905,
+              0.2881314239760884,
+              0.43684240067322433,
+              0.11289693745057015,
+              -0.7237851023671953,
+              0.6718371346452829,
+              0.10965523980734568
+            ],
+            "table_up_N": 4.157935998827041,
+            "hand_up_N": -1.1985145375094286,
+            "clearance_m": -6.112585925088787e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 7.027635828096228,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 2.8873704408930623e-05,
+                "nearest_fruit_contact_m": 0.011968825636533583,
+                "stem_force_world_N": [
+                  4.328382690775653,
+                  5.357333239185716,
+                  -1.1985145375094286
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.1435,
+            "apple_pose_xyzw": [
+              0.29432703700395063,
+              0.39375864934748467,
+              0.34656904728997795,
+              -0.03449199978611508,
+              -0.021489940049619086,
+              0.0023489389925975324,
+              0.9991711399520248
+            ],
+            "wrist_pose_xyzw": [
+              0.31208520226709785,
+              0.2881479358689627,
+              0.43691317718042416,
+              0.11298564401169095,
+              -0.7238498859480906,
+              0.6717505874408598,
+              0.10966647223769017
+            ],
+            "table_up_N": 11.204239621969837,
+            "hand_up_N": -13.905762847101403,
+            "clearance_m": -4.173738566637386e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 15.979038793446009
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 2.1013332748611414e-05,
+                "nearest_fruit_contact_m": 0.009662931109062287,
+                "stem_force_world_N": [
+                  -7.835476839182727,
+                  0.7036943060469989,
+                  -13.905762847101403
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.2,
+            "apple_pose_xyzw": [
+              0.29013123962349824,
+              0.39482086170946246,
+              0.3471348566529235,
+              -0.03599815647247237,
+              -0.06678165749598375,
+              0.038943317341312185,
+              0.996357245663987
+            ],
+            "wrist_pose_xyzw": [
+              0.3120288685240548,
+              0.2883539786829976,
+              0.43796717695607285,
+              0.11381253313635854,
+              -0.7245789063606648,
+              0.6708091480087451,
+              0.10975974993616679
+            ],
+            "table_up_N": 2.3991317580297213,
+            "hand_up_N": 0.0,
+            "clearance_m": -2.12306268960738e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 7.5,
+            "apple_pose_xyzw": [
+              0.29444090048323573,
+              0.3935174407025969,
+              0.34611947696908646,
+              -0.015567152361067654,
+              -0.029960892755381933,
+              0.09588074099047048,
+              0.9948200300455288
+            ],
+            "wrist_pose_xyzw": [
+              0.31165095713342217,
+              0.2882446120845266,
+              0.44618038892182676,
+              0.12116155757283158,
+              -0.7283983822849864,
+              0.6652579020543102,
+              0.11039745198797729
+            ],
+            "table_up_N": 2.167079675693839,
+            "hand_up_N": 0.0,
+            "clearance_m": -0.00010056661341550921,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 8.0,
+            "apple_pose_xyzw": [
+              0.2944486467816663,
+              0.3935314194200966,
+              0.34612219117221615,
+              -0.01570639653467847,
+              -0.029889986786793384,
+              0.09592429194637188,
+              0.9948157759165098
+            ],
+            "wrist_pose_xyzw": [
+              0.31196768033261973,
+              0.2880643745895878,
+              0.47016738391204155,
+              0.12271149302765767,
+              -0.7381529787301184,
+              0.6538665022400996,
+              0.11194046059881305
+            ],
+            "table_up_N": 2.165466193968266,
+            "hand_up_N": 0.0,
+            "clearance_m": -9.226101747417115e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 10.0,
+            "apple_pose_xyzw": [
+              0.2944488705016873,
+              0.39352998465128003,
+              0.34612201655656066,
+              -0.015693081060528344,
+              -0.029894488749765136,
+              0.0959243505267471,
+              0.9948158451317715
+            ],
+            "wrist_pose_xyzw": [
+              0.31300154088842136,
+              0.2879476411555882,
+              0.5599725911704683,
+              0.11303221692022576,
+              -0.7443847115377626,
+              0.6483167736985616,
+              0.11313920676771999
+            ],
+            "table_up_N": 2.1654594947789496,
+            "hand_up_N": 0.0,
+            "clearance_m": -9.297165578125988e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 11.0,
+            "apple_pose_xyzw": [
+              0.29444883180482195,
+              0.39352991837468015,
+              0.346121999247872,
+              -0.01569229843606432,
+              -0.029895086357212115,
+              0.09592457803220489,
+              0.994815817581743
+            ],
+            "wrist_pose_xyzw": [
+              0.31299555178144706,
+              0.2879419041571609,
+              0.5599517277116117,
+              0.11304131285146839,
+              -0.7443614577409077,
+              0.6483392749905561,
+              0.11315417059643698
+            ],
+            "table_up_N": 2.1654594901985478,
+            "hand_up_N": 0.0,
+            "clearance_m": -9.301929605004533e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 13.9,
+            "apple_pose_xyzw": [
+              0.29444885523981823,
+              0.3935298931799559,
+              0.34612198315845466,
+              -0.01569165621410129,
+              -0.029895297869199425,
+              0.0959255791313384,
+              0.9948157248248979
+            ],
+            "wrist_pose_xyzw": [
+              0.31299555178144706,
+              0.2879419041571609,
+              0.5599517277116117,
+              0.11304131285146837,
+              -0.7443614577409077,
+              0.6483392749905561,
+              0.113154170596437
+            ],
+            "table_up_N": 2.165459488344545,
+            "hand_up_N": 0.0,
+            "clearance_m": -9.306006020376456e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          }
+        ]
+      },
+      "superdex": {
+        "backend": "superdex",
+        "version": "1.0.1",
+        "dt_s": 0.002,
+        "score_sha256": "2229b223d3ea39258e5eea3f78e32e279b04ce6b5cb1dc96047034a0013db608",
+        "weight_N": 2.16545948829,
+        "first_pad_above_point_one_N_s": {
+          "r_thumb_pad": 5.43,
+          "r_index_finger_pad": 5.426
+        },
+        "first_bilateral_above_point_one_N_s": 5.43,
+        "longest_bilateral_window": {
+          "start_s": 5.43,
+          "end_exclusive_s": 14.000000000000002,
+          "steps": 4285
+        },
+        "first_upward_hand_support_above_weight_s": 7.34,
+        "first_clearance_above_1mm_s": 7.398000000000001,
+        "first_clearance_above_70mm_s": 8.75,
+        "maximum_clearance_3_11s_m": 0.11529498706540614,
+        "mean_hold_table_up_N": 0.0,
+        "mean_hold_hand_up_N": 2.165221566407219,
+        "snapshots": [
+          {
+            "t_s": 0.0,
+            "apple_pose_xyzw": [
+              0.29921113416007245,
+              0.397517634827058,
+              0.34491436835874445,
+              -0.017201500285760108,
+              -0.02587199944031013,
+              0.023790355571107917,
+              0.9992340901984279
+            ],
+            "wrist_pose_xyzw": [
+              0.30932526863299303,
+              0.28993026261337823,
+              0.5105060975198745,
+              0.1129974193613344,
+              -0.7443484442116357,
+              0.6483800261522789,
+              0.11305007078355367
+            ],
+            "table_up_N": 13.100657232669194,
+            "hand_up_N": 0.0,
+            "clearance_m": -0.0013242839782504623,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 2.5,
+            "apple_pose_xyzw": [
+              0.2991154552283433,
+              0.3976110220060297,
+              0.3454988762232137,
+              -0.01822955357941753,
+              -0.026876055719912802,
+              0.023798375919206142,
+              0.9991891704321277
+            ],
+            "wrist_pose_xyzw": [
+              0.3092166109582246,
+              0.2899509794275805,
+              0.4302188527029538,
+              0.11324651460633475,
+              -0.7428420203228809,
+              0.6501043372565839,
+              0.11280651777408816
+            ],
+            "table_up_N": 2.1654594642319416,
+            "hand_up_N": 0.0,
+            "clearance_m": -0.0007218356542652016,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 3.0,
+            "apple_pose_xyzw": [
+              0.29911548375487385,
+              0.3976110032328518,
+              0.345498876554227,
+              -0.018229344108081844,
+              -0.0268757533552228,
+              0.0237983761438674,
+              0.9991891823813414
+            ],
+            "wrist_pose_xyzw": [
+              0.30926309860503826,
+              0.28995536018932644,
+              0.4303266203092352,
+              0.11320675478844348,
+              -0.7433110085299279,
+              0.6495639564993299,
+              0.11287002119884386
+            ],
+            "table_up_N": 2.1654594909069873,
+            "hand_up_N": 0.0,
+            "clearance_m": -0.0007218413207019658,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 4.5,
+            "apple_pose_xyzw": [
+              0.2991154808755885,
+              0.3976110051303498,
+              0.34549887652077743,
+              -0.018229365279183254,
+              -0.02687578387306925,
+              0.023798376121975596,
+              0.999189181174758
+            ],
+            "wrist_pose_xyzw": [
+              0.30927042346164524,
+              0.2899523882693866,
+              0.43034769491342867,
+              0.11318359482119018,
+              -0.7434326288737041,
+              0.6494251648556172,
+              0.1128909006144448
+            ],
+            "table_up_N": 2.165459488285582,
+            "hand_up_N": 0.0,
+            "clearance_m": -0.0007218407493213008,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 5.0,
+            "apple_pose_xyzw": [
+              0.2991154808796783,
+              0.39761100512764125,
+              0.34549887652082484,
+              -0.018229365248969023,
+              -0.02687578382972368,
+              0.02379837612200279,
+              0.9991891811764745
+            ],
+            "wrist_pose_xyzw": [
+              0.3092704928091444,
+              0.28995236452446854,
+              0.43034795523328795,
+              0.11318337750109937,
+              -0.74343411714312,
+              0.6494234394838042,
+              0.11289124312407628
+            ],
+            "table_up_N": 2.165459488291057,
+            "hand_up_N": 0.0,
+            "clearance_m": -0.0007218407501304869,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.0,
+              "r_index_finger_pad": 0.0
+            },
+            "contact_geometry": {}
+          },
+          {
+            "t_s": 5.426,
+            "apple_pose_xyzw": [
+              0.299038857058361,
+              0.39742980076774453,
+              0.3455063294900681,
+              -0.016299221254813045,
+              -0.027746623284561896,
+              0.023729721027520887,
+              0.9992003605997886
+            ],
+            "wrist_pose_xyzw": [
+              0.3092742712425663,
+              0.28995491635295306,
+              0.43035130728327414,
+              0.11317703960841395,
+              -0.7434390501259506,
+              0.6494187886510968,
+              0.11289186596137948
+            ],
+            "table_up_N": 2.1523752135385927,
+            "hand_up_N": 0.009976608817753023,
+            "clearance_m": -0.0007706126574233418,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.07645469110178969,
+              "r_index_finger_pad": 0.10475713787092891
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 8.050155499170976e-18,
+                "nearest_fruit_contact_m": 0.010604127296966616,
+                "stem_force_world_N": [
+                  -0.036324486280612696,
+                  -0.09700941654457833,
+                  0.014985428433014482
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 2.8968360064098198e-05,
+                "nearest_fruit_contact_m": 0.01146269280974755,
+                "stem_force_world_N": [
+                  0.016675002355209072,
+                  0.07272574569949622,
+                  -0.005008819615261457
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 5.43,
+            "apple_pose_xyzw": [
+              0.29903825766205167,
+              0.39743082787578016,
+              0.3455062477966183,
+              -0.01631045799084165,
+              -0.027752800066868855,
+              0.023729925313334028,
+              0.9992000008472783
+            ],
+            "wrist_pose_xyzw": [
+              0.3092743654375475,
+              0.28995481880251134,
+              0.4303512235725755,
+              0.11317682379219308,
+              -0.7434389334701718,
+              0.6494189663281763,
+              0.11289182844779992
+            ],
+            "table_up_N": 2.1526724614836406,
+            "hand_up_N": 0.011090329195438156,
+            "clearance_m": -0.0007702363576839732,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 0.11383859905140556,
+              "r_index_finger_pad": 0.15474468560212573
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 3.529906531158615e-18,
+                "nearest_fruit_contact_m": 0.01060412729696662,
+                "stem_force_world_N": [
+                  -0.05139590664437577,
+                  -0.14413362566448543,
+                  0.022013653185250507
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 3.2604146553444356e-05,
+                "nearest_fruit_contact_m": 0.011462692809747536,
+                "stem_force_world_N": [
+                  0.02704667206782299,
+                  0.10620580185759608,
+                  -0.010923323989812347
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 6.0,
+            "apple_pose_xyzw": [
+              0.2989319504559034,
+              0.39774511885622976,
+              0.3454822277640092,
+              -0.019725688746365187,
+              -0.028814865855738593,
+              0.02378258646655124,
+              0.9991070960063082
+            ],
+            "wrist_pose_xyzw": [
+              0.30927962243011575,
+              0.28997577627288323,
+              0.43037949578591395,
+              0.11318168126937665,
+              -0.7434780220784344,
+              0.6493736143006532,
+              0.1128904192634734
+            ],
+            "table_up_N": 2.307469109281938,
+            "hand_up_N": -0.14295274084682275,
+            "clearance_m": -0.0007106006950222676,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 10.22304535983676,
+              "r_index_finger_pad": 10.126195418761693
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 6.505213034913027e-19,
+                "nearest_fruit_contact_m": 0.01041361526023814,
+                "stem_force_world_N": [
+                  -2.2122603801956697,
+                  -9.612180028468254,
+                  1.9604525444839385
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 1.34477427206756e-06,
+                "nearest_fruit_contact_m": 0.011087607086679378,
+                "stem_force_world_N": [
+                  2.1886134225248637,
+                  9.575927439135095,
+                  -2.1034052853307617
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.0,
+            "apple_pose_xyzw": [
+              0.2989293652856851,
+              0.3977410743142003,
+              0.3454784788362914,
+              -0.019689249844040645,
+              -0.028839525523068094,
+              0.023725615843978403,
+              0.9991084577567179
+            ],
+            "wrist_pose_xyzw": [
+              0.30928098478590194,
+              0.28997950649525656,
+              0.43038533258661915,
+              0.11318159463372023,
+              -0.7434887191115231,
+              0.6493612920157423,
+              0.1128909368449072
+            ],
+            "table_up_N": 2.338420331761382,
+            "hand_up_N": -0.17297461337808873,
+            "clearance_m": -0.0007136233519101087,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 10.401581074701909,
+              "r_index_finger_pad": 9.9684519072785
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 2.2351400383409364e-18,
+                "nearest_fruit_contact_m": 0.010413615260238124,
+                "stem_force_world_N": [
+                  -2.2082011600314475,
+                  -9.466195803527974,
+                  1.8206718777982014
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 6.718949829271206e-06,
+                "nearest_fruit_contact_m": 0.010924147524062183,
+                "stem_force_world_N": [
+                  2.185263083776693,
+                  9.428838918560762,
+                  -1.9936464911762906
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.2,
+            "apple_pose_xyzw": [
+              0.29842176174343993,
+              0.3974875514105922,
+              0.3462391119864187,
+              -0.018529134821818612,
+              -0.024981347058017713,
+              0.018728123551629436,
+              0.9993407130954671
+            ],
+            "wrist_pose_xyzw": [
+              0.309291050646131,
+              0.2897313794043636,
+              0.43166032554457806,
+              0.11312676109543099,
+              -0.743564570949321,
+              0.6492602691025173,
+              0.11302728749260574
+            ],
+            "table_up_N": 0.06567563171732162,
+            "hand_up_N": 2.091487683704462,
+            "clearance_m": -4.117785255053352e-05,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 9.734325996101939,
+              "r_index_finger_pad": 8.677635843471322
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 2.168404344971009e-19,
+                "nearest_fruit_contact_m": 0.010649974769129364,
+                "stem_force_world_N": [
+                  -2.1506852987106413,
+                  -8.14454786850274,
+                  1.6225297918778776
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 1.0110697112881565e-05,
+                "nearest_fruit_contact_m": 0.011090318160100367,
+                "stem_force_world_N": [
+                  1.8916189702593462,
+                  8.106570651802109,
+                  0.46895789182658476
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.3740000000000006,
+            "apple_pose_xyzw": [
+              0.28861627103772325,
+              0.3973828833827221,
+              0.3488663361448375,
+              -0.013476814854315228,
+              0.061551141737714095,
+              -0.05094706815881113,
+              0.9967117078966153
+            ],
+            "wrist_pose_xyzw": [
+              0.30928857017882444,
+              0.2896845608323587,
+              0.43518264088300695,
+              0.11305579095433581,
+              -0.7436106565159674,
+              0.6492084769311953,
+              0.1130925865309453
+            ],
+            "table_up_N": 0.00025318847615076243,
+            "hand_up_N": 2.1936253089338957,
+            "clearance_m": 0.000540312347019456,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 8.678137307181375,
+              "r_index_finger_pad": 7.996306285192621
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 1.5636586103463754e-18,
+                "nearest_fruit_contact_m": 0.011005023947380033,
+                "stem_force_world_N": [
+                  -3.0151725065528967,
+                  -6.9480761553782,
+                  1.6500013268608247
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 1.2131870735806206e-05,
+                "nearest_fruit_contact_m": 0.011106934240839382,
+                "stem_force_world_N": [
+                  3.0371505342726968,
+                  6.964308221830108,
+                  0.5436239820730712
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 7.5,
+            "apple_pose_xyzw": [
+              0.2847641977850322,
+              0.39865461450578715,
+              0.3527403431284955,
+              -0.004357393062011456,
+              0.09636071826614774,
+              -0.01566339172837394,
+              0.9952136872353088
+            ],
+            "wrist_pose_xyzw": [
+              0.3092240150231595,
+              0.2896709129901107,
+              0.4389410681415383,
+              0.11311929067233972,
+              -0.7435798439451833,
+              0.6492377822064379,
+              0.11306345082257901
+            ],
+            "table_up_N": 0.0,
+            "hand_up_N": 2.171065711390725,
+            "clearance_m": 0.0039006796006216815,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 8.451494905251046,
+              "r_index_finger_pad": 7.906640877955344
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 1.2266347333466993e-18,
+                "nearest_fruit_contact_m": 0.011190936666765877,
+                "stem_force_world_N": [
+                  -2.206791198667055,
+                  -7.1094965894755875,
+                  1.1915902120902089
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 1.7349402773515847e-05,
+                "nearest_fruit_contact_m": 0.011106934240839356,
+                "stem_force_world_N": [
+                  2.3239958842086836,
+                  7.091030927059119,
+                  0.9794754993005161
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 8.0,
+            "apple_pose_xyzw": [
+              0.28811650478810497,
+              0.3979570751134645,
+              0.3746849335694699,
+              -0.011035177843963923,
+              0.06689492867990493,
+              0.002131529548767527,
+              0.9976967224305416
+            ],
+            "wrist_pose_xyzw": [
+              0.30926024117602025,
+              0.2896812743258057,
+              0.4611526845131954,
+              0.11299777000943757,
+              -0.7436422630430555,
+              0.6491800659033319,
+              0.11310583814659173
+            ],
+            "table_up_N": 0.0,
+            "hand_up_N": 2.17799818502162,
+            "clearance_m": 0.02633213005999302,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 8.008841258226333,
+              "r_index_finger_pad": 7.670059642354039
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 1.0842021724855044e-18,
+                "nearest_fruit_contact_m": 0.011238574787858027,
+                "stem_force_world_N": [
+                  -2.2872288350120606,
+                  -6.8112228062146425,
+                  0.9887671318338418
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 1.717589588867667e-05,
+                "nearest_fruit_contact_m": 0.011065705467950592,
+                "stem_force_world_N": [
+                  2.312218504414637,
+                  6.797217200074061,
+                  1.1892310531877777
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 10.0,
+            "apple_pose_xyzw": [
+              0.2883656210584529,
+              0.3979387966104333,
+              0.4636380494842804,
+              -0.012658166815858757,
+              0.06551571314085172,
+              0.015523112237069673,
+              0.9976504874609058
+            ],
+            "wrist_pose_xyzw": [
+              0.30929704084688847,
+              0.2897633115873673,
+              0.5500921304705545,
+              0.11293006279041526,
+              -0.7437586243874208,
+              0.6490454183446233,
+              0.11318106950076624
+            ],
+            "table_up_N": 0.0,
+            "hand_up_N": 2.1478761265089004,
+            "clearance_m": 0.11529498706540614,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 8.076248109035394,
+              "r_index_finger_pad": 7.305564107032253
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 1.3884562417838567e-18,
+                "nearest_fruit_contact_m": 0.01128770444438348,
+                "stem_force_world_N": [
+                  -2.1488290837598405,
+                  -6.849660758773663,
+                  0.9807511284202225
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 2.2974421967968912e-05,
+                "nearest_fruit_contact_m": 0.011074093225299984,
+                "stem_force_world_N": [
+                  2.1495762567294885,
+                  6.851137255743968,
+                  1.167124998088678
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 11.0,
+            "apple_pose_xyzw": [
+              0.2883863249291826,
+              0.3979896127338469,
+              0.4635910342224361,
+              -0.012148702824626129,
+              0.06525291634066661,
+              0.01686521062026854,
+              0.9976522593566612
+            ],
+            "wrist_pose_xyzw": [
+              0.30929019917032485,
+              0.28975585128907083,
+              0.5500678861171107,
+              0.11293885310320782,
+              -0.7437303961175602,
+              0.6490735471253236,
+              0.11319648304032945
+            ],
+            "table_up_N": 0.0,
+            "hand_up_N": 2.1652947309204422,
+            "clearance_m": 0.11526089675721779,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 8.05124432881356,
+              "r_index_finger_pad": 7.27815943733845
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 3.2526065174565133e-19,
+                "nearest_fruit_contact_m": 0.011296608082370811,
+                "stem_force_world_N": [
+                  -2.1433890502562907,
+                  -6.8201961085594185,
+                  0.9791469906135215
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 1.7941423932036438e-05,
+                "nearest_fruit_contact_m": 0.011078948550403256,
+                "stem_force_world_N": [
+                  2.1433964266237084,
+                  6.8201926723219515,
+                  1.1861477403069216
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 13.9,
+            "apple_pose_xyzw": [
+              0.28838730710691274,
+              0.39805674882190245,
+              0.4635574012485346,
+              -0.011692206065801153,
+              0.06526806542085156,
+              0.020925879720889422,
+              0.9975798110985613
+            ],
+            "wrist_pose_xyzw": [
+              0.30929020123468487,
+              0.28975582062332295,
+              0.5500678142026487,
+              0.11293882623947155,
+              -0.743730266339345,
+              0.6490736965299467,
+              0.11319650582684988
+            ],
+            "table_up_N": 0.0,
+            "hand_up_N": 2.1649584976801606,
+            "clearance_m": 0.1152369431868892,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 7.872686486003811,
+              "r_index_finger_pad": 7.218765596943647
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 1.0842021724855044e-19,
+                "nearest_fruit_contact_m": 0.011323629196382462,
+                "stem_force_world_N": [
+                  -2.135806733942749,
+                  -6.76046307438406,
+                  0.9746319415269165
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 2.1463649817709127e-05,
+                "nearest_fruit_contact_m": 0.01109423932445598,
+                "stem_force_world_N": [
+                  2.1357229957936346,
+                  6.7602713022705405,
+                  1.1903265561532443
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          {
+            "t_s": 13.998000000000001,
+            "apple_pose_xyzw": [
+              0.28838747595743724,
+              0.39806098251902355,
+              0.4635561833574919,
+              -0.011658950036210964,
+              0.06526716550030828,
+              0.021068179954800932,
+              0.9975772640678018
+            ],
+            "wrist_pose_xyzw": [
+              0.30929022048028365,
+              0.28975582691588986,
+              0.550067824805279,
+              0.11293878587355721,
+              -0.7437302833607286,
+              0.6490736835643979,
+              0.11319650861100423
+            ],
+            "table_up_N": 0.0,
+            "hand_up_N": 2.165333442238449,
+            "clearance_m": 0.11523635062699067,
+            "pad_force_norm_N": {
+              "r_thumb_pad": 7.8638669809362325,
+              "r_index_finger_pad": 7.215841011124377
+            },
+            "contact_geometry": {
+              "r_index_finger_pad": {
+                "nearest_stem_contact_m": 4.872882708070266e-18,
+                "nearest_fruit_contact_m": 0.01132454178729512,
+                "stem_force_world_N": [
+                  -2.1353395285363663,
+                  -6.758396682426026,
+                  0.974821924948596
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "r_thumb_pad": {
+                "nearest_stem_contact_m": 2.238371977677074e-05,
+                "nearest_fruit_contact_m": 0.011094830125061747,
+                "stem_force_world_N": [
+                  2.135281497348939,
+                  6.758207185777685,
+                  1.1905115172898533
+                ],
+                "off_stem_force_world_N": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
   }
 }

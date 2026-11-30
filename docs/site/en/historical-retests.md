@@ -253,7 +253,7 @@ All six missed the 90% cleaning and 20 mm return thresholds. Material-point velo
 
 MuJoCo 4.0.1 and SuperDex 1.0.1 FP64 both passed the standard scene. In each run, both finger pads supported the stem throughout the 11–14 s hold. MuJoCo recorded 0.121 mm peak penetration and 0.251 mm peak wrist-relative displacement during the hold. SuperDex recorded 0.452 mm and 0.040 mm, respectively. The scene and grasp objective were shared. Each engine retained its drive and contact settings, with timesteps of 0.5 and 2 ms, respectively. <a href="experiments.html#apple-replays">Original grasp evidence and replays</a>
 
-Nine of the ten paired perturbations are complete. Both engine configurations passed the 14 s run and final three seconds of bilateral stem support in all nine cases, tying at **9/9**. The last case and the separate PhysX path are pending.
+All ten paired perturbations are complete. SuperDex 1.0.1 FP64 scored **10/10** and MuJoCo 4.0.1 scored **9/10** under the original 14-second grasp and hold criteria. The separate PhysX path is pending.
 
 | Case | Apple mass | Initial horizontal offsets and yaw | Minimum hold clearance, MuJoCo / SuperDex |
 | --- | ---: | --- | ---: |
@@ -266,6 +266,11 @@ Nine of the ten paired perturbations are complete. Both engine configurations pa
 | `regression-006` | 170.0 g | −3.59 mm, −2.75 mm, +3.80° | 125.9 / 115.6 mm |
 | `regression-007` | 183.0 g | −4.70 mm, +3.23 mm, +1.30° | 124.7 / 115.4 mm |
 | `regression-008` | 193.4 g | +0.84 mm, +1.66 mm, −3.01° | 123.7 / 115.2 mm |
+| `regression-009` | 220.7 g | +1.67 mm, −4.02 mm, +2.73° | −0.093 / 115.2 mm |
+
+Both MuJoCo pads touched the stem by 5.509 s in `regression-009`. At 6.00 s the pads each exerted about 10 N in total, but their vertical forces largely cancelled. The pair pushed down with a net 0.320 N and the table supplied 2.49 N against an apple weight of 2.165 N. The lift command began at 7.00 s. At 7.1345 s table force briefly reached zero and the hand supplied 2.39 N upward. At 7.140 s index-pad force reached zero and table support returned. Both pads were off the stem by the 7.20 s sample. Clearance peaked at only 0.291 mm during closing and lifting, and the table carried the full weight throughout the hold.
+
+On SuperDex, both pads exceeded 0.1 N continuously from 5.430 s to the end. During lift at 7.20 s the hand supplied 2.091 N upward and the table supplied 0.066 N. The apple reached 70 mm clearance at 8.750 s, then stayed above 115 mm throughout the hold with a mean hand support of 2.165 N. To explain why the MuJoCo index pad lost its contact, the next comparison would track pad orientation and tangential slip against the moving stem near 7.140 s. Each configuration kept its frozen timestep and drive settings.
 
 ### Three MuJoCo timesteps
 

@@ -163,7 +163,7 @@ AMP 记录器一致性失败 <amp-lift>
 <article class="task-register-entry">
 <div><h3><a href="experiments.html#apple-replays">苹果抓梗 · SDF 接触</a></h3>
 <p class="task-register-engines">MuJoCo 4.0.1 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 两个引擎均通过 14 秒标准场景和各自三档步长。已配对的扰动按原判据计分，MuJoCo 9/9，SuperDex 9/9。PhysX 路径待复测。</p>
+<div class="task-register-result"><p><strong>近期复测</strong> · 两个引擎均通过 14 秒标准场景和各自三档步长。已配对的扰动按原判据计分，MuJoCo 9/10，SuperDex 10/10。PhysX 路径待复测。</p>
 <p><a href="historical-retests.html#apple-stem-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -183,12 +183,12 @@ AMP 记录器一致性失败 <amp-lift>
 <p>同一标准任务、输入参数和判据。0.5、0.25、0.125 ms 每档通过得 1 分。两套运行环境的依赖版本随批次变化。</p>
 </div>
 <div class="task-register-ranking">
-<table><caption>苹果抓梗 · 已配对的 9 组扰动</caption>
+<table><caption>苹果抓梗 · 已配对的 10 组扰动</caption>
 <thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
-<tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>9 / 9</td><td>0</td></tr>
-<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>9 / 9</td><td>0</td></tr>
+<tr><td>1</td><th scope="row">SuperDex 1.0.1 FP64</th><td>10 / 10</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">MuJoCo 4.0.1</th><td>9 / 10</td><td>0</td></tr>
 </tbody></table>
-<p>10 组冻结扰动中已有 9 组完成双引擎复测。相同苹果质量、初始位置与转角，每个通过原判据的 14 秒抓梗任务得 1 分。两边沿用各自步长和控制设置。</p>
+<p>10 组冻结扰动中已有 10 组完成双引擎复测。相同苹果质量、初始位置与转角，每个通过原判据的 14 秒抓梗任务得 1 分。两边沿用各自步长和控制设置。</p>
 </div>
 <div class="task-register-ranking">
 <table><caption>苹果抓梗 · SuperDex 三档步长</caption>
