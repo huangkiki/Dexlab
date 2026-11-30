@@ -360,8 +360,8 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">海绵擦拭</a></h3>
-<p class="task-register-engines">SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0</p></div>
-<div class="task-register-result"><p><strong>近期复测</strong> · 三对复测全部完成。锁定开启时，新旧版均通过 3/3。锁定关闭后六个回合都在擦拭中脱手，清洁比例 38.3–42.0%，均未满足清洁和归还判据。</p>
+<p class="task-register-engines">Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · Newton 1.8.0 第一对已复测。有辅助固定时清洁 95.5% 并通过，关闭时清洁 47.3% 并且海绵脱手。Newton 1.6.0 的三对记录也可查。</p>
 <p><a href="historical-retests.html#rss-wiping-retest">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -384,8 +384,9 @@ AMP 记录器一致性失败 <amp-lift>
 <div class="task-register-labels" aria-hidden="true"><span>任务与实测版本</span><span>实验结果</span></div>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">最后一刀直接侧推：豆腐与香蕉</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 052d193</p></div>
-<div class="task-register-result"><p><strong>历史证据</strong> · 豆腐三块、香蕉四块；最后一刀直接侧推，逐帧显示接触力与位移。豆腐增加牛顿黏性，并保留纯弹性、半步长及无侧推对照。</p>
+<p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
+<div class="task-register-result"><p><strong>近期复测</strong> · 标准豆腐已复测通过，切成三块，侧推相对位移 10.906 mm。香蕉、半步长、无侧推和黏性工况待复测。</p>
+<p><a href="historical-retests.html#cut-push-retest">复测记录与判据</a></p>
 </div>
 </article>
 <article class="task-register-entry">

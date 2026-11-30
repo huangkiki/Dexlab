@@ -133,6 +133,11 @@ The four-piece task rejected both negative controls as intended. In the **uncut 
 
 The same batch reran the tofu split as a regression control. It produced two pieces with 50% of the mass each and 3.221 mm of relative displacement after the one-sided probe. The state and physics-record hashes match the earlier standard tofu case exactly. The two runs cover one distinct case.
 
+(cut-push-retest)=
+## Last cut and direct push · Tofu and banana
+
+DexLab CPU TLMPM `ee45965` completed the standard tofu replay with a 5 mm grid and 0.25 ms timestep. The first cut formed two pieces and the second formed three. The knife then moved the target piece 10.906 mm relative to the other pieces without adding cut labels during the push. The saved state hash and all 22 shared time series match the historical source `052d193`. The other cut, control and viscosity cases are still in progress. [Original task and criteria](cut-push.md)
+
 (banana-force-retest)=
 ## Single banana cut · Force across 20 particle samples
 
@@ -266,6 +271,15 @@ In all six no-latch runs, the sponge first shifted relative to the pads during c
 | 03 | 8.8 / 8.7 mm | 15.183 / 15.183 s | 21.217 / 21.217 s |
 
 All six missed the 90% cleaning and 20 mm return thresholds. Material-point velocities, contact distribution and tangential forces would distinguish in-plane shear from local sponge deformation during the measured pre-load slip. **Both releases passed 3/3 with the latch.** [Original comparisons and criteria](rss-wiping.md)
+
+### Newton 1.8.0 and MuJoCo Warp 3.17.0
+
+The first pair on the newer rigid stack reused the original scene, controller and frozen collision meshes with SuperDex 1.0.1 FP32. With latch assistance it cleaned **95.5%** and returned the sponge within **0.056 mm** horizontally. Without assistance it cleaned **47.3%**, and the sponge ended **432.0 mm** from its start.
+
+In the no-latch replay, the sponge had already moved 8.7 mm relative to the hand when the wipe phase began at 14.350 s. At 15.217 s the slip passed 10 mm, with 8.48 N and 8.79 N of normal force on the pads and zero force on the bar. The sponge continued shifting during the first stroke. Both pads lost contact by 21.217 s, and the subsequent press missed the sponge. This sequence puts the initial slip before bar contact. Measuring tangential forces and deformation at each pad would distinguish the contributions to early slip.
+
+Both modes shared the newer compiled model. The comparison to Newton 1.6.0 found two mass and inertia changes, confined to the fixed YAM bases. Their mass went from 0.3175 kg to 0.4709 kg each. The other 448 compiled arrays and both sponge-start records matched. Two more pairs are in progress.
+
 
 (apple-stem-retest)=
 ## Apple-stem grasp · 14-second standard scene

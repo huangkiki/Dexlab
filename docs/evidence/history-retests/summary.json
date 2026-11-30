@@ -1988,10 +1988,13 @@
       ]
     },
     "rss-wiping": {
-      "runtime": "SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0",
+      "runtime": {
+        "zh": "Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32",
+        "en": "Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32"
+      },
       "outcome": {
-        "zh": "三对复测全部完成。锁定开启时，新旧版均通过 3/3。锁定关闭后六个回合都在擦拭中脱手，清洁比例 38.3–42.0%，均未满足清洁和归还判据。",
-        "en": "All three pairs are complete. Both releases passed 3/3 with the latch enabled. All six no-latch runs lost their grip, cleaned 38.3–42.0%, and missed the cleaning and return checks."
+        "zh": "Newton 1.8.0 第一对已复测。有辅助固定时清洁 95.5% 并通过，关闭时清洁 47.3% 并且海绵脱手。Newton 1.6.0 的三对记录也可查。",
+        "en": "The first Newton 1.8.0 pair completed. With latch assistance it cleaned 95.5% and passed. Without it the sponge slipped out and cleaning reached 47.3%. Three Newton 1.6.0 pairs remain available."
       },
       "detail": "historical-retests.html#rss-wiping-retest",
       "comparisons": [
@@ -2107,6 +2110,14 @@
           ]
         }
       ]
+    },
+    "cut-push": {
+      "runtime": "DexLab CPU TLMPM · ee45965 / 052d193",
+      "outcome": {
+        "zh": "标准豆腐已复测通过，切成三块，侧推相对位移 10.906 mm。香蕉、半步长、无侧推和黏性工况待复测。",
+        "en": "Standard tofu passed. It formed three pieces and the push moved the target 10.906 mm relative to the other pieces. Banana, half steps, no-push controls and viscosity are pending."
+      },
+      "detail": "historical-retests.html#cut-push-retest"
     }
   },
   "incline_profiles": {

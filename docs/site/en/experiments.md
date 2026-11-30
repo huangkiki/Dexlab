@@ -360,8 +360,8 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="rss-wiping.html">Sponge wiping</a></h3>
-<p class="task-register-engines">SuperDex 1.0.1 / 1.0.0 FP32 · Newton Physics 1.6.0 · MuJoCo Warp 3.12.0</p></div>
-<div class="task-register-result"><p><strong>Recent retest</strong> · All three pairs are complete. Both releases passed 3/3 with the latch enabled. All six no-latch runs lost their grip, cleaned 38.3–42.0%, and missed the cleaning and return checks.</p>
+<p class="task-register-engines">Newton Physics 1.8.0 / MuJoCo Warp 3.17.0 + SuperDex 1.0.1 FP32</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · The first Newton 1.8.0 pair completed. With latch assistance it cleaned 95.5% and passed. Without it the sponge slipped out and cleaning reached 47.3%. Three Newton 1.6.0 pairs remain available.</p>
 <p><a href="historical-retests.html#rss-wiping-retest">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -384,8 +384,9 @@ AMP recorder parity failure <amp-lift>
 <div class="task-register-labels" aria-hidden="true"><span>Task and tested versions</span><span>Observed outcome</span></div>
 <article class="task-register-entry">
 <div><h3><a href="cut-push.html">Final cut directly into a side push: tofu and banana</a></h3>
-<p class="task-register-engines">DexLab CPU TLMPM @ 052d193</p></div>
-<div class="task-register-result"><p><strong>Historical evidence</strong> · Three tofu pieces and four banana pieces; the final cut transitions directly to a face push, displaying contact force and motion. Tofu adds Newtonian viscosity with retained elastic, half-step and no-push controls.</p>
+<p class="task-register-engines">DexLab CPU TLMPM · ee45965 / 052d193</p></div>
+<div class="task-register-result"><p><strong>Recent retest</strong> · Standard tofu passed. It formed three pieces and the push moved the target 10.906 mm relative to the other pieces. Banana, half steps, no-push controls and viscosity are pending.</p>
+<p><a href="historical-retests.html#cut-push-retest">Retest evidence and criteria</a></p>
 </div>
 </article>
 <article class="task-register-entry">
