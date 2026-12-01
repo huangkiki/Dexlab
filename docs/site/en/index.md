@@ -185,25 +185,22 @@
       <article class="evidence-panel" id="panel-cloth" data-evidence="cloth" data-evidence-reveal role="region" aria-labelledby="evidence-cloth-title">
         <header class="evidence-panel-head">
           <span>04</span>
-          <strong>Cloth</strong>
-          <small>52 / 105 pass</small>
+          <strong>T-shirt half-fold</strong>
+          <small>Seven engines · One passed</small>
         </header>
-        <div class="evidence-media">
-          <img src="../../zh-cn/latest/_static/cloth-studio/grasp.gif" alt="Cloth grasp and motion record" width="100%" loading="lazy">
-        </div>
+        <a class="evidence-media" href="garment-fold.html" aria-label="Play the OVRTX T-shirt half-fold replay">
+          <img src="_static/garment-fold/ovrtx/poster.webp" alt="The hem of a blue crew-neck T-shirt lifting off an oak table" width="960" height="600" loading="lazy">
+        </a>
         <div class="evidence-copy">
-          <p class="home-evidence-label">Deformable body / staged acceptance</p>
-          <h3 id="evidence-cloth-title">Grasping, lifting and completing a fold are separate checks.</h3>
-          <p class="evidence-verdict">Deformation, penetration, residual motion and cost are scored separately on one frozen held-out set.</p>
+          <h3 id="evidence-cloth-title">Does the fold hold after release?</h3>
           <dl class="evidence-ledger">
-            <div><dt>Control variable</dt><dd>Seven native configurations on the same frozen held-out set</dd></div>
-            <div><dt>Native readback</dt><dd>Deformation, sag, penetration, residual motion and cost</dd></div>
-            <div><dt>Criterion</dt><dd><strong>52 / 105 pass; 53 failures retained</strong></dd></div>
-            <div><dt>Scope</dt><dd>Material responses are not cross-engine calibrated</dd></div>
+            <div><dt>Shared case</dt><dd>Seven engines use the same tabletop, cloth panel and force-limited motion</dd></div>
+            <div><dt>Result</dt><dd><strong>MuJoCo 4.0.1 passed with 5.34 mm of final-window alignment error</strong></dd></div>
+            <div><dt>Replay</dt><dd>OVRTX display garment follows the recorded MuJoCo mesh</dd></div>
           </dl>
-          <a href="cloth-comparison-report.html">Open cloth configurations, failures and evidence limits →</a>
+          <a href="garment-fold.html">Play the replay and see all seven results →</a>
           <br>
-          <a href="garment-fold.html">See the three-engine T-shirt fold →</a>
+          <a href="cloth-comparison-report.html">Open the earlier cloth experiments →</a>
         </div>
       </article>
 

@@ -1,0 +1,1972 @@
+{
+  "schema_version": 1,
+  "protocol": "assisted-single-panel-tshirt-half-fold-v1",
+  "scope": "Four additional native adapters, same 217-vertex scoring mesh, assists and acceptance.",
+  "original_cohort": "pilot.json",
+  "cases": {
+    "sofa": {
+      "runs": {
+        "fold": {
+          "native": {
+            "engine": "sofa",
+            "version": "26.06.00",
+            "device": "cpu",
+            "precision": "float64",
+            "integrator": "implicit Euler",
+            "cloth": "corotational triangular FEM and bending springs",
+            "membrane_young": 10.0,
+            "bend_stiffness": 0.0001,
+            "friction": 0.5,
+            "contact_distance_m": 0.0015,
+            "constraint_iterations": 100,
+            "native_total_mass_kg": 0.029484,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "actuation": "native ConstantForceField Vec3d per vertex"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "f7e9d474109040b926fcab5d584dbd22cfc01a25dfc6c0cd7fd2f75247cb6335",
+          "wall_s": 16.1594828160014,
+          "score": {
+            "case": "fold",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": true,
+              "align": false,
+              "settle": false,
+              "table": false,
+              "surface": false
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.903,
+              "first_hem_over_chest_s": 2.058,
+              "first_table_depth_violation_s": 0.389,
+              "first_sampled_surface_violation_s": 1.31
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.24308990184445678,
+              "minimum_hem_forward_coordinate_at_release_m": 0.23661962506323223,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.08686212878135287,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 3.572802677593421,
+              "final_window_max_height_m": -2.1133921133211784,
+              "max_table_penetration_m": 3.140581901592177,
+              "maximum_sampled_crossing_pairs": 313,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_hem_lift_s": {
+              "t_s": 0.903,
+              "deepest_rest_m": [
+                0.0,
+                0.12,
+                0.752
+              ],
+              "deepest_m": [
+                -0.0004575317597851502,
+                0.12079047056122073,
+                0.7239532460097354
+              ],
+              "deepest_speed_z_m_s": -0.12132015657636329,
+              "minimum_hem_x_m": -0.22986942845341188,
+              "minimum_hem_clearance_m": 0.040170277315705105,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.31071166089857316,
+              "maximum_preceding_point_assist_n": 0.08333208489286234,
+              "crossing_pairs": 0
+            },
+            "first_hem_over_chest_s": {
+              "t_s": 2.058,
+              "deepest_rest_m": [
+                0.24,
+                -0.24,
+                0.752
+              ],
+              "deepest_m": [
+                0.09925268843528326,
+                -0.038660571054251705,
+                0.5973856741731776
+              ],
+              "deepest_speed_z_m_s": -0.28818629746168606,
+              "minimum_hem_x_m": 0.12035905740201067,
+              "minimum_hem_clearance_m": 0.20349500849832813,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.05390578010520175,
+              "maximum_preceding_point_assist_n": 0.09803303958497941,
+              "crossing_pairs": 153
+            },
+            "first_table_depth_violation_s": {
+              "t_s": 0.389,
+              "deepest_rest_m": [
+                -0.21,
+                -0.12,
+                0.752
+              ],
+              "deepest_m": [
+                -0.21,
+                -0.12,
+                0.7479933738607649
+              ],
+              "deepest_speed_z_m_s": -0.010299810126582268,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": -3.313069617538744e-06,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.024904940886043482,
+              "crossing_pairs": 0
+            },
+            "first_sampled_surface_violation_s": {
+              "t_s": 1.31,
+              "deepest_rest_m": [
+                0.24,
+                -0.24,
+                0.752
+              ],
+              "deepest_m": [
+                0.14347459839540017,
+                -0.1532637646974558,
+                0.5473379944853741
+              ],
+              "deepest_speed_z_m_s": -0.4310768105219675,
+              "minimum_hem_x_m": -0.16798135616588733,
+              "minimum_hem_clearance_m": 0.15110338335050066,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.2315372973524475,
+              "maximum_preceding_point_assist_n": 0.18231411690381152,
+              "crossing_pairs": 2
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                -0.03,
+                0.0,
+                0.752
+              ],
+              "deepest_m": [
+                0.12946400932065244,
+                0.002778363013942748,
+                0.5651493026220201
+              ],
+              "deepest_speed_z_m_s": 0.02159837198686231,
+              "minimum_hem_x_m": 0.23661962506323223,
+              "minimum_hem_clearance_m": -0.0008097697343156796,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.07936721695227297,
+              "maximum_preceding_point_assist_n": 0.13719171423159784,
+              "crossing_pairs": 185
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                -0.09,
+                0.03,
+                0.752
+              ],
+              "deepest_m": [
+                0.2742751563657607,
+                0.08095176169046484,
+                -2.390581901592177
+              ],
+              "deepest_speed_z_m_s": -3.5596762998169695,
+              "minimum_hem_x_m": 0.18406781754211768,
+              "minimum_hem_clearance_m": -3.0504125350798508,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.07731511524664324,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 310
+            }
+          }
+        },
+        "no-drive": {
+          "native": {
+            "engine": "sofa",
+            "version": "26.06.00",
+            "device": "cpu",
+            "precision": "float64",
+            "integrator": "implicit Euler",
+            "cloth": "corotational triangular FEM and bending springs",
+            "membrane_young": 10.0,
+            "bend_stiffness": 0.0001,
+            "friction": 0.5,
+            "contact_distance_m": 0.0015,
+            "constraint_iterations": 100,
+            "native_total_mass_kg": 0.029484,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "actuation": "native ConstantForceField Vec3d per vertex"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "c2b5d959f1cae147505f44e8581ee50ffe17a5ff3aae97aa288da2a05bb874b0",
+          "wall_s": 11.910457942009089,
+          "score": {
+            "case": "no-drive",
+            "checks": {
+              "lift": false,
+              "carry": false,
+              "release": true,
+              "align": false,
+              "settle": false,
+              "table": false,
+              "surface": false
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": null,
+              "first_hem_over_chest_s": null,
+              "first_table_depth_violation_s": 0.389,
+              "first_sampled_surface_violation_s": 2.43
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": -0.0005749525316420812,
+              "minimum_hem_forward_coordinate_at_release_m": -0.1493078329291124,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.08616348872091625,
+              "final_window_min_folded_mass_fraction": 0.5785123966942144,
+              "final_window_max_mass_weighted_rms_speed_m_s": 3.467903983679128,
+              "final_window_max_height_m": -4.512710353918115,
+              "max_table_penetration_m": 5.5785081204827875,
+              "maximum_sampled_crossing_pairs": 77,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_table_depth_violation_s": {
+              "t_s": 0.389,
+              "deepest_rest_m": [
+                -0.21,
+                -0.12,
+                0.752
+              ],
+              "deepest_m": [
+                -0.21,
+                -0.12,
+                0.7479933738607649
+              ],
+              "deepest_speed_z_m_s": -0.010299810126582268,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": -3.313069617538744e-06,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "first_sampled_surface_violation_s": {
+              "t_s": 2.43,
+              "deepest_rest_m": [
+                0.09,
+                0.24,
+                0.752
+              ],
+              "deepest_m": [
+                0.09254865820452467,
+                0.19871969962722932,
+                0.15646796186985412
+              ],
+              "deepest_speed_z_m_s": -0.9520461096993016,
+              "minimum_hem_x_m": -0.21551354299801234,
+              "minimum_hem_clearance_m": -0.5264108251002815,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.28136276263514876,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 1
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                0.03,
+                0.09,
+                0.752
+              ],
+              "deepest_m": [
+                0.03993993369621029,
+                0.08506511832240606,
+                -0.6970907341882793
+              ],
+              "deepest_speed_z_m_s": -1.9921381029934964,
+              "minimum_hem_x_m": -0.1493078329291124,
+              "minimum_hem_clearance_m": -1.3091801318829264,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.2333741689258419,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 28
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                -0.06,
+                0.06,
+                0.752
+              ],
+              "deepest_m": [
+                0.021626918557556853,
+                0.017759650110382986,
+                -4.8285081204827875
+              ],
+              "deepest_speed_z_m_s": -3.464675817513958,
+              "minimum_hem_x_m": -0.023236899478687473,
+              "minimum_hem_clearance_m": -5.512140225431334,
+              "folded_pair_mass_fraction": 0.6721763085399447,
+              "pair_error_rms_m": 0.07468881967384153,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 77
+            },
+            "first_below_folded_fraction_after_release": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                0.03,
+                0.09,
+                0.752
+              ],
+              "deepest_m": [
+                0.03993993369621029,
+                0.08506511832240606,
+                -0.6970907341882793
+              ],
+              "deepest_speed_z_m_s": -1.9921381029934964,
+              "minimum_hem_x_m": -0.1493078329291124,
+              "minimum_hem_clearance_m": -1.3091801318829264,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.2333741689258419,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 28
+            }
+          }
+        },
+        "no-release": {
+          "native": {
+            "engine": "sofa",
+            "version": "26.06.00",
+            "device": "cpu",
+            "precision": "float64",
+            "integrator": "implicit Euler",
+            "cloth": "corotational triangular FEM and bending springs",
+            "membrane_young": 10.0,
+            "bend_stiffness": 0.0001,
+            "friction": 0.5,
+            "contact_distance_m": 0.0015,
+            "constraint_iterations": 100,
+            "native_total_mass_kg": 0.029484,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "actuation": "native ConstantForceField Vec3d per vertex"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "cc6599ec80f99d7ee820aaad3adc4e4ea29343f186d7cac2aeea0427fd977bad",
+          "wall_s": 14.803580421008519,
+          "score": {
+            "case": "no-release",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": false,
+              "align": false,
+              "settle": false,
+              "table": false,
+              "surface": false
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.903,
+              "first_hem_over_chest_s": 2.058,
+              "first_table_depth_violation_s": 0.389,
+              "first_sampled_surface_violation_s": 1.31
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.24308990184445678,
+              "minimum_hem_forward_coordinate_at_release_m": 0.23661962506323223,
+              "post_release_max_assist_n": 0.14304005217064122,
+              "final_window_max_pair_rms_error_m": 0.11083683443291972,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.15688081956076755,
+              "final_window_max_height_m": 0.004237911119063353,
+              "max_table_penetration_m": 0.21840993008983434,
+              "maximum_sampled_crossing_pairs": 253,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_hem_lift_s": {
+              "t_s": 0.903,
+              "deepest_rest_m": [
+                0.0,
+                0.12,
+                0.752
+              ],
+              "deepest_m": [
+                -0.0004575317597851502,
+                0.12079047056122073,
+                0.7239532460097354
+              ],
+              "deepest_speed_z_m_s": -0.12132015657636329,
+              "minimum_hem_x_m": -0.22986942845341188,
+              "minimum_hem_clearance_m": 0.040170277315705105,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.31071166089857316,
+              "maximum_preceding_point_assist_n": 0.08333208489286234,
+              "crossing_pairs": 0
+            },
+            "first_hem_over_chest_s": {
+              "t_s": 2.058,
+              "deepest_rest_m": [
+                0.24,
+                -0.24,
+                0.752
+              ],
+              "deepest_m": [
+                0.09925268843528326,
+                -0.038660571054251705,
+                0.5973856741731776
+              ],
+              "deepest_speed_z_m_s": -0.28818629746168606,
+              "minimum_hem_x_m": 0.12035905740201067,
+              "minimum_hem_clearance_m": 0.20349500849832813,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.05390578010520175,
+              "maximum_preceding_point_assist_n": 0.09803303958497941,
+              "crossing_pairs": 153
+            },
+            "first_table_depth_violation_s": {
+              "t_s": 0.389,
+              "deepest_rest_m": [
+                -0.21,
+                -0.12,
+                0.752
+              ],
+              "deepest_m": [
+                -0.21,
+                -0.12,
+                0.7479933738607649
+              ],
+              "deepest_speed_z_m_s": -0.010299810126582268,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": -3.313069617538744e-06,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.024904940886043482,
+              "crossing_pairs": 0
+            },
+            "first_sampled_surface_violation_s": {
+              "t_s": 1.31,
+              "deepest_rest_m": [
+                0.24,
+                -0.24,
+                0.752
+              ],
+              "deepest_m": [
+                0.14347459839540017,
+                -0.1532637646974558,
+                0.5473379944853741
+              ],
+              "deepest_speed_z_m_s": -0.4310768105219675,
+              "minimum_hem_x_m": -0.16798135616588733,
+              "minimum_hem_clearance_m": 0.15110338335050066,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.2315372973524475,
+              "maximum_preceding_point_assist_n": 0.18231411690381152,
+              "crossing_pairs": 2
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                -0.03,
+                0.0,
+                0.752
+              ],
+              "deepest_m": [
+                0.12946400932065244,
+                0.002778363013942748,
+                0.5651493026220201
+              ],
+              "deepest_speed_z_m_s": 0.02159837198686231,
+              "minimum_hem_x_m": 0.23661962506323223,
+              "minimum_hem_clearance_m": -0.0008097697343156796,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.07936721695227297,
+              "maximum_preceding_point_assist_n": 0.13719171423159784,
+              "crossing_pairs": 185
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                -0.06,
+                0.12,
+                0.752
+              ],
+              "deepest_m": [
+                0.18196911236742996,
+                0.12762503844518308,
+                0.5756333687437948
+              ],
+              "deepest_speed_z_m_s": -0.08128995263354948,
+              "minimum_hem_x_m": 0.23858174376041116,
+              "minimum_hem_clearance_m": 0.0020076435901920098,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.11083683443291972,
+              "maximum_preceding_point_assist_n": 0.10278155763387356,
+              "crossing_pairs": 28
+            }
+          }
+        }
+      },
+      "before_release_fold_vs_no_release_max_difference": {
+        "position_m": 0.0,
+        "velocity_m_s": 0.0,
+        "assist_n": 0.0
+      },
+      "batch_resource_cgroup_sha256": "b7364ab9e4ec583b4bf63ea49224720867c0fe82d5abdf8dc6ec0eafde3d9131",
+      "execution_source_sha256": {
+        "garment_fold.py": "a2cbdac48c2d167f805a23da92d17c9095d601e637a88b72f87ed155130d9834",
+        "garment_fold_sofa.py": "16e069f5daedf5d816c5838dfdcdd98dabc05a67860d9a096e5239baef2b6c1e"
+      }
+    },
+    "libuipc": {
+      "runs": {
+        "fold": {
+          "native": {
+            "engine": "libuipc",
+            "version": "0.0.30",
+            "solver": "IPC",
+            "device": "cuda",
+            "precision": "float64",
+            "cloth": "Baraff-Witkin membrane and discrete shell bending",
+            "density_kg_m3": 360.0,
+            "thickness_m": 0.0005,
+            "nominal_garment_mass_kg": 0.029484,
+            "young_pa": 20000.0,
+            "shear_young_pa": 500.0,
+            "friction": 0.5,
+            "contact_stiffness_pa": 10000000.0,
+            "contact_activation_distance_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "actuation": "native FEM external vertex force and separate per-interval activation mask"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "189b3e8b75e3d568bbc4b81939d034958785c077172e2699b1402a8b4946bd97",
+          "wall_s": 10.260759163997136,
+          "score": {
+            "case": "fold",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": true,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.869,
+              "first_hem_over_chest_s": 2.053,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.23675542460983567,
+              "minimum_hem_forward_coordinate_at_release_m": 0.2400919054686007,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.05312455273056027,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.0008937544981948805,
+              "final_window_max_height_m": 0.03627780453231377,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_hem_lift_s": {
+              "t_s": 0.869,
+              "deepest_rest_m": [
+                -0.15,
+                -0.06,
+                0.752
+              ],
+              "deepest_m": [
+                -0.150850060628393,
+                -0.06012359738976106,
+                0.75174517627587
+              ],
+              "deepest_speed_z_m_s": -7.517506572796151e-05,
+              "minimum_hem_x_m": -0.23254723868651436,
+              "minimum_hem_clearance_m": 0.04013614889688277,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30868701582538305,
+              "maximum_preceding_point_assist_n": 0.04267491446965305,
+              "crossing_pairs": 0
+            },
+            "first_hem_over_chest_s": {
+              "t_s": 2.053,
+              "deepest_rest_m": [
+                0.03,
+                0.06,
+                0.752
+              ],
+              "deepest_m": [
+                0.029501327256287575,
+                0.060096991317690834,
+                0.7517439365535298
+              ],
+              "deepest_speed_z_m_s": 2.7184219986153835e-05,
+              "minimum_hem_x_m": 0.12010672893041827,
+              "minimum_hem_clearance_m": 0.20063389476887095,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.059785529360514164,
+              "maximum_preceding_point_assist_n": 0.08228398420754222,
+              "crossing_pairs": 0
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                0.18,
+                0.09,
+                0.752
+              ],
+              "deepest_m": [
+                0.17782298967519033,
+                0.09023179777926905,
+                0.7517402701464525
+              ],
+              "deepest_speed_z_m_s": 3.066757103820095e-05,
+              "minimum_hem_x_m": 0.2400919054686007,
+              "minimum_hem_clearance_m": 0.011317955256831769,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.049838225181436664,
+              "maximum_preceding_point_assist_n": 0.07806711671461376,
+              "crossing_pairs": 0
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                0.24,
+                0.09,
+                0.752
+              ],
+              "deepest_m": [
+                0.23796107875891837,
+                0.09062562450197542,
+                0.7517419681202995
+              ],
+              "deepest_speed_z_m_s": 1.1900617158389082e-06,
+              "minimum_hem_x_m": 0.2402103154729653,
+              "minimum_hem_clearance_m": 0.0077787228764085725,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.053124552730560264,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "reported_initial_contact_stiffness_pa": 223977179712.4978
+          }
+        },
+        "no-drive": {
+          "native": {
+            "engine": "libuipc",
+            "version": "0.0.30",
+            "solver": "IPC",
+            "device": "cuda",
+            "precision": "float64",
+            "cloth": "Baraff-Witkin membrane and discrete shell bending",
+            "density_kg_m3": 360.0,
+            "thickness_m": 0.0005,
+            "nominal_garment_mass_kg": 0.029484,
+            "young_pa": 20000.0,
+            "shear_young_pa": 500.0,
+            "friction": 0.5,
+            "contact_stiffness_pa": 10000000.0,
+            "contact_activation_distance_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "actuation": "native FEM external vertex force and separate per-interval activation mask"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "3e61c65c278a93e454a50c98441a4d4289a527f14af41ffa31ab14653c9e3004",
+          "wall_s": 6.508974014010164,
+          "score": {
+            "case": "no-drive",
+            "checks": {
+              "lift": false,
+              "carry": false,
+              "release": true,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": null,
+              "first_hem_over_chest_s": null,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.0017462392855739362,
+              "minimum_hem_forward_coordinate_at_release_m": -0.24000000973637267,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.309893212421229,
+              "final_window_min_folded_mass_fraction": 0.0,
+              "final_window_max_mass_weighted_rms_speed_m_s": 2.569953651911946e-09,
+              "final_window_max_height_m": 0.0017476308477955005,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                -0.06,
+                -0.09,
+                0.752
+              ],
+              "deepest_m": [
+                -0.06000000592286392,
+                -0.08999999316050421,
+                0.7517452618388253
+              ],
+              "deepest_speed_z_m_s": -4.440892098500626e-13,
+              "minimum_hem_x_m": -0.24000000973637267,
+              "minimum_hem_clearance_m": 0.0017462392855738251,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321242149787,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                -0.06,
+                -0.09,
+                0.752
+              ],
+              "deepest_m": [
+                -0.0600000086057572,
+                -0.08999998954963312,
+                0.7517452618388256
+              ],
+              "deepest_speed_z_m_s": 3.3306690738754696e-13,
+              "minimum_hem_x_m": -0.24000001284144593,
+              "minimum_hem_clearance_m": 0.0017462392855739362,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.3098932124212289,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "first_below_folded_fraction_after_release": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                -0.06,
+                -0.09,
+                0.752
+              ],
+              "deepest_m": [
+                -0.06000000592286392,
+                -0.08999999316050421,
+                0.7517452618388253
+              ],
+              "deepest_speed_z_m_s": -4.440892098500626e-13,
+              "minimum_hem_x_m": -0.24000000973637267,
+              "minimum_hem_clearance_m": 0.0017462392855738251,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321242149787,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "reported_initial_contact_stiffness_pa": 223977179712.4978
+          }
+        },
+        "no-release": {
+          "native": {
+            "engine": "libuipc",
+            "version": "0.0.30",
+            "solver": "IPC",
+            "device": "cuda",
+            "precision": "float64",
+            "cloth": "Baraff-Witkin membrane and discrete shell bending",
+            "density_kg_m3": 360.0,
+            "thickness_m": 0.0005,
+            "nominal_garment_mass_kg": 0.029484,
+            "young_pa": 20000.0,
+            "shear_young_pa": 500.0,
+            "friction": 0.5,
+            "contact_stiffness_pa": 10000000.0,
+            "contact_activation_distance_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "actuation": "native FEM external vertex force and separate per-interval activation mask"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "340990099233839025e08ae9e6d9ffc1a8440c6f9e73e76cb3ea85a7e9f7f151",
+          "wall_s": 10.039402125999914,
+          "score": {
+            "case": "no-release",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": false,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.869,
+              "first_hem_over_chest_s": 2.053,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.2367554247291651,
+              "minimum_hem_forward_coordinate_at_release_m": 0.23803812477412617,
+              "post_release_max_assist_n": 0.07087223296429762,
+              "final_window_max_pair_rms_error_m": 0.0461309210943976,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.004841983331860435,
+              "final_window_max_height_m": 0.03274972292983813,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_hem_lift_s": {
+              "t_s": 0.869,
+              "deepest_rest_m": [
+                -0.15,
+                -0.06,
+                0.752
+              ],
+              "deepest_m": [
+                -0.15085006062834166,
+                -0.060123597390072905,
+                0.7517451762758709
+              ],
+              "deepest_speed_z_m_s": -7.517506572796151e-05,
+              "minimum_hem_x_m": -0.23254723868605914,
+              "minimum_hem_clearance_m": 0.04013614889688999,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.3086870158251217,
+              "maximum_preceding_point_assist_n": 0.04267491446046275,
+              "crossing_pairs": 0
+            },
+            "first_hem_over_chest_s": {
+              "t_s": 2.053,
+              "deepest_rest_m": [
+                0.03,
+                0.06,
+                0.752
+              ],
+              "deepest_m": [
+                0.029501326430609924,
+                0.060096992707979434,
+                0.7517439369077366
+              ],
+              "deepest_speed_z_m_s": 2.719221281477502e-05,
+              "minimum_hem_x_m": 0.12010679256109835,
+              "minimum_hem_clearance_m": 0.2006339645714691,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.059785502849926966,
+              "maximum_preceding_point_assist_n": 0.08228367352918547,
+              "crossing_pairs": 0
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                0.21,
+                0.09,
+                0.752
+              ],
+              "deepest_m": [
+                0.20791146548016898,
+                0.09038423235673791,
+                0.7517406892534434
+              ],
+              "deepest_speed_z_m_s": 3.057686925878045e-05,
+              "minimum_hem_x_m": 0.23803812477412617,
+              "minimum_hem_clearance_m": 0.011697892403826904,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.047274899352365764,
+              "maximum_preceding_point_assist_n": 0.07037393158373376,
+              "crossing_pairs": 0
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                0.18,
+                0.06,
+                0.752
+              ],
+              "deepest_m": [
+                0.17860203988380402,
+                0.05887362679828772,
+                0.7517376311429804
+              ],
+              "deepest_speed_z_m_s": 5.790037671538073e-06,
+              "minimum_hem_x_m": 0.23870431863023264,
+              "minimum_hem_clearance_m": 0.010288033694617171,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.0461309210943976,
+              "maximum_preceding_point_assist_n": 0.04330401721865635,
+              "crossing_pairs": 0
+            },
+            "reported_initial_contact_stiffness_pa": 223977179712.4978
+          }
+        }
+      },
+      "before_release_fold_vs_no_release_max_difference": {
+        "position_m": 0.046098752692377246,
+        "velocity_m_s": 1.0057604287725397,
+        "assist_n": 0.027404981320750865,
+        "first_position_over_1_mm_s": 2.22,
+        "first_assist_over_1_mn_s": 2.19
+      },
+      "batch_resource_cgroup_sha256": "2387d0bef02c6019690412595b9f3a52f0078bf779f8b306f345dbb5066bc34d",
+      "execution_source_sha256": {
+        "garment_fold.py": "a219f8ca0fc6e387762982fa133ecc6361a34b71e67bc8de9e16e8f0792608f5",
+        "garment_fold_uipc.py": "9d2ef99e5803b98db09a49e188503cc1add503ea6d7467d4adb72618a19140cd"
+      },
+      "official_wheel_sha256": "03b0a42f7a3b5da0f33464dddd64cf8e3b2fde05f4e283e2f2963f537bc23c66"
+    },
+    "bullet": {
+      "runs": {
+        "fold": {
+          "native": {
+            "engine": "bullet",
+            "device": "cpu",
+            "precision": "float64",
+            "friction": 0.5,
+            "margin_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "worker": "bullet-garment",
+            "version": "3.25",
+            "cloth": "triangle cloth with stretch and distance-two bending links",
+            "stretch_stiffness": 0.8,
+            "bending_stiffness": 0.05,
+            "velocity_damping": 0.005,
+            "position_iterations": 20,
+            "contact": "SDF rigid-soft and cluster soft self-contact",
+            "actuation": "native btSoftBody.addForce per vertex"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "d77a5465c69ddef13b05cd64bb7017fbe910d6cdb42a65ae545f31f40e89137e",
+          "wall_s": 2.7681314399960684,
+          "score": {
+            "case": "fold",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": true,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.871,
+              "first_hem_over_chest_s": 2.068,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.23749171451049655,
+              "minimum_hem_forward_coordinate_at_release_m": 0.2373316706751678,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.3098932119576332,
+              "final_window_min_folded_mass_fraction": 0.0,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.0003229555834835794,
+              "final_window_max_height_m": 0.0015098100009293125,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_hem_lift_s": {
+              "t_s": 0.871,
+              "deepest_rest_m": [
+                -0.12,
+                -0.06,
+                0.752
+              ],
+              "deepest_m": [
+                -0.12006085352543523,
+                -0.059960562305743974,
+                0.7514886005780921
+              ],
+              "deepest_speed_z_m_s": 0.0001186504208343758,
+              "minimum_hem_x_m": -0.23297258580950808,
+              "minimum_hem_clearance_m": 0.04000307072348275,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30821145534996774,
+              "maximum_preceding_point_assist_n": 0.04543893964957414,
+              "crossing_pairs": 0
+            },
+            "first_hem_over_chest_s": {
+              "t_s": 2.068,
+              "deepest_rest_m": [
+                0.09,
+                0.03,
+                0.752
+              ],
+              "deepest_m": [
+                0.08931970460363758,
+                0.02980638127699581,
+                0.7514203851983803
+              ],
+              "deepest_speed_z_m_s": -0.0010261207500978963,
+              "minimum_hem_x_m": 0.12007562711290014,
+              "minimum_hem_clearance_m": 0.2070571386630108,
+              "folded_pair_mass_fraction": 0.8099173553719007,
+              "pair_error_rms_m": 0.10089994550252995,
+              "maximum_preceding_point_assist_n": 0.04810538265177868,
+              "crossing_pairs": 0
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                0.15,
+                -0.06,
+                0.752
+              ],
+              "deepest_m": [
+                0.15090837147822542,
+                -0.06056083625806888,
+                0.7513508815522862
+              ],
+              "deepest_speed_z_m_s": -0.0009699607895899229,
+              "minimum_hem_x_m": 0.2373316706751678,
+              "minimum_hem_clearance_m": 0.009664005346071813,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.04239577858412302,
+              "maximum_preceding_point_assist_n": 0.06494652632117427,
+              "crossing_pairs": 0
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                -0.21,
+                -0.06,
+                0.752
+              ],
+              "deepest_m": [
+                -0.20777975244052269,
+                -0.06326986000800164,
+                0.7515093135800596
+              ],
+              "deepest_speed_z_m_s": 4.895119751577273e-05,
+              "minimum_hem_x_m": -0.23911804011251267,
+              "minimum_hem_clearance_m": 0.001509734956001152,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.3098932119567661,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "first_below_folded_fraction_after_release": {
+              "t_s": 3.519,
+              "deepest_rest_m": [
+                0.06,
+                0.09,
+                0.752
+              ],
+              "deepest_m": [
+                0.060683525887455646,
+                0.08905442993890594,
+                0.7512977601032228
+              ],
+              "deepest_speed_z_m_s": -0.0012644314853190925,
+              "minimum_hem_x_m": 0.09512901889129305,
+              "minimum_hem_clearance_m": 0.1709700914030301,
+              "folded_pair_mass_fraction": 0.7933884297520658,
+              "pair_error_rms_m": 0.11132960713099128,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            }
+          },
+          "native_worker_binary_sha256": "2fdec9db16ce18b434a70353596969436674d47183e481c22903cce9ba614c5f"
+        },
+        "no-drive": {
+          "native": {
+            "engine": "bullet",
+            "device": "cpu",
+            "precision": "float64",
+            "friction": 0.5,
+            "margin_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "worker": "bullet-garment",
+            "version": "3.25",
+            "cloth": "triangle cloth with stretch and distance-two bending links",
+            "stretch_stiffness": 0.8,
+            "bending_stiffness": 0.05,
+            "velocity_damping": 0.005,
+            "position_iterations": 20,
+            "contact": "SDF rigid-soft and cluster soft self-contact",
+            "actuation": "native btSoftBody.addForce per vertex"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "34d49ac1611cf83a9ce9aa55e12e07928c339c8542a044231dbb614f7ca3674e",
+          "wall_s": 2.025032100005774,
+          "score": {
+            "case": "no-drive",
+            "checks": {
+              "lift": false,
+              "carry": false,
+              "release": true,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": null,
+              "first_hem_over_chest_s": null,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.0015098100009282023,
+              "minimum_hem_forward_coordinate_at_release_m": -0.24,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.30989321195679875,
+              "final_window_min_folded_mass_fraction": 0.0,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.0008873591328120694,
+              "final_window_max_height_m": 0.0015098100009283133,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                0.0,
+                0.0,
+                0.752
+              ],
+              "deepest_m": [
+                1.00934451408366e-19,
+                1.983649231106604e-18,
+                0.7515098082859407
+              ],
+              "deepest_speed_z_m_s": 1.690594228690629e-07,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": 0.0015098082859418271,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                0.0,
+                0.0,
+                0.752
+              ],
+              "deepest_m": [
+                -4.3634539329284805e-20,
+                1.6041692189636899e-18,
+                0.7515098099870652
+              ],
+              "deepest_speed_z_m_s": 1.3668104887068481e-09,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": 0.0015098099870662907,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "first_below_folded_fraction_after_release": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                0.0,
+                0.0,
+                0.752
+              ],
+              "deepest_m": [
+                1.00934451408366e-19,
+                1.983649231106604e-18,
+                0.7515098082859407
+              ],
+              "deepest_speed_z_m_s": 1.690594228690629e-07,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": 0.0015098082859418271,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            }
+          },
+          "native_worker_binary_sha256": "2fdec9db16ce18b434a70353596969436674d47183e481c22903cce9ba614c5f"
+        },
+        "no-release": {
+          "native": {
+            "engine": "bullet",
+            "device": "cpu",
+            "precision": "float64",
+            "friction": 0.5,
+            "margin_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "worker": "bullet-garment",
+            "version": "3.25",
+            "cloth": "triangle cloth with stretch and distance-two bending links",
+            "stretch_stiffness": 0.8,
+            "bending_stiffness": 0.05,
+            "velocity_damping": 0.005,
+            "position_iterations": 20,
+            "contact": "SDF rigid-soft and cluster soft self-contact",
+            "actuation": "native btSoftBody.addForce per vertex"
+          },
+          "observations": 4501,
+          "raw_record_sha256": "365ba472658388b5440ecaded1f8738331ccf403509ed9293179b7b719fe8ffb",
+          "wall_s": 2.805581814987818,
+          "score": {
+            "case": "no-release",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": false,
+              "align": true,
+              "settle": false,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.871,
+              "first_hem_over_chest_s": 2.068,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.23749171451049655,
+              "minimum_hem_forward_coordinate_at_release_m": 0.2373316706751678,
+              "post_release_max_assist_n": 0.06698232367738297,
+              "final_window_max_pair_rms_error_m": 0.04218023109106105,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 0.0015198711045192512,
+              "final_window_max_height_m": 0.1354833406693009,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_hem_lift_s": {
+              "t_s": 0.871,
+              "deepest_rest_m": [
+                -0.12,
+                -0.06,
+                0.752
+              ],
+              "deepest_m": [
+                -0.12006085352543523,
+                -0.059960562305743974,
+                0.7514886005780921
+              ],
+              "deepest_speed_z_m_s": 0.0001186504208343758,
+              "minimum_hem_x_m": -0.23297258580950808,
+              "minimum_hem_clearance_m": 0.04000307072348275,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30821145534996774,
+              "maximum_preceding_point_assist_n": 0.04543893964957414,
+              "crossing_pairs": 0
+            },
+            "first_hem_over_chest_s": {
+              "t_s": 2.068,
+              "deepest_rest_m": [
+                0.09,
+                0.03,
+                0.752
+              ],
+              "deepest_m": [
+                0.08931970460363758,
+                0.02980638127699581,
+                0.7514203851983803
+              ],
+              "deepest_speed_z_m_s": -0.0010261207500978963,
+              "minimum_hem_x_m": 0.12007562711290014,
+              "minimum_hem_clearance_m": 0.2070571386630108,
+              "folded_pair_mass_fraction": 0.8099173553719007,
+              "pair_error_rms_m": 0.10089994550252995,
+              "maximum_preceding_point_assist_n": 0.04810538265177868,
+              "crossing_pairs": 0
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                0.15,
+                -0.06,
+                0.752
+              ],
+              "deepest_m": [
+                0.15090837147822542,
+                -0.06056083625806888,
+                0.7513508815522862
+              ],
+              "deepest_speed_z_m_s": -0.0009699607895899229,
+              "minimum_hem_x_m": 0.2373316706751678,
+              "minimum_hem_clearance_m": 0.009664005346071813,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.04239577858412302,
+              "maximum_preceding_point_assist_n": 0.06494652632117427,
+              "crossing_pairs": 0
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                0.15,
+                -0.06,
+                0.752
+              ],
+              "deepest_m": [
+                0.15133073926162882,
+                -0.0618525180693496,
+                0.7513572109953175
+              ],
+              "deepest_speed_z_m_s": -0.001378321876005251,
+              "minimum_hem_x_m": 0.2374788852583006,
+              "minimum_hem_clearance_m": 0.009858715400339002,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.04217290477289703,
+              "maximum_preceding_point_assist_n": 0.06530560579348378,
+              "crossing_pairs": 0
+            }
+          },
+          "native_worker_binary_sha256": "2fdec9db16ce18b434a70353596969436674d47183e481c22903cce9ba614c5f"
+        }
+      },
+      "before_release_fold_vs_no_release_max_difference": {
+        "position_m": 0.0,
+        "velocity_m_s": 0.0,
+        "assist_n": 0.0
+      },
+      "batch_resource_cgroup_sha256": "219492ad5d314c048af7ff52885828f1ee358b9b4e68441b1f8de36a816d618f",
+      "execution_source_sha256": {
+        "garment_fold.py": "6dc7cc1d32e7fbaec38b4f66296fa74280035642446315b77a1ef3f854943ac3",
+        "garment_fold_native.py": "5fdc3c886f0321a3697e96a0095845493db37fc5db08e520004828e23096a530"
+      },
+      "official_source_commit": "2c204c49e56ed15ec5fcfa71d199ab6d6570b3f5"
+    },
+    "raisim": {
+      "runs": {
+        "fold": {
+          "native": {
+            "engine": "raisim",
+            "device": "cpu",
+            "precision": "float64",
+            "friction": 0.5,
+            "margin_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "worker": "raisim-garment",
+            "version": "2.19.0",
+            "cloth": "XPBD corotated triangular membrane and shell bending",
+            "young_pa": 20000.0,
+            "poisson": 0.0,
+            "thickness_m": 0.0005,
+            "bending_modulus_nm": 0.0001,
+            "stiffness_damping_s": 0.001,
+            "iterations": 10,
+            "self_contact": true,
+            "actuation": "native DeformableObject.setExternalForce per particle",
+            "native_total_mass_kg": 0.029484
+          },
+          "observations": 4501,
+          "raw_record_sha256": "f07a67ca5f3641ce8381331eed7dec113c990dd416412039cb2ff334c5dc4d67",
+          "wall_s": 2.1486727020092076,
+          "score": {
+            "case": "fold",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": true,
+              "align": true,
+              "settle": true,
+              "table": true,
+              "surface": false
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.865,
+              "first_hem_over_chest_s": 2.052,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": 2.45
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.2372216505459802,
+              "minimum_hem_forward_coordinate_at_release_m": 0.24164893534056742,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.0036406167751336046,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 8.55699627712507e-06,
+              "final_window_max_height_m": 0.004439108172240691,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 383,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_hem_lift_s": {
+              "t_s": 0.865,
+              "deepest_rest_m": [
+                -0.18,
+                -0.03,
+                0.752
+              ],
+              "deepest_m": [
+                -0.18034839903225672,
+                -0.0301662638225055,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -1.6263032587282567e-19,
+              "minimum_hem_x_m": -0.23434423140207492,
+              "minimum_hem_clearance_m": 0.04006912307817245,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30912430564563786,
+              "maximum_preceding_point_assist_n": 0.028929715687327124,
+              "crossing_pairs": 0
+            },
+            "first_hem_over_chest_s": {
+              "t_s": 2.052,
+              "deepest_rest_m": [
+                0.0,
+                0.0,
+                0.752
+              ],
+              "deepest_m": [
+                -5.1499615818419664e-05,
+                0.0002004833627660213,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -3.2526065174565133e-19,
+              "minimum_hem_x_m": 0.12034171710509711,
+              "minimum_hem_clearance_m": 0.20648334648234246,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.06785469726405027,
+              "maximum_preceding_point_assist_n": 0.045141472712763406,
+              "crossing_pairs": 0
+            },
+            "first_sampled_surface_violation_s": {
+              "t_s": 2.45,
+              "deepest_rest_m": [
+                -0.09,
+                -0.03,
+                0.752
+              ],
+              "deepest_m": [
+                0.09622127639841277,
+                -0.02948256205208097,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": 2.168404344971009e-19,
+              "minimum_hem_x_m": 0.21597726864168235,
+              "minimum_hem_clearance_m": 0.09587872657331231,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.00963269106786984,
+              "maximum_preceding_point_assist_n": 0.05809566111236581,
+              "crossing_pairs": 6
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                -0.24,
+                -0.03,
+                0.752
+              ],
+              "deepest_m": [
+                0.245468772561532,
+                -0.029377887431002406,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -1.0164395367051604e-19,
+              "minimum_hem_x_m": 0.24164893534056742,
+              "minimum_hem_clearance_m": 0.009710986828205148,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.003312515233500615,
+              "maximum_preceding_point_assist_n": 0.013116725795086312,
+              "crossing_pairs": 338
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                -0.24,
+                -0.15,
+                0.752
+              ],
+              "deepest_m": [
+                0.24551703701688907,
+                -0.14920814574215685,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": 4.093130466096752e-19,
+              "minimum_hem_x_m": 0.2443602708168351,
+              "minimum_hem_clearance_m": 0.0014999999999999458,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.0036406167751336046,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 383
+            },
+            "crossing_witnesses": {
+              "time_s": 2.45,
+              "crossing_pairs": 6,
+              "coplanar_pairs": 0,
+              "pairs_without_overlapping_vertex_spheres": 6,
+              "example": {
+                "triangle_ids": [
+                  88,
+                  234
+                ],
+                "vertex_sphere_center_distance_m": 0.0036910363179977475,
+                "max_distance_to_other_triangle_plane_m": 0.0022716516696510212,
+                "coplanar": false
+              }
+            },
+            "final_crossing_geometry": {
+              "time_s": 4.5,
+              "crossing_pairs": 383,
+              "coplanar_pairs": 350,
+              "pairs_without_overlapping_vertex_spheres": 381,
+              "example": {
+                "triangle_ids": [
+                  20,
+                  346
+                ],
+                "vertex_sphere_center_distance_m": 0.005058719225296086,
+                "max_distance_to_other_triangle_plane_m": 0.0,
+                "coplanar": true
+              }
+            }
+          },
+          "native_worker_binary_sha256": "969ce29fd7a630694f1939d3cebe48c97ed3dbc5e1435a6574cce2a01834cd83"
+        },
+        "no-drive": {
+          "native": {
+            "engine": "raisim",
+            "device": "cpu",
+            "precision": "float64",
+            "friction": 0.5,
+            "margin_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "worker": "raisim-garment",
+            "version": "2.19.0",
+            "cloth": "XPBD corotated triangular membrane and shell bending",
+            "young_pa": 20000.0,
+            "poisson": 0.0,
+            "thickness_m": 0.0005,
+            "bending_modulus_nm": 0.0001,
+            "stiffness_damping_s": 0.001,
+            "iterations": 10,
+            "self_contact": true,
+            "actuation": "native DeformableObject.setExternalForce per particle",
+            "native_total_mass_kg": 0.029484
+          },
+          "observations": 4501,
+          "raw_record_sha256": "4fb0f8c55d1cfa9472cbc7301790f71ec041540932dad519d6998c4dc081842c",
+          "wall_s": 0.9568251940072514,
+          "score": {
+            "case": "no-drive",
+            "checks": {
+              "lift": false,
+              "carry": false,
+              "release": true,
+              "align": false,
+              "settle": true,
+              "table": true,
+              "surface": true
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": null,
+              "first_hem_over_chest_s": null,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": null
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.0014999999999999458,
+              "minimum_hem_forward_coordinate_at_release_m": -0.24,
+              "post_release_max_assist_n": 0.0,
+              "final_window_max_pair_rms_error_m": 0.30989321195679875,
+              "final_window_min_folded_mass_fraction": 0.0,
+              "final_window_max_mass_weighted_rms_speed_m_s": 4.436692462055434e-19,
+              "final_window_max_height_m": 0.0014999999999999458,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 0,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                -0.24,
+                -0.15,
+                0.752
+              ],
+              "deepest_m": [
+                -0.24,
+                -0.15,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -2.039153388050781e-19,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": 0.0014999999999999458,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                -0.24,
+                -0.15,
+                0.752
+              ],
+              "deepest_m": [
+                -0.24,
+                -0.15,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -2.039153388050781e-19,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": 0.0014999999999999458,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            },
+            "first_below_folded_fraction_after_release": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                -0.24,
+                -0.15,
+                0.752
+              ],
+              "deepest_m": [
+                -0.24,
+                -0.15,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -2.039153388050781e-19,
+              "minimum_hem_x_m": -0.24,
+              "minimum_hem_clearance_m": 0.0014999999999999458,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30989321195679875,
+              "maximum_preceding_point_assist_n": 0.0,
+              "crossing_pairs": 0
+            }
+          },
+          "native_worker_binary_sha256": "969ce29fd7a630694f1939d3cebe48c97ed3dbc5e1435a6574cce2a01834cd83"
+        },
+        "no-release": {
+          "native": {
+            "engine": "raisim",
+            "device": "cpu",
+            "precision": "float64",
+            "friction": 0.5,
+            "margin_m": 0.0015,
+            "table_center_m": [
+              0.0,
+              0.0,
+              0.7325
+            ],
+            "table_half_size_m": [
+              0.8,
+              0.45,
+              0.0175
+            ],
+            "worker": "raisim-garment",
+            "version": "2.19.0",
+            "cloth": "XPBD corotated triangular membrane and shell bending",
+            "young_pa": 20000.0,
+            "poisson": 0.0,
+            "thickness_m": 0.0005,
+            "bending_modulus_nm": 0.0001,
+            "stiffness_damping_s": 0.001,
+            "iterations": 10,
+            "self_contact": true,
+            "actuation": "native DeformableObject.setExternalForce per particle",
+            "native_total_mass_kg": 0.029484
+          },
+          "observations": 4501,
+          "raw_record_sha256": "7ec6d734222136664bb7bb504727ad7a0521bf867c4e246bcff7745000e503ab",
+          "wall_s": 1.9609110980090918,
+          "score": {
+            "case": "no-release",
+            "checks": {
+              "lift": true,
+              "carry": true,
+              "release": false,
+              "align": true,
+              "settle": true,
+              "table": true,
+              "surface": false
+            },
+            "passed": false,
+            "events": {
+              "first_hem_lift_s": 0.865,
+              "first_hem_over_chest_s": 2.052,
+              "first_table_depth_violation_s": null,
+              "first_sampled_surface_violation_s": 2.45
+            },
+            "metrics": {
+              "maximum_hem_clearance_m": 0.2372216505459802,
+              "minimum_hem_forward_coordinate_at_release_m": 0.24164893534056742,
+              "post_release_max_assist_n": 0.013117075517202582,
+              "final_window_max_pair_rms_error_m": 0.0033055162894003167,
+              "final_window_min_folded_mass_fraction": 0.9999999999999998,
+              "final_window_max_mass_weighted_rms_speed_m_s": 8.511430683341689e-06,
+              "final_window_max_height_m": 0.010071578425678629,
+              "max_table_penetration_m": 0.0,
+              "maximum_sampled_crossing_pairs": 338,
+              "maximum_sampled_degenerate_triangles": 0
+            }
+          },
+          "diagnostic_states": {
+            "first_hem_lift_s": {
+              "t_s": 0.865,
+              "deepest_rest_m": [
+                -0.18,
+                -0.03,
+                0.752
+              ],
+              "deepest_m": [
+                -0.18034839903225672,
+                -0.0301662638225055,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -1.6263032587282567e-19,
+              "minimum_hem_x_m": -0.23434423140207492,
+              "minimum_hem_clearance_m": 0.04006912307817245,
+              "folded_pair_mass_fraction": 0.0,
+              "pair_error_rms_m": 0.30912430564563786,
+              "maximum_preceding_point_assist_n": 0.028929715687327124,
+              "crossing_pairs": 0
+            },
+            "first_hem_over_chest_s": {
+              "t_s": 2.052,
+              "deepest_rest_m": [
+                0.0,
+                0.0,
+                0.752
+              ],
+              "deepest_m": [
+                -5.1499615818419664e-05,
+                0.0002004833627660213,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -3.2526065174565133e-19,
+              "minimum_hem_x_m": 0.12034171710509711,
+              "minimum_hem_clearance_m": 0.20648334648234246,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.06785469726405027,
+              "maximum_preceding_point_assist_n": 0.045141472712763406,
+              "crossing_pairs": 0
+            },
+            "first_sampled_surface_violation_s": {
+              "t_s": 2.45,
+              "deepest_rest_m": [
+                -0.09,
+                -0.03,
+                0.752
+              ],
+              "deepest_m": [
+                0.09622127639841277,
+                -0.02948256205208097,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": 2.168404344971009e-19,
+              "minimum_hem_x_m": 0.21597726864168235,
+              "minimum_hem_clearance_m": 0.09587872657331231,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.00963269106786984,
+              "maximum_preceding_point_assist_n": 0.05809566111236581,
+              "crossing_pairs": 6
+            },
+            "release_boundary": {
+              "t_s": 3.0,
+              "deepest_rest_m": [
+                -0.24,
+                -0.03,
+                0.752
+              ],
+              "deepest_m": [
+                0.245468772561532,
+                -0.029377887431002406,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -1.0164395367051604e-19,
+              "minimum_hem_x_m": 0.24164893534056742,
+              "minimum_hem_clearance_m": 0.009710986828205148,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.003312515233500615,
+              "maximum_preceding_point_assist_n": 0.013116725795086312,
+              "crossing_pairs": 338
+            },
+            "final_state": {
+              "t_s": 4.5,
+              "deepest_rest_m": [
+                -0.24,
+                -0.03,
+                0.752
+              ],
+              "deepest_m": [
+                0.24545115968760284,
+                -0.029379962299438962,
+                0.7515
+              ],
+              "deepest_speed_z_m_s": -5.577646558702388e-20,
+              "minimum_hem_x_m": 0.24167357649273766,
+              "minimum_hem_clearance_m": 0.00961566466218422,
+              "folded_pair_mass_fraction": 1.0,
+              "pair_error_rms_m": 0.0033055053181477697,
+              "maximum_preceding_point_assist_n": 0.012968506009598086,
+              "crossing_pairs": 338
+            }
+          },
+          "native_worker_binary_sha256": "969ce29fd7a630694f1939d3cebe48c97ed3dbc5e1435a6574cce2a01834cd83"
+        }
+      },
+      "before_release_fold_vs_no_release_max_difference": {
+        "position_m": 0.0,
+        "velocity_m_s": 0.0,
+        "assist_n": 0.0
+      },
+      "batch_resource_cgroup_sha256": "219492ad5d314c048af7ff52885828f1ee358b9b4e68441b1f8de36a816d618f",
+      "execution_source_sha256": {
+        "garment_fold.py": "6dc7cc1d32e7fbaec38b4f66296fa74280035642446315b77a1ef3f854943ac3",
+        "garment_fold_native.py": "5fdc3c886f0321a3697e96a0095845493db37fc5db08e520004828e23096a530"
+      },
+      "official_sdk": "linux-x86-2.19.0"
+    }
+  },
+  "remaining": {
+    "genesis": {
+      "version": "1.5.0",
+      "state": "not_run",
+      "reason": "The native PBD loader remeshes and uses uniform particle masses. Requires a mesh- and mass-preserving input path."
+    },
+    "physx": {
+      "version": "Isaac Sim 6.2",
+      "state": "blocked",
+      "reason": "The isolated Isaac Sim startup reached the software license prompt. Native cloth load and readback are pending."
+    },
+    "chaos": {
+      "version": "UE 5.8.4",
+      "state": "not_run",
+      "reason": "Chaos Cloth exists. The fold has no qualified per-particle force and native-state integration."
+    },
+    "drake": {
+      "version": "1.59.0",
+      "state": "unsupported_for_protocol",
+      "reason": "The documented deformable API expects a volume mesh, while the current protocol specifies a single open triangular sheet."
+    }
+  },
+  "worker_sources_sha256": {
+    "bullet_worker.cpp": "3e41f01b3c64ac945404c5a2f4a194293b51fc35ae9adbcac2cf9d948755ef00",
+    "raisim_worker.cpp": "14409485b7b1b91b8b6c24851e647fa09ed7a044516a54dff69cdee353350dee",
+    "native_worker_io.hpp": "3a6bb3426d309795fda119a0d579a4320d8c4814400c578ccb30b6bd65302126"
+  }
+}

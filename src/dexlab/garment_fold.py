@@ -195,10 +195,19 @@ def score_incomplete(case, record, failure):
 def run(case, backend, output):
     from dexlab.cloth_engines import MuJoCoCloth, NewtonCloth
     from dexlab.cloth_superdex import SuperDexCloth
+    from dexlab.garment_fold_uipc import LibuipcGarment
+    from dexlab.garment_fold_native import NativeGarmentProcess
+    from dexlab.garment_fold_sofa import SofaGarment
 
-    starts = {"mujoco": MuJoCoCloth, "superdex": SuperDexCloth, "newton": NewtonCloth}
+    starts = {"mujoco": MuJoCoCloth, "superdex": SuperDexCloth, "newton": NewtonCloth,
+              "libuipc": LibuipcGarment, "sofa": SofaGarment, "bullet": NativeGarmentProcess,
+              "raisim": NativeGarmentProcess}
     options = {"solver": "vbd", "iterations": 10} if backend == "newton" else {}
     output.mkdir(parents=True, exist_ok=False)
+    if backend in ("libuipc", "bullet", "raisim"):
+        options["workdir"] = output / "native"
+    if backend in ("bullet", "raisim"):
+        options["backend"] = backend
     points, _, _ = case.mesh()
     handles, _ = landmarks(points)
     targets, enabled = commands(case, points[handles], np.arange(case.steps))
@@ -222,7 +231,7 @@ def run(case, backend, output):
         else:
             pos[-1], vel[-1] = native.observe()
     finally:
-        if backend == "superdex":
+        if backend in ("superdex", "sofa", "bullet", "raisim"):
             native.close()
     record = output / "record.npz"
     intervals = case.steps if failure is None else failure["step"]
@@ -240,7 +249,7 @@ def main():
     parser.add_argument("case", choices=("fold", "no-drive", "no-release"))
     parser.add_argument("directory", type=Path)
     mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--backend", choices=("mujoco", "newton", "superdex"))
+    mode.add_argument("--backend", choices=("mujoco", "newton", "superdex", "libuipc", "sofa", "bullet", "raisim"))
     mode.add_argument("--score", action="store_true")
     args = parser.parse_args()
     case = GarmentFold(args.case)

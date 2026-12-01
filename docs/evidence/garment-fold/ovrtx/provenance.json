@@ -7,9 +7,20 @@
   "source_record_sha256": "e7769331a5662fef14382a9f7d9a1b0ffb1418146180942f68f2b4b848892f33",
   "scene_sha256": "5944c9b0099b3b3f65763e11036bc1034480165a8f76de88506fa80ff3131df5",
   "original_table_sha256": "ac2007bbef473a6d69e653afc17581ca3ee2e90c820d6bb66b168d6508e70c66",
-  "appearance": "Authored cloth weave and seams, oak grain and studio lighting. Smooth display normals from recorded triangles.",
-  "render_script_sha256": "97e16d48af5a0381dcc24df4f4a48b4a7032c74609c29774283b069fa3ca9865",
-  "usd_sha256": "28c0d302031f699bdce9df1e6848b94691980010a6e99d9dad01f7624e550863",
+  "appearance": "Tailored round-neck display mesh bound to the recorded triangles, with decorative seams and sub-2 mm surface relief.",
+  "display": {
+    "display_vertices": 7077,
+    "display_triangles": 12224,
+    "max_surface_relief_m": 0.0014035170805477438,
+    "minimum_barycentric_weight": -9.244369915985835e-16,
+    "display_attachment_sha256": "d912f6b2d47f37203a85df407f0715cd1013f2dcaf5766d5dc25980d8fa22f5a",
+    "usd_float32_export_max_error_m": 2.9802230572251176e-08
+  },
+  "display_source_sha256": "47701e13aaa9eb9ec9799c224380c0dc8efa067c1f75440573eae6032eddb318",
+  "table_texture_sha256": "460dd08d240f4a1f02982415048c3c5c200f385db212da18dc7e2df68bf4d0be",
+  "table_texture_source": "https://polyhaven.com/a/wood_table_001",
+  "render_script_sha256": "b521c42994d0392ed460e46018e0eef0b99dc00093da6663c647154093031177",
+  "usd_sha256": "03995807b702a80782b01ead9afa7114144ac75f42e96a2a3a0b08e3624d88a2",
   "size_px": [
     960,
     600
@@ -476,9 +487,9 @@
   ],
   "preview": false,
   "poster": {
-    "frame": 34,
-    "sample": 1700,
-    "time_s": 1.7
+    "frame": 24,
+    "sample": 1200,
+    "time_s": 1.2
   },
   "gif_source_frames": [
     0,
@@ -528,12 +539,11 @@
     88,
     90
   ],
-  "max_float32_position_error_m": 2.979888946708087e-08,
   "renderer_point_readback_max_error_m": 0.0,
   "renderer_camera_readback_max_error": 0.0,
   "media_sha256": {
-    "poster.webp": "6826b2d6ef4706b569edc3e023dd67b51f62165eac9840e87f546d29ff1242f9",
-    "replay.gif": "f0bd45f2a89f679e62dd1d67056e9e161f5b77af3f012543b221495532f35102",
-    "replay.mp4": "c73575cb818977d49e1e4c65ada2a0fa709dbdefed47b2babef12e886cce195f"
+    "poster.webp": "51e6cb42b737c7b0dbb33120c20b4a90308f083f8d51f344a4694e866ec3632e",
+    "replay.gif": "f22e93e7aa04e8713d6bf6b2dc6e6d228b70a459b0b90341aa8057840944008d",
+    "replay.mp4": "aa188ee72f97b67a8a877c6e601d37893fdf135b0594cf06bd4878055a822fc2"
   }
 }

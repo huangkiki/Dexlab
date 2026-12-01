@@ -355,8 +355,8 @@ AMP 记录器一致性失败 <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="garment-fold.html">T 恤折半</a></h3>
-<p class="task-register-engines">MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>首轮实测</strong> · 同一件 T 恤、同一桌面和同一动作。MuJoCo 折完且松手后仍然对齐，Newton 穿入桌面，SuperDex 自交后中止。</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64 · SOFA 26.06.00 · libuipc 0.0.30 · Bullet C++ 3.25 · RaiSim 2.19.0</p></div>
+<div class="task-register-result"><p><strong>七引擎实测</strong> · 七种原生配置各跑三组。MuJoCo 通过正向折叠，SuperDex 提前中止。其余五个完整正向回合均未通过原判据。</p>
 <p><a href="garment-fold.html">复测记录与判据</a></p>
 </div>
 <div class="task-register-ranking">
@@ -364,6 +364,10 @@ AMP 记录器一致性失败 <amp-lift>
 <thead><tr><th scope="col">名次</th><th scope="col">配置与实测版本</th><th scope="col">通过 / 总数</th><th scope="col">无效</th></tr></thead><tbody>
 <tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>1 / 1</td><td>0</td></tr>
 <tr><td>2</td><th scope="row">Newton Physics 1.8.0 · VBD</th><td>0 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">SOFA 26.06.00</th><td>0 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">libuipc 0.0.30 · IPC</th><td>0 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">Bullet C++ 3.25</th><td>0 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">RaiSim 2.19.0 · XPBD</th><td>0 / 1</td><td>0</td></tr>
 </tbody></table>
 <p>同时通过抬升、翻折、松手、对齐、停稳和几何检查得 1 分。SuperDex 提前中止，见实验详情。</p>
 </div>

@@ -713,17 +713,17 @@
       {
         "id": "garment-fold",
         "link": "garment-fold.html",
-        "engines": "MuJoCo · Newton Physics · SuperDex",
+        "engines": "MuJoCo · Newton Physics · SuperDex · SOFA · libuipc · Bullet · RaiSim",
         "title": {
           "zh": "T 恤折半",
           "en": "T-shirt half-fold"
         },
         "finding": {
-          "zh": "同一件 T 恤、同一桌面和同一动作。MuJoCo 折完且松手后仍然对齐，Newton 穿入桌面，SuperDex 自交后中止。",
-          "en": "Same T-shirt, tabletop and motion. MuJoCo finished and stayed aligned after release. Newton penetrated the table, and SuperDex stopped after self-crossing."
+          "zh": "七种原生配置各跑三组。MuJoCo 通过正向折叠，SuperDex 提前中止。其余五个完整正向回合均未通过原判据。",
+          "en": "Seven native configurations attempted three cases each. MuJoCo passed the fold. SuperDex stopped early and the five other complete fold runs failed their original checks."
         },
         "group": "deformables",
-        "historical_runtime": "MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64"
+        "historical_runtime": "MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64 · SOFA 26.06.00 · libuipc 0.0.30 · Bullet C++ 3.25 · RaiSim 2.19.0"
       },
       {
         "id": "cloth-grasp",

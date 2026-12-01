@@ -355,8 +355,8 @@ AMP recorder parity failure <amp-lift>
 </article>
 <article class="task-register-entry">
 <div><h3><a href="garment-fold.html">T-shirt half-fold</a></h3>
-<p class="task-register-engines">MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64</p></div>
-<div class="task-register-result"><p><strong>Native pilot</strong> · Same T-shirt, tabletop and motion. MuJoCo finished and stayed aligned after release. Newton penetrated the table, and SuperDex stopped after self-crossing.</p>
+<p class="task-register-engines">MuJoCo 4.0.1 · Newton Physics 1.8.0 / Warp 1.19.0 · SuperDex 1.0.1 FP64 · SOFA 26.06.00 · libuipc 0.0.30 · Bullet C++ 3.25 · RaiSim 2.19.0</p></div>
+<div class="task-register-result"><p><strong>Seven-engine test</strong> · Seven native configurations attempted three cases each. MuJoCo passed the fold. SuperDex stopped early and the five other complete fold runs failed their original checks.</p>
 <p><a href="garment-fold.html">Retest evidence and criteria</a></p>
 </div>
 <div class="task-register-ranking">
@@ -364,6 +364,10 @@ AMP recorder parity failure <amp-lift>
 <thead><tr><th scope="col">Rank</th><th scope="col">Configuration and tested version</th><th scope="col">Passed / total</th><th scope="col">Invalid</th></tr></thead><tbody>
 <tr><td>1</td><th scope="row">MuJoCo 4.0.1</th><td>1 / 1</td><td>0</td></tr>
 <tr><td>2</td><th scope="row">Newton Physics 1.8.0 · VBD</th><td>0 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">SOFA 26.06.00</th><td>0 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">libuipc 0.0.30 · IPC</th><td>0 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">Bullet C++ 3.25</th><td>0 / 1</td><td>0</td></tr>
+<tr><td>2</td><th scope="row">RaiSim 2.19.0 · XPBD</th><td>0 / 1</td><td>0</td></tr>
 </tbody></table>
 <p>One point for passing lift, carry, release, alignment, settling and geometry checks. See the report for the early SuperDex stop.</p>
 </div>

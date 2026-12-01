@@ -179,25 +179,22 @@
       <article class="evidence-panel" id="panel-cloth" data-evidence="cloth" data-evidence-reveal role="region" aria-labelledby="evidence-cloth-title">
         <header class="evidence-panel-head">
           <span>04</span>
-          <strong>布料</strong>
-          <small>52 / 105 通过</small>
+          <strong>T 恤折半</strong>
+          <small>七引擎 · 1 个通过</small>
         </header>
-        <div class="evidence-media">
-          <img src="_static/cloth-studio/grasp.gif" alt="布料夹持与运动记录" width="100%" loading="lazy">
-        </div>
+        <a class="evidence-media" href="garment-fold.html" aria-label="播放 T 恤折半的 OVRTX 回放">
+          <img src="_static/garment-fold/ovrtx/poster.webp" alt="圆领蓝色 T 恤的下摆离开橡木桌面" width="960" height="600" loading="lazy">
+        </a>
         <div class="evidence-copy">
-          <p class="home-evidence-label">柔性体 / 分阶段验收</p>
-          <h3 id="evidence-cloth-title">夹住、抬起与完成折叠是三个不同验收。</h3>
-          <p class="evidence-verdict">同一冻结留出集按形变、穿透、残余运动与成本分别判定。</p>
+          <h3 id="evidence-cloth-title">下摆翻过来，松手后还能保持吗？</h3>
           <dl class="evidence-ledger">
-            <div><dt>控制变量</dt><dd>7 个原生配置与同一冻结留出集</dd></div>
-            <div><dt>原生读回</dt><dd>形变、下垂、穿透、残余运动与成本</dd></div>
-            <div><dt>判据结果</dt><dd><strong>52 / 105 通过，53 条失败保留</strong></dd></div>
-            <div><dt>适用范围</dt><dd>材料未做跨求解器等效标定</dd></div>
+            <div><dt>同一工况</dt><dd>七个引擎使用同一桌面、衣片和限力动作</dd></div>
+            <div><dt>判据结果</dt><dd><strong>MuJoCo 4.0.1 通过，末段对齐误差 5.34 mm</strong></dd></div>
+            <div><dt>回放</dt><dd>OVRTX 渲染，展示用衣形跟随 MuJoCo 网格</dd></div>
           </dl>
-          <a href="cloth-comparison-report.html">查看布料配置、失败与证据边界 →</a>
+          <a href="garment-fold.html">看回放与七引擎实测 →</a>
           <br>
-          <a href="garment-fold.html">查看 T 恤折半的三引擎实测 →</a>
+          <a href="cloth-comparison-report.html">查看历史布料实验 →</a>
         </div>
       </article>
 
