@@ -4,9 +4,9 @@
 
 Use the same table, single-panel T-shirt and force-limited motion across native cloth engines. In the first shared case, MuJoCo released the shirt and held **5.34 mm** planar RMS alignment over the final window.
 
-![MuJoCo 4.0.1 native garment replay at 10 frames per simulated second](../../docs/evidence/garment-fold/mujoco-fold.gif)
+![OVRTX path-traced replay of the saved MuJoCo 4.0.1 garment vertices](../../docs/evidence/garment-fold/ovrtx/replay.gif)
 
-The replay shows the full 4.5-second native episode, including withdrawal of all assist at 3.0 seconds. The cropped table and crease line are visual guides.
+The OVRTX replay shows the full 4.5-second native episode on the source oak table. All assist drops to zero at 3.0 seconds. [Video](../../docs/evidence/garment-fold/ovrtx/replay.mp4) · [Frame map and renderer receipt](../../docs/evidence/garment-fold/ovrtx/provenance.json)
 
 The OpenUSD scene references an unchanged NVIDIA USDCraft-10K oak table for Isaac Sim. It contains the common initial triangle garment, camera, and tabletop box derived from the authored collider bounds. The USD specifies scene geometry. The native adapters specify cloth dynamics and advance the physics. [Table provenance](assets/NOTICE.md)
 
@@ -23,7 +23,16 @@ export PYTHONPATH=src
 export DEXLAB_MUJOCO_PROFILE=qualification-4.0.1
 python -m dexlab.garment_fold fold /tmp/dexlab-tshirt-mujoco --backend mujoco
 python -m dexlab.garment_fold fold /tmp/dexlab-tshirt-mujoco --score
-python demos/garment-fold/render.py /tmp/dexlab-tshirt-mujoco /tmp/dexlab-tshirt.png
 ```
 
-A successful run saves `record.npz` and `receipt.json` in the new directory. The score checks the NPZ hash, observations, applied force history, and stages through release. An engine that rejects a step leaves a partial record with the last observed state and the rejected command. The render reads the saved mesh without stepping the simulator. [Pilot ledger](../../docs/evidence/garment-fold/pilot.json)
+A successful run saves `record.npz` and `receipt.json` in the new directory. The score checks the NPZ hash, observations, applied force history, and stages through release. An engine that rejects a step leaves a partial record with the last observed state and the rejected command. [Pilot ledger](../../docs/evidence/garment-fold/pilot.json)
+
+### Render a saved fold with OVRTX
+
+The replay uses a separate environment with an RTX GPU, OVRTX 0.4.1.364340, OpenUSD, NumPy, Pillow, and imageio with FFmpeg.
+
+```bash
+python demos/garment-fold/render_ovrtx.py /tmp/dexlab-tshirt-mujoco /tmp/dexlab-tshirt-rtx
+```
+
+The renderer reads the saved mesh and writes a video, poster, GIF, and provenance file. It advances zero physics steps.

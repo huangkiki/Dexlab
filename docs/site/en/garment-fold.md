@@ -2,9 +2,16 @@
 
 The task is to bring the hem over the chest and leave both layers aligned after release. **MuJoCo passed the shared case. Newton Physics penetrated the tabletop before release, and SuperDex stopped after the cloth crossed itself.**
 
-![Three saved MuJoCo states showing the flat T-shirt, the hem crossing the fold line, and the layers after release](../../evidence/garment-fold/fold-states.png)
-
-The figure uses native MuJoCo vertices. The table is cropped to the contact area and the darker panel is the part being folded. {download}`Download the full episode replay <../../evidence/garment-fold/mujoco-fold.gif>`
+```{raw} html
+<figure>
+  <video width="960" height="600" style="display:block;width:100%;height:auto" controls playsinline preload="none"
+         poster="_static/garment-fold/ovrtx/poster.webp" aria-label="The MuJoCo replay shows the T-shirt hem lifting, crossing the fold line, and settling after release.">
+    <source src="_static/garment-fold/ovrtx/replay.mp4" type="video/mp4">
+    <a href="_static/garment-fold/ovrtx/poster.webp">Open the still</a>
+  </video>
+  <figcaption>The 4.5-second MuJoCo 4.0.1 episode. At 3.0 seconds the assist drops to zero and both layers settle in place. OVRTX · <a href="_static/garment-fold/ovrtx/provenance.json">Renderer and frame map</a></figcaption>
+</figure>
+```
 
 ## Shared tabletop and motion
 

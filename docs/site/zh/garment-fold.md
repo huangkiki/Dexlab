@@ -2,9 +2,16 @@
 
 把摊开的 T 恤下摆翻到胸口，松手后仍然对齐，才算折完。**同一组正向动作，MuJoCo 通过，Newton Physics 在松手前穿入桌面，SuperDex 在自交后中止。**
 
-![MuJoCo 保存的三个时刻，摊开的 T 恤、越过折线的下摆、松手后的两层](../../evidence/garment-fold/fold-states.png)
-
-图中是 MuJoCo 的原生顶点记录。桌面只画出衣服附近的区域，深色部分是被翻过去的下半片。 {download}`下载完整回合动图 <../../evidence/garment-fold/mujoco-fold.gif>`
+```{raw} html
+<figure>
+  <video width="960" height="600" style="display:block;width:100%;height:auto" controls playsinline preload="none"
+         poster="_static/garment-fold/ovrtx/poster.webp" aria-label="MuJoCo 记录的 T 恤下摆抬起、翻过折线，最后松手停稳。">
+    <source src="_static/garment-fold/ovrtx/replay.mp4" type="video/mp4">
+    <a href="_static/garment-fold/ovrtx/poster.webp">查看静帧</a>
+  </video>
+  <figcaption>MuJoCo 4.0.1 的 4.5 秒原始回合。3.0 秒撤掉辅助力，布料停稳后两层仍然对齐。 OVRTX · <a href="_static/garment-fold/ovrtx/provenance.json">渲染与逐帧记录</a></figcaption>
+</figure>
+```
 
 ## 同一张桌子，同一套动作
 
