@@ -299,6 +299,21 @@
       "relations": [{"type": "related", "target": "task-success"}, {"type": "related", "target": "contact-force"}, {"type": "related", "target": "positive-negative-control"}]
     },
     {
+      "id": "mjbench-step-timing",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "mjbench-step-timing.html",
+      "distillation": true,
+      "updated": "2026-12-01",
+      "topic": "solvers-runtime",
+      "tags": {"zh": ["MuJoCo", "性能回归", "接触工作量"], "en": ["MuJoCo", "performance regression", "contact workload"]},
+      "name": {"zh": "mjbench 测到 MuJoCo 快了 9.34 倍，快在哪？", "en": "Where does mjbench’s 9.34× MuJoCo speedup come from?"},
+      "aliases": {"zh": ["mjbench", "逐提交计时"], "en": ["mjbench", "per-commit timing"]},
+      "summary": {"zh": "用软夹爪的两次变化区分接触数量、求解耗时与抓持结果，拆开柔性组加速比的分母。", "en": "Two gripper changes separate contact workload, solver cost and grasp outcome, and explain the denominator of the deformable speedup."},
+      "relations": [{"type": "related", "target": "contact-force"}, {"type": "related", "target": "positive-negative-control"}, {"type": "related", "target": "evidence-boundary"}]
+    },
+    {
       "id": "cfc-character-fluid-coupling",
       "group": "synthesis",
       "level": "core",
