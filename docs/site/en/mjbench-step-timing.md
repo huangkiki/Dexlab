@@ -13,6 +13,18 @@ Kevin Zakka’s dashboard, captured December 1, 2026. Select the preview to open
 </details>
 ```
 
+(contact-count)=
+## Does every build get the same contact count?
+
+Imagine lowering a pen tip onto a desk and lifting it again. For the tip alone, the contact count goes **0 → 1 → 0**. The motion is prescribed. The simulation detects contacts at each step. In the ALOHA pot scene, both builds replay the same controls from the same initial state. The runner adds up the detected contacts and divides by **2,800 steps**. About 12 contacts means **the average per step across the whole scene**. Even identical averages can hide a different finger touching the lid at a different time. [Scene and step count](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/config/scenes.json) · [Counter and averaging](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/runner/testspeed.cc)
+
+On November 27, MuJoCo removed redundant bounding-box tests during collision detection. The same two measured builds (`6e384ace0` → `27ebadaaa`) saved different amounts of time on different tasks. The table uses drift-corrected single-build timings. [Upstream change](https://github.com/google-deepmind/mujoco/commit/27ebadaaab56486ba1ab52caed9610915b708bdf) · [Record A](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/6e384ace0.json) · [Record B](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/27ebadaaa.json)
+
+| Task (opens the author's A/B view) | µs/step, A → B | Time saved | Mean contacts/step, A → B |
+| --- | ---: | ---: | ---: |
+| [ALOHA pot lid](https://mjbench.org/#a=6e384ace0&b=27ebadaaa&scene=aloha_pot) | 36.848 → 30.282 | 17.8% | 11.6982 → 11.6982 |
+| [Sharpa Baoding balls](https://mjbench.org/#a=6e384ace0&b=27ebadaaa&scene=sharpa_baoding) | 20.990 → 19.820 | 5.6% | 5.3459 → 5.3459 |
+
 ## What goes into one point?
 
 **Fix the job first.** The selector follows the first-parent history of MuJoCo’s main branch, filtering for changes to designated engine, header and build paths. Models come from pinned MuJoCo and Menagerie revisions. The start state, controls, step count and solver options are part of a scene’s definition. The suite contains nine rigid workloads, three deformable workloads and six probes. Probes expose paths such as PGS, RK4 or engine threading and are accounted for separately from both workload groups. [Commit selector](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/bench/select_commits.py) · [Scene definitions](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/config/scenes.json)
@@ -55,6 +67,33 @@ The bag’s missing history has a concrete explanation. Of its 422 earlier build
 **B · November 3. Comparable workload counts, much cheaper solves.** Commit `8892bf44b` changes the elimination order in sparse Newton solves to reduce fill-in. Think of solving the same simultaneous equations in a different order. The number of original equations stays fixed, but the number of intermediate terms you have to write down can change substantially. The analogy explains computational cost. The force on the box still needs a measurement. Both builds report **360.286 contacts, 3,629.16 rows and 2.14429 iterations per step** at the published precision. Corrected step time fell from **115.650 to 4.6748 ms**, about **24.74×**, and the largest saving was in the solver. The older build had one timing pair, the newer one five. Their state fingerprints differ. To establish equivalent grasps, a follow-up would have to align closing, lift-off and hold and compare box pose, contact impulse and task acceptance throughout. **24.74× compares these two builds. The gripper’s 51.27× compares fitted endpoints almost three months apart.** [Ordering change](https://github.com/google-deepmind/mujoco/commit/8892bf44b07c20f0e4dcd8b8c34ca46683b97b76) · [Before](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8347901f3.json) · [After](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8892bf44b.json)
 
 Open [this A/B comparison on the author’s dashboard](https://mjbench.org/#a=8347901f3&b=8892bf44b&scene=flex_gripper&mean=deformable) and the scene detail reads **25.3×**. It divides the two fitted levels, 118,050 and 4,675 µs/step. The **24.74×** above divides the drift-corrected single-build measurements at the same two commits.
+
+(solver-accuracy)=
+## What can you compare when both contact count and time change?
+
+To decide **which engine build to use for a box lift**, give both builds the same task. The October gripper retained more contacts and took longer per step. That time matters to someone running the scene. To judge what the extra time bought, check whether the box left the ground, how far it slipped, and whether the gripper held it. [October gripper comparison](https://mjbench.org/#a=ea5e711c1&b=871e3725b&scene=flex_gripper&mean=deformable)
+
+To isolate **which solver computes these contact forces faster**, save one solver input just as the gripper closes. Include the body state, masses and inertias, applied forces, contact locations and directions, friction and compliance parameters, and the initial iterate. Give this same problem to both solvers. They now face the same equations, and each force has a corresponding contact to check.
+
+### How does the solver know how hard a wall should push?
+
+Take a stationary **1 kg** box touching an ideal rigid wall. A hand pushes horizontally through the center of the box toward the wall with **10 N**. With the hand force alone, force divided by mass gives an acceleration of **10 m/s²** into the wall. Enforcing the rigid contact brings the acceleration into the wall to zero. That requires the wall to push back with **10 N**. This ideal, single-contact problem has an answer you can calculate by hand.
+
+In a gripper, an extra push from the left finger can turn the box and change the load on the right finger. The solver uses mass, inertia and contact location to work out how a change of force at one point affects motion at the others. It refines the result within the same simulation step. MuJoCo allows compliant contacts. Its default Newton solver works with the accelerations of the system and recovers the contact forces from the result. The rigid wall illustrates how force and motion are related. The gripper’s answer depends on the contact law used for the pads. [MuJoCo 4.0 constraint model and solver algorithms](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#constraint-solver)
+
+### Where does a reference force come from, and when do you stop the clock?
+
+A reference force is the answer used to score a solver. The wall's 10 N follows from force balance. For a linear pad with zero preload and stiffness 2 N/mm, compressing it by 3 mm gives **6 N**. With several fingers, the total force on the box alone cannot tell you each finger’s share. For a numerical comparison, hold that one frame fixed and solve the same model carefully outside the timed run. Check the residual of the equations, then tighten the stopping criteria and verify that the contact forces change by much less than the error you intend to measure. The simulation clock stays on the same frame throughout. This gives a **numerical reference for the chosen model**. Establishing the forces on physical hardware requires independent measurements.
+
+One possible metric is the **largest force error across matched contacts**. Express the forces on the same body in the same coordinate frame. At each contact, take the length of the difference between the two force vectors, then take the largest of those errors in newtons. Suppose the agreed target is a maximum error **≤ 0.1 N**. Measure **how long each solver takes to reach it for the first time**. The following numbers illustrate the timing rule for a single contact in one direction with a reference force of 10.00 N.
+
+| Solver progress | Elapsed time | Computed force | Force error | Decision |
+| --- | ---: | ---: | ---: | --- |
+| Old build first reaches target | 60 µs | 9.96 N | 0.04 N | Stop |
+| New build, intermediate result | 30 µs | 9.60 N | 0.40 N | Continue |
+| New build first reaches target | 45 µs | 9.94 N | 0.06 N | Stop |
+
+Compare **60 and 45 µs** in this example. If the budget runs out first, record that the target was missed. MuJoCo’s internal `tolerance` controls early termination using quantities such as cost improvement and gradient norm. A claim of 0.1 N accuracy requires a force check in newtons. The gripper’s **24.74×** above comes from the author’s whole-step timings. Those records do not measure time to a force-error target. [MuJoCo stopping criteria](https://mujoco.readthedocs.io/en/4.0.0/XMLreference.html#option-tolerance) · [Timing record for the gripper build](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8892bf44b.json)
 
 ## How far does attribution reach?
 
