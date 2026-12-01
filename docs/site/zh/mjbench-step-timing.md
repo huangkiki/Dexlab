@@ -1,6 +1,17 @@
 # mjbench 测到 MuJoCo 快了 9.34 倍，快在哪？
 
-一只软夹爪合拢、夹住盒子并向上提。换一版 MuJoCo，同一个场景每步从 116 毫秒降到不到 5 毫秒。**怎样知道是求解变快了，还是手指碰到盒子的地方变少了？** Kevin Zakka 的 mjbench 把每个受测引擎提交的耗时、接触数、约束行数、求解迭代和阶段计时保存在一起。这样，曲线上一个突然变快或变慢的点，就能追到两个具体构建，检查那一刻引擎在做什么。[作者看板](https://mjbench.org/) · [固定版本源码](https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4)
+一只软夹爪合拢、夹住盒子并向上提。换一版 MuJoCo，同一个场景每步从 116 毫秒降到不到 5 毫秒。**怎样知道是求解变快了，还是手指碰到盒子的地方变少了？** Kevin Zakka 的 mjbench 把每个受测引擎提交的耗时、接触数、约束行数、求解迭代和阶段计时保存在一起。这样，曲线上一个突然变快或变慢的点，就能追到两个具体构建，检查那一刻引擎在做什么。**[打开 mjbench 作者交互看板](https://mjbench.org/)** · [固定版本源码](https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4)
+
+[![Kevin Zakka 的 mjbench 原版看板，柔性组曲线在 11 月初跃升，至 11 月 30 日累计达到 9.34 倍](../_static/research/mjbench-author-dashboard.png)](https://mjbench.org/#a=05c862b5b&b=fa79308f9&mean=deformable)
+
+Kevin Zakka 的原版看板，2026 年 12 月 1 日截取。点击预览进入图中的柔性组时间线，拖动 A、B 两面旗就能换比较区间。要追 11 月初那次跃升，可以直接打开[软夹爪前后两个构建](https://mjbench.org/#a=8347901f3&b=8892bf44b&scene=flex_gripper&mean=deformable)。
+
+```{raw} html
+<details class="explanation">
+<summary>在本文内操作作者看板</summary>
+<iframe title="mjbench 作者交互看板，已选中柔性场景比较区间" src="https://mjbench.org/#a=05c862b5b&amp;b=fa79308f9&amp;mean=deformable" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:min(75vh,46rem);border:0"></iframe>
+</details>
+```
 
 ## 一个点是怎样测出来的？
 
@@ -42,6 +53,8 @@ $$
 **A · 10 月 8 日，接触工作量发生变化。** 固定的 700 步控制让软垫合拢并提盒。提交 `871e3725b` 调整了柔性接触筛减规则，让顶点各自有自由度的柔性体保留更多接触。在前后两个受测构建中，夹爪平均每步接触数从 **93.29 增到 361.04**，约束行从 **2,021.89 增到 3,633.71**，平均迭代从 1.91 增到 2.15。校正耗时从 **75.34 升到 155.47 毫秒/步**，两边各一对测量。求解阶段是平台差异最大的部分。记录支持“这次求解处理的约束变多了”；抬盒高度、滑移和保留接触的力学收益仍需同相位轨迹与受力读回。[筛减规则修改](https://github.com/google-deepmind/mujoco/commit/871e3725bf38b4e004c48ff84b1ea5a24cff0453) · [修改前](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/ea5e711c1.json) · [修改后](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/871e3725b.json)
 
 **B · 11 月 3 日，工作量计数相同，求解成本大降。** 提交 `8892bf44b` 调整稀疏 Newton 系统的消元顺序，减少分解过程中新增的非零项。可以把它理解成用不同顺序做同一道消元题，原有方程数相同，中间要写的项数却会变。这个类比解释的是计算量；盒子受力仍须测量。夹爪前后读回均为 **360.286 个接触、3,629.16 行约束、2.14429 次迭代/步**，校正耗时从 **115.650 降到 4.6748 毫秒/步**，约 **24.74×**。前一构建一对、后一构建五对，主要节省落在求解阶段。两版状态指纹不同；若要断言夹持等效，需要逐步对齐闭合、离地、保持事件，比较盒子位姿、接触冲量和任务判据。**24.74× 是这个相邻构建对；51.27× 是夹爪跨近三个月的首末拟合值。** [重排实现](https://github.com/google-deepmind/mujoco/commit/8892bf44b07c20f0e4dcd8b8c34ca46683b97b76) · [修改前](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8347901f3.json) · [修改后](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8892bf44b.json)
+
+打开[作者看板的这组 A/B 对照](https://mjbench.org/#a=8347901f3&b=8892bf44b&scene=flex_gripper&mean=deformable)，场景详情显示 **25.3×**。看板用两段拟合平台的 118,050 和 4,675 微秒/步作比；上文的 **24.74×** 用同两个构建各自的单点校正耗时作比。
 
 ## 看板能把原因追多深？
 

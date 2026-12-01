@@ -1,6 +1,17 @@
 # Where does mjbench’s 9.34× MuJoCo speedup come from?
 
-A soft gripper closes on a box and lifts it. Change the MuJoCo build, and the same scene goes from 116 milliseconds per physics step to less than five. **Did the solver get faster, or did the fingers make fewer contacts with the box?** Kevin Zakka’s mjbench preserves contact counts, constraint rows, solver iterations and stage timings alongside the elapsed time for each measured engine commit. A jump in its chart can be traced to two specific builds and the work the engine did on each. [Author’s dashboard](https://mjbench.org/) · [Pinned repository](https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4)
+A soft gripper closes on a box and lifts it. Change the MuJoCo build, and the same scene goes from 116 milliseconds per physics step to less than five. **Did the solver get faster, or did the fingers make fewer contacts with the box?** Kevin Zakka’s mjbench preserves contact counts, constraint rows, solver iterations and stage timings alongside the elapsed time for each measured engine commit. A jump in its chart can be traced to two specific builds and the work the engine did on each. **[Open the author’s interactive mjbench dashboard](https://mjbench.org/)** · [Pinned repository](https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4)
+
+[![Kevin Zakka’s original mjbench dashboard showing an early-November jump in the deformable curve and a cumulative 9.34× speedup by November 30](../_static/research/mjbench-author-dashboard.png)](https://mjbench.org/#a=05c862b5b&b=fa79308f9&mean=deformable)
+
+Kevin Zakka’s dashboard, captured December 1, 2026. Select the preview to open the matching deformable timeline. Drag flags A and B to change the comparison window. To inspect the early-November jump, open [the two adjacent gripper builds](https://mjbench.org/#a=8347901f3&b=8892bf44b&scene=flex_gripper&mean=deformable).
+
+```{raw} html
+<details class="explanation">
+<summary>Explore the author’s dashboard within this article</summary>
+<iframe title="Interactive mjbench dashboard with the deformable comparison selected" src="https://mjbench.org/#a=05c862b5b&amp;b=fa79308f9&amp;mean=deformable" loading="lazy" referrerpolicy="no-referrer" style="display:block;width:100%;height:min(75vh,46rem);border:0"></iframe>
+</details>
+```
 
 ## What goes into one point?
 
@@ -42,6 +53,8 @@ The bag’s missing history has a concrete explanation. Of its 422 earlier build
 **A · October 8. More contacts reached the solver.** A fixed 700-step control sequence closes the soft pads and lifts the box. Commit `871e3725b` changes contact reduction so a flex with degrees of freedom at its vertices can retain more contacts. Across adjacent measured builds, mean contacts per step rose from **93.29 to 361.04**, scalar constraint rows from **2,021.89 to 3,633.71**, and iterations from 1.91 to 2.15. Corrected time rose from **75.34 to 155.47 ms/step**, with one timing pair on either side. The solver accounted for the largest change between fitted plateaus. The measurements establish that the engine handled more constraints. Determining what the extra contacts did for the grasp would require lift height, slip and forces aligned to the same phases. [Contact reduction change](https://github.com/google-deepmind/mujoco/commit/871e3725bf38b4e004c48ff84b1ea5a24cff0453) · [Before](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/ea5e711c1.json) · [After](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/871e3725b.json)
 
 **B · November 3. Comparable workload counts, much cheaper solves.** Commit `8892bf44b` changes the elimination order in sparse Newton solves to reduce fill-in. Think of solving the same simultaneous equations in a different order. The number of original equations stays fixed, but the number of intermediate terms you have to write down can change substantially. The analogy explains computational cost. The force on the box still needs a measurement. Both builds report **360.286 contacts, 3,629.16 rows and 2.14429 iterations per step** at the published precision. Corrected step time fell from **115.650 to 4.6748 ms**, about **24.74×**, and the largest saving was in the solver. The older build had one timing pair, the newer one five. Their state fingerprints differ. To establish equivalent grasps, a follow-up would have to align closing, lift-off and hold and compare box pose, contact impulse and task acceptance throughout. **24.74× compares these two builds. The gripper’s 51.27× compares fitted endpoints almost three months apart.** [Ordering change](https://github.com/google-deepmind/mujoco/commit/8892bf44b07c20f0e4dcd8b8c34ca46683b97b76) · [Before](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8347901f3.json) · [After](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8892bf44b.json)
+
+Open [this A/B comparison on the author’s dashboard](https://mjbench.org/#a=8347901f3&b=8892bf44b&scene=flex_gripper&mean=deformable) and the scene detail reads **25.3×**. It divides the two fitted levels, 118,050 and 4,675 µs/step. The **24.74×** above divides the drift-corrected single-build measurements at the same two commits.
 
 ## How far does attribution reach?
 
