@@ -1,0 +1,72 @@
+{
+  "profile": "adaptive-24g-4c",
+  "effective_service_properties": {
+    "RuntimeMaxUSec": "30min",
+    "TasksMax": "128",
+    "KillMode": "control-group",
+    "LoadState": "loaded"
+  },
+  "effective_limits": {
+    "memory.max": "25769803776",
+    "memory.high": "24696061952",
+    "memory.swap.max": "0",
+    "cpu.max": "400000 100000",
+    "pids.max": "128",
+    "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+  },
+  "initial": {
+    "memory.current": "9211904",
+    "memory.peak": "9605120",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 23443\nuser_usec 17247\nsystem_usec 6195\ncore_sched.force_idle_usec 0\nnr_periods 0\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1",
+    "pids.peak": "2",
+    "pids.events": "max 0",
+    "io.stat": "8:0"
+  },
+  "final": {
+    "memory.current": "11907072",
+    "memory.peak": "687849472",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 76947035\nuser_usec 75793304\nsystem_usec 1153730\ncore_sched.force_idle_usec 0\nnr_periods 773\nnr_throttled 1\nthrottled_usec 6795\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1",
+    "pids.peak": "22",
+    "pids.events": "max 0",
+    "io.stat": "259:0 rbytes=1630208 wbytes=0 rios=56 wios=0 dbytes=0 dios=0\n8:0 rbytes=1122304 wbytes=204800 rios=8 wios=30 dbytes=0 dios=0"
+  },
+  "initial_pressure": {
+    "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=2\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=2",
+    "io.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+  },
+  "final_pressure": {
+    "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "cpu.pressure": "some avg10=0.02 avg60=0.58 avg300=0.26 total=1138332\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=58135",
+    "io.pressure": "some avg10=71.82 avg60=53.33 avg300=24.02 total=91596572\nfull avg10=71.82 avg60=53.31 avg300=24.01 total=91558133"
+  },
+  "started_at_unix_s": 1796193447.1729274,
+  "sampled_peak_cpu_cores": 1.040155887355556,
+  "sampled_peak_read_bytes_s": 53071.008649092786,
+  "sampled_peak_write_bytes_s": 4291.700984334439,
+  "sampling_interval_s": 0.25,
+  "state": "completed",
+  "returncode": 0,
+  "wall_s": 145.86232059201575,
+  "scope": "Whole CPU batch including setup and model loads. Per-step latency comes from each native runner.",
+  "source_receipt_sha256": "04f3848f58d0f81e8345ba498e5fbe2834547f785bb35c0a86eb72cd5a790065",
+  "resource_plan": {
+    "schema_version": 1,
+    "profile": "adaptive-24g-4c",
+    "measurement": null,
+    "complex_model": true,
+    "cpu_cores": 4,
+    "peak_margin": 1.5,
+    "desktop_reserve_gib": 8
+  },
+  "admission": {
+    "available_memory_bytes": 41896648704,
+    "data_free_bytes": 198769442816,
+    "desktop_reserve_bytes": 8589934592,
+    "data_device": "8:0"
+  }
+}
