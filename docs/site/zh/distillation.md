@@ -12,6 +12,7 @@ mask-conditioned-gcrl
 physcapbench
 code-as-policy
 donic-bimanual-tracking
+dexmimicanything-in-hand
 physicsnemo-contact-surrogates
 roboagentlab-episode-evidence
 real2worlds2real-collision-geometry

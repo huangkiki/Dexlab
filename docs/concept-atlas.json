@@ -299,6 +299,21 @@
       "relations": [{"type": "related", "target": "task-success"}, {"type": "related", "target": "contact-force"}, {"type": "related", "target": "positive-negative-control"}]
     },
     {
+      "id": "dexmimicanything-in-hand",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "dexmimicanything-in-hand.html",
+      "distillation": true,
+      "updated": "2026-12-02",
+      "topic": "skills-evaluation",
+      "tags": {"zh": ["手内操作", "局部表面点", "参考跟踪"], "en": ["in-hand manipulation", "local surface points", "reference tracking"]},
+      "name": {"zh": "DMA 怎么用一套控制器转动没见过的工具？", "en": "How does DMA use one controller to turn unfamiliar tools in hand?"},
+      "aliases": {"zh": ["DMA", "DexEmpla", "DexMimicAnything"], "en": ["DMA", "DexEmpla", "DexMimicAnything"]},
+      "summary": {"zh": "比较同预算的局部与全局表征，读清两指接触奖励、未见物体跟踪与真机参考的适用条件。", "en": "Compares local and global point features at the same budget and explains two-finger contact rewards, unseen-object tracking, and hardware reference conditions."},
+      "relations": [{"type": "related", "target": "donic-bimanual-tracking"}, {"type": "related", "target": "task-success"}, {"type": "related", "target": "positive-negative-control"}]
+    },
+    {
       "id": "mjbench-step-timing",
       "group": "synthesis",
       "level": "core",
