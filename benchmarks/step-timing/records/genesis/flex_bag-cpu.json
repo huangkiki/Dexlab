@@ -32,8 +32,8 @@
       "native_joints": 2019,
       "solver_type": "RigidSolver"
     },
-    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+    "next_check": "Import the source flex elements into a deformable solver and read back vertex and contact connectivity before applying controls."
   },
-  "reason_en": "Geometry import returned; replay needs 1 ordered target channels and 3 coupled constraints validated at frame zero.",
-  "reason_zh": "几何导入返回。回放需要在第零帧匹配 1 路控制目标和 3 条耦合约束。"
+  "reason_en": "The native import registered only rigid entities. The source requires 3 flex objects and 1055 vertices before its first collision.",
+  "reason_zh": "导入对象全部进入刚体求解器。第一次碰撞前，源模型需要 3 个柔性体和 1055 个柔性顶点。"
 }

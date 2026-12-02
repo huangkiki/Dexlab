@@ -76,10 +76,16 @@ def probe(args):
             cmd = [*args.reader, source['path']]
             if args.engine in ('sofa', 'superdex'):
                 cmd = [*args.reader, str(Path(__file__).resolve()), 'read', args.engine, source['path']]
+            readback = None
             try:
                 run = subprocess.run(cmd, capture_output=True, text=True, errors='replace', timeout=40, env=env)
                 output = safe_message('\n'.join((run.stdout+'\n'+run.stderr).splitlines()[-14:]), source)
                 status = run.returncode
+                if args.engine == 'raisim':
+                    counts = re.search(r'native_objects=(\d+),nv=(\d+),actuators=(\d+),sensors=(\d+)', run.stdout)
+                    if counts:
+                        readback = dict(zip(('world_objects','nv','actuators','sensor_set_entries'),
+                                            map(int, counts.groups())))
             except subprocess.TimeoutExpired:
                 output, status = 'Native reader exceeded 40 seconds', 124
             output = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', output)
@@ -87,6 +93,16 @@ def probe(args):
             record['reason_en'] = (f"{READERS[args.engine][0]} did not return a runnable {source['scene']} scene from the source MJCF. "
                                    f"A port must reconstruct {needed}.")
             record['reason_zh'] = f"{READERS[args.engine][1]}未从源 MJCF 返回可运行场景。移植须重建{needed_zh}。"
+            if readback:
+                counts = source['counts']
+                record['evidence']['readback'] = readback
+                channels = f"{readback['nv']}/{counts['nv']} velocity DOFs, {readback['actuators']}/{counts['nu']} actuator entries"
+                record['reason_en'] = f"The native reader constructed {readback['world_objects']} objects ({channels}). " + (
+                    'The native state or actuator dimension differs before the first step.'
+                    if readback['nv'] != counts['nv'] or readback['actuators'] != counts['nu'] else
+                    'A matched observation and actuation replay remains unqualified.')
+                record['reason_zh'] = (f"原生读取器创建 {readback['world_objects']} 个对象。速度自由度 {readback['nv']}/{counts['nv']}，"
+                                       f"执行器条目 {readback['actuators']}/{counts['nu']}（导入值/源值）。仍需核准控制回放。")
         record['evidence']['next_check'] = ('Locate the pinned local UnrealEditor executable and run the same-host batch.'
             if args.engine == 'chaos' else
             f"Rebuild {source['scene']} in this SDK and compare {needed} against the frozen inputs.")

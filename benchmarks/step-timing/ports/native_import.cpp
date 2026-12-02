@@ -13,7 +13,19 @@ int main(int argc, char** argv) {
   try {
 #ifdef USE_RAISIM
     raisim::World world{std::string(argv[1])};
-    std::cout << "native_objects=" << world.getObjList().size() << '\n';
+    size_t dof=0, actuators=0, sensors=0;
+    for (auto* obj:world.getObjList()) {
+      if (obj->getObjectType()==raisim::ObjectType::ARTICULATED_SYSTEM) {
+        auto* as=static_cast<raisim::ArticulatedSystem*>(obj);
+        dof+=as->getDOF();
+        actuators+=as->getActuators().size();
+        for (const auto* set:as->getSensorSets()) sensors+=set->getSensors().size();
+      } else if (obj->getBodyType()==raisim::BodyType::DYNAMIC) {
+        dof+=6;
+      }
+    }
+    std::cout << "native_objects=" << world.getObjList().size() << ",nv=" << dof
+              << ",actuators=" << actuators << ",sensors=" << sensors << '\n';
 #else
     PxDefaultAllocator alloc;
     PxDefaultErrorCallback errors;

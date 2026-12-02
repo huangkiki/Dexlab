@@ -34,9 +34,19 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('upstream', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--expand-humanoid100', action='store_true',
+                        help='Also write an expanded MJCF admission candidate for readers without attach/replicate.')
     args = parser.parse_args()
     config = json.loads((args.upstream / 'config/scenes.json').read_text())
     args.output.mkdir(exist_ok=True, parents=True)
     for s in config['scenes']:
         if s['kind'] == 'workload':
-            (args.output / (s['name'] + '.json')).write_text(json.dumps(snapshot(args.upstream.resolve(), s)))
+            sample = snapshot(args.upstream.resolve(), s)
+            (args.output / (s['name'] + '.json')).write_text(json.dumps(sample))
+            if args.expand_humanoid100 and s['name'] == 'humanoid100':
+                destination = args.output / 'expanded'
+                destination.mkdir(exist_ok=True)
+                xml = destination / 'humanoid100-expanded.xml'
+                mj.mj_saveLastXML(str(xml), mj.MjModel.from_xml_path(sample['path']))
+                normalized = dict(sample, path=str(xml.resolve()), normalized_sha256=hashlib.sha256(xml.read_bytes()).hexdigest())
+                (destination / 'humanoid100.json').write_text(json.dumps(normalized))

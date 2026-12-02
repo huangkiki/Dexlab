@@ -74,6 +74,10 @@ def mismatch(source, observed):
     if c['nflex'] and observed.get('particle_count') == 0:
         return (f"Importer produced zero particles for {c['nflex']} flex objects and {c['nflexvert']} source vertices.",
                 f"导入器对 {c['nflex']} 个柔性体、{c['nflexvert']} 个源顶点返回了零粒子。")
+    if c['nflex'] and observed.get('solver_type') == 'RigidSolver':
+        return (f"The native import registered only rigid entities. The source requires {c['nflex']} flex objects "
+                f"and {c['nflexvert']} vertices before its first collision.",
+                f"导入对象全部进入刚体求解器。第一次碰撞前，源模型需要 {c['nflex']} 个柔性体和 {c['nflexvert']} 个柔性顶点。")
     if source['control'] == 'policy':
         return (f"Model import returned. The {name} policy requires {c['nsensor']} native sensor records before its "
                 f"first {c['nu']}-element action; this import exposes no equivalent observation mapping.",
