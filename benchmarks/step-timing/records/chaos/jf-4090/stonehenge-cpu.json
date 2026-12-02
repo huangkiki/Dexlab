@@ -10,6 +10,8 @@
   "status": "approximate",
   "evidence": {
     "source_sha256": "4a53f150920d0ccabea97e7cc0d3cb750afca448a83fb56d528a5d7577f212e0",
+    "engine_version_readback": "5.8.4-0+UE5",
+    "compiler": "UE Linux SDK bundled clang++ 20.1.8",
     "primitive_bundle_sha256": "bc481fbc79cef894e7667c2e4518156d81bfc99c40c6e032244eee3fde31e71b",
     "adapter_sha256": "5e3516c5afdac7e2c385260915efd3cf23b4e66f34269bc401f1eddcd4b440c2",
     "engine": "UE 5.8.4 native Chaos rigid CPU solver, single scene",
@@ -19384,7 +19386,16 @@
       0.48830674625951903
     ],
     "sequence": "The ball starts on the same path. The first active Chaos sphere/stone manifold appears at step 45, and the MuJoCo nonpositive-distance pair at 51. By the next common sampled state (step 425) the centers differ by 0.488 m. The final ball centers differ by 23.517 m.",
-    "next_control": "Replay the same isolated ball/stone impact with both solvers and compare signed gaps and momentum transfer. The two contact counters use different activation criteria."
+    "next_control": "Replay the same isolated ball/stone impact with both solvers and compare signed gaps and momentum transfer. The two contact counters use different activation criteria.",
+    "source_import": {
+      "scene": "stonehenge",
+      "source": "repo:scenes/stonehenge.xml",
+      "sha256": "4a53f150920d0ccabea97e7cc0d3cb750afca448a83fb56d528a5d7577f212e0",
+      "interchange_can_translate_asset": false,
+      "interchange_can_translate_scene": false,
+      "returned_assets": [],
+      "imported_paths": []
+    }
   },
   "reason_en": "Chaos first observed ball/stone contact at step 45, versus MuJoCo step 51. The final centers of the first dynamic body differ by 23.517 m.",
   "reason_zh": "球石接触在 Chaos 第 45 步首次出现，MuJoCo 为第 51 步。比较结束时，第一个动态物体的中心位置相差 23.517 米。",

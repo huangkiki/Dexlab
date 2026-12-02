@@ -34,6 +34,26 @@ For `COLLECTED_RESULTS`, collect the two sets of four scene CSVs from the projec
 
 ### Editor import results
 
-For every one of the 12 original XML files, Unreal Editor 5.8.4 queried its Interchange asset and scene translators, then executed an automated AssetTools import using the actual frozen file. All 12 attempts reported `Unknown extension 'xml'.` and returned zero assets. The two primitive cases above follow a different native construction path. Every other import record lists the source model features that the adapter for that scene needs to reconstruct.
+For every one of the 12 original XML files, Unreal Editor 5.8.4 queried its Interchange asset and scene translators, then executed an automated AssetTools import using the actual frozen file. All 12 attempts reported `Unknown extension 'xml'.` and returned zero assets. The two primitive cases and the articulated humanoid use explicit native construction. The nine remaining records list the source model features that their Chaos adapters need to reconstruct.
 
 To repeat the import checks, stage `probe_imports.py` alongside the shell scripts and pass `import "$MJBENCH"` after the image argument. The private project produces `Saved/mjbench-imports.json`. The exporter checks each source digest and both translator responses before writing its record.
+
+### Articulated humanoid
+
+The [native humanoid](../records/chaos/jf-4090/humanoid-cpu.json) uses 16 moving bodies, 16 capsules, three spheres and the original floor. The 21 gear-scaled motor commands come from the frozen CtrlNoise generator. The five 20,000-step trials have a median of 130.666 µs per step. Every step had 15 native between-body constraints. The first attempt used the component-level mass override. Welding made the torso 7.698 kg, compared with the source’s 5.854 kg. Applying the original mass, center of mass and principal inertia to each assembled Chaos rigid body restores the reset. The largest relative mass or principal-inertia error is below 5.3 × 10⁻⁸.
+
+The torso positions first differ by 5 cm at step 89. The Chaos torso falls below 0.8 m at step 114, seven steps before MuJoCo. After 100 simulated seconds the centers differ by 0.841 m. The ankle has two source hinge pivots 4 cm apart. Chaos combines the axes at one point and applies symmetric cone/twist limits. It approximates passive hinge torques from the relative rotation. The native trace contains projected tendon coordinates and the original MuJoCo trace had zero tendon-limit activations. The experiment measures the resulting motion and leaves joint-by-joint cause attribution open.
+
+Generate `humanoid.bin` with the original [control generator](../genesis-humanoid/README.md). Use the MuJoCo 4.0.1 environment and set `XML` to the frozen `model/humanoid/humanoid.xml`. Use an independent private batch directory.
+
+```sh
+python3 "$D/humanoid_input.py" "$XML" "$BATCH/humanoid.tsv"
+python3 "$D/humanoid_reference.py" "$XML" "$BATCH/humanoid.bin" "$REFERENCE"
+cp "$D"/{ChaosBench.cpp,Humanoid.inl,in-container.sh,host-run.sh} "$BATCH/"
+flock "$MEASURE_LOCK" bash "$BATCH/host-run.sh" "$UE_ROOT" "$BUILT_FIXTURE" \
+  "$RUNTIME_FIXTURE" "$BATCH" "$IMAGE_ID" humanoid
+python3 "$D/pack_humanoid.py" "$COLLECTED_RESULTS" "$BATCH/humanoid.tsv" \
+  "$BATCH/humanoid.bin" "$REFERENCE" "$RECORDS/humanoid-cpu.json" "$RECORDS"
+```
+
+The humanoid exporter consumes the import record from the preceding editor probe. Its native inputs are the initialization CSV, the 20,000-frame trajectory CSV, five timing rows, the final cgroup counters and the UE automation report. The physics timer includes the external evaluation and application of the original generalized motor commands and approximate passive torque.

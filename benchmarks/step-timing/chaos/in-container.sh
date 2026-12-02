@@ -20,4 +20,6 @@ test -x "$clang"
 "$clang" @"$comp/ChaosDrop.cpp.o.rsp"
 "$clang" @"$comp/libUnrealEditor-ChaosDrop.so.link.rsp" -lUnrealEditor-Chaos
 cd "$engine"
-Engine/Binaries/Linux/UnrealEditor "$out/project/ChaosDrop.uproject" -DDC-ForceMemoryCache -NullRHI -NoSound -Unattended -NoSplash -NoP4 -NoLiveCoding -NoAnalytics '-ExecCmds=Automation RunTests DexLab.Mjbench;SoftQuit' "-ReportExportPath=$out/report" "-AbsLog=$out/editor.log" -stdout >"$out/editor.stdout" 2>&1
+test_name=DexLab.Mjbench
+if [[ "$mode" == humanoid ]]; then test_name=DexLab.Humanoid; fi
+Engine/Binaries/Linux/UnrealEditor "$out/project/ChaosDrop.uproject" -DDC-ForceMemoryCache -NullRHI -NoSound -Unattended -NoSplash -NoP4 -NoLiveCoding -NoAnalytics "-ExecCmds=Automation RunTests $test_name;SoftQuit" "-ReportExportPath=$out/report" "-AbsLog=$out/editor.log" -stdout >"$out/editor.stdout" 2>&1

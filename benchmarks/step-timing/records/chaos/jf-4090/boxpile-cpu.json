@@ -10,6 +10,8 @@
   "status": "approximate",
   "evidence": {
     "source_sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+    "engine_version_readback": "5.8.4-0+UE5",
+    "compiler": "UE Linux SDK bundled clang++ 20.1.8",
     "primitive_bundle_sha256": "e3b33a38c4c2b2726d0ab6f824ef4d81db8f9e1323d14b8948b987dae8af6957",
     "adapter_sha256": "5e3516c5afdac7e2c385260915efd3cf23b4e66f34269bc401f1eddcd4b440c2",
     "engine": "UE 5.8.4 native Chaos rigid CPU solver, single scene",
@@ -8827,7 +8829,16 @@
       0.1257333400861082
     ],
     "sequence": "Source reset matched. The first box has moved 0.126 m away from the reference by step 200, before wall contact. Chaos first generates an active wall manifold at 333. MuJoCo reports nonpositive-distance contact at 370. At the final step 11 Chaos box centers and 5 source box centers are outside the wall faces.",
-    "next_control": "Measure signed surface separations and normal impulses over the first floor and wall encounter."
+    "next_control": "Measure signed surface separations and normal impulses over the first floor and wall encounter.",
+    "source_import": {
+      "scene": "boxpile",
+      "source": "mj:test/benchmark/testdata/boxpile.xml",
+      "sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+      "interchange_can_translate_asset": false,
+      "interchange_can_translate_scene": false,
+      "returned_assets": [],
+      "imported_paths": []
+    }
   },
   "reason_en": "Chaos first observed box/side-wall contact at step 333, versus MuJoCo step 370. The final centers of the first dynamic body differ by 26.146 m.",
   "reason_zh": "墙面接触在 Chaos 第 333 步首次出现，MuJoCo 为第 370 步。比较结束时，第一个动态物体的中心位置相差 26.146 米。",

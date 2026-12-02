@@ -13,8 +13,15 @@ mkdir -p "$out/project" "$out/cache" "$out/report"
 cp -a "$prior/project/." "$out/project/"
 mkdir -p "$out/project/Intermediate"
 cp -a "$runtime/project/Intermediate/TargetInfo.json" "$out/project/Intermediate/"
-cp "$out/ChaosBench.cpp" "$out/project/Source/ChaosDrop/ChaosDrop.cpp"
-cp "$out/"*.tsv "$out/project/"
+if [[ "$mode" != import ]]; then
+    cp "$out/ChaosBench.cpp" "$out/project/Source/ChaosDrop/ChaosDrop.cpp"
+    cp "$out/"*.tsv "$out/project/"
+fi
+if [[ "$mode" == humanoid ]]; then
+    cp "$out/Humanoid.inl" "$out/project/Source/ChaosDrop/"
+    printf '\n#include "Humanoid.inl"\n' >> "$out/project/Source/ChaosDrop/ChaosDrop.cpp"
+    cp "$out/humanoid.bin" "$out/project/"
+fi
 python3 - "$prior" "$out" <<'PY'
 from pathlib import Path
 import sys

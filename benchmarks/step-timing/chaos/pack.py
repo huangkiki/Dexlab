@@ -181,6 +181,8 @@ def pack_primitive(batch, model, destination):
     )
     base["evidence"] = dict(
         source_sha256=spec["source_sha256"],
+        engine_version_readback="5.8.4-0+UE5",
+        compiler="UE Linux SDK bundled clang++ 20.1.8",
         primitive_bundle_sha256=sha(model),
         adapter_sha256=sha(HERE / "ChaosBench.cpp"),
         engine="UE 5.8.4 native Chaos rigid CPU solver, single scene",
@@ -251,6 +253,14 @@ def pack_primitive(batch, model, destination):
         if name == "boxpile"
         else "Replay the same isolated ball/stone impact with both solvers and compare signed gaps and momentum transfer. The two contact counters use different activation criteria."
     )
+    previous = destination / f"{name}-cpu.json"
+    if previous.exists():
+        old = load(previous)
+        if old["machine"] != MACHINE or old["version"] != base["version"]:
+            raise ValueError("Destination belongs to a different host/release")
+        imported = old["evidence"].get("source_import")
+        if imported and imported["sha256"] == spec["source_sha256"]:
+            e["source_import"] = imported
     save(base, destination)
 
 

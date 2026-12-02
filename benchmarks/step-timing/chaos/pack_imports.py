@@ -59,9 +59,8 @@ def main():
     rows = {x["scene"]: x for x in load(args.captured)}
     if len(rows) != 12:
         raise ValueError("Expected each of the twelve frozen inputs")
-    for scene, (en, zh) in REQUIREMENTS.items():
+    for scene, result in rows.items():
         record = load(RECORDS / "chaos" / f"{scene}-cpu.json")
-        result = rows[scene]
         if result["sha256"] != record["evidence"]["source_sha256"]:
             raise ValueError(f"Wrong asset: {scene}")
         if (
@@ -73,6 +72,18 @@ def main():
             raise ValueError(
                 f"Inspect the actual native asset before classifying {scene}"
             )
+        file = args.out / f"{scene}-cpu.json"
+        if file.exists():
+            native = load(file)
+            if native["machine"] != MACHINE or native["version"] != record["version"]:
+                raise ValueError(f"Wrong destination machine or release: {scene}")
+            if native["status"] in ("approximate", "measured", "diverged"):
+                native["evidence"]["source_import"] = result
+                save(native, args.out)
+                continue
+        if scene not in REQUIREMENTS:
+            continue
+        en, zh = REQUIREMENTS[scene]
         data = record["evidence"]
         record.update(
             machine=MACHINE,
