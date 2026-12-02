@@ -1,4 +1,4 @@
-# Closed-loop Go1 and articulated Bullet ports
+# Closed-loop robot ports
 
 MuJoCo 4.0.1 compiles the frozen MJCF and exports the Go1's 12 joint axes, inertias, collision shapes, actuator parameters, initial state and 160 × 160 terrain grid. The original `runner/policy.h` supplies the network and updates its previous-action state. At each 50 Hz control tick the adapter assembles the 33 sensor values from the native robot. These are the IMU's local velocity and angular velocity, world up in the trunk frame, 12 joint positions and 12 joint velocities. The source's previous-action state supplies 12 more network inputs. The adapter holds each target for four 5 ms physical steps. It recomputes the original clipped PD torque from native joint feedback every physical step.
 
@@ -35,4 +35,12 @@ For the two-arm ALOHA kitchen task, compile the entire set of active collision g
 "$MJ_PYTHON" "$PORT/export_aloha.py" "$UPSTREAM/scenes/aloha/pot.xml" "$RUN/aloha"
 "$BULLET_PYTHON" "$PORT/bullet_aloha.py" "$UPSTREAM" "$RUN/aloha" \
   "$PORT/../aloha/reference.json" "$RUN/bullet-aloha.json"
+```
+
+
+For Sharpa, Genesis runs the frozen `sharpa_baoding.xml` hand and its two balls, including the rotating target hinge. The original `scenes/check_policy.py` network receives 60 native sensor scalars and its own previous 23 actions at 50 Hz. The first packet and action are checked against the original MuJoCo initialization. Every 2 ms the port applies the 22 finger servos and target velocity servo with the source gains and force limits. Every tenth step it checks each ball's palm-relative height (0–130 mm), distance from the target trajectory's center (75 mm limit) and in-plane distance to its own moving target (20 mm limit), following the author's `sharpa_baoding_check.py`. The JSON reports turns and tracking errors for both engines over all 1,000 control ticks. A difference of one or more revolutions from the reference or a failed author tracking check withholds timing. Five warmed CPU repeats on qualifying runs time only the synchronous native physics step. The port preserves the original zero rotor armature on the target hinge. Pass `--importer-default-armature` to reproduce the default Genesis behavior and inspect the resulting target torque and speed at the saved checkpoints.
+
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 taskset -c 8 "$GENESIS_PYTHON" \
+  "$PORT/genesis_sharpa.py" "$UPSTREAM" "$RUN/sharpa-genesis.json"
 ```
