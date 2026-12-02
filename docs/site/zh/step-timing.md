@@ -13,6 +13,14 @@
 <script defer src="../../step-timing/board.js"></script>
 ```
 
+## 从两个场景读计时
+
+箱堆从同一初态释放后，Bullet 在第 343 步首次碰墙，MuJoCo 在第 370 步首次碰墙。因此表中两条耗时各自包含了不同的接触过程。另一个例子是 ALOHA。两臂收到相同的 2,800 行指令，Drake 左指对锅盖的有效接触在第 1,002 步结束；到第 1,200 步，锅盖在 Drake 中高 0.118 米，在 MuJoCo 中高 0.261 米。点开回放，实线是锅盖，虚线是胡萝卜。
+
+```{raw} html
+<p><a data-step-selection href="#source=local&amp;scene=boxpile&amp;device=cpu&amp;la=records%2Fmujoco%2Fboxpile.json&amp;lb=records%2Fbullet%2Fboxpile.json">箱堆接触与耗时</a> · <a data-step-selection href="#source=local&amp;scene=aloha_pot&amp;device=cpu&amp;la=records%2Fmujoco%2Faloha_pot.json&amp;lb=records%2Fdrake%2Faloha_pot-cpu.json&amp;view=replay">打开 ALOHA 高度曲线</a></p>
+```
+
 ## 数据与口径
 
 作者历史来自 Kevin Zakka 的 mjbench 快照 `99ba1d5`。Threadripper 7960X 上的 **607 个实测构建**各有一份记录，另有一份空的未构建清单。原始 JSON 保存各次计时，历史曲线展示单构建的漂移校正耗时，拟合平台用于比较跨版本变化。打开下面的预览，观察软夹爪在选定 A、B 版本的曲线、平均接触数和约束行。

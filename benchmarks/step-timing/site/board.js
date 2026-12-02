@@ -96,6 +96,10 @@
     const rows=[a,b].filter(r=>r?.height_trace?.length);
     if (!rows.length) return null;
     const panel=el("details");
+    panel.open=state().get("view")==="replay";
+    panel.addEventListener("toggle",()=>{
+      if (panel.isConnected) remember({view:panel.open?"replay":null});
+    });
     panel.append(el("summary",t("Untimed replay · lid and carrot height","未计时回放 · 锅盖和胡萝卜的高度")));
     const length=Math.max(...rows.flatMap(r=>r.height_trace.map(f=>f[0])));
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -192,7 +196,7 @@
       || available.find(r=>r.engine===preferred) || fallback;
     const a = choose("la", "mujoco", available[0]);
     const b = available.length > 1 ? choose("lb", "bullet", available.find(r=>r!==a)) : null;
-    remember({source:"local",scene,device,la:a?.path || null,lb:b?.path || null});
+    remember({source:"local",scene,device,view:scene==="aloha_pot" ? state.get("view") : null,la:a?.path || null,lb:b?.path || null});
     const title = r => names[r.engine]+" "+r.version + (r.native_backend ? " · "+r.native_backend : "");
     const options = available.map(r=>[r.path,title(r)]);
     const controls = el("div",null,"sb-controls");
@@ -255,7 +259,10 @@
       summary.push(evidence);
       if (scene==="aloha_pot") {
         const replay=alohaReplay(a,b);
-        if(replay) summary.push(replay);
+        if (replay) {
+          if (state.get("view")==="replay") summary.unshift(replay);
+          else summary.push(replay);
+        }
       }
     } else summary.push(caption(empty));
     refs.detail.replaceChildren(...summary);
@@ -265,7 +272,7 @@
         && r.version===index.protocol.engines[engine] && r.backend==="cpu" && Number.isFinite(r.us)));
       if (pair.every(Boolean)) {
         examples.append(link(sceneName(s)+" · "+names[e],
-          url({source:"local",device:"cpu",scene:s,la:pair[0].path,lb:pair[1].path})));
+          url({source:"local",device:"cpu",scene:s,view:s==="aloha_pot" ? "replay" : null,la:pair[0].path,lb:pair[1].path})));
       }
     }
     const provenance=el("p",null,"sb-links");
@@ -286,9 +293,7 @@
           url({source:"local",scene:s.name,device,lb:r.path,la:peer?.path || null}));
         cell.className="sb-cell sb-"+r.status;
         cell.title=names[engine]+" · "+sceneName(s.name)+" · "+statuses[r.status];
-        cell.addEventListener("click",event=>{
-          if(!event.ctrlKey && !event.metaKey && !event.shiftKey) root.scrollIntoView({block:"start"});
-        });
+        cell.dataset.stepSelection="";
         row.push(cell);
       }
       return row;
@@ -366,7 +371,7 @@
     const builds=commits.map(c=>[c.short,c.date.slice(0,10)+" · "+c.short]);
     const row=d.series[scene];
     const ca=commits[a].short, cb=commits[b].short;
-    remember({source:"history",scene,a:ca,b:cb});
+    remember({source:"history",scene,view:null,a:ca,b:cb});
     const hash="#"+new URLSearchParams({a:ca,b:cb,scene,mean:index.scenes.find(s=>s.name===scene).group});
     const choices=el("div",null,"sb-controls");
     choices.append(field(t("Scene","场景"),index.scenes.map(s=>[s.name,sceneName(s.name)]),scene,v=>set({scene:v})),
@@ -411,6 +416,10 @@
   }
   try {
     index=await json("index.json");
+    document.addEventListener("click",event=>{
+      if (event.target.closest('a[data-step-selection], .sb-links a[href^="#source=local"]') &&
+          !event.ctrlKey && !event.metaKey && !event.shiftKey) root.scrollIntoView({block:"start"});
+    });
     addEventListener("hashchange",()=>render().catch(e=>refs.detail.replaceChildren(caption(e.message))));
     await render();
   } catch(e) { refs.detail.replaceChildren(caption(t("Could not load the evidence","未能读取证据")+" · "+e.message)); }

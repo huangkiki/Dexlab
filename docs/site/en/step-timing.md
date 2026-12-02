@@ -13,6 +13,14 @@ Choose a scene and two records to see how much wall time one physics step takes.
 <script defer src="../../step-timing/board.js"></script>
 ```
 
+## Reading two scene timings
+
+Starting from the same pile, Bullet first struck the wall at step 343 and MuJoCo at step 370. Each timing therefore includes a different sequence of contacts. In ALOHA, both arms received the same 2,800 control rows. In Drake the left fingers last loaded the lid at step 1,002. By step 1,200 it was 0.118 m high in Drake and 0.261 m in MuJoCo. In the replay, solid lines track the lid and dashed lines the carrot.
+
+```{raw} html
+<p><a data-step-selection href="#source=local&amp;scene=boxpile&amp;device=cpu&amp;la=records%2Fmujoco%2Fboxpile.json&amp;lb=records%2Fbullet%2Fboxpile.json">Box contacts and timing</a> · <a data-step-selection href="#source=local&amp;scene=aloha_pot&amp;device=cpu&amp;la=records%2Fmujoco%2Faloha_pot.json&amp;lb=records%2Fdrake%2Faloha_pot-cpu.json&amp;view=replay">Open ALOHA height traces</a></p>
+```
+
 ## Data and timing
 
 The upstream history comes from Kevin Zakka’s mjbench snapshot `99ba1d5`. The Threadripper 7960X series has **607 measured builds**, one file per build, plus an empty ledger of unbuilt commits. The raw JSON holds repeated timings, the history plot shows drift-corrected builds, and the fitted levels describe sustained changes. Open the preview to inspect the soft gripper’s step time, contact count and constraint rows at A and B.
