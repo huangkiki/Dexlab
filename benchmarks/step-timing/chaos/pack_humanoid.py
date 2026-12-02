@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from statistics import mean, median
 
+from free_body_checks import free_body_checks
 from pack import HERE, MACHINE, counters, load, save, sha, table
 
 
@@ -22,6 +23,10 @@ def main():
     a = ap.parse_args()
     with a.spec.open() as f:
         spec = list(csv.reader(f, delimiter="\t"))
+    block = load(a.admitted)
+    name, steps = block["scene"], int(spec[0][1])
+    if steps != block["steps"]:
+        raise ValueError("Scene step count mismatch")
     bodies = {
         int(row[1]): dict(
             mass=float(row[11]),
@@ -35,8 +40,8 @@ def main():
     axes = [r for r in spec if r[0] == "hinge"]
     if sorted(int(r[2]) for r in axes) != list(range(21)):
         raise ValueError("Incomplete native motor map")
-    obs = table(a.batch / "humanoid-init.csv")
-    if len(obs) != 16:
+    obs = table(a.batch / f"{name}-init.csv")
+    if [int(r["id"]) for r in obs] != list(bodies):
         raise ValueError("Missing native links")
     errors = {
         "mass_relative": 0.0,
@@ -64,18 +69,17 @@ def main():
             errors["inertia_relative"] = max(
                 errors["inertia_relative"], abs(x1 - x2) / x2
             )
-    trace = table(a.batch / "humanoid-trace.csv")
+    trace = table(a.batch / f"{name}-trace.csv")
     reference = table(a.source)
-    if len(reference) != 20000 or any(
+    if len(reference) != steps or any(
         int(r["step"]) != i for i, r in enumerate(reference, 1)
     ):
-        raise ValueError("Incomplete original 20,000-step reference")
+        raise ValueError("Incomplete original reference")
     if not trace or any(
         int(r["step"]) != i or int(r["simulation_frame"]) != i
         for i, r in enumerate(trace, 1)
     ):
         raise ValueError("Empty or bad native frame sequence")
-    block = load(a.admitted)
     prev = block["evidence"]["source_import"]
     req = block["evidence"]["required_counts"]
     cols = ("torso_x", "torso_y", "torso_z")
@@ -102,19 +106,19 @@ def main():
 
     checkpoints = [
         witness(i - 1)
-        for i in (1, 10, 50, 100, 200, 500, 1000, 5000, 10000, 15000, 20000)
+        for i in sorted({1, 10, 50, 100, 200, 500, 1000, 5000, 10000, 15000, steps})
         if i <= len(trace)
     ]
     counts = [int(x["active_points"]) for x in trace]
-    samples_path = a.batch / "humanoid-samples.csv"
+    samples_path = a.batch / f"{name}-samples.csv"
     samples = []
     if samples_path.is_file():
         with samples_path.open(encoding="utf-8-sig") as f:
             samples = [list(map(float, r)) for r in csv.reader(f)]
     completed = (
-        len(trace) == 20000
+        len(trace) == steps
         and len(samples) == 5
-        and all(row[1] == 20000 for row in samples)
+        and all(row[1] == steps for row in samples)
     )
     timings = [s[2] for s in samples]
     med = median(timings) if timings else None
@@ -159,7 +163,11 @@ def main():
         initial_native_readback=obs,
         contact_material="All source body geometries have condim 1. With zero native body friction, unit floor friction and maximum combination, body/body contacts have zero sliding friction while body/floor contacts have unit sliding friction.",
         reset_mass_fix="Assign compiled mass, principal inertia and center-of-mass pose through Chaos native rigid-body setters after welding compound shapes. The initial native torque/free-body state is read back independently.",
-        source_tendon_limit_active_steps=0,
+        source_tendon_limit_active_steps=sum(
+            int(r["tendon_limit_active"]) for r in reference
+        )
+        if "tendon_limit_active" in reference[0]
+        else None,
         checks=checkpoints,
         first_gap_over_0_05m=gap,
         first_gap_over_0_1m=first_gap(0.1),
@@ -233,6 +241,49 @@ def main():
             f"The torso first moved at least 5 cm away from the reference at step {gap['step']}. "
             f"It passed below 0.8 m at step {e['native_first_step_below_0_8m']} in Chaos and step {e['source_first_step_below_0_8m']} in MuJoCo. "
             "The ankle pivots, angular-limit geometry and passive torques differ. Isolating them requires controlled joint-level tests."
+        )
+    if name == "humanoid100":
+        extra = free_body_checks(
+            spec, a.batch, reference, a.source.with_name("free-reference.csv")
+        )
+        e.update(extra)
+        e["source_reference_sha256"] = sha(a.source)
+        e["source_free_trajectory_sha256"] = sha(
+            a.source.with_name("free-reference.csv")
+        )
+        e["native_output_sha256"] = {
+            p.name: sha(p) for p in sorted(a.batch.glob(f"{name}-*.csv"))
+        }
+        warnings = [
+            row["event"]["message"]
+            for row in tests[0]["entries"]
+            if row["event"]["type"] == "Warning"
+        ]
+        if warnings == ["LogInit: Querying IsUsingWayland before SDL is initialized"]:
+            e["automation"]["warning_summary"] = (
+                "Startup queried the display backend before SDL initialization in the headless editor."
+            )
+        e["native"] += (
+            " 100 additional dynamic free bodies use 20 each of sphere, box, capsule, cylinder and ellipsoid. There are no joints connecting them to the arena or humanoid."
+        )
+        e["geometry_mapping"] = (
+            "Cylinder collision uses a 32-sided rigid convex prism. Ellipsoid collision uses a convex hull of 32 azimuth samples and 16 polar divisions. The other 60 free shapes are native box, sphere and capsule primitives."
+        )
+        e["contact_material"] = (
+            "Free bodies and arena use native unit sliding friction. Human body/body sliding friction is zero. The 20 original cylinders can transmit contact torsional friction (condim 4); the native material does not implement that coefficient."
+        )
+        starts = extra["first_contact_steps"]["free_static"]
+        end = max(
+            x["max_final_gap_m"] for x in extra["final_free_gap_by_family"].values()
+        )
+        block["reason_en"] += (
+            f" All 100 free bodies were simulated. First free-body/arena contact was at step {starts['chaos']} in Chaos and {starts['mujoco']} in MuJoCo. At the end the largest free-body center difference was {end:.3f} m. Cylinders and ellipsoids used faceted collision hulls."
+        )
+        block["reason_zh"] += (
+            f"100 个自由刚体全部参与仿真。自由物体首次接触场地为 Chaos 第 {starts['chaos']} 步、MuJoCo 第 {starts['mujoco']} 步。结束时自由物体中心最大相差 {end:.3f} 米。圆柱和椭球使用多面凸包。"
+        )
+        e["next_check"] += (
+            " Isolate free-body first impact using the same incoming velocity, signed contact gap, shape pair and normal/tangential impulse; compare finer convex hulls before attributing the later center differences."
         )
     block["evidence"] = e
     save(block, a.out)

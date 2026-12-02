@@ -24,20 +24,22 @@ def main():
     if key >= 0:
         mj.mj_resetDataKeyframe(m, d, key)
     mj.mj_forward(m, d)
-    if m.nu != 21 or m.nv != 27 or np.any(d.qvel):
-        raise ValueError("Unexpected single-humanoid reset")
+    tasks = {"humanoid": (20000, 17, 27), "humanoid100": (1500, 117, 627)}
+    steps, nbody, nv = tasks[args.xml.stem]
+    if (m.nu, m.nbody, m.nv) != (21, nbody, nv) or np.any(d.qvel):
+        raise ValueError("Unexpected frozen humanoid reset")
     rows = []
 
     def put(*values):
         rows.append("\t".join(map(str, values)))
 
-    put("header", 20000, m.opt.timestep, *m.opt.gravity)
+    put("header", steps, m.opt.timestep, *m.opt.gravity)
     for i in range(1, m.nbody):
         put(
             "body",
             i,
             m.body_parentid[i],
-            m.body(i).name,
+            m.body(i).name or f"free_{i}",
             *d.xpos[i],
             *quat(d.xmat[i]),
             m.body_mass[i],
@@ -47,7 +49,7 @@ def main():
         )
     for i in range(m.ngeom):
         kind = mj.mjtGeom(m.geom_type[i]).name.removeprefix("mjGEOM_").lower()
-        if kind not in {"plane", "capsule", "sphere"}:
+        if kind not in {"plane", "capsule", "sphere", "box", "cylinder", "ellipsoid"}:
             raise ValueError(kind)
         put(
             "geom",

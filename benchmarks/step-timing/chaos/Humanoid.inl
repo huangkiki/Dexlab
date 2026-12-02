@@ -4,6 +4,9 @@
 #include "Math/RotationMatrix.h"
 #include "Physics/PhysicsInterfaceTypes.h"
 #include "Chaos/ChaosEngineInterface.h"
+#ifdef DEXLAB_HUMANOID100
+#include "Humanoid100Geometry.inl"
+#endif
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FChaosHumanoid, "DexLab.Humanoid", EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
 
 namespace {
@@ -15,15 +18,15 @@ struct FHumBody {
     FString Name; int32 Parent=0; double Mass=0;
     FVector Pos,Com,Inertia; FQuat Q,InertiaFrame;
     TArray<FHumGeom> Shapes; TArray<FHinge> Hinges;
-    UShapeComponent* Root=nullptr; FTransform Reset;
+    UPrimitiveComponent* Root=nullptr; TArray<UPrimitiveComponent*> Parts; FTransform Reset;
 };
 FQuat SourceQ(const TArray<FString>& F,int32 N) {
     return FQuat(-FCString::Atod(*F[N]),FCString::Atod(*F[N+1]),-FCString::Atod(*F[N+2]),FCString::Atod(*F[N+3]));
 }
-bool ReadHumanoid(const FString& Dir,TArray<FHumBody>& Bodies,TArray<uint8>& Controls,int32& Steps,double& Dt) {
+bool ReadHumanoid(const FString& Dir,const FString& Name,TArray<FHumBody>& Bodies,TArray<uint8>& Controls,int32& Steps,double& Dt) {
     TArray<FString> Rows, F; Bodies.AddDefaulted();
-    if (!FFileHelper::LoadFileToStringArray(Rows,*(Dir/TEXT("humanoid.tsv"))) ||
-        !FFileHelper::LoadFileToArray(Controls,*(Dir/TEXT("humanoid.bin")))) return false;
+    if (!FFileHelper::LoadFileToStringArray(Rows,*(Dir/(Name+TEXT(".tsv")))) ||
+        !FFileHelper::LoadFileToArray(Controls,*(Dir/(Name+TEXT(".bin"))))) return false;
     for (const FString& Row:Rows) {
         Row.ParseIntoArray(F,TEXT("\t"),true);
         if (F[0]==TEXT("header")) { Steps=FCString::Atoi(*F[1]); Dt=FCString::Atod(*F[2]); continue; }
@@ -41,7 +44,8 @@ bool ReadHumanoid(const FString& Dir,TArray<FHumBody>& Bodies,TArray<uint8>& Con
             H.Low=FCString::Atod(*F[9]); H.High=FCString::Atod(*F[10]); H.Stiff=FCString::Atod(*F[11]); H.Damp=FCString::Atod(*F[12]); H.Gear=FCString::Atod(*F[13]);
         } else return false;
     }
-    return Bodies.Num()==17 && Steps==20000 && Controls.Num()==Steps*21*int32(sizeof(double));
+    const bool MatchingTask=Name==TEXT("humanoid100") ? (Bodies.Num()==117 && Steps==1500) : (Bodies.Num()==17 && Steps==20000);
+    return MatchingTask && Controls.Num()==Steps*21*int32(sizeof(double));
 }
 bool MakeHumanoid(UWorld* W, TArray<FHumBody>& Bodies, TArray<UPhysicsConstraintComponent*>& Joints) {
     for (int32 I=0;I<Bodies.Num();++I) {
@@ -49,12 +53,17 @@ bool MakeHumanoid(UWorld* W, TArray<FHumBody>& Bodies, TArray<UPhysicsConstraint
         if (!B.Shapes.Num()) return false;
         AActor* A=W->SpawnActor<AActor>();
         for (const auto& G:B.Shapes) {
-            UShapeComponent* Shape=nullptr;
+            UPrimitiveComponent* Shape=nullptr;
             FVector Center=G.Pos;
             if (G.Type==TEXT("plane")) { auto* C=NewObject<UBoxComponent>(A); C->InitBoxExtent(FVector(25000.,25000.,100.)); Center.Z-=100.; Shape=C; }
             else if(G.Type==TEXT("capsule")) { auto* C=NewObject<UCapsuleComponent>(A); C->InitCapsuleSize(G.Size.X,G.Size.X+G.Size.Y); Shape=C; }
             else if(G.Type==TEXT("sphere")) { auto* C=NewObject<USphereComponent>(A); C->InitSphereRadius(G.Size.X); Shape=C; }
+            else if (G.Type==TEXT("box")) { auto* C=NewObject<UBoxComponent>(A); C->InitBoxExtent(G.Size); Shape=C; }
+#ifdef DEXLAB_HUMANOID100
+            else if (G.Type==TEXT("ellipsoid") || G.Type==TEXT("cylinder")) Shape=MakeRoundedHull(A,G.Type,G.Size);
+#endif
             else return false;
+            B.Parts.Add(Shape);
             A->AddInstanceComponent(Shape);
             if (!B.Root) A->SetRootComponent(Shape);
             Shape->SetMobility(I? EComponentMobility::Movable:EComponentMobility::Static);
@@ -86,7 +95,7 @@ bool MakeHumanoid(UWorld* W, TArray<FHumBody>& Bodies, TArray<UPhysicsConstraint
         }
     }
     for (int32 I=2;I<Bodies.Num();++I) {
-        auto& B=Bodies[I]; auto& P=Bodies[B.Parent];
+        auto& B=Bodies[I]; if (B.Parent==0) continue; auto& P=Bodies[B.Parent];
         auto* J=NewObject<UPhysicsConstraintComponent>(B.Root->GetOwner());
         B.Root->GetOwner()->AddInstanceComponent(J);
         FQuat Frame=B.Q; FVector Pivot=B.Pos;
@@ -132,10 +141,15 @@ void ApplyOriginalMotors(TArray<FHumBody>& Bodies,const double* U,double* Angles
 }
 bool FChaosHumanoid::RunTest(const FString&) {
     const FString Dir=FPaths::ConvertRelativePathToFull(FPaths::ProjectDir());
+    const bool Many=FParse::Param(FCommandLine::Get(),TEXT("MjbenchHumanoid100"));
+    const FString Name=Many?TEXT("humanoid100"):TEXT("humanoid");
+    auto Saved=[&](const TCHAR* Suffix){return Dir/TEXT("Saved")/(Name+Suffix);};
+    FString FreeTrace=TEXT("step,id,x,y,z\n"), Pairs=TEXT("step,free_static,free_free,free_human\n");
+    FString Geometry=TEXT("id,kind,x,y,z,qx,qy,qz,qw,sx,sy,sz,cooked_vertices\n");
     FString Rows=TEXT("pass,step,simulation_frame,torso_x,torso_y,torso_z,active_points,native_joints,right_tendon_estimate,left_tendon_estimate\n"), Samples, ResetValues=TEXT("id,mass,com_x,com_y,com_z,ix,iy,iz,px,py,pz\n");
     for (int32 Pass=0;Pass<6;++Pass) {
         TArray<FHumBody> Bodies; TArray<uint8> Bin; int32 Steps=0; double Dt=0.;
-        if (!ReadHumanoid(Dir,Bodies,Bin,Steps,Dt)){ AddError(TEXT("Invalid frozen humanoid inputs")); return false; }
+        if (!ReadHumanoid(Dir,Name,Bodies,Bin,Steps,Dt)){ AddError(TEXT("Invalid frozen humanoid inputs")); return false; }
         auto Init=UWorld::InitializationValues().CreatePhysicsScene(true).ShouldSimulatePhysics(true).CreateNavigation(false).CreateAISystem(false).AllowAudioPlayback(false);
         UWorld* W=UWorld::CreateWorld(EWorldType::Game,false,NAME_None,nullptr,true,ERHIFeatureLevel::Num,&Init); GEngine->CreateNewWorldContext(EWorldType::Game).SetCurrentWorld(W);
         TArray<UPhysicsConstraintComponent*> Joints;
@@ -156,7 +170,24 @@ bool FChaosHumanoid::RunTest(const FString&) {
             auto& B=Bodies[I];
             ResetValues+=FString::Printf(TEXT("%d,%.12g,%s,%s,%s\n"),I,double(B.Root->BodyInstance.GetBodyMass()),*Numbers(FromUE(B.Root->GetCenterOfMass())),*Numbers(B.Root->BodyInstance.GetBodyInertiaTensor()/10000.),*Numbers(FromUE(BodyPose(B).GetLocation())));
         }
-        if(Pass==0) FFileHelper::SaveStringToFile(ResetValues,*(Dir/TEXT("Saved/humanoid-init.csv")));
+        if(Pass==0) FFileHelper::SaveStringToFile(ResetValues,*Saved(TEXT("-init.csv")));
+#ifdef DEXLAB_HUMANOID100
+        if (Many && Pass==0) {
+            for (int32 I=0;I<Bodies.Num();++I) {
+                const auto& B=Bodies[I];
+                for (int32 J=0;J<B.Parts.Num();++J) {
+                    auto* Part=B.Parts[J];
+                    FVector D; int32 Vertices;
+                    if (!ReadGeometry(Part,B.Shapes[J].Type,D,Vertices)) { AddError(TEXT("Missing cooked collision geometry")); return false; }
+                    const FQuat Q=Part->GetComponentQuat();
+                    Geometry+=FString::Printf(TEXT("%d,%s,%s,%.12g,%.12g,%.12g,%.12g,%s,%d\n"),I,*B.Shapes[J].Type,
+                         *Numbers(FromUE(Part->GetComponentLocation())),-Q.X,Q.Y,-Q.Z,Q.W,*Numbers(D),Vertices);
+                }
+            }
+            FFileHelper::SaveStringToFile(Geometry,*Saved(TEXT("-geometry.csv")));
+        }
+#endif
+        TMap<const void*,int32> ClassByParticle;
         double Wall=0.; const FVector Gravity(0,0,-981); const int32 BeginFrame=Solver->GetCurrentFrame();
         for(int32 Step=1;Step<=Steps;++Step) {
             double Angles[21]{};
@@ -164,18 +195,50 @@ bool FChaosHumanoid::RunTest(const FString&) {
             S->SetUpForFrame(&Gravity,Dt,0.f,Dt,Dt,1,false); S->StartFrame(); S->WaitPhysScenes(); S->EndFrame(); Wall+=FPlatformTime::Seconds()-Start;
             if(Pass==0){
                 const FVector Torso=FromUE(BodyPose(Bodies[1]).GetLocation());
-                int32 Pts=0; for(const auto* C:Solver->GetEvolution()->GetCollisionConstraints().GetConstraints()) if(C&&C->IsEnabled()) for(int32 Q=0;Q<C->NumManifoldPoints();++Q) Pts+=C->IsManifoldPointActive(Q);
+                int32 Pts=0, FreeStatic=0, FreeFree=0, FreeHuman=0;
+                if (Many && Step==1) for (int32 I=0;I<Bodies.Num();++I) {
+                    for (auto* Part:Bodies[I].Parts) {
+                        const auto& Handle=Part->BodyInstance.GetActorReferenceWithWelding();
+                        if (Handle) ClassByParticle.Add(Handle->GetHandle_LowLevel(),I==0?0:(I<17?1:2));
+                    }
+                }
+                for(const auto* C:Solver->GetEvolution()->GetCollisionConstraints().GetConstraints()) {
+                    if (!C || !C->IsEnabled()) continue;
+                    int32 Active=0; for(int32 Q=0;Q<C->NumManifoldPoints();++Q) Active+=C->IsManifoldPointActive(Q);
+                    Pts+=Active;
+                    if (Many && Active) {
+                        const int32* A=ClassByParticle.Find(C->GetParticle0()); const int32* B=ClassByParticle.Find(C->GetParticle1());
+                        if (!A || !B) { AddError(TEXT("Contact particle missing from source body map")); return false; }
+                        if (*A==2 || *B==2) {
+                            const int32 Peer=FMath::Min(*A,*B);
+                            if (Peer==0) FreeStatic+=Active;
+                            else if (Peer==1) FreeHuman+=Active;
+                            else FreeFree+=Active;
+                        }
+                    }
+                }
+                if (Many) {
+                    Pairs+=FString::Printf(TEXT("%d,%d,%d,%d\n"),Step,FreeStatic,FreeFree,FreeHuman);
+                    if (Step==1 || Step%150==0) for(int32 I=17;I<Bodies.Num();++I)
+                        FreeTrace+=FString::Printf(TEXT("%d,%d,%s\n"),Step,I,*Numbers(FromUE(BodyPose(Bodies[I]).GetLocation())));
+                }
                 Rows+=FString::Printf(TEXT("0,%d,%d,%s,%d,%d,%.12g,%.12g\n"),Step,Solver->GetCurrentFrame()-BeginFrame,*Numbers(Torso),Pts,Solver->GetEvolution()->GetJointCombinedConstraints().NumConstraints(),.5*(Angles[5]-Angles[6]),.5*(Angles[11]-Angles[12]));
                 if(Torso.ContainsNaN() || Torso.Size()>100. || Torso.Z < -0.5) {
-                    FFileHelper::SaveStringToFile(Rows,*(Dir/TEXT("Saved/humanoid-trace.csv"))); AddError(TEXT("Humanoid left its physical replay window")); return false;
+                    FFileHelper::SaveStringToFile(Rows,*Saved(TEXT("-trace.csv"))); AddError(TEXT("Humanoid left its physical replay window")); return false;
                 }
             }
         }
         if(Solver->GetCurrentFrame()-BeginFrame!=Steps){ AddError(TEXT("Humanoid native-frame mismatch")); return false; }
-        if(!Pass) FFileHelper::SaveStringToFile(Rows,*(Dir/TEXT("Saved/humanoid-trace.csv")));
+        if(!Pass) {
+            FFileHelper::SaveStringToFile(Rows,*Saved(TEXT("-trace.csv")));
+            if(Many) {
+                FFileHelper::SaveStringToFile(FreeTrace,*Saved(TEXT("-free.csv")));
+                FFileHelper::SaveStringToFile(Pairs,*Saved(TEXT("-pairs.csv")));
+            }
+        }
         else {
             Samples+=FString::Printf(TEXT("%d,%d,%.12g,%s\n"),Pass,Steps,Wall*1e6/Steps,*Numbers(FromUE(BodyPose(Bodies[1]).GetLocation())));
-            FFileHelper::SaveStringToFile(Samples,*(Dir/TEXT("Saved/humanoid-samples.csv")));
+            FFileHelper::SaveStringToFile(Samples,*Saved(TEXT("-samples.csv")));
         }
         W->DestroyWorld(false); GEngine->DestroyWorldContext(W);
     }

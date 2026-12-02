@@ -17,10 +17,11 @@ if [[ "$mode" != import ]]; then
     cp "$out/ChaosBench.cpp" "$out/project/Source/ChaosDrop/ChaosDrop.cpp"
     cp "$out/"*.tsv "$out/project/"
 fi
-if [[ "$mode" == humanoid ]]; then
+if [[ "$mode" == humanoid || "$mode" == humanoid100 ]]; then
     cp "$out/Humanoid.inl" "$out/project/Source/ChaosDrop/"
     printf '\n#include "Humanoid.inl"\n' >> "$out/project/Source/ChaosDrop/ChaosDrop.cpp"
-    cp "$out/humanoid.bin" "$out/project/"
+    cp "$out/$mode.bin" "$out/project/"
+    if [[ "$mode" == humanoid100 ]]; then cp "$out/Humanoid100Geometry.inl" "$out/project/Source/ChaosDrop/"; fi
 fi
 python3 - "$prior" "$out" <<'PY'
 from pathlib import Path

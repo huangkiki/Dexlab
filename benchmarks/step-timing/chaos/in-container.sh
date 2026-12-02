@@ -17,9 +17,18 @@ fi
 comp="$out/project/Intermediate/Build/Linux/x64/UnrealEditor/Development/ChaosDrop"
 clang=$(find ../Extras/ThirdPartyNotUE/SDKs/HostLinux/Linux_x64 -path '*/bin/clang++' -print -quit)
 test -x "$clang"
-"$clang" @"$comp/ChaosDrop.cpp.o.rsp"
-"$clang" @"$comp/libUnrealEditor-ChaosDrop.so.link.rsp" -lUnrealEditor-Chaos
+compile_args=()
+link_args=()
+editor_args=()
+if [[ "$mode" == humanoid100 ]]; then
+    plugin="$engine/Engine/Plugins/Runtime/ProceduralMeshComponent"
+    compile_args=(-DDEXLAB_HUMANOID100 -DPROCEDURALMESHCOMPONENT_API=DLLIMPORT "-I$plugin/Source/ProceduralMeshComponent/Public" "-I$plugin/Intermediate/Build/Linux/UnrealEditor/Inc/ProceduralMeshComponent/UHT")
+    link_args=("-L$plugin/Binaries/Linux" "-Wl,-rpath,$plugin/Binaries/Linux" -lUnrealEditor-ProceduralMeshComponent)
+    editor_args=(-MjbenchHumanoid100 -EnablePlugins=ProceduralMeshComponent)
+fi
+"$clang" @"$comp/ChaosDrop.cpp.o.rsp" "${compile_args[@]}"
+"$clang" @"$comp/libUnrealEditor-ChaosDrop.so.link.rsp" -lUnrealEditor-Chaos "${link_args[@]}"
 cd "$engine"
 test_name=DexLab.Mjbench
-if [[ "$mode" == humanoid ]]; then test_name=DexLab.Humanoid; fi
-Engine/Binaries/Linux/UnrealEditor "$out/project/ChaosDrop.uproject" -DDC-ForceMemoryCache -NullRHI -NoSound -Unattended -NoSplash -NoP4 -NoLiveCoding -NoAnalytics "-ExecCmds=Automation RunTests $test_name;SoftQuit" "-ReportExportPath=$out/report" "-AbsLog=$out/editor.log" -stdout >"$out/editor.stdout" 2>&1
+if [[ "$mode" == humanoid || "$mode" == humanoid100 ]]; then test_name=DexLab.Humanoid; fi
+Engine/Binaries/Linux/UnrealEditor "$out/project/ChaosDrop.uproject" -DDC-ForceMemoryCache -NullRHI -NoSound -Unattended -NoSplash -NoP4 -NoLiveCoding -NoAnalytics "${editor_args[@]}" "-ExecCmds=Automation RunTests $test_name;SoftQuit" "-ReportExportPath=$out/report" "-AbsLog=$out/editor.log" -stdout >"$out/editor.stdout" 2>&1

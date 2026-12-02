@@ -34,7 +34,7 @@ For `COLLECTED_RESULTS`, collect the two sets of four scene CSVs from the projec
 
 ### Editor import results
 
-For every one of the 12 original XML files, Unreal Editor 5.8.4 queried its Interchange asset and scene translators, then executed an automated AssetTools import using the actual frozen file. All 12 attempts reported `Unknown extension 'xml'.` and returned zero assets. The two primitive cases and the articulated humanoid use explicit native construction. The nine remaining records list the source model features that their Chaos adapters need to reconstruct.
+For every one of the 12 original XML files, Unreal Editor 5.8.4 queried its Interchange asset and scene translators, then executed an automated AssetTools import using the actual frozen file. All 12 attempts reported `Unknown extension 'xml'.` and returned zero assets. The two primitive cases and the two articulated cases use explicit native construction. The eight remaining records list the source model features that their Chaos adapters need to reconstruct.
 
 To repeat the import checks, stage `probe_imports.py` alongside the shell scripts and pass `import "$MJBENCH"` after the image argument. The private project produces `Saved/mjbench-imports.json`. The exporter checks each source digest and both translator responses before writing its record.
 
@@ -57,3 +57,14 @@ python3 "$D/pack_humanoid.py" "$COLLECTED_RESULTS" "$BATCH/humanoid.tsv" \
 ```
 
 The humanoid exporter consumes the import record from the preceding editor probe. Its native inputs are the initialization CSV, the 20,000-frame trajectory CSV, five timing rows, the final cgroup counters and the UE automation report. The physics timer includes the external evaluation and application of the original generalized motor commands and approximate passive torque.
+
+
+### One humanoid and 100 free objects
+
+The [100-object record](../records/chaos/jf-4090/humanoid100-cpu.json) measures one humanoid interacting with 20 each of spheres, capsules, ellipsoids, boxes and cylinders. Its original 21 motor commands cover 1,500 steps of 5 ms. The five Chaos runs have a median of **466.219 µs per step**. All five reached the same final torso position. The geometry readback confirmed 128 collision shapes. The 116 dynamic bodies include the humanoid's 16 links. All 100 extra bodies moved freely. The Chaos solver reported 15 joints throughout.
+
+The largest initial shape-dimension difference was 12.1 nm. The free-body centers agreed to within 0.02 nm after the first gravity step. The first object/humanoid contacts occurred at step 43 in Chaos and step 48 in MuJoCo. Arena contacts started at 83 and 85, and object/object contacts at 112 and 114. The torso center difference reached 5 cm at step 89. At the next available free-body checkpoint, step 150, ellipsoid 37 was 11.5 cm away from its reference position. At 7.5 simulated seconds, the torso gap was 0.623 m and sphere 107 had the largest free-body position gap at 2.688 m.
+
+The contact shapes are approximations for the 20 ellipsoids and 20 cylinders. The cooked Chaos hulls had 482 and 64 vertices respectively. MuJoCo’s cylinders also support torsional contact friction. The shared character joint approximation and the different contact surfaces can both change later motion. The raw JSON includes each body’s position in both engines at 11 checkpoints and the three contact-group counts at every step. Checking impact velocities and impulses for the same pair in isolation would help distinguish the mechanisms.
+
+Use the preceding humanoid procedure with `humanoid100` as the scene name, the corresponding original XML and controls, and `humanoid100` as the runner mode. Stage `Humanoid100Geometry.inl` as well. The build uses the UE 5.8.4 ProceduralMeshComponent plugin for convex cooking. Collect all six scene CSVs, the cgroup counters and the automation report. Keep the generated `free-reference.csv` beside the reference torso CSV when packing the result. [Original humanoid100](https://mjbench.org/#scene=humanoid100)
