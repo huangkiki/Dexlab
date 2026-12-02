@@ -7,7 +7,7 @@
   "protocol": "mjbench-99ba1d5-v1",
   "steps": 4250,
   "timestep_s": 0.002,
-  "status": "measured",
+  "status": "diverged",
   "evidence": {
     "stage": "native full-horizon replay and independent timing",
     "source_sha256": "4a53f150920d0ccabea97e7cc0d3cb750afca448a83fb56d528a5d7577f212e0",
@@ -165,7 +165,15 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "367f020e8a890d8ba4e43dc75290dacb3ae52301812bae31654295c7a812c2f7",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder."
+    "contact_statistics": "Independent per-step readback stopped when the native solver first returned DIVERGED at step 141; a whole-window average is unavailable.",
+    "first_diverged_step": 141,
+    "next_check": "Replay steps 140–141 with per-island residual and line-search traces. Compare the last valid ball/stone pairs and applied impulses to the source impact.",
+    "contact_replay_receipt": {
+      "state": "failed",
+      "workload_exit_code": 1,
+      "sha256": "6c19d25f91e4895075a93b91a51f0dcf55978080f1ec9f73974017d2ae8b25f7",
+      "diagnostic": "Aborted contact counting at the first native DIVERGED result."
+    }
   },
   "native_backend": "SuperDex FP64 native rigid solver",
   "samples_us": [
@@ -177,5 +185,7 @@
   ],
   "median_us_per_step": 911.9187016470588,
   "mad_us_per_step": 0.313533411764638,
-  "wall_seconds_per_simulated_second": 0.4559593508235294
+  "wall_seconds_per_simulated_second": 0.4559593508235294,
+  "reason_en": "The ball starts with the frozen pose and velocity. On step 141 SuperDex returned DIVERGED. Its native contact-point API can return stale data for this step. The original full-window timings remain available for this divergent trajectory.",
+  "reason_zh": "抛球按冻结的位置和速度开始。第 141 步 SuperDex 返回 DIVERGED，该步的接触查询可能沿用旧数据；原全程耗时保留在偏离轨迹中。"
 }

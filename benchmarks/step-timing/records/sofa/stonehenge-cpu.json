@@ -165,8 +165,99 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "11b20439ac8bfbf47ba18613427f4c126698aab423d83b10714a8b93a1742918",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
-    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+    "contact_statistics": "SOFA active constraint groups in a contact-only rigid scene",
+    "next_check": "Reconcile the named model difference before coupling this time to a common physical result.",
+    "contact_readback": {
+      "mean_contact_count": 90.14329411764706,
+      "mean_constraint_rows": 270.42988235294115,
+      "mean_iterations": 61.883529411764705,
+      "observations": 4250,
+      "contact_definition": "SOFA active constraint groups in a contact-only rigid scene",
+      "checkpoints": [
+        {
+          "step": 1,
+          "contact_groups": 111,
+          "rows": 333,
+          "iterations": 101
+        },
+        {
+          "step": 425,
+          "contact_groups": 89,
+          "rows": 267,
+          "iterations": 30
+        },
+        {
+          "step": 850,
+          "contact_groups": 89,
+          "rows": 267,
+          "iterations": 101
+        },
+        {
+          "step": 1275,
+          "contact_groups": 88,
+          "rows": 264,
+          "iterations": 101
+        },
+        {
+          "step": 1700,
+          "contact_groups": 86,
+          "rows": 258,
+          "iterations": 32
+        },
+        {
+          "step": 2125,
+          "contact_groups": 86,
+          "rows": 258,
+          "iterations": 73
+        },
+        {
+          "step": 2550,
+          "contact_groups": 90,
+          "rows": 270,
+          "iterations": 52
+        },
+        {
+          "step": 2975,
+          "contact_groups": 90,
+          "rows": 270,
+          "iterations": 101
+        },
+        {
+          "step": 3400,
+          "contact_groups": 93,
+          "rows": 279,
+          "iterations": 101
+        },
+        {
+          "step": 3825,
+          "contact_groups": 95,
+          "rows": 285,
+          "iterations": 101
+        },
+        {
+          "step": 4250,
+          "contact_groups": 96,
+          "rows": 288,
+          "iterations": 101
+        }
+      ],
+      "failure": null,
+      "resource": {
+        "receipt_sha256": "af8bbf52658514e77985341f98454860d89814a43ff810f7782bdd42ea65e78e",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 1200599040,
+        "service_wall_s": 48.033470387978014,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    }
   },
   "native_backend": "FreeMotionAnimationLoop, BlockGaussSeidel, OBB collision",
   "samples_us": [
@@ -176,5 +267,8 @@
   "mad_us_per_step": null,
   "wall_seconds_per_simulated_second": 5.968098491294117,
   "reason_en": "The upper face of a fixed slab represents the tilted infinite plane inside the traversed region.",
-  "reason_zh": "运动区域内的倾斜无限平面用固定厚板的上表面近似。"
+  "reason_zh": "运动区域内的倾斜无限平面用固定厚板的上表面近似。",
+  "ncon": 90.14329411764706,
+  "nefc": 270.42988235294115,
+  "iters": 61.883529411764705
 }

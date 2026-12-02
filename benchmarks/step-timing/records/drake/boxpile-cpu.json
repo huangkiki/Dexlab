@@ -165,8 +165,87 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "d6f8b071e8ea9f87695c3ad0c9214cfdc17a153d53117674c3180424d13d7b08",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
-    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+    "contact_statistics": "discrete point-pair contacts",
+    "next_check": "Reconcile the named model difference before coupling this time to a common physical result.",
+    "contact_readback": {
+      "mean_contact_count": 29.914,
+      "observations": 2000,
+      "contact_definition": "discrete point-pair contacts",
+      "checkpoints": [
+        {
+          "step": 1,
+          "contact_count": 2,
+          "minimum_z_m": 0.059959798632593965
+        },
+        {
+          "step": 200,
+          "contact_count": 13,
+          "minimum_z_m": 0.0532904349224896
+        },
+        {
+          "step": 400,
+          "contact_count": 8,
+          "minimum_z_m": 0.051606138937863595
+        },
+        {
+          "step": 600,
+          "contact_count": 24,
+          "minimum_z_m": 0.05241125021061588
+        },
+        {
+          "step": 800,
+          "contact_count": 33,
+          "minimum_z_m": 0.049976858354011715
+        },
+        {
+          "step": 1000,
+          "contact_count": 35,
+          "minimum_z_m": 0.047781488618533055
+        },
+        {
+          "step": 1200,
+          "contact_count": 36,
+          "minimum_z_m": 0.04984464554564335
+        },
+        {
+          "step": 1400,
+          "contact_count": 38,
+          "minimum_z_m": 0.049850202679530047
+        },
+        {
+          "step": 1600,
+          "contact_count": 39,
+          "minimum_z_m": 0.049789955600894116
+        },
+        {
+          "step": 1800,
+          "contact_count": 41,
+          "minimum_z_m": 0.04988048564808779
+        },
+        {
+          "step": 2000,
+          "contact_count": 40,
+          "minimum_z_m": 0.0498803121978182
+        }
+      ],
+      "failure": null,
+      "interval_s": 0.002,
+      "resource": {
+        "receipt_sha256": "edd6232c577914a5b5414c02e339e2dde9e4185042d9d5b9768f471ef9aed6f9",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 141791232,
+        "service_wall_s": 7.091711740999017,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    }
   },
   "native_backend": "MultibodyPlant discrete SAP, point contact",
   "samples_us": [
@@ -180,5 +259,6 @@
   "mad_us_per_step": 1.270147500000121,
   "wall_seconds_per_simulated_second": 0.61055675,
   "reason_en": "The native material models lateral friction. The source gives its last two boxes different spin/roll contact dimensions.",
-  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。"
+  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。",
+  "ncon": 29.914
 }

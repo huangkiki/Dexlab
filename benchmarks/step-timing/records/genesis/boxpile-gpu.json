@@ -165,8 +165,151 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "d924a9a13fb2d78dfc1f86217f0304f4073a04c6a9da33f552dd965ef0911490",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
-    "next_check": "Replay the last above-plane and first below-plane samples at every step, read the relevant contact pairs and penetration, then isolate geometry vs solver settings."
+    "contact_statistics": "native rigid collider contacts",
+    "next_check": "Change only the MJCF plane drawing extent and replay through this crossing. Compare the last box/ground pair and the first broad-phase rejection, keeping dynamics fixed.",
+    "contact_readback": {
+      "mean_contact_count": 72.6655,
+      "observations": 2000,
+      "contact_definition": "native rigid collider contacts",
+      "checkpoints": [
+        {
+          "step": 1,
+          "contact_count": 12,
+          "minimum_z_m": 0.05995999649167061
+        },
+        {
+          "step": 200,
+          "contact_count": 12,
+          "minimum_z_m": 0.054782379418611526
+        },
+        {
+          "step": 400,
+          "contact_count": 16,
+          "minimum_z_m": 0.06267314404249191
+        },
+        {
+          "step": 600,
+          "contact_count": 62,
+          "minimum_z_m": -0.05053361877799034
+        },
+        {
+          "step": 800,
+          "contact_count": 83,
+          "minimum_z_m": -1.9418591260910034
+        },
+        {
+          "step": 1000,
+          "contact_count": 83,
+          "minimum_z_m": -5.43318510055542
+        },
+        {
+          "step": 1200,
+          "contact_count": 93,
+          "minimum_z_m": -10.524519920349121
+        },
+        {
+          "step": 1400,
+          "contact_count": 97,
+          "minimum_z_m": -17.21586799621582
+        },
+        {
+          "step": 1600,
+          "contact_count": 99,
+          "minimum_z_m": -25.507251739501953
+        },
+        {
+          "step": 1800,
+          "contact_count": 104,
+          "minimum_z_m": -35.39867401123047
+        },
+        {
+          "step": 2000,
+          "contact_count": 110,
+          "minimum_z_m": -46.89013671875
+        }
+      ],
+      "failure": {
+        "first_below_floor_step": 591,
+        "geom_id": 20,
+        "geom_kind": "box",
+        "native_body_or_link_id": 18,
+        "original_xyz_m": [
+          -0.13,
+          -0.24,
+          0.28
+        ],
+        "history": [
+          {
+            "step": 588,
+            "xyz_m": [
+              -3.2928435802459717,
+              -2.804753303527832,
+              0.012065958231687546
+            ],
+            "scene_contact_count": 56,
+            "touching_native_body_or_link_ids": []
+          },
+          {
+            "step": 589,
+            "xyz_m": [
+              -3.3042516708374023,
+              -2.81246018409729,
+              0.007069326937198639
+            ],
+            "scene_contact_count": 54,
+            "touching_native_body_or_link_ids": []
+          },
+          {
+            "step": 590,
+            "xyz_m": [
+              -3.3156917095184326,
+              -2.8201990127563477,
+              0.002032695570960641
+            ],
+            "scene_contact_count": 57,
+            "touching_native_body_or_link_ids": []
+          },
+          {
+            "step": 591,
+            "xyz_m": [
+              -3.3271639347076416,
+              -2.827969789505005,
+              -0.0030439356341958046
+            ],
+            "scene_contact_count": 62,
+            "touching_native_body_or_link_ids": []
+          }
+        ]
+      },
+      "interval_s": 0.002,
+      "resource": {
+        "receipt_sha256": "3a3d2dfbb0b1257e57b9161b4b9b65b2314dbbbf012b7fb1b4d93c5bf8b4f967",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 1679998976,
+        "service_wall_s": 39.71521267099888,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    },
+    "crossing_contacts": "The descending body had no native contact partners on the four frames ending at the crossing.",
+    "floor_extent_check": {
+      "center_xy_m": [
+        -3.3271639347076416,
+        -2.827969789505005
+      ],
+      "plane_visual_half_extents_m": [
+        3.0,
+        3.0
+      ],
+      "interpretation": "At crossing, the body is beyond the plane's visual extent and has no contact partners. The source MuJoCo half space extends beyond its drawing."
+    }
   },
   "native_backend": "Genesis RigidSolver, one environment",
   "samples_us": [
@@ -175,6 +318,7 @@
   "median_us_per_step": 7371.347357,
   "mad_us_per_step": null,
   "wall_seconds_per_simulated_second": 3.6856736784999997,
-  "reason_en": "A body center was first observed below the horizontal support plane at sampled step 600 (z=-0.05053 m). Timing samples are retained outside matched-task comparisons.",
-  "reason_zh": "第 600 步采样首次发现物体中心低于水平地面，z=-0.05053 米。耗时保留在偏离记录中。"
+  "reason_en": "At step 591, source geometry 20's center crossed below z = −0.001 m (0.00203 to -0.00304 m). Timings cover a divergent trajectory.",
+  "reason_zh": "第 591 步，源几何体 20 的中心高度由 0.00203 降至 -0.00304 米，首次低于地面 1 毫米。该计时涵盖了偏离轨迹。",
+  "ncon": 72.6655
 }

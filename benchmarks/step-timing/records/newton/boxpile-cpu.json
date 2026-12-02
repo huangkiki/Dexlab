@@ -33,6 +33,7 @@
       "particle_count": 0,
       "joint_constraints": 29
     },
+    "iteration_definition": "Fixed XPBD position sweeps per step",
     "checkpoints": [
       {
         "step": 0,
@@ -173,13 +174,94 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "580f97e88f2bad371c848415190252b94ba1daced8c41d3bb81bd5da3f1850c6",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder."
+    "contact_statistics": "external collision-pipeline rigid contacts before solver step",
+    "contact_readback": {
+      "mean_contact_count": 316.604,
+      "observations": 2000,
+      "contact_definition": "external collision-pipeline rigid contacts before solver step",
+      "checkpoints": [
+        {
+          "step": 1,
+          "contact_count": 950,
+          "minimum_z_m": 0.05987483635544777
+        },
+        {
+          "step": 200,
+          "contact_count": 254,
+          "minimum_z_m": 0.05000881478190422
+        },
+        {
+          "step": 400,
+          "contact_count": 190,
+          "minimum_z_m": 0.05000874027609825
+        },
+        {
+          "step": 600,
+          "contact_count": 265,
+          "minimum_z_m": 0.049973856657743454
+        },
+        {
+          "step": 800,
+          "contact_count": 305,
+          "minimum_z_m": 0.049943823367357254
+        },
+        {
+          "step": 1000,
+          "contact_count": 310,
+          "minimum_z_m": 0.04990341514348984
+        },
+        {
+          "step": 1200,
+          "contact_count": 307,
+          "minimum_z_m": 0.0499146543443203
+        },
+        {
+          "step": 1400,
+          "contact_count": 342,
+          "minimum_z_m": 0.04991995543241501
+        },
+        {
+          "step": 1600,
+          "contact_count": 329,
+          "minimum_z_m": 0.04990077391266823
+        },
+        {
+          "step": 1800,
+          "contact_count": 367,
+          "minimum_z_m": 0.04989849776029587
+        },
+        {
+          "step": 2000,
+          "contact_count": 356,
+          "minimum_z_m": 0.04989288002252579
+        }
+      ],
+      "failure": null,
+      "interval_s": 0.002,
+      "resource": {
+        "receipt_sha256": "fee170ab8eb5687422373c309701c1c8504cf8b1e9a439670b096a5ae842de87",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 213360640,
+        "service_wall_s": 4.41064258600818,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    }
   },
   "native_backend": "SolverXPBD, 10 iterations, synchronized Warp device",
+  "iters": 10,
   "samples_us": [
     1280.9005565
   ],
   "median_us_per_step": 1280.9005565,
   "mad_us_per_step": null,
-  "wall_seconds_per_simulated_second": 0.6404502782499999
+  "wall_seconds_per_simulated_second": 0.6404502782499999,
+  "ncon": 316.604
 }

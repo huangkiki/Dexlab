@@ -198,6 +198,24 @@ def pack(
                     "Match the four recorded sets of body contact partners to native geometries and compare "
                     "their normal impulses against the reference."
                 )
+            if (
+                engine == "genesis"
+                and source["scene"] == "boxpile"
+                and not any(partners)
+            ):
+                floor = next(obj for obj in source["objects"] if obj["kind"] == "plane")
+                x, y, _ = failure["history"][-1]["xyz_m"]
+                sx, sy, _ = floor["size"]
+                if abs(x) > sx or abs(y) > sy:
+                    record["evidence"]["floor_extent_check"] = {
+                        "center_xy_m": [x, y],
+                        "plane_visual_half_extents_m": [sx, sy],
+                        "interpretation": "At crossing, the body is beyond the plane's visual extent and has no contact partners. The source MuJoCo half space extends beyond its drawing.",
+                    }
+                    record["evidence"]["next_check"] = (
+                        "Change only the MJCF plane drawing extent and replay through this crossing. "
+                        "Compare the last box/ground pair and the first broad-phase rejection, keeping dynamics fixed."
+                    )
     write_record(directory, record)
 
 

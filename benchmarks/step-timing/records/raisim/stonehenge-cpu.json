@@ -165,8 +165,77 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "1099f8dcf4b63641e736b8aad61edfeaf34411165a36e569f3782c51e3e4d9fa",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
-    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+    "contact_statistics": "Unique RaiSim contact-problem indices with signed separation <= 0",
+    "next_check": "Reconcile the named model difference before coupling this time to a common physical result.",
+    "contact_readback": {
+      "checkpoints": [
+        {
+          "contact_count": 441,
+          "step": 1
+        },
+        {
+          "contact_count": 282,
+          "step": 425
+        },
+        {
+          "contact_count": 299,
+          "step": 850
+        },
+        {
+          "contact_count": 332,
+          "step": 1275
+        },
+        {
+          "contact_count": 316,
+          "step": 1700
+        },
+        {
+          "contact_count": 333,
+          "step": 2125
+        },
+        {
+          "contact_count": 313,
+          "step": 2550
+        },
+        {
+          "contact_count": 309,
+          "step": 2975
+        },
+        {
+          "contact_count": 317,
+          "step": 3400
+        },
+        {
+          "contact_count": 320,
+          "step": 3825
+        },
+        {
+          "contact_count": 334,
+          "step": 4250
+        }
+      ],
+      "contact_definition": "Unique RaiSim contact-problem indices with signed separation <= 0",
+      "event": "ball / stone",
+      "failure": null,
+      "first_event_step": 51,
+      "mean_contact_count": 314.8164705882353,
+      "observations": 4250,
+      "resource": {
+        "receipt_sha256": "69743501edadf5ffb724aadfea6cffcb665f0dd8aff33bb5890d86c8d59c41d0",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 34656256,
+        "service_wall_s": 5.522451481985627,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    }
   },
   "native_backend": "RaiSim World native CPU",
   "samples_us": [
@@ -180,5 +249,6 @@
   "mad_us_per_step": 0.6249228235294595,
   "wall_seconds_per_simulated_second": 0.48744480329411766,
   "reason_en": "The upper face of a fixed slab represents the tilted infinite plane inside the traversed region.",
-  "reason_zh": "运动区域内的倾斜无限平面用固定厚板的上表面近似。"
+  "reason_zh": "运动区域内的倾斜无限平面用固定厚板的上表面近似。",
+  "ncon": 314.8164705882353
 }
