@@ -1,0 +1,231 @@
+{
+  "engine": "drake",
+  "version": "1.59.0",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "approximate",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "evidence": {
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "normalized_sha256": "5b9555c6bbd13cf37734f809b33caf960b731e8d4e34b134ad6544df2c9c2a3d",
+    "control_sha256": "d21f7f3c66abce9f92ae058c74cf41e1bae41ac9ce05321864badc4daadf427f",
+    "trace": [
+      {
+        "step": 1,
+        "torso_xyz_m": [
+          0.0004926616769380485,
+          -5.421025393214564e-07,
+          1.2819474986287824
+        ],
+        "reference_torso_xyz_m": [
+          9.584445209221301e-06,
+          -2.5736150841890537e-07,
+          1.2819559511527794
+        ],
+        "gap_m": 0.0004831512579453361
+      },
+      {
+        "step": 10,
+        "torso_xyz_m": [
+          0.007750503586734033,
+          -1.7410720235051013e-05,
+          1.278437716254672
+        ],
+        "reference_torso_xyz_m": [
+          0.0005717466863455064,
+          -2.563205900742441e-05,
+          1.2814226724087376
+        ],
+        "gap_m": 0.007774611338644591
+      },
+      {
+        "step": 50,
+        "torso_xyz_m": [
+          -0.0023784677604321643,
+          -0.0008675491166065073,
+          1.2680796387433027
+        ],
+        "reference_torso_xyz_m": [
+          0.012909893821704169,
+          0.0001374155202731259,
+          1.2704347709344934
+        ],
+        "gap_m": 0.015501309668073332
+      },
+      {
+        "step": 100,
+        "torso_xyz_m": [
+          -0.08212143898604825,
+          0.010381514450410426,
+          1.15332371750246
+        ],
+        "reference_torso_xyz_m": [
+          -0.004454773896327713,
+          0.003963483454404661,
+          1.0296093791305743
+        ],
+        "gap_m": 0.14621401952896973
+      },
+      {
+        "step": 250,
+        "torso_xyz_m": [
+          -0.41117267640447225,
+          0.03222423924376517,
+          0.07799402307316063
+        ],
+        "reference_torso_xyz_m": [
+          -0.44189436641750995,
+          0.002577510546216602,
+          0.16864667444070416
+        ],
+        "gap_m": 0.10020306362426562
+      },
+      {
+        "step": 500,
+        "torso_xyz_m": [
+          -0.408444672503272,
+          0.029157425695754455,
+          0.07835209308874445
+        ],
+        "reference_torso_xyz_m": [
+          -0.4549350322546073,
+          0.0020340684241774397,
+          0.15489172768039355
+        ],
+        "gap_m": 0.09357000439731397
+      },
+      {
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.4084783866077122,
+          0.03067979281009486,
+          0.07762700789298213
+        ],
+        "reference_torso_xyz_m": [
+          -0.48437923611339156,
+          0.01849680262717719,
+          0.08502904578801092
+        ],
+        "gap_m": 0.07722793775882081
+      },
+      {
+        "step": 20000,
+        "torso_xyz_m": [
+          -0.3981128862258094,
+          0.028641282423817808,
+          0.07741181650964529
+        ],
+        "reference_torso_xyz_m": [
+          -0.51137340335649,
+          0.0011743797550503624,
+          0.1038382078617152
+        ],
+        "gap_m": 0.11950200685686194
+      }
+    ],
+    "reference_tendon_active_steps": 0,
+    "compiled_model_checks": [
+      "body_mass",
+      "body_inertia",
+      "body_pos",
+      "body_quat",
+      "body_ipos",
+      "geom_pos",
+      "geom_size",
+      "geom_contype",
+      "geom_conaffinity",
+      "jnt_axis",
+      "jnt_pos",
+      "actuator_gear",
+      "tendon_range"
+    ],
+    "native_nv": 27,
+    "mapped_control_channels": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "native_backend": "MultibodyPlant discrete SAP, point contacts",
+    "max_origin_error_m": 2.2887833992611187e-16,
+    "max_mass_error_kg": 0.0,
+    "max_error_body": "hand_right",
+    "mean_contacts": 13.0043,
+    "first_sample_gap_over_5cm": 100,
+    "first_sample_torso_below_40cm": 250,
+    "resource": {
+      "receipt_sha256": "bf5314d039eb833e81e0bafa13b25469a9e3532752f34d81fea679aabf16e1df",
+      "limits": {
+        "memory.max": "5368709120",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "returncode": 0,
+      "state": "completed",
+      "wall_seconds": 17.517299854196608,
+      "peak_memory_bytes": 78139392,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    "iteration_definition": "No realized iteration count collected",
+    "timing_repetitions": 3,
+    "timing_scope": "Fresh native runs of one CPU scene. Model construction, observations and control assignment were outside each elapsed physics-step interval.",
+    "first_sampled_torso_gap_over_5cm": {
+      "step": 100,
+      "torso_xyz_m": [
+        -0.08212143898604825,
+        0.010381514450410426,
+        1.15332371750246
+      ],
+      "reference_torso_xyz_m": [
+        -0.004454773896327713,
+        0.003963483454404661,
+        1.0296093791305743
+      ],
+      "gap_m": 0.14621401952896973
+    },
+    "next_check": "Match each joint's passive response without floor contact, then compare the first differing support impulse.",
+    "contact_count_definition": "Number of native point-pair contacts per step"
+  },
+  "native_backend": "MultibodyPlant discrete SAP, point contacts",
+  "ncon": 13.0043,
+  "nefc": null,
+  "iters": null,
+  "samples_us": [
+    212.28739430000002,
+    212.60704705,
+    211.34494485
+  ],
+  "median_us_per_step": 212.28739430000002,
+  "mad_us_per_step": 0.31965274999998883,
+  "wall_seconds_per_simulated_second": 0.04245747886,
+  "reason_en": "All 21 original motor commands ran for 20,000 steps. Final torso displacement from the reference is 0.120 m. SAP point contacts; the importer omits passive MJCF joint stiffness and fixed tendon limits.",
+  "reason_zh": "21 路原电机指令回放了 20,000 步，结束时躯干距参考位置 0.120 米。SAP 点接触；导入器略去了源模型的被动关节刚度与固定肌腱限位。"
+}
