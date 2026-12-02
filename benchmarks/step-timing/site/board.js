@@ -304,6 +304,8 @@
       caption(t("Select a cell to inspect its evidence. Measured values are µs per step. A dash means no record for this device.",
         "点格子查看该引擎的证据。实测数字的单位是 µs/步，横线表示该设备暂无记录。")),
       table([t("Engine","引擎"),...workloads.map(s=>sceneName(s.name))],cells),
+      caption(t("Measured runs passed the recorded workload checks. Approximate ports changed part of the model or contact sequence. Diverged replays crossed a motion check. Blocked ports stopped before a usable run.",
+        "实测表示通过了该任务已记录的核对。近似表示模型或接触过程有已知差异。行为偏差表示回放越过了运动检查的界限。受阻项记录了得到可用运行结果前遇到的问题。")),
       caption(t("Documented engine–scene pairs, across devices","跨设备已记录的引擎与任务组合")+" · "+index.reviewed+" / "+index.expected));
   }
   function plot(series, commits, ia, ib) {
