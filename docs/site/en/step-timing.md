@@ -1,6 +1,6 @@
 # Physics step performance
 
-Choose a scene and two records to see how much wall time one physics step takes. DexLab uses an i9-14900K and RTX 4090, with separate single-scene CPU and GPU views. Select a value or status to inspect the samples, settings and any discrepancy in the port.
+Choose a scene and two records to see how much wall time one physics step takes. Both DexLab hosts use an i9-14900K and RTX 4090, with separate single-scene CPU and GPU views. Select a value or status to inspect the samples, settings and any discrepancy in the port.
 
 ```{raw} html
 <link rel="stylesheet" href="../../step-timing/board.css">
@@ -19,6 +19,14 @@ Starting from the same pile, Bullet first struck the wall at step 343 and MuJoCo
 
 ```{raw} html
 <p><a data-step-selection href="#source=local&amp;scene=boxpile&amp;device=cpu&amp;la=records%2Fmujoco%2Fboxpile.json&amp;lb=records%2Fbullet%2Fboxpile.json">Box contacts and timing</a> · <a data-step-selection href="#source=local&amp;scene=aloha_pot&amp;device=cpu&amp;la=records%2Fmujoco%2Faloha_pot.json&amp;lb=records%2Fdrake%2Faloha_pot-cpu.json&amp;view=replay">Open the Drake replay</a> · <a data-step-selection href="#source=local&amp;scene=aloha_pot&amp;device=cpu&amp;la=records%2Fmujoco%2Faloha_pot.json&amp;lb=records%2Fgenesis%2Faloha_pot-cpu.json&amp;view=replay">Compare the Genesis replay</a></p>
+```
+
+On host 02, Chaos completed all 2,000 boxpile steps in five runs, with a median of 152.886 µs per step. One box center was already 12.6 cm from its MuJoCo position at the step 200 checkpoint. The first wall contacts came at steps 333 and 370 respectively.
+
+The source gripper permits the pads to collide with the box. With that filter, Newton returned zero rigid–pad candidates on step 1 and raised the box origin to 143.3 mm by step 700. Allowing additional pad collisions with the palm, fingers and ground produced 746 candidates on step 1. The fingers moved outward and the box origin ended at −3.9 mm. The MuJoCo replay ended at 96.6 mm.
+
+```{raw} html
+<p><a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=boxpile&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fboxpile.json&amp;lb=records%2Fchaos%2Fjf-4090%2Fboxpile-cpu.json">Compare Chaos and MuJoCo boxpiles</a> · <a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=flex_gripper&amp;device=gpu&amp;la=records%2Fnewton%2Fjf-4090%2Fflex_gripper-gpu.json">Inspect the box height in the Newton gripper replay</a></p>
 ```
 
 ## Data and timing

@@ -136,6 +136,45 @@
     }
     return panel;
   }
+  function motionReplay(record) {
+    const rows=record.motion_checkpoints_mm;
+    const metric={
+      box_z_m:t("Box origin height","箱体原点高度"),
+      mouth_radius_m:t("Bag mouth radius","袋口半径"),
+      shell_height_m:t("Shell height","兔壳高度")
+    }[record.motion_metric];
+    const figure=el("figure",null,"sb-motion");
+    const title=names[record.engine]+" · "+metric+" (mm)";
+    figure.append(el("figcaption",title));
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 640 145");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label",title);
+    const draw=(tag,attrs,str)=>{
+      const n=document.createElementNS(svg.namespaceURI,tag);
+      for (const [key,value] of Object.entries(attrs)) n.setAttribute(key,value);
+      if (str!==undefined) n.textContent=str;
+      svg.append(n);
+    };
+    const values=rows.flatMap(r=>r.slice(1)), min=Math.min(0,...values), max=Math.max(1,...values);
+    const start=rows[0][0], end=rows.at(-1)[0];
+    const x=step=>62+540*(step-start)/Math.max(end-start,1);
+    const y=mm=>116-98*(mm-min)/(max-min);
+    for (const value of [min,(min+max)/2,max]) {
+      draw("line",{x1:62,x2:602,y1:y(value),y2:y(value),class:"sb-grid"});
+      draw("text",{x:55,y:y(value)+3,"text-anchor":"end"},number(value,1));
+    }
+    for(const [col,color] of [[1,"#427b63"],[2,"#ae793c"]]) {
+      draw("polyline",{points:rows.map(r=>x(r[0])+","+y(r[col])).join(" "),fill:"none",
+        stroke:color,"stroke-width":2.7,"stroke-dasharray":col===1?"6 3":"none"});
+    }
+    draw("text",{x:62,y:138},start);
+    draw("text",{x:602,y:138,"text-anchor":"end"},end+" "+t("steps","步"));
+    figure.append(svg,caption(t("Dashed green shows the MuJoCo replay. Solid ochre shows the native replay. Both use the same original commands.",
+      "绿虚线为 MuJoCo，赭色实线为所选引擎。两条回放都使用原始控制指令。")),
+      link(t("Trajectory samples","查看轨迹采样"),new URL(record.path,base)+location.hash));
+    return figure;
+  }
   function latencyBars(a,b) {
     const rows = [a,b].map((r,i)=>({r,label:i ? "B" : "A"}))
       .filter(({r})=>Number.isFinite(r?.us));
@@ -191,7 +230,10 @@
   }
   function local(state, scene) {
     const device = state.get("device")==="gpu" ? "gpu" : "cpu";
-    const latestFirst=(a,b)=>String(b.version).localeCompare(String(a.version),"en",{numeric:true});
+    const statusOrder=["measured","approximate","diverged","blocked"];
+    const latestFirst=(a,b)=>String(b.version).localeCompare(String(a.version),"en",{numeric:true})
+      || statusOrder.indexOf(a.status)-statusOrder.indexOf(b.status)
+      || Number(Boolean(b.sample_count))-Number(Boolean(a.sample_count));
     const machines=[...new Set(index.records.map(r=>r.machine))].sort();
     const linked=index.records.find(r=>r.path===state.get("la") || r.path===state.get("lb"));
     const machine=machines.includes(state.get("machine")) ? state.get("machine") : linked?.machine || index.protocol.machine;
@@ -200,7 +242,10 @@
     const choose = (key, preferred, fallback) => available.find(r=>r.path===state.get(key))
       || available.find(r=>r.engine===preferred) || fallback;
     const a = choose("la", "mujoco", available[0]);
-    const b = available.length > 1 ? choose("lb", "bullet", available.find(r=>r!==a)) : null;
+    const alternatives=available.filter(r=>r!==a);
+    const b=alternatives.length ? available.find(r=>r.path===state.get("lb")) ||
+      alternatives.find(r=>r.engine==="bullet" && r.sample_count) ||
+      alternatives.find(r=>r.sample_count) || alternatives[0] : null;
     remember({source:"local",scene,device,machine,view:scene==="aloha_pot" ? state.get("view") : null,la:a?.path || null,lb:b?.path || null});
     const title = r => names[r.engine]+" "+r.version + (r.native_backend ? " · "+r.native_backend : "");
     const options = available.map(r=>[r.path,title(r)]);
@@ -277,6 +322,9 @@
           "图中逐步绘出 2,503 个顶点的最大高度减最小高度。底色标出 MuJoCo 压板与兔壳接触的步。两条曲线均来自独立的 600 步未计时回放。")),
           link(t("Both raw trajectories","两条原始轨迹"),new URL(shell.path,base)+location.hash));
         summary.unshift(figure);
+      }
+      for (const r of new Set([a,b].filter(r=>r?.motion_checkpoints_mm?.length))) {
+        summary.push(motionReplay(r));
       }
       if (scene==="aloha_pot") {
         const replay=alohaReplay(a,b);

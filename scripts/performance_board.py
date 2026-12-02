@@ -163,8 +163,24 @@ def summarize(path, record):
             for phase in phases
             if all(phase in sample.get("timers", {}) for sample in native)
         }
+    evidence = record.get("evidence", {})
+    metric = evidence.get("primary_metric")
+    checkpoints = evidence.get("checkpoints")
+    if metric in {"mouth_radius_m", "box_z_m", "shell_height_m"} and checkpoints:
+        item["motion_metric"] = metric
+        item["motion_checkpoints_mm"] = [
+            [f["step"], 1000 * f["mujoco"][metric], 1000 * f[record["engine"]][metric]]
+            for f in checkpoints
+        ]
+    elif record["scene"] == "flex_bunny_shell" and record["engine"] == "sofa":
+        trace = evidence.get("trace", [])
+        if trace and all("reference_shell_height_m" in f and "shell_height_m" in f for f in trace):
+            item["motion_metric"] = "shell_height_m"
+            item["motion_checkpoints_mm"] = [
+                [f["step"], 1000 * f["reference_shell_height_m"], 1000 * f["shell_height_m"]]
+                for f in trace
+            ]
     if record["scene"] == "aloha_pot":
-        evidence = record.get("evidence", {})
         if record["engine"] == "drake" and evidence.get("native_trace"):
             item["height_trace"] = [
                 [f["step"], f["lid"][2], f["carrot"][2]]
