@@ -1,0 +1,78 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "reason_en": "The native importer exposed zero movable joint axes for 21 source actuator commands. The prescribed controls cannot drive this imported model.",
+  "reason_zh": "原生导入后可动关节轴数为零，无法给源任务的 21 路执行器施加相同控制。",
+  "evidence": {
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "reference_counts": {
+      "nbody": 17,
+      "ngeom": 20,
+      "nv": 27,
+      "nu": 21,
+      "nq": 28,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "initial_state": "qpos0",
+    "control": "noise",
+    "direct_import": {
+      "last_phase": "loadMJCF",
+      "returncode": -11,
+      "messages": [],
+      "log_sha256": "7e9baa68858063f6b0e564fb0051c9c0ec2303123a04bb39e637f9bc609c965f"
+    },
+    "expanded_import": {
+      "native_objects": 2,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 2,
+      "last_phase": "loaded 2 objects",
+      "returncode": 0,
+      "messages": [
+        "humanoid.xml:88: unhandled root element 'light'",
+        "humanoid.xml:89: unhandled root element 'light'",
+        "humanoid.xml:91: unknown field 'joint'",
+        "humanoid.xml:94: unknown field 'camera'",
+        "humanoid.xml:95: unknown field 'camera'",
+        "humanoid.xml:98: unknown field 'camera'"
+      ],
+      "log_sha256": "572ed122b8a7e71526663d95e04da10b64fb05316a9da39448bbd46816f2c614"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061,
+    "resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "5368709120",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 19.772147034760565,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 545026048,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    }
+  }
+}

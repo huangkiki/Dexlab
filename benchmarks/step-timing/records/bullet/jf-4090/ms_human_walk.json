@@ -1,0 +1,88 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "ms_human_walk",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 3990,
+  "timestep_s": 0.002,
+  "reason_en": "The native importer exposed zero movable joint axes for 700 source actuator commands. The prescribed controls cannot drive this imported model.",
+  "reason_zh": "原生导入后可动关节轴数为零，无法给源任务的 700 路执行器施加相同控制。",
+  "evidence": {
+    "source_sha256": "fa20705cfef31743a65fd5ef453b1cef25dac881207fd991702102bf7490f0b2",
+    "reference_counts": {
+      "nbody": 82,
+      "ngeom": 221,
+      "nv": 85,
+      "nu": 700,
+      "nq": 86,
+      "nsensor": 163,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 700,
+      "neq": 42
+    },
+    "initial_state": "init",
+    "control": "policy",
+    "direct_import": {
+      "native_objects": 3,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 11,
+      "last_phase": "loaded 3 objects",
+      "returncode": 0,
+      "messages": [
+        "ms_human_walk.xml:65: unknown field 'joint'",
+        "ms_human_walk.xml:66: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:67: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:651: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:1346: unhandled geom type 'mesh'"
+      ],
+      "log_sha256": "13b728cf1b16841759167741f6ef65f4cdd76670424aa513170d8a1c0d571c7d"
+    },
+    "expanded_import": {
+      "native_objects": 3,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 11,
+      "last_phase": "loaded 3 objects",
+      "returncode": 0,
+      "messages": [
+        "ms_human_walk.xml:66: unknown field 'joint'",
+        "ms_human_walk.xml:67: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:68: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:652: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:1347: unhandled geom type 'mesh'"
+      ],
+      "log_sha256": "dd3659c3845a87ae0552d053a5e1833cfca3ae0e40361290a99347a916e5b142"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061,
+    "resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "5368709120",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 19.772147034760565,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 545026048,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    }
+  }
+}

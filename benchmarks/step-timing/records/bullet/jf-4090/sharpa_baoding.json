@@ -1,0 +1,84 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "sharpa_baoding",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 10000,
+  "timestep_s": 0.002,
+  "reason_en": "The native importer exposed zero movable joint axes for 23 source actuator commands. The prescribed controls cannot drive this imported model.",
+  "reason_zh": "原生导入后可动关节轴数为零，无法给源任务的 23 路执行器施加相同控制。",
+  "evidence": {
+    "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
+    "reference_counts": {
+      "nbody": 27,
+      "ngeom": 28,
+      "nv": 35,
+      "nu": 23,
+      "nq": 37,
+      "nsensor": 50,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "initial_state": "init",
+    "control": "policy",
+    "direct_import": {
+      "native_objects": 2,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 0,
+      "last_phase": "loaded 2 objects",
+      "returncode": 0,
+      "messages": [
+        "sharpa_baoding.xml:48: unhandled root element 'frame'",
+        "sharpa_baoding.xml:181: unknown field 'joint'",
+        "sharpa_baoding.xml:186: unknown field 'joint'"
+      ],
+      "log_sha256": "f534434f77f142c3440c79e5e94448749cf728009927a10cac1bcd8e37240e12"
+    },
+    "expanded_import": {
+      "native_objects": 2,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 0,
+      "last_phase": "loaded 2 objects",
+      "returncode": 0,
+      "messages": [
+        "sharpa_baoding.xml:49: unhandled root element 'frame'",
+        "sharpa_baoding.xml:182: unknown field 'joint'",
+        "sharpa_baoding.xml:187: unknown field 'joint'"
+      ],
+      "log_sha256": "546936897eee5c02f64e17c2431186e816d4bfb06ed4a7802385be9254f3ea4a"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061,
+    "resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "5368709120",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 19.772147034760565,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 545026048,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    }
+  }
+}

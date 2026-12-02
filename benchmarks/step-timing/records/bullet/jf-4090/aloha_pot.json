@@ -1,0 +1,89 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "aloha_pot",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 2800,
+  "timestep_s": 0.002,
+  "reason_en": "The native importer exposed zero movable joint axes for 14 source actuator commands. The prescribed controls cannot drive this imported model.",
+  "reason_zh": "原生导入后可动关节轴数为零，无法给源任务的 14 路执行器施加相同控制。",
+  "evidence": {
+    "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+    "reference_counts": {
+      "nbody": 25,
+      "ngeom": 127,
+      "nv": 34,
+      "nu": 14,
+      "nq": 37,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 2
+    },
+    "initial_state": "test",
+    "control": "targets",
+    "direct_import": {
+      "native_objects": 38,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "last_phase": "loaded 38 objects",
+      "returncode": -11,
+      "messages": [
+        "pot.xml:104: unhandled root element 'light'",
+        "pot.xml:112: unhandled root element 'camera'",
+        "pot.xml:113: unhandled root element 'camera'",
+        "pot.xml:145: unhandled root element 'light'",
+        "pot.xml:146: unhandled root element 'light'",
+        "pot.xml:147: unhandled root element 'camera'"
+      ],
+      "log_sha256": "66c6f08014eecb564ea49001b7b7e3d415abcfe9c0b4677d66a67cedfbdf3258"
+    },
+    "expanded_import": {
+      "native_objects": 38,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 30,
+      "last_phase": "loaded 38 objects",
+      "returncode": 0,
+      "messages": [
+        "aloha_pot.xml:145: unhandled root element 'camera'",
+        "aloha_pot.xml:146: unhandled root element 'camera'",
+        "aloha_pot.xml:147: unhandled root element 'camera'",
+        "aloha_pot.xml:148: unhandled root element 'camera'",
+        "aloha_pot.xml:149: unhandled root element 'light'",
+        "aloha_pot.xml:150: unhandled root element 'light'"
+      ],
+      "log_sha256": "4823d3490a580bbbdc94fecde048b1603d13bab7a1f3b19b1ef52c203998de5d"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061,
+    "resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "5368709120",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 19.772147034760565,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 545026048,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    }
+  }
+}

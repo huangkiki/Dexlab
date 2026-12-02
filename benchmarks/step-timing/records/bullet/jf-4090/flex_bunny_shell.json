@@ -1,0 +1,89 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "flex_bunny_shell",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 600,
+  "timestep_s": 0.002,
+  "reason_en": "The reference has 1 deformable meshes with 2503 vertices. The imported scene exposes 2 rigid collision shapes and no mapped flex state or control.",
+  "reason_zh": "原模型有 1 组柔性网格、2503 个顶点。导入后只核验到 2 个刚体碰撞形状，柔性顶点与控制尚无映射。",
+  "evidence": {
+    "source_sha256": "18cad49448345e7ec15e2f2e743301bf58164e1914664908de2a6c033e6cd369",
+    "reference_counts": {
+      "nbody": 58,
+      "ngeom": 2,
+      "nv": 169,
+      "nu": 1,
+      "nq": 169,
+      "nsensor": 0,
+      "nflex": 1,
+      "nflexvert": 2503,
+      "ntendon": 0,
+      "neq": 54
+    },
+    "initial_state": "qpos0",
+    "control": "targets",
+    "direct_import": {
+      "native_objects": 1,
+      "movable_joints": 1,
+      "sample_joint_names": [
+        "press"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 1,
+      "last_phase": "loaded 1 objects",
+      "returncode": 0,
+      "messages": [
+        "bunny_shell.xml:32: unhandled root element 'flexcomp'"
+      ],
+      "log_sha256": "f96b81c36609ad7532d2f20cb390498d9fdde42fee82c301f4484e9d8de81522"
+    },
+    "expanded_import": {
+      "native_objects": 58,
+      "movable_joints": 169,
+      "sample_joint_names": [
+        "press",
+        "joint2_2_0",
+        "joint3_3_1",
+        "joint4_4_2",
+        "joint6_2_0"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 2,
+      "last_phase": "loaded 58 objects",
+      "returncode": 0,
+      "messages": [
+        "flex_bunny_shell.xml:24: unhandled root element 'light'",
+        "flex_bunny_shell.xml:25: unhandled root element 'light'"
+      ],
+      "log_sha256": "1e57401559bf25d3915c6a4299e093eb71f5b0455b2a3a15d42735d649763b1f"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061,
+    "resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "5368709120",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 19.772147034760565,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 545026048,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    }
+  }
+}

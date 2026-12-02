@@ -1,0 +1,94 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "flex_gripper",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "reason_en": "The reference has 2 deformable meshes with 436 vertices. The imported scene exposes 5 rigid collision shapes and no mapped flex state or control.",
+  "reason_zh": "原模型有 2 组柔性网格、436 个顶点。导入后只核验到 5 个刚体碰撞形状，柔性顶点与控制尚无映射。",
+  "evidence": {
+    "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",
+    "reference_counts": {
+      "nbody": 351,
+      "ngeom": 5,
+      "nv": 1047,
+      "nu": 2,
+      "nq": 1048,
+      "nsensor": 0,
+      "nflex": 2,
+      "nflexvert": 436,
+      "ntendon": 1,
+      "neq": 3
+    },
+    "initial_state": "qpos0",
+    "control": "targets",
+    "direct_import": {
+      "native_objects": 2,
+      "movable_joints": 3,
+      "sample_joint_names": [
+        "lift",
+        "right",
+        "left"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 4,
+      "last_phase": "loaded 2 objects",
+      "returncode": 0,
+      "messages": [
+        "gripper.xml:28: unknown field 'flexcomp'",
+        "gripper.xml:39: unknown field 'flexcomp'",
+        "gripper.xml:49: unknown field 'freejoint'"
+      ],
+      "log_sha256": "b1612cb11b27fccffd15a5af57020d623d2fbbf86afba63cbae8d6125b26190c"
+    },
+    "expanded_import": {
+      "native_objects": 3,
+      "movable_joints": 1041,
+      "sample_joint_names": [
+        "lift",
+        "right",
+        "joint0_6_2",
+        "joint1_7_3",
+        "joint2_8_4"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 5,
+      "last_phase": "loaded 3 objects",
+      "returncode": 0,
+      "messages": [
+        "flex_gripper.xml:22: unhandled root element 'light'",
+        "flex_gripper.xml:23: unhandled root element 'light'",
+        "flex_gripper.xml:2113: unknown field 'joint'"
+      ],
+      "log_sha256": "cb79567bdd52dd7e69cb30b4d4421dbcd4c79e66cc1b2c3b99c5526ffa7b4a0a"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061,
+    "resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "5368709120",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 19.772147034760565,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 545026048,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    }
+  }
+}
