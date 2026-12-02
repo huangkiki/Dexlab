@@ -1,0 +1,35 @@
+{
+  "engine": "physx",
+  "version": "5.9.1",
+  "backend": "cpu",
+  "scene": "flex_gripper",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",
+    "required_counts": {
+      "nbody": 351,
+      "ngeom": 5,
+      "nv": 1047,
+      "nu": 2,
+      "nq": 1048,
+      "nsensor": 0,
+      "nflex": 2,
+      "nflexvert": 436,
+      "ntendon": 1,
+      "neq": 3
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "reader": "PhysX RepX",
+    "exit_code": 1,
+    "native_output": "<local-path> (547) : internal error : PxSerialization::createCollectionFromXml: PxRepXSerializer missing for type model\n\nnative_objects=0; PhysX RepX reader rejected document",
+    "next_check": "Rebuild flex_gripper in the native SDK and verify 2 flexible objects, 436 vertices and 3 coupled constraints."
+  },
+  "reason_en": "PhysX RepX did not return a runnable flex_gripper scene from the source MJCF. A port must reconstruct 2 flexible objects, 436 vertices and 3 coupled constraints.",
+  "reason_zh": "原生 RepX 场景读取器未从源 MJCF 返回可运行场景。移植须重建2 个柔性体、436 个顶点和 3 条耦合约束。"
+}

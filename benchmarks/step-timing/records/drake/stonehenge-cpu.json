@@ -1,0 +1,180 @@
+{
+  "engine": "drake",
+  "version": "1.59.0",
+  "backend": "cpu",
+  "scene": "stonehenge",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 4250,
+  "timestep_s": 0.002,
+  "status": "diverged",
+  "evidence": {
+    "stage": "native full-horizon replay and independent timing",
+    "source_sha256": "4a53f150920d0ccabea97e7cc0d3cb750afca448a83fb56d528a5d7577f212e0",
+    "required_counts": {
+      "nbody": 77,
+      "ngeom": 78,
+      "nv": 456,
+      "nu": 0,
+      "nq": 532,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "passive",
+    "initial_keyframe": "test",
+    "checkpoints": [
+      {
+        "step": 0,
+        "first_dynamic_xyz_m": [
+          22.0875144,
+          3.06393555e-16,
+          5.49963282
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 0,
+        "minimum_body_z_m": 1.99986126
+      },
+      {
+        "step": 425,
+        "first_dynamic_xyz_m": [
+          14.238371677296339,
+          -0.07098887609785617,
+          5.782950895111674
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 21,
+        "minimum_body_z_m": 0.08299531184178881
+      },
+      {
+        "step": 850,
+        "first_dynamic_xyz_m": [
+          8.413861506411878,
+          -0.07537800067499711,
+          5.551370101067769
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 52,
+        "minimum_body_z_m": -0.2365668925490009
+      },
+      {
+        "step": 1275,
+        "first_dynamic_xyz_m": [
+          4.349274943788569,
+          -0.08214488982176132,
+          5.350587558885192
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 76,
+        "minimum_body_z_m": -0.4727137622471714
+      },
+      {
+        "step": 1700,
+        "first_dynamic_xyz_m": [
+          0.6006687726987686,
+          -0.10890872400905705,
+          4.965470211943427
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 76,
+        "minimum_body_z_m": -0.6320420779079794
+      },
+      {
+        "step": 2125,
+        "first_dynamic_xyz_m": [
+          -2.794914660189644,
+          0.056442195113336216,
+          4.677825179604312
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 76,
+        "minimum_body_z_m": -0.788093619761033
+      },
+      {
+        "step": 2550,
+        "first_dynamic_xyz_m": [
+          -6.155486175962422,
+          0.2524997368147244,
+          4.445061118485944
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 76,
+        "minimum_body_z_m": -0.7737529616759993
+      },
+      {
+        "step": 2975,
+        "first_dynamic_xyz_m": [
+          -9.48313894348613,
+          0.44738226480698784,
+          4.260714650585624
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 76,
+        "minimum_body_z_m": -0.7592291477954148
+      },
+      {
+        "step": 3400,
+        "first_dynamic_xyz_m": [
+          -11.72583164461858,
+          0.711718508431193,
+          4.328760255531637
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 76,
+        "minimum_body_z_m": -0.7447213867940667
+      },
+      {
+        "step": 3825,
+        "first_dynamic_xyz_m": [
+          -11.715970400192518,
+          0.9522529784090573,
+          4.204817127621677
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 76,
+        "minimum_body_z_m": -0.7306185932292648
+      },
+      {
+        "step": 4250,
+        "first_dynamic_xyz_m": [
+          -11.447383741506554,
+          1.0573040131664084,
+          4.055169922296478
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 76,
+        "minimum_body_z_m": -0.7161735436856841
+      }
+    ],
+    "timing_scope": "whole native step loop, synchronous, one scene",
+    "resource": {
+      "receipt_sha256": "8b9a727dade7928740ec7489cf2db22931b23dfb98fa5382b9d2588567e209b1",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 86876160,
+      "service_wall_s": 43.35749355101143,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "c6d4328119a4f832ef01f72ff144cb95b4bee043739c2560137523113e7cd9bc",
+    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
+    "next_check": "Replay the last above-plane and first below-plane samples at every step, read the relevant contact pairs and penetration, then isolate geometry vs solver settings."
+  },
+  "native_backend": "MultibodyPlant discrete SAP, point contact",
+  "samples_us": [
+    5019.611635529412
+  ],
+  "median_us_per_step": 5019.611635529412,
+  "mad_us_per_step": null,
+  "wall_seconds_per_simulated_second": 2.509805817764706,
+  "reason_en": "A body center was first observed below the horizontal support plane at sampled step 850 (z=-0.23657 m). Timing samples are retained outside matched-task comparisons.",
+  "reason_zh": "第 850 步采样首次发现物体中心低于水平地面，z=-0.23657 米。耗时保留在偏离记录中。"
+}

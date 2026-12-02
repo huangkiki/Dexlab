@@ -1,0 +1,35 @@
+{
+  "engine": "superdex",
+  "version": "1.0.1",
+  "backend": "cpu",
+  "scene": "ms_human_walk",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 3990,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "fa20705cfef31743a65fd5ef453b1cef25dac881207fd991702102bf7490f0b2",
+    "required_counts": {
+      "nbody": 82,
+      "ngeom": 221,
+      "nv": 85,
+      "nu": 700,
+      "nq": 86,
+      "nsensor": 163,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 700,
+      "neq": 42
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "reader": "SuperDex Shape file loader",
+    "exit_code": 1,
+    "native_output": "supported_native_formats= ['COUNT', 'H5', 'JSON']\n/project/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/json_utils.h(41): [Mochi] [WARNING] JSON parsing error: syntax error at line 1 near: <mujoco model=\"MS_Human_700_Primary_Model\">\n\nTraceback (most recent call last):\n  File \"<local-path>\", line 96, in <module>\n    read_file(sys.argv[2], Path(sys.argv[3]))\n  File \"<local-path>\", line 48, in read_file\n    shape = physics.load_shape_from_file(str(path))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nmochi_physics.Error: /project/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/json_utils.h(42): Failed to parse JSON stream.",
+    "next_check": "Rebuild ms_human_walk in the native SDK and verify 163 policy sensors driving 700 actuators."
+  },
+  "reason_en": "SuperDex Shape file loader did not return a runnable ms_human_walk scene from the source MJCF. A port must reconstruct 163 policy sensors driving 700 actuators.",
+  "reason_zh": "SuperDex 形状读取器未从源 MJCF 返回可运行场景。移植须重建163 个策略传感器驱动 700 个执行器。"
+}

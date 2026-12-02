@@ -1,0 +1,35 @@
+{
+  "engine": "sofa",
+  "version": "26.06.00",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "required_counts": {
+      "nbody": 17,
+      "ngeom": 20,
+      "nv": 27,
+      "nu": 21,
+      "nq": 28,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "reader": "SOFA scene loader",
+    "exit_code": 1,
+    "native_output": "[INFO]    [XMLParser] Node geom name floor type plane creation failed.\n\n[INFO]    [XMLParser] Node geom name head type sphere creation failed.\n\n[WARNING] [Sofa.Simulation.Graph] the library has not been cleaned up (sofa::simulation::graph::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaSimulationCommon] the library has not been cleaned up (sofa::simulation::common::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaSimulationCore] the library has not been cleaned up (sofa::simulation::core::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaCore] the library has not been cleaned up (sofa::core::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaDefaultType] the library has not been cleaned up (sofa::defaulttype::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaHelper] the library has not been cleaned up (sofa::helper::cleanup() has never been called, see sofa/helper/init.h)\n\n[FATAL]   [SceneLoaderXML] XML Root Node is not an Element.",
+    "next_check": "Rebuild humanoid in the native SDK and verify 27 velocities and 21 actuation channels."
+  },
+  "reason_en": "SOFA scene loader did not return a runnable humanoid scene from the source MJCF. A port must reconstruct 27 velocities and 21 actuation channels.",
+  "reason_zh": "SOFA 场景读取器未从源 MJCF 返回可运行场景。移植须重建27 个速度自由度和 21 路执行器。"
+}

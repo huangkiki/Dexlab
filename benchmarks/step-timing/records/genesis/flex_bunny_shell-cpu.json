@@ -1,0 +1,36 @@
+{
+  "engine": "genesis",
+  "version": "1.5.0",
+  "backend": "cpu",
+  "scene": "flex_bunny_shell",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 600,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "18cad49448345e7ec15e2f2e743301bf58164e1914664908de2a6c033e6cd369",
+    "required_counts": {
+      "nbody": 58,
+      "ngeom": 2,
+      "nv": 169,
+      "nu": 1,
+      "nq": 169,
+      "nsensor": 0,
+      "nflex": 1,
+      "nflexvert": 2503,
+      "ntendon": 0,
+      "neq": 54
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "native_exception": {
+      "type": "GenesisException",
+      "message": "Unsupported MJCF equality object type: 0"
+    },
+    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+  },
+  "reason_en": "Native import of flex_bunny_shell stopped: Unsupported MJCF equality object type: 0",
+  "reason_zh": "原生导入器加载 flex_bunny_shell 时停止。Unsupported MJCF equality object type: 0"
+}

@@ -1,0 +1,35 @@
+{
+  "engine": "superdex",
+  "version": "1.0.1",
+  "backend": "cpu",
+  "scene": "humanoid100",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 1500,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "d882bfa612177ccacf809259df85adc1b324747341d12883d5f3efcbb1a95b4b",
+    "required_counts": {
+      "nbody": 117,
+      "ngeom": 128,
+      "nv": 627,
+      "nu": 21,
+      "nq": 728,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "reader": "SuperDex Shape file loader",
+    "exit_code": 1,
+    "native_output": "supported_native_formats= ['COUNT', 'H5', 'JSON']\n/project/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/json_utils.h(41): [Mochi] [WARNING] JSON parsing error: syntax error at line 1 near: <!-- Copyright 2021 DeepMind Technologies Limited\n\nTraceback (most recent call last):\n  File \"<local-path>\", line 96, in <module>\n    read_file(sys.argv[2], Path(sys.argv[3]))\n  File \"<local-path>\", line 48, in read_file\n    shape = physics.load_shape_from_file(str(path))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nmochi_physics.Error: /project/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/json_utils.h(42): Failed to parse JSON stream.",
+    "next_check": "Rebuild humanoid100 in the native SDK and verify 627 velocities and 21 actuation channels."
+  },
+  "reason_en": "SuperDex Shape file loader did not return a runnable humanoid100 scene from the source MJCF. A port must reconstruct 627 velocities and 21 actuation channels.",
+  "reason_zh": "SuperDex 形状读取器未从源 MJCF 返回可运行场景。移植须重建627 个速度自由度和 21 路执行器。"
+}

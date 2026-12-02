@@ -1,0 +1,177 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "gpu",
+  "scene": "boxpile",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 2000,
+  "timestep_s": 0.002,
+  "status": "measured",
+  "evidence": {
+    "stage": "native full-horizon replay and independent timing",
+    "source_sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+    "required_counts": {
+      "nbody": 30,
+      "ngeom": 32,
+      "nv": 174,
+      "nu": 0,
+      "nq": 203,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "passive",
+    "initial_keyframe": null,
+    "checkpoints": [
+      {
+        "step": 0,
+        "first_dynamic_xyz_m": [
+          -0.3499999940395355,
+          -0.3499999940395355,
+          0.05999999865889549
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 0,
+        "minimum_body_z_m": 0.05999999865889549
+      },
+      {
+        "step": 200,
+        "first_dynamic_xyz_m": [
+          -0.5695003867149353,
+          -0.5439903736114502,
+          0.06902813911437988
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.050008777529001236
+      },
+      {
+        "step": 400,
+        "first_dynamic_xyz_m": [
+          -1.0425457954406738,
+          -1.1495945453643799,
+          0.08291451632976532
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.04998390004038811
+      },
+      {
+        "step": 600,
+        "first_dynamic_xyz_m": [
+          -1.7401361465454102,
+          -1.7229174375534058,
+          0.16611602902412415
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.04998026788234711
+      },
+      {
+        "step": 800,
+        "first_dynamic_xyz_m": [
+          -1.930005669593811,
+          -1.8284204006195068,
+          0.18500418961048126
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.04995926842093468
+      },
+      {
+        "step": 1000,
+        "first_dynamic_xyz_m": [
+          -1.930016040802002,
+          -1.8300533294677734,
+          0.17605429887771606
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.04992794618010521
+      },
+      {
+        "step": 1200,
+        "first_dynamic_xyz_m": [
+          -1.9300192594528198,
+          -1.830075979232788,
+          0.17083129286766052
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.04989979788661003
+      },
+      {
+        "step": 1400,
+        "first_dynamic_xyz_m": [
+          -1.930019497871399,
+          -1.8300827741622925,
+          0.16556251049041748
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.04988395795226097
+      },
+      {
+        "step": 1600,
+        "first_dynamic_xyz_m": [
+          -1.930017113685608,
+          -1.8300732374191284,
+          0.1606697142124176
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.04988501965999603
+      },
+      {
+        "step": 1800,
+        "first_dynamic_xyz_m": [
+          -1.9300163984298706,
+          -1.830100178718567,
+          0.15649881958961487
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.049904245883226395
+      },
+      {
+        "step": 2000,
+        "first_dynamic_xyz_m": [
+          -1.930020809173584,
+          -1.8301182985305786,
+          0.15210172533988953
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.049904994666576385
+      }
+    ],
+    "timing_scope": "whole native step loop, synchronous, one scene",
+    "resource": {
+      "receipt_sha256": "80095fb94ae0d7849a8e09b52f162e8453731ee2bdcfbb786a3208468ac14b06",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 1489616896,
+      "service_wall_s": 44.39506564498879,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "123d708f53bdc8b81306a48689bbf1db6b82832c5da80d86812c1b8d9b131117",
+    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder."
+  },
+  "native_backend": "SolverXPBD, 10 iterations, synchronized Warp device",
+  "samples_us": [
+    1084.1728505
+  ],
+  "median_us_per_step": 1084.1728505,
+  "mad_us_per_step": null,
+  "wall_seconds_per_simulated_second": 0.5420864252500001
+}

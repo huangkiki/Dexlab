@@ -1,0 +1,47 @@
+{
+  "engine": "chaos",
+  "version": "5.8.4",
+  "backend": "cpu",
+  "scene": "sharpa_baoding",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 10000,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "pinned runtime discovery",
+    "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
+    "required_counts": {
+      "nbody": 27,
+      "ngeom": 28,
+      "nv": 35,
+      "nu": 23,
+      "nq": 37,
+      "nsensor": 50,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "required_executable": "UE 5.8.4 UnrealEditor or UnrealEditor-Cmd on the i9-14900K",
+    "checked": [
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      },
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      },
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      }
+    ],
+    "next_check": "Locate the pinned editor executable and launch the same-host native automation."
+  },
+  "reason_en": "The pinned UE 5.8.4 editor is unavailable on the measurement host. sharpa_baoding needs 50 policy sensors driving 23 actuators.",
+  "reason_zh": "测量主机未找到冻结的 UE 5.8.4 编辑器。此场景需要50 个策略传感器驱动 23 个执行器。"
+}

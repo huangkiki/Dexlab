@@ -1,0 +1,184 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "boxpile",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 2000,
+  "timestep_s": 0.002,
+  "status": "approximate",
+  "evidence": {
+    "stage": "native full-horizon replay and independent timing",
+    "source_sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+    "required_counts": {
+      "nbody": 30,
+      "ngeom": 32,
+      "nv": 174,
+      "nu": 0,
+      "nq": 203,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "passive",
+    "initial_keyframe": null,
+    "checkpoints": [
+      {
+        "bodies_displaced_over_0.1m": 0,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -0.35,
+          -0.35,
+          0.06
+        ],
+        "minimum_body_z_m": 0.06,
+        "step": 0
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -0.5464398007883313,
+          -0.5162953964613574,
+          0.06255455791900223
+        ],
+        "minimum_body_z_m": 0.04989001304074206,
+        "step": 200
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -1.3161986111789727,
+          -1.1652891212400527,
+          0.07741580244155215
+        ],
+        "minimum_body_z_m": 0.049939659741179816,
+        "step": 400
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -2.245298095036281,
+          -1.8092831784108456,
+          0.4190167325511127
+        ],
+        "minimum_body_z_m": 0.049966890089018834,
+        "step": 600
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -3.6375970461699683,
+          -2.991867296677637,
+          0.25238498318413227
+        ],
+        "minimum_body_z_m": 0.049975035988394687,
+        "step": 800
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -5.7260651246161265,
+          -4.284862176039129,
+          0.2915868795378576
+        ],
+        "minimum_body_z_m": 0.049950560846536915,
+        "step": 1000
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -8.586047573039258,
+          -6.082354263558289,
+          0.2682260620977511
+        ],
+        "minimum_body_z_m": 0.04997129455305978,
+        "step": 1200
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -12.199309007153639,
+          -8.819837201485244,
+          0.08452642057859684
+        ],
+        "minimum_body_z_m": 0.0499874461183722,
+        "step": 1400
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -15.986771047372773,
+          -12.180797447301314,
+          0.89634123564576
+        ],
+        "minimum_body_z_m": 0.049988885854970605,
+        "step": 1600
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -21.054217087591912,
+          -16.82174169311738,
+          0.10817605071292222
+        ],
+        "minimum_body_z_m": 0.049985736936108714,
+        "step": 1800
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -25.3338736529662,
+          -21.570429633909278,
+          2.075314079125444
+        ],
+        "minimum_body_z_m": 0.04999075412879469,
+        "step": 2000
+      }
+    ],
+    "timing_scope": "whole native step loop, synchronous, one scene",
+    "resource": {
+      "receipt_sha256": "709443061e280fd22bccca8dfa442772b3e69eb484af5a65d1b051100790d778",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 38490112,
+      "service_wall_s": 5.237712435016874,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "97b07b182f46b78f54b1ce54e89d47996699c5b120d3e31f152866466850caef",
+    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
+    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+  },
+  "native_backend": "RaiSim World native CPU",
+  "samples_us": [
+    340.5796555,
+    341.9701935,
+    336.87123599999995,
+    337.205157,
+    337.22518449999995
+  ],
+  "median_us_per_step": 337.22518449999995,
+  "mad_us_per_step": 0.35394850000000133,
+  "wall_seconds_per_simulated_second": 0.16861259224999997,
+  "reason_en": "The native material models lateral friction. The source gives its last two boxes different spin/roll contact dimensions.",
+  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。"
+}

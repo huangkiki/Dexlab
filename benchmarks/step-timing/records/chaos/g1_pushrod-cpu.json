@@ -1,0 +1,47 @@
+{
+  "engine": "chaos",
+  "version": "5.8.4",
+  "backend": "cpu",
+  "scene": "g1_pushrod",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 7980,
+  "timestep_s": 0.001,
+  "status": "blocked",
+  "evidence": {
+    "stage": "pinned runtime discovery",
+    "source_sha256": "f73bec260c694bfc3bf609d7cd081bb10c1c2d861181fd3ff1c7c61d18c0b7d3",
+    "required_counts": {
+      "nbody": 36,
+      "ngeom": 34,
+      "nv": 39,
+      "nu": 29,
+      "nq": 40,
+      "nsensor": 63,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 12,
+      "neq": 4
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "required_executable": "UE 5.8.4 UnrealEditor or UnrealEditor-Cmd on the i9-14900K",
+    "checked": [
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      },
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      },
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      }
+    ],
+    "next_check": "Locate the pinned editor executable and launch the same-host native automation."
+  },
+  "reason_en": "The pinned UE 5.8.4 editor is unavailable on the measurement host. g1_pushrod needs 63 policy sensors driving 29 actuators.",
+  "reason_zh": "测量主机未找到冻结的 UE 5.8.4 编辑器。此场景需要63 个策略传感器驱动 29 个执行器。"
+}

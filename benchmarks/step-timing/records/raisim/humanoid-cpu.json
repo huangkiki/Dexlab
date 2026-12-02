@@ -1,0 +1,35 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "required_counts": {
+      "nbody": 17,
+      "ngeom": 20,
+      "nv": 27,
+      "nu": 21,
+      "nq": 28,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "reader": "RaiSim World XML",
+    "exit_code": 0,
+    "native_output": "native_objects=2",
+    "next_check": "Rebuild humanoid in the native SDK and verify 27 velocities and 21 actuation channels."
+  },
+  "reason_en": "RaiSim's MJCF reader returned 2 world objects. The required 27 velocity DOFs, 21 control channels and 0 flex vertices and the source control sequence have not been matched by that admission.",
+  "reason_zh": "RaiSim 原生 MJCF 读取器返回 2 个世界对象。此次导入未核准源模型的 27 个速度自由度、21 路控制、0 个柔性顶点及控制回放。"
+}

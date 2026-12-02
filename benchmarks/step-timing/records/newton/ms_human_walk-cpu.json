@@ -1,0 +1,43 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "cpu",
+  "scene": "ms_human_walk",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 3990,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "fa20705cfef31743a65fd5ef453b1cef25dac881207fd991702102bf7490f0b2",
+    "required_counts": {
+      "nbody": 82,
+      "ngeom": 221,
+      "nv": 85,
+      "nu": 700,
+      "nq": 86,
+      "nsensor": 163,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 700,
+      "neq": 42
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "readback": {
+      "native_body_count": 81,
+      "nv": 85,
+      "nq": 86,
+      "native_shapes": 3078,
+      "particle_count": 0,
+      "joint_constraints": 81
+    },
+    "warnings": [
+      "42 joint equalities omit joint2 or target a multi-DoF joint, such as joints sharing a body (knee_angle_r_translation3_constraint, knee_angle_r_translation2_constraint, knee_angle_r_translation1_constraint, knee_angle_r_rotation2_constraint, knee_angle_r_rotation3_constraint, ...), so they stay MuJoCo equality constraints instead of mimic constraints. SolverMuJoCo enforces them; other solvers ignore them."
+    ],
+    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+  },
+  "reason_en": "Model import returned. The ms_human_walk policy requires 163 native sensor records before its first 700-element action; this import exposes no equivalent observation mapping.",
+  "reason_zh": "模型导入返回。原策略首次输出 700 维动作前，需要 163 项传感器读数。此次导入未得到对应观测映射。"
+}

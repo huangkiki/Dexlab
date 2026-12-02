@@ -1,0 +1,184 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "stonehenge",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 4250,
+  "timestep_s": 0.002,
+  "status": "approximate",
+  "evidence": {
+    "stage": "native full-horizon replay and independent timing",
+    "source_sha256": "4a53f150920d0ccabea97e7cc0d3cb750afca448a83fb56d528a5d7577f212e0",
+    "required_counts": {
+      "nbody": 77,
+      "ngeom": 78,
+      "nv": 456,
+      "nu": 0,
+      "nq": 532,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "passive",
+    "initial_keyframe": "test",
+    "checkpoints": [
+      {
+        "bodies_displaced_over_0.1m": 0,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          22.0875144,
+          3.06393555e-16,
+          5.49963282
+        ],
+        "minimum_body_z_m": 1.99986126,
+        "step": 0
+      },
+      {
+        "bodies_displaced_over_0.1m": 25,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          14.211192647131393,
+          0.04228721114823886,
+          6.23660902896511
+        ],
+        "minimum_body_z_m": 1.0856267670748692,
+        "step": 425
+      },
+      {
+        "bodies_displaced_over_0.1m": 27,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          8.892537542144268,
+          -0.5132363117509772,
+          6.858226913881211
+        ],
+        "minimum_body_z_m": 0.49442868125587414,
+        "step": 850
+      },
+      {
+        "bodies_displaced_over_0.1m": 27,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          4.0744269929613885,
+          -1.4962699444755545,
+          6.469944352855788
+        ],
+        "minimum_body_z_m": 0.39866087320458554,
+        "step": 1275
+      },
+      {
+        "bodies_displaced_over_0.1m": 31,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          -0.6711091784634856,
+          -2.4925843800596716,
+          6.294256998110835
+        ],
+        "minimum_body_z_m": 0.3996285576204626,
+        "step": 1700
+      },
+      {
+        "bodies_displaced_over_0.1m": 31,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          -5.34115157172947,
+          -3.5418101447196175,
+          5.496920255522662
+        ],
+        "minimum_body_z_m": 0.3995960046553336,
+        "step": 2125
+      },
+      {
+        "bodies_displaced_over_0.1m": 39,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          -9.98910860318702,
+          -4.6164476478735965,
+          5.499947857800591
+        ],
+        "minimum_body_z_m": 0.39988733894079653,
+        "step": 2550
+      },
+      {
+        "bodies_displaced_over_0.1m": 40,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          -13.538680158564816,
+          -5.174969474541235,
+          6.305543246655038
+        ],
+        "minimum_body_z_m": 0.39986931113489455,
+        "step": 2975
+      },
+      {
+        "bodies_displaced_over_0.1m": 40,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          -16.053408094489377,
+          -5.469257803030384,
+          6.468574117893595
+        ],
+        "minimum_body_z_m": 0.3990725025112574,
+        "step": 3400
+      },
+      {
+        "bodies_displaced_over_0.1m": 40,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          -18.466766850033864,
+          -5.786456024461887,
+          6.478260391821802
+        ],
+        "minimum_body_z_m": 0.397731294876286,
+        "step": 3825
+      },
+      {
+        "bodies_displaced_over_0.1m": 40,
+        "body_count": 76,
+        "first_dynamic_xyz_m": [
+          -21.02952893189203,
+          -6.118074279207444,
+          6.004744507821332
+        ],
+        "minimum_body_z_m": 0.3838550889004107,
+        "step": 4250
+      }
+    ],
+    "timing_scope": "whole native step loop, synchronous, one scene",
+    "resource": {
+      "receipt_sha256": "20a5cced403d0a9e3df27fe09ebe2a4ab55bba485b16f1b0295273a6f32a3a7a",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 30531584,
+      "service_wall_s": 25.172845427994616,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "1099f8dcf4b63641e736b8aad61edfeaf34411165a36e569f3782c51e3e4d9fa",
+    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
+    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+  },
+  "native_backend": "RaiSim World native CPU",
+  "samples_us": [
+    974.5960256470588,
+    977.7480345882352,
+    974.2646837647059,
+    977.4247383529412,
+    974.8896065882353
+  ],
+  "median_us_per_step": 974.8896065882353,
+  "mad_us_per_step": 0.6249228235294595,
+  "wall_seconds_per_simulated_second": 0.48744480329411766,
+  "reason_en": "The upper face of a fixed slab represents the tilted infinite plane inside the traversed region.",
+  "reason_zh": "运动区域内的倾斜无限平面用固定厚板的上表面近似。"
+}

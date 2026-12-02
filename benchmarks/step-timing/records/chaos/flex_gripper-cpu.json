@@ -1,0 +1,47 @@
+{
+  "engine": "chaos",
+  "version": "5.8.4",
+  "backend": "cpu",
+  "scene": "flex_gripper",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "pinned runtime discovery",
+    "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",
+    "required_counts": {
+      "nbody": 351,
+      "ngeom": 5,
+      "nv": 1047,
+      "nu": 2,
+      "nq": 1048,
+      "nsensor": 0,
+      "nflex": 2,
+      "nflexvert": 436,
+      "ntendon": 1,
+      "neq": 3
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "required_executable": "UE 5.8.4 UnrealEditor or UnrealEditor-Cmd on the i9-14900K",
+    "checked": [
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      },
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      },
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      }
+    ],
+    "next_check": "Locate the pinned editor executable and launch the same-host native automation."
+  },
+  "reason_en": "The pinned UE 5.8.4 editor is unavailable on the measurement host. flex_gripper needs 2 flexible objects, 436 vertices and 3 coupled constraints.",
+  "reason_zh": "测量主机未找到冻结的 UE 5.8.4 编辑器。此场景需要2 个柔性体、436 个顶点和 3 条耦合约束。"
+}

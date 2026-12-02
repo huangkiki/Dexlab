@@ -1,0 +1,35 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "flex_gripper",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",
+    "required_counts": {
+      "nbody": 351,
+      "ngeom": 5,
+      "nv": 1047,
+      "nu": 2,
+      "nq": 1048,
+      "nsensor": 0,
+      "nflex": 2,
+      "nflexvert": 436,
+      "ntendon": 1,
+      "neq": 3
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "reader": "RaiSim World XML",
+    "exit_code": 0,
+    "native_output": "[2026:12:02:14:44:24 World.cpp:945] MJCF <option integrator=\"discrete\"> is not supported; RaiSim's own integrator is used instead.\nnative_objects=3",
+    "next_check": "Rebuild flex_gripper in the native SDK and verify 2 flexible objects, 436 vertices and 3 coupled constraints."
+  },
+  "reason_en": "RaiSim's MJCF reader returned 3 world objects. The required 1047 velocity DOFs, 2 control channels and 436 flex vertices and the source control sequence have not been matched by that admission.",
+  "reason_zh": "RaiSim 原生 MJCF 读取器返回 3 个世界对象。此次导入未核准源模型的 1047 个速度自由度、2 路控制、436 个柔性顶点及控制回放。"
+}

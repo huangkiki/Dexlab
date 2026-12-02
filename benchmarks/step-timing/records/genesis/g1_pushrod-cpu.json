@@ -1,0 +1,36 @@
+{
+  "engine": "genesis",
+  "version": "1.5.0",
+  "backend": "cpu",
+  "scene": "g1_pushrod",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 7980,
+  "timestep_s": 0.001,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "f73bec260c694bfc3bf609d7cd081bb10c1c2d861181fd3ff1c7c61d18c0b7d3",
+    "required_counts": {
+      "nbody": 36,
+      "ngeom": 34,
+      "nv": 39,
+      "nu": 29,
+      "nq": 40,
+      "nsensor": 63,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 12,
+      "neq": 4
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "native_exception": {
+      "type": "GenesisException",
+      "message": "Unsupported MJCF equality object type: 0"
+    },
+    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+  },
+  "reason_en": "Native import of g1_pushrod stopped: Unsupported MJCF equality object type: 0",
+  "reason_zh": "原生导入器加载 g1_pushrod 时停止。Unsupported MJCF equality object type: 0"
+}

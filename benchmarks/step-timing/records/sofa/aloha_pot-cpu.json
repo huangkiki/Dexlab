@@ -1,0 +1,35 @@
+{
+  "engine": "sofa",
+  "version": "26.06.00",
+  "backend": "cpu",
+  "scene": "aloha_pot",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 2800,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+    "required_counts": {
+      "nbody": 25,
+      "ngeom": 127,
+      "nv": 34,
+      "nu": 14,
+      "nq": 37,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 2
+    },
+    "control": "targets",
+    "initial_keyframe": "test",
+    "reader": "SOFA scene loader",
+    "exit_code": 1,
+    "native_output": "[INFO]    [XMLParser] Node geom name  type sphere creation failed.\n\n[INFO]    [XMLParser] Node geom name  type cylinder creation failed.\n\n[WARNING] [Sofa.Simulation.Graph] the library has not been cleaned up (sofa::simulation::graph::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaSimulationCommon] the library has not been cleaned up (sofa::simulation::common::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaSimulationCore] the library has not been cleaned up (sofa::simulation::core::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaCore] the library has not been cleaned up (sofa::core::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaDefaultType] the library has not been cleaned up (sofa::defaulttype::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaHelper] the library has not been cleaned up (sofa::helper::cleanup() has never been called, see sofa/helper/init.h)\n\n[FATAL]   [SceneLoaderXML] XML Root Node is not an Element.",
+    "next_check": "Rebuild aloha_pot in the native SDK and verify 14 synchronized position targets and 2 equalities."
+  },
+  "reason_en": "SOFA scene loader did not return a runnable aloha_pot scene from the source MJCF. A port must reconstruct 14 synchronized position targets and 2 equalities.",
+  "reason_zh": "SOFA 场景读取器未从源 MJCF 返回可运行场景。移植须重建14 路同步位置目标和 2 条等式约束。"
+}

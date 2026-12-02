@@ -1,0 +1,35 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "flex_bunny_shell",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 600,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "18cad49448345e7ec15e2f2e743301bf58164e1914664908de2a6c033e6cd369",
+    "required_counts": {
+      "nbody": 58,
+      "ngeom": 2,
+      "nv": 169,
+      "nu": 1,
+      "nq": 169,
+      "nsensor": 0,
+      "nflex": 1,
+      "nflexvert": 2503,
+      "ntendon": 0,
+      "neq": 54
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "reader": "RaiSim World XML",
+    "exit_code": 0,
+    "native_output": "[2026:12:02:14:44:24 World.cpp:945] MJCF <option integrator=\"discrete\"> is not supported; RaiSim's own integrator is used instead.\nnative_objects=2",
+    "next_check": "Rebuild flex_bunny_shell in the native SDK and verify 1 flexible objects, 2503 vertices and 54 coupled constraints."
+  },
+  "reason_en": "RaiSim's MJCF reader returned 2 world objects. The required 169 velocity DOFs, 1 control channels and 2503 flex vertices and the source control sequence have not been matched by that admission.",
+  "reason_zh": "RaiSim 原生 MJCF 读取器返回 2 个世界对象。此次导入未核准源模型的 169 个速度自由度、1 路控制、2503 个柔性顶点及控制回放。"
+}

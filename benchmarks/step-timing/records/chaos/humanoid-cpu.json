@@ -1,0 +1,47 @@
+{
+  "engine": "chaos",
+  "version": "5.8.4",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "pinned runtime discovery",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "required_counts": {
+      "nbody": 17,
+      "ngeom": 20,
+      "nv": 27,
+      "nu": 21,
+      "nq": 28,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "required_executable": "UE 5.8.4 UnrealEditor or UnrealEditor-Cmd on the i9-14900K",
+    "checked": [
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      },
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      },
+      {
+        "candidate": "UnrealEditor",
+        "executable": false
+      }
+    ],
+    "next_check": "Locate the pinned editor executable and launch the same-host native automation."
+  },
+  "reason_en": "The pinned UE 5.8.4 editor is unavailable on the measurement host. humanoid needs 27 velocities and 21 actuation channels.",
+  "reason_zh": "测量主机未找到冻结的 UE 5.8.4 编辑器。此场景需要27 个速度自由度和 21 路执行器。"
+}

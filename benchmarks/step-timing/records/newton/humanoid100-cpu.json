@@ -1,0 +1,49 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "cpu",
+  "scene": "humanoid100",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 1500,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "d882bfa612177ccacf809259df85adc1b324747341d12883d5f3efcbb1a95b4b",
+    "required_counts": {
+      "nbody": 117,
+      "ngeom": 128,
+      "nv": 627,
+      "nu": 21,
+      "nq": 728,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "expanded_model_sha256": "b4cf13e3eb486a56076ddc1c03eb3371eac08113eb3da05e5f56cf208037202f",
+    "original_import": {
+      "native_body_count": 0,
+      "nv": 0,
+      "nq": 0,
+      "native_shapes": 9,
+      "particle_count": 0,
+      "joint_constraints": 0
+    },
+    "readback": {
+      "native_body_count": 116,
+      "nv": 627,
+      "nq": 728,
+      "native_shapes": 128,
+      "particle_count": 0,
+      "joint_constraints": 116
+    },
+    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+  },
+  "reason_en": "Geometry was parsed. Applying the source noise sequence requires matching all 21 actuator transmissions and 2 tendons before step one.",
+  "reason_zh": "几何导入完成。从第一步回放源控制噪声，仍需对齐 21 个执行器传动和 2 个肌腱。"
+}

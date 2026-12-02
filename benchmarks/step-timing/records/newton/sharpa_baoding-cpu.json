@@ -1,0 +1,40 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "cpu",
+  "scene": "sharpa_baoding",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 10000,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
+    "required_counts": {
+      "nbody": 27,
+      "ngeom": 28,
+      "nv": 35,
+      "nu": 23,
+      "nq": 37,
+      "nsensor": 50,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "readback": {
+      "native_body_count": 26,
+      "nv": 35,
+      "nq": 37,
+      "native_shapes": 36,
+      "particle_count": 0,
+      "joint_constraints": 26
+    },
+    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+  },
+  "reason_en": "Model import returned. The sharpa_baoding policy requires 50 native sensor records before its first 23-element action; this import exposes no equivalent observation mapping.",
+  "reason_zh": "模型导入返回。原策略首次输出 23 维动作前，需要 50 项传感器读数。此次导入未得到对应观测映射。"
+}

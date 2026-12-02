@@ -1,0 +1,120 @@
+{
+  "engine": "drake",
+  "version": "1.59.0",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "approximate",
+  "evidence": {
+    "stage": "native full-horizon replay and independent timing",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "required_counts": {
+      "nbody": 17,
+      "ngeom": 20,
+      "nv": 27,
+      "nu": 21,
+      "nq": 28,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "checkpoints": [
+      {
+        "step": 1,
+        "torso_z_m": 1.281715903763784,
+        "max_generalized_speed": 3.1782044332560138
+      },
+      {
+        "step": 2000,
+        "torso_z_m": 0.18513249779702828,
+        "max_generalized_speed": 0.0019640319471636966
+      },
+      {
+        "step": 4000,
+        "torso_z_m": 0.1823575398612411,
+        "max_generalized_speed": 0.021883945510425367
+      },
+      {
+        "step": 6000,
+        "torso_z_m": 0.17805382612357468,
+        "max_generalized_speed": 0.01769041636873855
+      },
+      {
+        "step": 8000,
+        "torso_z_m": 0.16971005774072817,
+        "max_generalized_speed": 0.031040147481833855
+      },
+      {
+        "step": 10000,
+        "torso_z_m": 0.1684018114706682,
+        "max_generalized_speed": 0.019534172712052246
+      },
+      {
+        "step": 12000,
+        "torso_z_m": 0.16672151081625475,
+        "max_generalized_speed": 0.024544535331686733
+      },
+      {
+        "step": 14000,
+        "torso_z_m": 0.16423825447615484,
+        "max_generalized_speed": 0.030146587172337157
+      },
+      {
+        "step": 16000,
+        "torso_z_m": 0.16230570937306132,
+        "max_generalized_speed": 0.021410259108011885
+      },
+      {
+        "step": 18000,
+        "torso_z_m": 0.16165669986005882,
+        "max_generalized_speed": 0.008580422460905013
+      },
+      {
+        "step": 20000,
+        "torso_z_m": 0.16226791150378383,
+        "max_generalized_speed": 0.005352545240408919
+      }
+    ],
+    "timing_scope": "per native AdvanceTo, control update excluded",
+    "resource": {
+      "receipt_sha256": "78dfb2871912a1258a0aab48088afa2548e7b6fecf0f5ab27f844b6115dde002",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 87003136,
+      "service_wall_s": 21.960595133015886,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "04ac006ec5da6b4b0f69daf8ba2ef87116338aa72115bd7613c98befd24db06e",
+    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
+    "control_sha256": "d21f7f3c66abce9f92ae058c74cf41e1bae41ac9ce05321864badc4daadf427f",
+    "mapped_motors": 21,
+    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+  },
+  "native_backend": "MultibodyPlant discrete SAP, point contact",
+  "samples_us": [
+    168.7105023,
+    204.7671248,
+    162.02751135,
+    161.83111455,
+    163.1110672
+  ],
+  "median_us_per_step": 163.1110672,
+  "mad_us_per_step": 1.2799526500000127,
+  "wall_seconds_per_simulated_second": 0.03262221344,
+  "reason_en": "All 21 source motor targets were mapped to joint efforts. The Drake importer warned that MJCF joint stiffness was ignored.",
+  "reason_zh": "已按名称映射 21 个源电机的控制序列。Drake 导入器警告其忽略了 MJCF 关节刚度。"
+}

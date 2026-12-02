@@ -1,0 +1,40 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "cpu",
+  "scene": "go1_terrain",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "30fd7cf6e49c8250bbd2968d9d21ff8dacd5d9c8d25b00c09aaa90ba9fd9e614",
+    "required_counts": {
+      "nbody": 15,
+      "ngeom": 31,
+      "nv": 18,
+      "nu": 12,
+      "nq": 19,
+      "nsensor": 27,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "readback": {
+      "native_body_count": 14,
+      "nv": 18,
+      "nq": 19,
+      "native_shapes": 37,
+      "particle_count": 0,
+      "joint_constraints": 14
+    },
+    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+  },
+  "reason_en": "Model import returned. The go1_terrain policy requires 27 native sensor records before its first 12-element action; this import exposes no equivalent observation mapping.",
+  "reason_zh": "模型导入返回。原策略首次输出 12 维动作前，需要 27 项传感器读数。此次导入未得到对应观测映射。"
+}

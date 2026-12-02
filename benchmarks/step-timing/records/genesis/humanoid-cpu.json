@@ -1,0 +1,39 @@
+{
+  "engine": "genesis",
+  "version": "1.5.0",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "required_counts": {
+      "nbody": 17,
+      "ngeom": 20,
+      "nv": 27,
+      "nu": 21,
+      "nq": 28,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "readback": {
+      "native_body_count": 17,
+      "nv": 27,
+      "native_shapes": 20,
+      "native_joints": 22,
+      "solver_type": "RigidSolver"
+    },
+    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+  },
+  "reason_en": "Geometry was parsed. Applying the source noise sequence requires matching all 21 actuator transmissions and 2 tendons before step one.",
+  "reason_zh": "几何导入完成。从第一步回放源控制噪声，仍需对齐 21 个执行器传动和 2 个肌腱。"
+}

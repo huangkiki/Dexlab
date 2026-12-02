@@ -1,0 +1,35 @@
+{
+  "engine": "superdex",
+  "version": "1.0.1",
+  "backend": "cpu",
+  "scene": "flex_bag",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "8b6eb5ade48c6f12cbe51559b0e7d18b3d2a523dccc63dd524e218c9cebf0755",
+    "required_counts": {
+      "nbody": 679,
+      "ngeom": 10,
+      "nv": 2049,
+      "nu": 1,
+      "nq": 2055,
+      "nsensor": 0,
+      "nflex": 3,
+      "nflexvert": 1055,
+      "ntendon": 0,
+      "neq": 3
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "reader": "SuperDex Shape file loader",
+    "exit_code": 1,
+    "native_output": "supported_native_formats= ['COUNT', 'H5', 'JSON']\n/project/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/json_utils.h(41): [Mochi] [WARNING] JSON parsing error: syntax error at line 1 near: <!-- Copyright 2026 DeepMind Technologies Limited\n\nTraceback (most recent call last):\n  File \"<local-path>\", line 96, in <module>\n    read_file(sys.argv[2], Path(sys.argv[3]))\n  File \"<local-path>\", line 48, in read_file\n    shape = physics.load_shape_from_file(str(path))\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nmochi_physics.Error: /project/superdex_physics/libraries/mochi/mochi_core/include/mochi_core/utils/json_utils.h(42): Failed to parse JSON stream.",
+    "next_check": "Rebuild flex_bag in the native SDK and verify 3 flexible objects, 1055 vertices and 3 coupled constraints."
+  },
+  "reason_en": "SuperDex Shape file loader did not return a runnable flex_bag scene from the source MJCF. A port must reconstruct 3 flexible objects, 1055 vertices and 3 coupled constraints.",
+  "reason_zh": "SuperDex 形状读取器未从源 MJCF 返回可运行场景。移植须重建3 个柔性体、1055 个顶点和 3 条耦合约束。"
+}

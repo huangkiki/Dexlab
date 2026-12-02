@@ -1,0 +1,35 @@
+{
+  "engine": "sofa",
+  "version": "26.06.00",
+  "backend": "cpu",
+  "scene": "g1_pushrod",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 7980,
+  "timestep_s": 0.001,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "f73bec260c694bfc3bf609d7cd081bb10c1c2d861181fd3ff1c7c61d18c0b7d3",
+    "required_counts": {
+      "nbody": 36,
+      "ngeom": 34,
+      "nv": 39,
+      "nu": 29,
+      "nq": 40,
+      "nsensor": 63,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 12,
+      "neq": 4
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "reader": "SOFA scene loader",
+    "exit_code": 1,
+    "native_output": "[INFO]    [XMLParser] Node geom name pelvis_collision type sphere creation failed.\n\n[INFO]    [XMLParser] Node geom name head_collision type sphere creation failed.\n\n[WARNING] [Sofa.Simulation.Graph] the library has not been cleaned up (sofa::simulation::graph::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaSimulationCommon] the library has not been cleaned up (sofa::simulation::common::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaSimulationCore] the library has not been cleaned up (sofa::simulation::core::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaCore] the library has not been cleaned up (sofa::core::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaDefaultType] the library has not been cleaned up (sofa::defaulttype::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaHelper] the library has not been cleaned up (sofa::helper::cleanup() has never been called, see sofa/helper/init.h)\n\n[FATAL]   [SceneLoaderXML] XML Root Node is not an Element.",
+    "next_check": "Rebuild g1_pushrod in the native SDK and verify 63 policy sensors driving 29 actuators."
+  },
+  "reason_en": "SOFA scene loader did not return a runnable g1_pushrod scene from the source MJCF. A port must reconstruct 63 policy sensors driving 29 actuators.",
+  "reason_zh": "SOFA 场景读取器未从源 MJCF 返回可运行场景。移植须重建63 个策略传感器驱动 29 个执行器。"
+}

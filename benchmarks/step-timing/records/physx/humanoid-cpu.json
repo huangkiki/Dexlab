@@ -1,0 +1,35 @@
+{
+  "engine": "physx",
+  "version": "5.9.1",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "required_counts": {
+      "nbody": 17,
+      "ngeom": 20,
+      "nv": 27,
+      "nu": 21,
+      "nq": 28,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "control": "noise",
+    "initial_keyframe": null,
+    "reader": "PhysX RepX",
+    "exit_code": 1,
+    "native_output": "<local-path> (547) : internal error : PxSerialization::createCollectionFromXml: PxRepXSerializer missing for type model\n\nnative_objects=0; PhysX RepX reader rejected document",
+    "next_check": "Rebuild humanoid in the native SDK and verify 27 velocities and 21 actuation channels."
+  },
+  "reason_en": "PhysX RepX did not return a runnable humanoid scene from the source MJCF. A port must reconstruct 27 velocities and 21 actuation channels.",
+  "reason_zh": "原生 RepX 场景读取器未从源 MJCF 返回可运行场景。移植须重建27 个速度自由度和 21 路执行器。"
+}

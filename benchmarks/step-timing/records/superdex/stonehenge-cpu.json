@@ -1,0 +1,181 @@
+{
+  "engine": "superdex",
+  "version": "1.0.1",
+  "backend": "cpu",
+  "scene": "stonehenge",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 4250,
+  "timestep_s": 0.002,
+  "status": "measured",
+  "evidence": {
+    "stage": "native full-horizon replay and independent timing",
+    "source_sha256": "4a53f150920d0ccabea97e7cc0d3cb750afca448a83fb56d528a5d7577f212e0",
+    "required_counts": {
+      "nbody": 77,
+      "ngeom": 78,
+      "nv": 456,
+      "nu": 0,
+      "nq": 532,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "passive",
+    "initial_keyframe": "test",
+    "checkpoints": [
+      {
+        "step": 0,
+        "first_dynamic_xyz_m": [
+          22.0875144,
+          3.06393555e-16,
+          5.49963282
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 0,
+        "minimum_body_z_m": 1.99986126
+      },
+      {
+        "step": 425,
+        "first_dynamic_xyz_m": [
+          19.323069875958257,
+          0.027103008618644966,
+          5.414237301275223
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 10,
+        "minimum_body_z_m": 1.3526622700403756
+      },
+      {
+        "step": 850,
+        "first_dynamic_xyz_m": [
+          19.531317280310383,
+          0.05388820834622364,
+          5.417430265743706
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 13,
+        "minimum_body_z_m": 0.8209206598266615
+      },
+      {
+        "step": 1275,
+        "first_dynamic_xyz_m": [
+          19.579672097697856,
+          0.07019571438057878,
+          5.418772789412176
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 22,
+        "minimum_body_z_m": 0.536945007889726
+      },
+      {
+        "step": 1700,
+        "first_dynamic_xyz_m": [
+          19.50929559549717,
+          0.07900256692939585,
+          5.416564672320562
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.4012344180212625
+      },
+      {
+        "step": 2125,
+        "first_dynamic_xyz_m": [
+          19.298757533837147,
+          0.06882720854595127,
+          5.415375021200546
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 36,
+        "minimum_body_z_m": 0.39886285866684673
+      },
+      {
+        "step": 2550,
+        "first_dynamic_xyz_m": [
+          19.23917554703488,
+          0.02338617491140842,
+          5.4182833691671695
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 38,
+        "minimum_body_z_m": 0.39819279305502026
+      },
+      {
+        "step": 2975,
+        "first_dynamic_xyz_m": [
+          19.435910577291455,
+          -0.025407570264015078,
+          5.414293798015682
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 40,
+        "minimum_body_z_m": 0.39865271241902195
+      },
+      {
+        "step": 3400,
+        "first_dynamic_xyz_m": [
+          19.558089569882764,
+          -0.0675847270504206,
+          5.418307065147919
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 41,
+        "minimum_body_z_m": 0.39865290413090515
+      },
+      {
+        "step": 3825,
+        "first_dynamic_xyz_m": [
+          19.54341370095023,
+          -0.10231033615015563,
+          5.4174093421751035
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 41,
+        "minimum_body_z_m": 0.3986530639434492
+      },
+      {
+        "step": 4250,
+        "first_dynamic_xyz_m": [
+          19.384159544755736,
+          -0.12357470309907385,
+          5.4140741200947256
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 41,
+        "minimum_body_z_m": 0.39865317990157856
+      }
+    ],
+    "timing_scope": "whole native step loop, synchronous, one scene",
+    "resource": {
+      "receipt_sha256": "b934644c6eb9c56dd74cb761cfc84a9fc92d339d89996079bda9e79e56b41acc",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 102305792,
+      "service_wall_s": 24.075785399996676,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "367f020e8a890d8ba4e43dc75290dacb3ae52301812bae31654295c7a812c2f7",
+    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder."
+  },
+  "native_backend": "SuperDex FP64 native rigid solver",
+  "samples_us": [
+    910.677,
+    912.0054503529411,
+    911.9187016470588,
+    915.6474152941176,
+    911.6051682352942
+  ],
+  "median_us_per_step": 911.9187016470588,
+  "mad_us_per_step": 0.313533411764638,
+  "wall_seconds_per_simulated_second": 0.4559593508235294
+}

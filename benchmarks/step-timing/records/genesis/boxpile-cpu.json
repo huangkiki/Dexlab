@@ -1,0 +1,184 @@
+{
+  "engine": "genesis",
+  "version": "1.5.0",
+  "backend": "cpu",
+  "scene": "boxpile",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 2000,
+  "timestep_s": 0.002,
+  "status": "diverged",
+  "evidence": {
+    "stage": "native full-horizon replay and independent timing",
+    "source_sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+    "required_counts": {
+      "nbody": 30,
+      "ngeom": 32,
+      "nv": 174,
+      "nu": 0,
+      "nq": 203,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "passive",
+    "initial_keyframe": null,
+    "checkpoints": [
+      {
+        "step": 0,
+        "first_dynamic_xyz_m": [
+          -0.3499999940395355,
+          -0.3499999940395355,
+          0.05999999865889549
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 0,
+        "minimum_body_z_m": 0.05999999865889549
+      },
+      {
+        "step": 200,
+        "first_dynamic_xyz_m": [
+          -0.5089625716209412,
+          -0.5472977161407471,
+          0.07474200427532196
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.05190958455204964
+      },
+      {
+        "step": 400,
+        "first_dynamic_xyz_m": [
+          -1.1502913236618042,
+          -1.075901746749878,
+          0.08498548716306686
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.062267012894153595
+      },
+      {
+        "step": 600,
+        "first_dynamic_xyz_m": [
+          -1.7788814306259155,
+          -1.5985068082809448,
+          0.07520550489425659
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -0.03962887451052666
+      },
+      {
+        "step": 800,
+        "first_dynamic_xyz_m": [
+          -1.7979342937469482,
+          -1.602455735206604,
+          0.060314733535051346
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -1.571746826171875
+      },
+      {
+        "step": 1000,
+        "first_dynamic_xyz_m": [
+          -1.799878478050232,
+          -1.6040529012680054,
+          0.05802605673670769
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -4.703863143920898
+      },
+      {
+        "step": 1200,
+        "first_dynamic_xyz_m": [
+          -1.8012038469314575,
+          -1.6056476831436157,
+          0.056525230407714844
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -9.435982704162598
+      },
+      {
+        "step": 1400,
+        "first_dynamic_xyz_m": [
+          -1.8022080659866333,
+          -1.6072137355804443,
+          0.055352337658405304
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -15.768106460571289
+      },
+      {
+        "step": 1600,
+        "first_dynamic_xyz_m": [
+          -1.803197979927063,
+          -1.608809232711792,
+          0.05403360724449158
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -23.700265884399414
+      },
+      {
+        "step": 1800,
+        "first_dynamic_xyz_m": [
+          -1.8043034076690674,
+          -1.6104133129119873,
+          0.05255403369665146
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -33.23246383666992
+      },
+      {
+        "step": 2000,
+        "first_dynamic_xyz_m": [
+          -1.8055351972579956,
+          -1.6120100021362305,
+          0.05086737498641014
+        ],
+        "body_count": 29,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": -44.36469268798828
+      }
+    ],
+    "timing_scope": "whole native step loop, synchronous, one scene",
+    "resource": {
+      "receipt_sha256": "7fc174c00db4dbb8931d05c1da4ecfbd909f53e2f743c7ca6ef40c43569dbb17",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 731475968,
+      "service_wall_s": 25.16180993101443,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "74f5159b741b510e28281d58a2aa691f3f5c1e46cffcaccc5deb7fce93fd53fa",
+    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
+    "next_check": "Replay the last above-plane and first below-plane samples at every step, read the relevant contact pairs and penetration, then isolate geometry vs solver settings."
+  },
+  "native_backend": "Genesis RigidSolver, one environment",
+  "samples_us": [
+    1384.059,
+    335.448701,
+    333.908407,
+    320.984921,
+    331.108491
+  ],
+  "median_us_per_step": 333.908407,
+  "mad_us_per_step": 2.799915999999996,
+  "wall_seconds_per_simulated_second": 0.1669542035,
+  "reason_en": "A body center was first observed below the horizontal support plane at sampled step 600 (z=-0.03963 m). Timing samples are retained outside matched-task comparisons.",
+  "reason_zh": "第 600 步采样首次发现物体中心低于水平地面，z=-0.03963 米。耗时保留在偏离记录中。"
+}

@@ -1,0 +1,35 @@
+{
+  "engine": "sofa",
+  "version": "26.06.00",
+  "backend": "cpu",
+  "scene": "ms_human_walk",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 3990,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "fa20705cfef31743a65fd5ef453b1cef25dac881207fd991702102bf7490f0b2",
+    "required_counts": {
+      "nbody": 82,
+      "ngeom": 221,
+      "nv": 85,
+      "nu": 700,
+      "nq": 86,
+      "nsensor": 163,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 700,
+      "neq": 42
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "reader": "SOFA scene loader",
+    "exit_code": 1,
+    "native_output": "[INFO]    [XMLParser] Node geom name _2rdmcp_FDP_l type cylinder creation failed.\n\n[INFO]    [XMLParser] Node geom name _2rdmcp_FDS_l type cylinder creation failed.\n\n[WARNING] [Sofa.Simulation.Graph] the library has not been cleaned up (sofa::simulation::graph::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaSimulationCommon] the library has not been cleaned up (sofa::simulation::common::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaSimulationCore] the library has not been cleaned up (sofa::simulation::core::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaCore] the library has not been cleaned up (sofa::core::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaDefaultType] the library has not been cleaned up (sofa::defaulttype::cleanup() has never been called, see sofa/helper/init.h)\n[WARNING] [SofaHelper] the library has not been cleaned up (sofa::helper::cleanup() has never been called, see sofa/helper/init.h)\n\n[FATAL]   [SceneLoaderXML] XML Root Node is not an Element.",
+    "next_check": "Rebuild ms_human_walk in the native SDK and verify 163 policy sensors driving 700 actuators."
+  },
+  "reason_en": "SOFA scene loader did not return a runnable ms_human_walk scene from the source MJCF. A port must reconstruct 163 policy sensors driving 700 actuators.",
+  "reason_zh": "SOFA 场景读取器未从源 MJCF 返回可运行场景。移植须重建163 个策略传感器驱动 700 个执行器。"
+}

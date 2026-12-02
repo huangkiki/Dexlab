@@ -1,0 +1,35 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "sharpa_baoding",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 10000,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
+    "required_counts": {
+      "nbody": 27,
+      "ngeom": 28,
+      "nv": 35,
+      "nu": 23,
+      "nq": 37,
+      "nsensor": 50,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "reader": "RaiSim World XML",
+    "exit_code": 0,
+    "native_output": "[2026:12:02:14:44:24 World.cpp:945] MJCF <option integrator=\"implicitfast\"> is not supported; RaiSim's own integrator is used instead.\nnative_objects=2",
+    "next_check": "Rebuild sharpa_baoding in the native SDK and verify 50 policy sensors driving 23 actuators."
+  },
+  "reason_en": "RaiSim's MJCF reader returned 2 world objects. The required 35 velocity DOFs, 23 control channels and 0 flex vertices and the source control sequence have not been matched by that admission.",
+  "reason_zh": "RaiSim 原生 MJCF 读取器返回 2 个世界对象。此次导入未核准源模型的 35 个速度自由度、23 路控制、0 个柔性顶点及控制回放。"
+}

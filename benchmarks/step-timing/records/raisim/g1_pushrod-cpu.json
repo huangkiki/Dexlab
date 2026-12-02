@@ -1,0 +1,35 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "scene": "g1_pushrod",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 7980,
+  "timestep_s": 0.001,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "f73bec260c694bfc3bf609d7cd081bb10c1c2d861181fd3ff1c7c61d18c0b7d3",
+    "required_counts": {
+      "nbody": 36,
+      "ngeom": 34,
+      "nv": 39,
+      "nu": 29,
+      "nq": 40,
+      "nsensor": 63,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 12,
+      "neq": 4
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "reader": "RaiSim World XML",
+    "exit_code": 0,
+    "native_output": "[2026:12:02:14:44:24 World.cpp:945] MJCF <option integrator=\"implicitfast\"> is not supported; RaiSim's own integrator is used instead.\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face0' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face1' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face2' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face3' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face0' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face1' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face2",
+    "next_check": "Rebuild g1_pushrod in the native SDK and verify 63 policy sensors driving 29 actuators."
+  },
+  "reason_en": "RaiSim World XML did not return a runnable g1_pushrod scene from the source MJCF. A port must reconstruct 63 policy sensors driving 29 actuators.",
+  "reason_zh": "原生 World XML 读取器未从源 MJCF 返回可运行场景。移植须重建63 个策略传感器驱动 29 个执行器。"
+}
