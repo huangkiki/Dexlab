@@ -1,0 +1,48 @@
+{
+  "engine": "superdex",
+  "version": "1.0.1",
+  "backend": "cpu",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "scene": "sharpa_baoding",
+  "status": "blocked",
+  "steps": 10000,
+  "timestep_s": 0.002,
+  "ncon": null,
+  "nefc": null,
+  "iters": null,
+  "samples_us": [],
+  "reason_en": "The superdex native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
+  "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。",
+  "evidence": {
+    "stage": "Unmodified source XML in the native reader, before the first physics step",
+    "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
+    "required_counts": {
+      "nbody": 27,
+      "ngeom": 28,
+      "nv": 35,
+      "nu": 23,
+      "nq": 37,
+      "nsensor": 50,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "readback": {
+      "blocked_stage": "native model reader",
+      "reader": "SuperDex Shape file loader",
+      "exit_code": 1,
+      "supported_native_formats": [
+        "COUNT",
+        "H5",
+        "JSON"
+      ],
+      "returned_shape_handle": false
+    },
+    "error_kind": null,
+    "audit": "benchmarks/step-timing/remote-ports/admission-readback.json",
+    "reader_batch_receipt_sha256": "982aee7270b9ef5464acd62f231984a23a6d628c50b65004b5ecaae0900c4e88",
+    "next_check": "Construct the task in the native SDK, then verify every source state and control before timing."
+  }
+}

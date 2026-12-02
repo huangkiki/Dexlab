@@ -1,0 +1,38 @@
+{
+  "engine": "drake",
+  "version": "1.59.0",
+  "backend": "cpu",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "scene": "sharpa_baoding",
+  "status": "blocked",
+  "steps": 10000,
+  "timestep_s": 0.002,
+  "ncon": null,
+  "nefc": null,
+  "iters": null,
+  "samples_us": [],
+  "reason_en": "Native sharpa_baoding admission: GetRigidBodyByName(): There is no RigidBody named 'right_hand_C_MC' anywhere in the model (valid names in model instance 'WorldModelInstance' are: world; valid names in model instance 'sharpa_baoding' are: ball0, ball1)",
+  "reason_zh": "原生模型导入在首步前中止。GetRigidBodyByName(): There is no RigidBody named 'right_hand_C_MC' anywhere in the model (valid names in model instance 'WorldModelInstance' are: world; valid names in model instance 'sharpa_baoding' are: ball0, ball1)",
+  "evidence": {
+    "stage": "Unmodified source XML in the native reader, before the first physics step",
+    "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
+    "required_counts": {
+      "nbody": 27,
+      "ngeom": 28,
+      "nv": 35,
+      "nu": 23,
+      "nq": 37,
+      "nsensor": 50,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "readback": null,
+    "error_kind": "RuntimeError",
+    "audit": "benchmarks/step-timing/remote-ports/admission-readback.json",
+    "reader_batch_receipt_sha256": "abefbedfd3586a51d36e0ff162023522a56974222d46123d590dca1bc983242b",
+    "next_check": "Reconcile the first native shape, joint or observation discrepancy against the compiled source model."
+  }
+}

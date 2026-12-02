@@ -1,0 +1,1146 @@
+{
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "stage": "Native reader admission on unmodified source MJCF",
+  "inputs": {
+    "aloha_pot": {
+      "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+      "input_dimensions": {
+        "nbody": 25,
+        "ngeom": 127,
+        "nv": 34,
+        "nu": 14,
+        "nq": 37,
+        "nsensor": 0,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 0,
+        "neq": 2
+      },
+      "steps": 2800,
+      "timestep_s": 0.002
+    },
+    "boxpile": {
+      "source_sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+      "input_dimensions": {
+        "nbody": 30,
+        "ngeom": 32,
+        "nv": 174,
+        "nu": 0,
+        "nq": 203,
+        "nsensor": 0,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 0,
+        "neq": 0
+      },
+      "steps": 2000,
+      "timestep_s": 0.002
+    },
+    "flex_bag": {
+      "source_sha256": "8b6eb5ade48c6f12cbe51559b0e7d18b3d2a523dccc63dd524e218c9cebf0755",
+      "input_dimensions": {
+        "nbody": 679,
+        "ngeom": 10,
+        "nv": 2049,
+        "nu": 1,
+        "nq": 2055,
+        "nsensor": 0,
+        "nflex": 3,
+        "nflexvert": 1055,
+        "ntendon": 0,
+        "neq": 3
+      },
+      "steps": 700,
+      "timestep_s": 0.002
+    },
+    "flex_bunny_shell": {
+      "source_sha256": "18cad49448345e7ec15e2f2e743301bf58164e1914664908de2a6c033e6cd369",
+      "input_dimensions": {
+        "nbody": 58,
+        "ngeom": 2,
+        "nv": 169,
+        "nu": 1,
+        "nq": 169,
+        "nsensor": 0,
+        "nflex": 1,
+        "nflexvert": 2503,
+        "ntendon": 0,
+        "neq": 54
+      },
+      "steps": 600,
+      "timestep_s": 0.002
+    },
+    "flex_gripper": {
+      "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",
+      "input_dimensions": {
+        "nbody": 351,
+        "ngeom": 5,
+        "nv": 1047,
+        "nu": 2,
+        "nq": 1048,
+        "nsensor": 0,
+        "nflex": 2,
+        "nflexvert": 436,
+        "ntendon": 1,
+        "neq": 3
+      },
+      "steps": 700,
+      "timestep_s": 0.002
+    },
+    "g1_pushrod": {
+      "source_sha256": "f73bec260c694bfc3bf609d7cd081bb10c1c2d861181fd3ff1c7c61d18c0b7d3",
+      "input_dimensions": {
+        "nbody": 36,
+        "ngeom": 34,
+        "nv": 39,
+        "nu": 29,
+        "nq": 40,
+        "nsensor": 63,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 12,
+        "neq": 4
+      },
+      "steps": 7980,
+      "timestep_s": 0.001
+    },
+    "go1_terrain": {
+      "source_sha256": "30fd7cf6e49c8250bbd2968d9d21ff8dacd5d9c8d25b00c09aaa90ba9fd9e614",
+      "input_dimensions": {
+        "nbody": 15,
+        "ngeom": 31,
+        "nv": 18,
+        "nu": 12,
+        "nq": 19,
+        "nsensor": 27,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 0,
+        "neq": 0
+      },
+      "steps": 20000,
+      "timestep_s": 0.005
+    },
+    "humanoid": {
+      "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+      "input_dimensions": {
+        "nbody": 17,
+        "ngeom": 20,
+        "nv": 27,
+        "nu": 21,
+        "nq": 28,
+        "nsensor": 0,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 2,
+        "neq": 0
+      },
+      "steps": 20000,
+      "timestep_s": 0.005
+    },
+    "humanoid100": {
+      "source_sha256": "d882bfa612177ccacf809259df85adc1b324747341d12883d5f3efcbb1a95b4b",
+      "input_dimensions": {
+        "nbody": 117,
+        "ngeom": 128,
+        "nv": 627,
+        "nu": 21,
+        "nq": 728,
+        "nsensor": 0,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 2,
+        "neq": 0
+      },
+      "steps": 1500,
+      "timestep_s": 0.005
+    },
+    "ms_human_walk": {
+      "source_sha256": "fa20705cfef31743a65fd5ef453b1cef25dac881207fd991702102bf7490f0b2",
+      "input_dimensions": {
+        "nbody": 82,
+        "ngeom": 221,
+        "nv": 85,
+        "nu": 700,
+        "nq": 86,
+        "nsensor": 163,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 700,
+        "neq": 42
+      },
+      "steps": 3990,
+      "timestep_s": 0.002
+    },
+    "sharpa_baoding": {
+      "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
+      "input_dimensions": {
+        "nbody": 27,
+        "ngeom": 28,
+        "nv": 35,
+        "nu": 23,
+        "nq": 37,
+        "nsensor": 50,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 0,
+        "neq": 0
+      },
+      "steps": 10000,
+      "timestep_s": 0.002
+    },
+    "stonehenge": {
+      "source_sha256": "4a53f150920d0ccabea97e7cc0d3cb750afca448a83fb56d528a5d7577f212e0",
+      "input_dimensions": {
+        "nbody": 77,
+        "ngeom": 78,
+        "nv": 456,
+        "nu": 0,
+        "nq": 532,
+        "nsensor": 0,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 0,
+        "neq": 0
+      },
+      "steps": 4250,
+      "timestep_s": 0.002
+    }
+  },
+  "readers": {
+    "drake": {
+      "version": "1.59.0",
+      "resource": {
+        "receipt_sha256": "abefbedfd3586a51d36e0ff162023522a56974222d46123d590dca1bc983242b",
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_seconds": 0.2507448880933225
+      },
+      "tasks": {
+        "aloha_pot": {
+          "error_kind": "RuntimeError",
+          "reason_en": "Native aloha_pot admission: <asset-path> error: Drake's MuJoCo parser currently only supports mesh files in .obj format, but the meshfile \"<asset-path>\" was requested. See https://drake.mit.edu/troubleshooting.html for additional resources.",
+          "reason_zh": "原生模型导入在首步前中止。<asset-path> error: Drake's MuJoCo parser currently only supports mesh files in .obj format, but the meshfile \"<asset-path>\" was requested. See https://drake.mit.edu/troubleshooting.html for additional resources."
+        },
+        "boxpile": {
+          "readback": {
+            "native_body_count": 30,
+            "nv": 174,
+            "nq": 203,
+            "nu": 0,
+            "proximity_geometries": 32,
+            "model_instances": 1
+          },
+          "reason_en": "Import completed; the native rigid runner must validate initial state and contact before timing.",
+          "reason_zh": "模型导入完成。原生刚体运行器仍需核对初态与接触，才能计时。"
+        },
+        "flex_bag": {
+          "error_kind": "RuntimeError",
+          "reason_en": "Native flex_bag admission: Model instance 'Trash bag' already contains a body named 's10'. Body names must be unique within a given model.",
+          "reason_zh": "原生模型导入在首步前中止。Model instance 'Trash bag' already contains a body named 's10'. Body names must be unique within a given model."
+        },
+        "flex_bunny_shell": {
+          "readback": {
+            "native_body_count": 2,
+            "nv": 1,
+            "nq": 1,
+            "nu": 1,
+            "proximity_geometries": 2,
+            "model_instances": 1
+          },
+          "reason_en": "Imported velocity dimension 1; source requires 169.",
+          "reason_zh": "导入后速度维度为 1，源场景要求 169。"
+        },
+        "flex_gripper": {
+          "readback": {
+            "native_body_count": 5,
+            "nv": 9,
+            "nq": 10,
+            "nu": 1,
+            "proximity_geometries": 5,
+            "model_instances": 1
+          },
+          "reason_en": "Imported velocity dimension 9; source requires 1047.",
+          "reason_zh": "导入后速度维度为 9，源场景要求 1047。"
+        },
+        "g1_pushrod": {
+          "readback": {
+            "native_body_count": 36,
+            "nv": 39,
+            "nq": 40,
+            "nu": 0,
+            "proximity_geometries": 34,
+            "model_instances": 1
+          },
+          "reason_en": "Imported actuator dimension 0; source requires 29.",
+          "reason_zh": "导入后执行器维度为 0，源场景要求 29。"
+        },
+        "go1_terrain": {
+          "readback": {
+            "native_body_count": 15,
+            "nv": 18,
+            "nq": 19,
+            "nu": 0,
+            "proximity_geometries": 30,
+            "model_instances": 1
+          },
+          "reason_en": "Imported actuator dimension 0; source requires 12.",
+          "reason_zh": "导入后执行器维度为 0，源场景要求 12。"
+        },
+        "humanoid": {
+          "readback": {
+            "native_body_count": 26,
+            "nv": 27,
+            "nq": 28,
+            "nu": 21,
+            "proximity_geometries": 20,
+            "model_instances": 1
+          },
+          "reason_en": "Geometry was parsed. Applying the source noise sequence requires matching all 21 actuator transmissions and 2 tendons before step one.",
+          "reason_zh": "几何导入完成。从第一步回放源控制噪声，仍需对齐 21 个执行器传动和 2 个肌腱。"
+        },
+        "humanoid100": {
+          "readback": {
+            "native_body_count": 1,
+            "nv": 0,
+            "nq": 0,
+            "nu": 0,
+            "proximity_geometries": 9,
+            "model_instances": 1
+          },
+          "reason_en": "Imported velocity dimension 0; source requires 627.",
+          "reason_zh": "导入后速度维度为 0，源场景要求 627。"
+        },
+        "ms_human_walk": {
+          "readback": {
+            "native_body_count": 124,
+            "nv": 85,
+            "nq": 86,
+            "nu": 0,
+            "proximity_geometries": 15,
+            "model_instances": 1
+          },
+          "reason_en": "Imported actuator dimension 0; source requires 700.",
+          "reason_zh": "导入后执行器维度为 0，源场景要求 700。"
+        },
+        "sharpa_baoding": {
+          "error_kind": "RuntimeError",
+          "reason_en": "Native sharpa_baoding admission: GetRigidBodyByName(): There is no RigidBody named 'right_hand_C_MC' anywhere in the model (valid names in model instance 'WorldModelInstance' are: world; valid names in model instance 'sharpa_baoding' are: ball0, ball1)",
+          "reason_zh": "原生模型导入在首步前中止。GetRigidBodyByName(): There is no RigidBody named 'right_hand_C_MC' anywhere in the model (valid names in model instance 'WorldModelInstance' are: world; valid names in model instance 'sharpa_baoding' are: ball0, ball1)"
+        },
+        "stonehenge": {
+          "readback": {
+            "native_body_count": 77,
+            "nv": 456,
+            "nq": 532,
+            "nu": 0,
+            "proximity_geometries": 78,
+            "model_instances": 1
+          },
+          "reason_en": "Import completed; the native rigid runner must validate initial state and contact before timing.",
+          "reason_zh": "模型导入完成。原生刚体运行器仍需核对初态与接触，才能计时。"
+        }
+      }
+    },
+    "newton": {
+      "version": "1.8.0",
+      "resource": {
+        "receipt_sha256": "f42c7486e8c28820daa61ab13884fc9656f947afa95689d7971172c32c01fb85",
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_seconds": 2.7537317844107747
+      },
+      "tasks": {
+        "aloha_pot": {
+          "readback": {
+            "native_body_count": 24,
+            "nv": 34,
+            "nq": 37,
+            "native_shapes": 144,
+            "particle_count": 0,
+            "joint_constraints": 24
+          },
+          "reason_en": "Geometry import returned; replay needs 14 ordered target channels and 2 coupled constraints validated at frame zero.",
+          "reason_zh": "几何导入返回。回放需要在第零帧匹配 14 路控制目标和 2 条耦合约束。"
+        },
+        "boxpile": {
+          "readback": {
+            "native_body_count": 29,
+            "nv": 174,
+            "nq": 203,
+            "native_shapes": 32,
+            "particle_count": 0,
+            "joint_constraints": 29
+          },
+          "reason_en": "Import completed; the native rigid runner must validate initial state and contact before timing.",
+          "reason_zh": "模型导入完成。原生刚体运行器仍需核对初态与接触，才能计时。"
+        },
+        "flex_bag": {
+          "readback": {
+            "native_body_count": 135,
+            "nv": 420,
+            "nq": 426,
+            "native_shapes": 10,
+            "particle_count": 0,
+            "joint_constraints": 135
+          },
+          "reason_en": "Imported velocity dimension 420; source requires 2049.",
+          "reason_zh": "导入后速度维度为 420，源场景要求 2049。"
+        },
+        "flex_bunny_shell": {
+          "readback": {
+            "native_body_count": 1,
+            "nv": 1,
+            "nq": 1,
+            "native_shapes": 2,
+            "particle_count": 0,
+            "joint_constraints": 1
+          },
+          "reason_en": "Imported velocity dimension 1; source requires 169.",
+          "reason_zh": "导入后速度维度为 1，源场景要求 169。"
+        },
+        "flex_gripper": {
+          "readback": {
+            "native_body_count": 4,
+            "nv": 9,
+            "nq": 10,
+            "native_shapes": 5,
+            "particle_count": 0,
+            "joint_constraints": 4
+          },
+          "reason_en": "Imported velocity dimension 9; source requires 1047.",
+          "reason_zh": "导入后速度维度为 9，源场景要求 1047。"
+        },
+        "g1_pushrod": {
+          "readback": {
+            "native_body_count": 35,
+            "nv": 39,
+            "nq": 40,
+            "native_shapes": 48,
+            "particle_count": 0,
+            "joint_constraints": 35
+          },
+          "reason_en": "Model import returned. The g1_pushrod policy requires 63 native sensor records before its first 29-element action; this import exposes no equivalent observation mapping.",
+          "reason_zh": "模型导入返回。原策略首次输出 29 维动作前，需要 63 项传感器读数。此次导入未得到对应观测映射。"
+        },
+        "go1_terrain": {
+          "readback": {
+            "native_body_count": 14,
+            "nv": 18,
+            "nq": 19,
+            "native_shapes": 37,
+            "particle_count": 0,
+            "joint_constraints": 14
+          },
+          "reason_en": "Model import returned. The go1_terrain policy requires 27 native sensor records before its first 12-element action; this import exposes no equivalent observation mapping.",
+          "reason_zh": "模型导入返回。原策略首次输出 12 维动作前，需要 27 项传感器读数。此次导入未得到对应观测映射。"
+        },
+        "humanoid": {
+          "readback": {
+            "native_body_count": 16,
+            "nv": 27,
+            "nq": 28,
+            "native_shapes": 20,
+            "particle_count": 0,
+            "joint_constraints": 16
+          },
+          "reason_en": "Geometry was parsed. Applying the source noise sequence requires matching all 21 actuator transmissions and 2 tendons before step one.",
+          "reason_zh": "几何导入完成。从第一步回放源控制噪声，仍需对齐 21 个执行器传动和 2 个肌腱。"
+        },
+        "humanoid100": {
+          "readback": {
+            "native_body_count": 0,
+            "nv": 0,
+            "nq": 0,
+            "native_shapes": 9,
+            "particle_count": 0,
+            "joint_constraints": 0
+          },
+          "reason_en": "Imported velocity dimension 0; source requires 627.",
+          "reason_zh": "导入后速度维度为 0，源场景要求 627。"
+        },
+        "ms_human_walk": {
+          "readback": {
+            "native_body_count": 81,
+            "nv": 85,
+            "nq": 86,
+            "native_shapes": 3078,
+            "particle_count": 0,
+            "joint_constraints": 81
+          },
+          "reason_en": "Model import returned. The ms_human_walk policy requires 163 native sensor records before its first 700-element action; this import exposes no equivalent observation mapping.",
+          "reason_zh": "模型导入返回。原策略首次输出 700 维动作前，需要 163 项传感器读数。此次导入未得到对应观测映射。"
+        },
+        "sharpa_baoding": {
+          "readback": {
+            "native_body_count": 26,
+            "nv": 35,
+            "nq": 37,
+            "native_shapes": 36,
+            "particle_count": 0,
+            "joint_constraints": 26
+          },
+          "reason_en": "Model import returned. The sharpa_baoding policy requires 50 native sensor records before its first 23-element action; this import exposes no equivalent observation mapping.",
+          "reason_zh": "模型导入返回。原策略首次输出 23 维动作前，需要 50 项传感器读数。此次导入未得到对应观测映射。"
+        },
+        "stonehenge": {
+          "readback": {
+            "native_body_count": 76,
+            "nv": 456,
+            "nq": 532,
+            "native_shapes": 78,
+            "particle_count": 0,
+            "joint_constraints": 76
+          },
+          "reason_en": "Import completed; the native rigid runner must validate initial state and contact before timing.",
+          "reason_zh": "模型导入完成。原生刚体运行器仍需核对初态与接触，才能计时。"
+        }
+      }
+    },
+    "physx": {
+      "version": "5.9.1",
+      "resource": {
+        "receipt_sha256": "728b71fdf4e91ab57d50b332ee0503eb9ee5b902496b1fc86d5294c44cac3e11",
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_seconds": 0.25110856303945184
+      },
+      "tasks": {
+        "aloha_pot": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。"
+        },
+        "boxpile": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。"
+        },
+        "flex_bag": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。"
+        },
+        "flex_bunny_shell": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。"
+        },
+        "flex_gripper": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。"
+        },
+        "g1_pushrod": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。"
+        },
+        "go1_terrain": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。"
+        },
+        "humanoid": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。"
+        },
+        "humanoid100": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。"
+        },
+        "ms_human_walk": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。"
+        },
+        "sharpa_baoding": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。"
+        },
+        "stonehenge": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "PhysX RepX",
+            "exit_code": 1,
+            "native_objects": 0,
+            "repx_rejected_input": true
+          },
+          "reason_en": "The physx native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels).",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。"
+        }
+      }
+    },
+    "sofa": {
+      "version": "26.06.00",
+      "resource": {
+        "receipt_sha256": "eebf3feb19bfbe44aa629bf1af654f1b554d01904d33844eecc53aa5b607411b",
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_seconds": 1.0016743559390306
+      },
+      "tasks": {
+        "aloha_pot": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。"
+        },
+        "boxpile": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。"
+        },
+        "flex_bag": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。"
+        },
+        "flex_bunny_shell": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。"
+        },
+        "flex_gripper": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。"
+        },
+        "g1_pushrod": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。"
+        },
+        "go1_terrain": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。"
+        },
+        "humanoid": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。"
+        },
+        "humanoid100": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。"
+        },
+        "ms_human_walk": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。"
+        },
+        "sharpa_baoding": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。"
+        },
+        "stonehenge": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SOFA scene loader",
+            "exit_code": 1,
+            "returned_none": false
+          },
+          "reason_en": "The sofa native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels).",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。"
+        }
+      }
+    },
+    "superdex": {
+      "version": "1.0.1",
+      "resource": {
+        "receipt_sha256": "982aee7270b9ef5464acd62f231984a23a6d628c50b65004b5ecaae0900c4e88",
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_seconds": 0.501435480080545
+      },
+      "tasks": {
+        "aloha_pot": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。"
+        },
+        "boxpile": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。"
+        },
+        "flex_bag": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。"
+        },
+        "flex_bunny_shell": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。"
+        },
+        "flex_gripper": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。"
+        },
+        "g1_pushrod": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。"
+        },
+        "go1_terrain": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。"
+        },
+        "humanoid": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。"
+        },
+        "humanoid100": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。"
+        },
+        "ms_human_walk": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。"
+        },
+        "sharpa_baoding": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。"
+        },
+        "stonehenge": {
+          "readback": {
+            "blocked_stage": "native model reader",
+            "reader": "SuperDex Shape file loader",
+            "exit_code": 1,
+            "supported_native_formats": [
+              "COUNT",
+              "H5",
+              "JSON"
+            ],
+            "returned_shape_handle": false
+          },
+          "reason_en": "The superdex native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels).",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。"
+        }
+      }
+    },
+    "raisim": {
+      "version": "2.19.0",
+      "resource": {
+        "receipt_sha256": "810f37cdb94d0d91661e991504e58350ecb44f07f837e40eba5680099cd36b7d",
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_seconds": 0.251182580832392
+      },
+      "tasks": {
+        "aloha_pot": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing aloha_pot. The model requires 14 synchronized position targets and 2 equalities.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求14 路同步位置目标和 2 条等式约束。"
+        },
+        "boxpile": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing boxpile. The model requires 174 velocities and 0 actuation channels.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求174 个速度自由度和 0 路执行器。"
+        },
+        "flex_bag": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing flex_bag. The model requires 3 flexible objects, 1055 vertices and 3 coupled constraints.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求3 个柔性体、1055 个顶点和 3 条耦合约束。"
+        },
+        "flex_bunny_shell": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing flex_bunny_shell. The model requires 1 flexible objects, 2503 vertices and 54 coupled constraints.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求1 个柔性体、2503 个顶点和 54 条耦合约束。"
+        },
+        "flex_gripper": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing flex_gripper. The model requires 2 flexible objects, 436 vertices and 3 coupled constraints.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求2 个柔性体、436 个顶点和 3 条耦合约束。"
+        },
+        "g1_pushrod": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing g1_pushrod. The model requires 63 policy sensors driving 29 actuators.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求63 个策略传感器驱动 29 个执行器。"
+        },
+        "go1_terrain": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing go1_terrain. The model requires 27 policy sensors driving 12 actuators.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求27 个策略传感器驱动 12 个执行器。"
+        },
+        "humanoid": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing humanoid. The model requires 27 velocities and 21 actuation channels.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求27 个速度自由度和 21 路执行器。"
+        },
+        "humanoid100": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing humanoid100. The model requires 627 velocities and 21 actuation channels.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求627 个速度自由度和 21 路执行器。"
+        },
+        "ms_human_walk": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing ms_human_walk. The model requires 163 policy sensors driving 700 actuators.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求163 个策略传感器驱动 700 个执行器。"
+        },
+        "sharpa_baoding": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing sharpa_baoding. The model requires 50 policy sensors driving 23 actuators.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求50 个策略传感器驱动 23 个执行器。"
+        },
+        "stonehenge": {
+          "readback": {
+            "blocked_stage": "activation",
+            "exit_code": 1
+          },
+          "reason_en": "RaiSim stopped at activation on this host before parsing stonehenge. The model requires 456 velocities and 0 actuation channels.",
+          "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求456 个速度自由度和 0 路执行器。"
+        }
+      }
+    }
+  }
+}

@@ -17,7 +17,7 @@ VERSIONS = {
 }
 
 
-def publish(engine, scene, raw_path, receipt_path, out):
+def publish(engine, scene, raw_path, receipt_path, out, passive_control=None):
     raw = json.loads(raw_path.read_text())
     receipt = json.loads(receipt_path.read_text())
     limits = receipt["effective_limits"]
@@ -203,6 +203,42 @@ def publish(engine, scene, raw_path, receipt_path, out):
         ev["contact_count_definition"] = (
             "Contact constraint groups in the native BlockGaussSeidel solve"
         )
+    if passive_control:
+        alt_path, alt_receipt = passive_control
+        alt = json.loads(alt_path.read_text())
+        alt_receipt_data = json.loads(alt_receipt.read_text())
+        if (
+            engine != "physx"
+            or alt_receipt_data["state"] != "completed"
+            or alt_receipt_data["returncode"] != 0
+            or any(
+                raw[k] != alt[k]
+                for k in ("source_sha256", "control_sha256", "steps", "dt")
+            )
+            or raw["passive_drive"] == alt["passive_drive"]
+        ):
+            raise ValueError("Invalid paired drive control")
+        crossing = alt.get("first_physical_speed_100_rad_s")
+        ev["passive_drive_control"] = {
+            "changed_setting": alt["passive_drive"],
+            "receipt_sha256": hashlib.sha256(alt_receipt.read_bytes()).hexdigest(),
+            "source_sha256": alt["source_sha256"],
+            "control_sha256": alt["control_sha256"],
+            "first_aux_speed_100_rad_s": alt.get("first_aux_speed_100_rad_s"),
+            "first_physical_speed_100_rad_s": crossing,
+            "implicit_run_crossed_100_rad_s": "first_physical_speed_100_rad_s" in raw,
+            "sampled_torso_gaps_m": {x["step"]: x["gap_m"] for x in alt["trace"]},
+            "native_samples_us": alt["samples_us"],
+        }
+        if crossing and "first_physical_speed_100_rad_s" not in raw:
+            ep = crossing["step"]
+            end = alt["trace"][-1]["gap_m"]
+            r["reason_en"] += (
+                f" Switching only the passive torque to explicit evaluation drove a real body past 100 rad/s at step {ep} and left a {end:.2f} m final torso gap. The implicit run stayed below that speed."
+            )
+            r["reason_zh"] += (
+                f" 单独改成显式计算被动力矩后，真实刚体在第 {ep} 步超过 100 rad/s，结束时躯干偏差 {end:.2f} 米。隐式驱动全程低于该转速。"
+            )
     folder = out / engine / "jf-4090"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{scene}-cpu.json").write_text(
@@ -217,5 +253,6 @@ if __name__ == "__main__":
     p.add_argument("raw", type=Path)
     p.add_argument("receipt", type=Path)
     p.add_argument("records", type=Path)
+    p.add_argument("--passive-control", nargs=2, type=Path, metavar=("RAW", "RECEIPT"))
     a = p.parse_args()
-    publish(a.engine, a.scene, a.raw, a.receipt, a.records)
+    publish(a.engine, a.scene, a.raw, a.receipt, a.records, a.passive_control)

@@ -1,0 +1,45 @@
+{
+  "engine": "drake",
+  "version": "1.59.0",
+  "backend": "cpu",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "scene": "flex_gripper",
+  "status": "blocked",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "ncon": null,
+  "nefc": null,
+  "iters": null,
+  "samples_us": [],
+  "reason_en": "Imported velocity dimension 9; source requires 1047.",
+  "reason_zh": "导入后速度维度为 9，源场景要求 1047。",
+  "evidence": {
+    "stage": "Unmodified source XML in the native reader, before the first physics step",
+    "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",
+    "required_counts": {
+      "nbody": 351,
+      "ngeom": 5,
+      "nv": 1047,
+      "nu": 2,
+      "nq": 1048,
+      "nsensor": 0,
+      "nflex": 2,
+      "nflexvert": 436,
+      "ntendon": 1,
+      "neq": 3
+    },
+    "readback": {
+      "native_body_count": 5,
+      "nv": 9,
+      "nq": 10,
+      "nu": 1,
+      "proximity_geometries": 5,
+      "model_instances": 1
+    },
+    "error_kind": null,
+    "audit": "benchmarks/step-timing/remote-ports/admission-readback.json",
+    "reader_batch_receipt_sha256": "abefbedfd3586a51d36e0ff162023522a56974222d46123d590dca1bc983242b",
+    "next_check": "Reconcile the first native shape, joint or observation discrepancy against the compiled source model."
+  }
+}

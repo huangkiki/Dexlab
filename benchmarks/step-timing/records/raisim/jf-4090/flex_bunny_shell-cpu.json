@@ -1,0 +1,41 @@
+{
+  "engine": "raisim",
+  "version": "2.19.0",
+  "backend": "cpu",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "scene": "flex_bunny_shell",
+  "status": "blocked",
+  "steps": 600,
+  "timestep_s": 0.002,
+  "ncon": null,
+  "nefc": null,
+  "iters": null,
+  "samples_us": [],
+  "reason_en": "RaiSim stopped at activation on this host before parsing flex_bunny_shell. The model requires 1 flexible objects, 2503 vertices and 54 coupled constraints.",
+  "reason_zh": "RaiSim 在此机的激活检查处中止，尚未解析场景。源任务要求1 个柔性体、2503 个顶点和 54 条耦合约束。",
+  "evidence": {
+    "stage": "Unmodified source XML in the native reader, before the first physics step",
+    "source_sha256": "18cad49448345e7ec15e2f2e743301bf58164e1914664908de2a6c033e6cd369",
+    "required_counts": {
+      "nbody": 58,
+      "ngeom": 2,
+      "nv": 169,
+      "nu": 1,
+      "nq": 169,
+      "nsensor": 0,
+      "nflex": 1,
+      "nflexvert": 2503,
+      "ntendon": 0,
+      "neq": 54
+    },
+    "readback": {
+      "blocked_stage": "activation",
+      "exit_code": 1
+    },
+    "error_kind": null,
+    "audit": "benchmarks/step-timing/remote-ports/admission-readback.json",
+    "reader_batch_receipt_sha256": "810f37cdb94d0d91661e991504e58350ecb44f07f837e40eba5680099cd36b7d",
+    "next_check": "Activate the SDK on this machine under its licensing terms, then repeat model import."
+  }
+}

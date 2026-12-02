@@ -1,0 +1,45 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "cpu",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "scene": "g1_pushrod",
+  "status": "blocked",
+  "steps": 7980,
+  "timestep_s": 0.001,
+  "ncon": null,
+  "nefc": null,
+  "iters": null,
+  "samples_us": [],
+  "reason_en": "Model import returned. The g1_pushrod policy requires 63 native sensor records before its first 29-element action; this import exposes no equivalent observation mapping.",
+  "reason_zh": "模型导入返回。原策略首次输出 29 维动作前，需要 63 项传感器读数。此次导入未得到对应观测映射。",
+  "evidence": {
+    "stage": "Unmodified source XML in the native reader, before the first physics step",
+    "source_sha256": "f73bec260c694bfc3bf609d7cd081bb10c1c2d861181fd3ff1c7c61d18c0b7d3",
+    "required_counts": {
+      "nbody": 36,
+      "ngeom": 34,
+      "nv": 39,
+      "nu": 29,
+      "nq": 40,
+      "nsensor": 63,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 12,
+      "neq": 4
+    },
+    "readback": {
+      "native_body_count": 35,
+      "nv": 39,
+      "nq": 40,
+      "native_shapes": 48,
+      "particle_count": 0,
+      "joint_constraints": 35
+    },
+    "error_kind": null,
+    "audit": "benchmarks/step-timing/remote-ports/admission-readback.json",
+    "reader_batch_receipt_sha256": "f42c7486e8c28820daa61ab13884fc9656f947afa95689d7971172c32c01fb85",
+    "next_check": "Reconcile the first native shape, joint or observation discrepancy against the compiled source model."
+  }
+}

@@ -171,7 +171,39 @@
       ]
     },
     "next_check": "Match each joint's passive response without floor contact, then compare the first differing support impulse.",
-    "contact_count_definition": "No whole-horizon native contact counter was returned."
+    "contact_count_definition": "No whole-horizon native contact counter was returned.",
+    "passive_drive_control": {
+      "changed_setting": "external explicit spring and damper",
+      "receipt_sha256": "772872b32c320230f1146f458ff789fe6cce71ca73d208fa4d9743f1af614d0d",
+      "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+      "control_sha256": "d21f7f3c66abce9f92ae058c74cf41e1bae41ac9ce05321864badc4daadf427f",
+      "first_aux_speed_100_rad_s": {
+        "dummy_omega_rad_s": 131.7330322265625,
+        "physical_body_omega_rad_s": 131.73403930664062,
+        "step": 15
+      },
+      "first_physical_speed_100_rad_s": {
+        "dummy_omega_rad_s": 131.7330322265625,
+        "physical_body_omega_rad_s": 131.73403930664062,
+        "step": 15
+      },
+      "implicit_run_crossed_100_rad_s": false,
+      "sampled_torso_gaps_m": {
+        "1": 0.00020159425912424922,
+        "10": 0.012954846024513245,
+        "50": 0.27632489800453186,
+        "100": 0.40319395065307617,
+        "250": 0.7365565896034241,
+        "500": 0.869083821773529,
+        "1000": 1.116448998451233,
+        "20000": 6.971256256103516
+      },
+      "native_samples_us": [
+        25.210859850000023,
+        24.923099549999932,
+        25.23448184999993
+      ]
+    }
   },
   "native_backend": "PhysX CPU D6 rigid joints, implicit D6 spring and damper",
   "ncon": null,
@@ -185,6 +217,6 @@
   "median_us_per_step": 31.17706614999988,
   "mad_us_per_step": 0.006486600000336296,
   "wall_seconds_per_simulated_second": 0.006235413229999976,
-  "reason_en": "All 21 original motor commands ran for 20,000 steps. Final torso displacement from the reference is 0.087 m. Series hinges contain 1 g intermediate bodies. Tendon limit and armature are unmatched.",
-  "reason_zh": "21 路原电机指令回放了 20,000 步，结束时躯干距参考位置 0.087 米。多轴关节由串联铰链实现，额外中间体质量为 1 克。肌腱限位和电机转子惯量未匹配。"
+  "reason_en": "All 21 original motor commands ran for 20,000 steps. Final torso displacement from the reference is 0.087 m. Series hinges contain 1 g intermediate bodies. Tendon limit and armature are unmatched. Switching only the passive torque to explicit evaluation drove a real body past 100 rad/s at step 15 and left a 6.97 m final torso gap. The implicit run stayed below that speed.",
+  "reason_zh": "21 路原电机指令回放了 20,000 步，结束时躯干距参考位置 0.087 米。多轴关节由串联铰链实现，额外中间体质量为 1 克。肌腱限位和电机转子惯量未匹配。 单独改成显式计算被动力矩后，真实刚体在第 15 步超过 100 rad/s，结束时躯干偏差 6.97 米。隐式驱动全程低于该转速。"
 }

@@ -1,0 +1,44 @@
+{
+  "engine": "physx",
+  "version": "5.9.1",
+  "backend": "cpu",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "scene": "flex_bag",
+  "status": "blocked",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "ncon": null,
+  "nefc": null,
+  "iters": null,
+  "samples_us": [],
+  "reason_en": "The physx native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints).",
+  "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。",
+  "evidence": {
+    "stage": "Unmodified source XML in the native reader, before the first physics step",
+    "source_sha256": "8b6eb5ade48c6f12cbe51559b0e7d18b3d2a523dccc63dd524e218c9cebf0755",
+    "required_counts": {
+      "nbody": 679,
+      "ngeom": 10,
+      "nv": 2049,
+      "nu": 1,
+      "nq": 2055,
+      "nsensor": 0,
+      "nflex": 3,
+      "nflexvert": 1055,
+      "ntendon": 0,
+      "neq": 3
+    },
+    "readback": {
+      "blocked_stage": "native model reader",
+      "reader": "PhysX RepX",
+      "exit_code": 1,
+      "native_objects": 0,
+      "repx_rejected_input": true
+    },
+    "error_kind": null,
+    "audit": "benchmarks/step-timing/remote-ports/admission-readback.json",
+    "reader_batch_receipt_sha256": "728b71fdf4e91ab57d50b332ee0503eb9ee5b902496b1fc86d5294c44cac3e11",
+    "next_check": "Construct the task in the native SDK, then verify every source state and control before timing."
+  }
+}
