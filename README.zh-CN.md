@@ -44,7 +44,7 @@
 
 <!-- stable-engines:end -->
 
-[物理步性能看板](https://huangkiki.github.io/Dexlab/zh-cn/latest/step-timing.html)
+[物理步性能看板](https://huangkiki.github.io/Dexlab/zh-cn/latest/step-timing.html) · [对照主机 02 的 Sharpa 盘球圈数](https://huangkiki.github.io/Dexlab/zh-cn/latest/step-timing.html#source=local&machine=i9-14900k-rtx4090-host02&scene=sharpa_baoding&device=cpu&lb=records%2Fgenesis%2Fjf-4090%2Fsharpa_baoding.json)
 
 
 ## 代表性实验

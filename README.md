@@ -35,7 +35,7 @@ The improved simulation helps the Agent learn new Skills. With those Skills, the
 
 <!-- stable-engines:end -->
 
-[Physics step performance](https://huangkiki.github.io/Dexlab/en/latest/step-timing.html)
+[Physics step performance](https://huangkiki.github.io/Dexlab/en/latest/step-timing.html) · [Compare the Sharpa ball rotations on host 02](https://huangkiki.github.io/Dexlab/en/latest/step-timing.html#source=local&machine=i9-14900k-rtx4090-host02&scene=sharpa_baoding&device=cpu&lb=records%2Fgenesis%2Fjf-4090%2Fsharpa_baoding.json)
 
 
 ## Selected experiments

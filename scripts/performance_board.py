@@ -164,9 +164,39 @@ def summarize(path, record):
             if all(phase in sample.get("timers", {}) for sample in native)
         }
     evidence = record.get("evidence", {})
+    if (
+        record["scene"] == "sharpa_baoding"
+        and "default_armature_counterfactual" in evidence
+    ):
+        control = evidence["default_armature_counterfactual"]
+        item["ball_turns"] = {
+            "mujoco": evidence["source_tracking"]["signed_turns"],
+            "default": control["native_tracking"]["signed_turns"],
+            "matched": evidence["native_tracking"]["signed_turns"],
+        }
+        tracks = [
+            run.get("trajectory")
+            for run in (
+                evidence["source_tracking"],
+                control["native_tracking"],
+                evidence["native_tracking"],
+            )
+        ]
+        if all(tracks):
+            rows = []
+            for a, b, c in zip(*tracks, strict=True):
+                if a["step"] != b["step"] or b["step"] != c["step"]:
+                    raise ValueError(
+                        "Ball rotation samples must use the same checkpoints"
+                    )
+                rows.append([a["step"], a["turns"], b["turns"], c["turns"]])
+            item["ball_turn_checkpoints"] = rows
     metric = evidence.get("primary_metric")
     checkpoints = evidence.get("checkpoints")
-    if metric in {"mouth_radius_m", "box_z_m", "shell_height_m"} and checkpoints:
+    if (
+        metric in {"mouth_radius_m", "box_z_m", "shell_height_m", "lid_z_m"}
+        and len(checkpoints or []) > 1
+    ):
         item["motion_metric"] = metric
         item["motion_checkpoints_mm"] = [
             [f["step"], 1000 * f["mujoco"][metric], 1000 * f[record["engine"]][metric]]
@@ -174,14 +204,39 @@ def summarize(path, record):
         ]
     elif record["scene"] == "flex_bunny_shell" and record["engine"] == "sofa":
         trace = evidence.get("trace", [])
-        if trace and all("reference_shell_height_m" in f and "shell_height_m" in f for f in trace):
+        if trace and all(
+            "reference_shell_height_m" in f and "shell_height_m" in f for f in trace
+        ):
             item["motion_metric"] = "shell_height_m"
             item["motion_checkpoints_mm"] = [
-                [f["step"], 1000 * f["reference_shell_height_m"], 1000 * f["shell_height_m"]]
+                [
+                    f["step"],
+                    1000 * f["reference_shell_height_m"],
+                    1000 * f["shell_height_m"],
+                ]
                 for f in trace
             ]
     if record["scene"] == "aloha_pot":
-        if record["engine"] == "drake" and evidence.get("native_trace"):
+        if (
+            record["engine"] == "mujoco"
+            and record["machine"] == "i9-14900k-rtx4090-host02"
+            and record["version"] == "4.0.1"
+        ):
+            ref_path = Path(path).parent / "replay/aloha.json"
+            # Callers that only have a display filename may not have a neighboring trace.
+            if (SOURCE / ref_path).is_file():
+                ref = read(SOURCE / ref_path)
+                if (
+                    ref["model_sha256"] != record["model_xml_sha256"]
+                    or ref["machine"] != record["machine"]
+                ):
+                    raise ValueError("Wrong host or model for ALOHA source replay")
+                item["height_trace"] = [
+                    [r["step"], r["z_m"]["lid"], r["z_m"]["carrot"]]
+                    for r in ref["frames"]
+                ]
+                item["replay_path"] = str(ref_path)
+        elif record["engine"] == "drake" and evidence.get("native_trace"):
             item["height_trace"] = [
                 [f["step"], f["lid"][2], f["carrot"][2]]
                 for f in evidence["native_trace"]
@@ -192,7 +247,9 @@ def summarize(path, record):
                 for f in evidence["replay"]["frames"]
             ]
         elif (record["engine"], record["version"], record["machine"]) == (
-            "mujoco", "4.0.1", "i9-14900k-rtx4090"
+            "mujoco",
+            "4.0.1",
+            "i9-14900k-rtx4090",
         ):
             ref = read(SOURCE / "aloha/reference.json")
             if ref["model_sha256"] != record.get("model_xml_sha256"):

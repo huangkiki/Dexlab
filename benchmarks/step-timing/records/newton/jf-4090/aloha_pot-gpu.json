@@ -1,0 +1,2447 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "gpu",
+  "native_backend": "XPBD · CUDA",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "scene": "aloha_pot",
+  "status": "diverged",
+  "steps": 2800,
+  "timestep_s": 0.002,
+  "samples_us": [
+    2663.161798571429,
+    2664.204005,
+    2709.842485714286,
+    2703.508792857143,
+    2691.408175
+  ],
+  "ncon": 107.10071428571429,
+  "nefc": null,
+  "iters": 10,
+  "reason_en": "Default 0.1 m detection gap: 2058 first-step candidates and nonfinite state at step 59. With the source gap of zero there were 111 candidates. The replay raises the lid, then loses the 5 cm lift at sampled step 1600; MuJoCo holds it. The carrot rises in both. The five timed resets ended at lid heights from -0.635 to 0.009 m.",
+  "reason_zh": "检测间隙取默认的 0.1 米时，第 1 步有 2058 个候选，第 59 步出现非有限位姿。改回原场景的 0 后，第 1 步有 111 个候选。锅盖被提起后，在第 1600 步采样时已落回 5 厘米提起线以下。MuJoCo 此时仍托住锅盖。两边均提起了胡萝卜。独立计时回放末步锅盖高度为 -0.635 至 0.009 米。",
+  "evidence": {
+    "model_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+    "compiled_reference_sha256": "58099ca1c64767042d2731db715417c0595da5d3a3f3359170fec39f3ad910f3",
+    "native_backend": "XPBD with 10 iterations on CUDA",
+    "detector_control": {
+      "default": {
+        "initial_position_errors_m": {
+          "table": 0.0,
+          "left\\base_link": 1.170701270406882e-08,
+          "left\\shoulder_link": 1.3588952185723635e-08,
+          "left\\upper_arm_link": 1.4273402535291137e-08,
+          "left\\upper_forearm_link": 8.533379577726231e-08,
+          "left\\lower_forearm_link": 6.234248557927842e-08,
+          "left\\wrist_link": 8.231321913911573e-08,
+          "left\\gripper_link": 8.080371465453379e-08,
+          "left\\gripper_base": 8.293810368711675e-08,
+          "left\\left_finger_link": 7.109389837710164e-08,
+          "left\\right_finger_link": 4.1122145768823655e-08,
+          "right\\base_link": 1.170701270406882e-08,
+          "right\\shoulder_link": 1.3588952185723635e-08,
+          "right\\upper_arm_link": 1.4273402535291137e-08,
+          "right\\upper_forearm_link": 4.5204017494246293e-08,
+          "right\\lower_forearm_link": 2.7842735314934968e-08,
+          "right\\wrist_link": 2.5425398550289796e-08,
+          "right\\gripper_link": 2.850898882455977e-08,
+          "right\\gripper_base": 2.542733814295103e-08,
+          "right\\left_finger_link": 2.2487468728337534e-08,
+          "right\\right_finger_link": 5.5751094083317454e-08,
+          "pot": 2.98023217215615e-10,
+          "carrot": 8.843660352642058e-10,
+          "lid": 3.719329844109609e-09
+        },
+        "max_error_m": 8.533379577726231e-08,
+        "converted_finger_couplers": [
+          {
+            "joint0": "left\\left_finger",
+            "joint1": "left\\right_finger",
+            "offset": 0.0,
+            "ratio": 1.0
+          },
+          {
+            "joint0": "right\\left_finger",
+            "joint1": "right\\right_finger",
+            "offset": 0.0,
+            "ratio": 1.0
+          }
+        ],
+        "kp": [
+          43.0,
+          265.0,
+          227.0,
+          78.0,
+          37.0,
+          10.4,
+          2000.0,
+          43.0,
+          265.0,
+          227.0,
+          78.0,
+          37.0,
+          10.4,
+          2000.0
+        ],
+        "detection_gap_range_m": [
+          0.10000000149011612,
+          0.10000000149011612
+        ],
+        "steps_attempted": 58,
+        "nonfinite_frame": 59,
+        "trace": [
+          {
+            "step": 1,
+            "count": 2058,
+            "object_height_m": {
+              "pot": 0.06996075809001923,
+              "lid": 0.12606076896190643,
+              "carrot": 0.026939060539007187
+            },
+            "reference_height_m": {
+              "pot": 0.06996076000000001,
+              "lid": 0.12606076,
+              "carrot": 0.02693906
+            },
+            "max_finger_position_error_m": 0.01169537430903514
+          },
+          {
+            "step": 50,
+            "count": 5194,
+            "object_height_m": {
+              "pot": 0.06584008038043976,
+              "lid": 0.12181098014116287,
+              "carrot": 0.022599918767809868
+            },
+            "reference_height_m": {
+              "pot": 0.06544633087538604,
+              "lid": 0.12118427234208418,
+              "carrot": 0.02188370940690458
+            },
+            "max_finger_position_error_m": 0.360937247522275
+          }
+        ],
+        "first_contact_step": {
+          "left\\right_finger_link / lid": 1,
+          "lid / right\\right_finger_link": 1,
+          "left\\left_finger_link / lid": 1,
+          "lid / right\\left_finger_link": 1,
+          "pot / right\\right_finger_link": 5,
+          "left\\right_finger_link / pot": 6,
+          "left\\left_finger_link / pot": 6,
+          "pot / right\\left_finger_link": 6,
+          "carrot / right\\right_finger_link": 8,
+          "carrot / right\\left_finger_link": 10,
+          "carrot / left\\right_finger_link": 10
+        },
+        "native_contact_samples": {
+          "left\\right_finger_link / lid": 297,
+          "lid / right\\right_finger_link": 373,
+          "left\\left_finger_link / lid": 389,
+          "lid / right\\left_finger_link": 304,
+          "pot / right\\right_finger_link": 663,
+          "left\\right_finger_link / pot": 634,
+          "left\\left_finger_link / pot": 665,
+          "pot / right\\left_finger_link": 450,
+          "carrot / right\\right_finger_link": 84,
+          "carrot / right\\left_finger_link": 11,
+          "carrot / left\\right_finger_link": 11
+        }
+      },
+      "source_gap_m": 0,
+      "control_receipt": {
+        "sha256": "8fa0f7198afe1fb1b898c46f0823004469128b54bae3c81563b1ba957650ae16",
+        "wall_s": 73.17456219997257,
+        "returncode": 0,
+        "effective_limits": {
+          "memory.max": "12884901888",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "final": {
+          "memory.peak": "2443984896",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "cpu.stat": "usage_usec 73372735\nuser_usec 71971988\nsystem_usec 1400746\ncore_sched.force_idle_usec 0\nnr_periods 733\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+          "pids.peak": "18",
+          "io.stat": "259:0 rbytes=73728 wbytes=49152 rios=18 wios=3 dbytes=0 dios=0"
+        },
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ]
+      }
+    },
+    "reference": {
+      "model_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+      "machine": "i9-14900k-rtx4090-host02",
+      "description": "Untimed MuJoCo 4.0.1 object origins after applying the frozen controls.",
+      "frames": [
+        {
+          "step": 0,
+          "z_m": {
+            "pot": 0.07,
+            "lid": 0.1261,
+            "carrot": 0.0269783
+          }
+        },
+        {
+          "step": 1,
+          "z_m": {
+            "pot": 0.06996076000000001,
+            "lid": 0.12606076,
+            "carrot": 0.02693906
+          }
+        },
+        {
+          "step": 50,
+          "z_m": {
+            "pot": 0.06544633087538604,
+            "lid": 0.12118427234208418,
+            "carrot": 0.02188370940690458
+          }
+        },
+        {
+          "step": 100,
+          "z_m": {
+            "pot": 0.06576832920945495,
+            "lid": 0.12160729522300069,
+            "carrot": 0.0224215453912428
+          }
+        },
+        {
+          "step": 150,
+          "z_m": {
+            "pot": 0.06577545208785696,
+            "lid": 0.12161557919383184,
+            "carrot": 0.02243333454801105
+          }
+        },
+        {
+          "step": 200,
+          "z_m": {
+            "pot": 0.06577536376712477,
+            "lid": 0.12161548535941585,
+            "carrot": 0.022433355235281217
+          }
+        },
+        {
+          "step": 250,
+          "z_m": {
+            "pot": 0.06577523280977057,
+            "lid": 0.1216153612504939,
+            "carrot": 0.022433231999949406
+          }
+        },
+        {
+          "step": 300,
+          "z_m": {
+            "pot": 0.06577564947870099,
+            "lid": 0.12161577288992294,
+            "carrot": 0.022433645887049006
+          }
+        },
+        {
+          "step": 350,
+          "z_m": {
+            "pot": 0.0657755672191464,
+            "lid": 0.12161568827902342,
+            "carrot": 0.022433560765786634
+          }
+        },
+        {
+          "step": 400,
+          "z_m": {
+            "pot": 0.06577544293816692,
+            "lid": 0.12161556321929225,
+            "carrot": 0.022433437308168956
+          }
+        },
+        {
+          "step": 450,
+          "z_m": {
+            "pot": 0.0657760976544088,
+            "lid": 0.12161621999272171,
+            "carrot": 0.02243409203356451
+          }
+        },
+        {
+          "step": 500,
+          "z_m": {
+            "pot": 0.06577584910755625,
+            "lid": 0.12161597367482471,
+            "carrot": 0.022433844765940816
+          }
+        },
+        {
+          "step": 550,
+          "z_m": {
+            "pot": 0.06577570649235316,
+            "lid": 0.1216158336895565,
+            "carrot": 0.022433703750916828
+          }
+        },
+        {
+          "step": 600,
+          "z_m": {
+            "pot": 0.06577545665173475,
+            "lid": 0.12161557846702824,
+            "carrot": 0.022433452368446603
+          }
+        },
+        {
+          "step": 650,
+          "z_m": {
+            "pot": 0.06577560241481172,
+            "lid": 0.12161572073867877,
+            "carrot": 0.022433595986485193
+          }
+        },
+        {
+          "step": 700,
+          "z_m": {
+            "pot": 0.06577571282234783,
+            "lid": 0.12161583734308108,
+            "carrot": 0.02243370892103054
+          }
+        },
+        {
+          "step": 750,
+          "z_m": {
+            "pot": 0.06577597744920782,
+            "lid": 0.12161609948687262,
+            "carrot": 0.02243397113318267
+          }
+        },
+        {
+          "step": 800,
+          "z_m": {
+            "pot": 0.0657757935381436,
+            "lid": 0.1216159180280411,
+            "carrot": 0.02243378969721259
+          }
+        },
+        {
+          "step": 850,
+          "z_m": {
+            "pot": 0.06577595875290088,
+            "lid": 0.1216160838016366,
+            "carrot": 0.0224339560740157
+          }
+        },
+        {
+          "step": 900,
+          "z_m": {
+            "pot": 0.06577620155962442,
+            "lid": 0.12161632451900317,
+            "carrot": 0.022434196831632783
+          }
+        },
+        {
+          "step": 950,
+          "z_m": {
+            "pot": 0.06576865946022543,
+            "lid": 0.12172570513109811,
+            "carrot": 0.022426733445483033
+          }
+        },
+        {
+          "step": 1000,
+          "z_m": {
+            "pot": 0.0657856756869694,
+            "lid": 0.1236877332365864,
+            "carrot": 0.022443672035351348
+          }
+        },
+        {
+          "step": 1050,
+          "z_m": {
+            "pot": 0.06578958075915087,
+            "lid": 0.14196152785641,
+            "carrot": 0.022447585306493233
+          }
+        },
+        {
+          "step": 1100,
+          "z_m": {
+            "pot": 0.0657893365386448,
+            "lid": 0.1807690913518815,
+            "carrot": 0.022447329563607087
+          }
+        },
+        {
+          "step": 1150,
+          "z_m": {
+            "pot": 0.0657894549830738,
+            "lid": 0.22612583248789803,
+            "carrot": 0.022447449702632738
+          }
+        },
+        {
+          "step": 1200,
+          "z_m": {
+            "pot": 0.0657893415354997,
+            "lid": 0.2605900102388502,
+            "carrot": 0.022447336333836648
+          }
+        },
+        {
+          "step": 1250,
+          "z_m": {
+            "pot": 0.06578878819392504,
+            "lid": 0.27199577722663304,
+            "carrot": 0.02244678571772814
+          }
+        },
+        {
+          "step": 1300,
+          "z_m": {
+            "pot": 0.0657895165798403,
+            "lid": 0.2759108076696224,
+            "carrot": 0.022447512125289577
+          }
+        },
+        {
+          "step": 1350,
+          "z_m": {
+            "pot": 0.06578937324546293,
+            "lid": 0.2859192829621558,
+            "carrot": 0.022447369081261943
+          }
+        },
+        {
+          "step": 1400,
+          "z_m": {
+            "pot": 0.06578964534644717,
+            "lid": 0.2924140224616413,
+            "carrot": 0.022447638486649876
+          }
+        },
+        {
+          "step": 1450,
+          "z_m": {
+            "pot": 0.06578953419821938,
+            "lid": 0.29242946461072505,
+            "carrot": 0.022447525692937474
+          }
+        },
+        {
+          "step": 1500,
+          "z_m": {
+            "pot": 0.065789847721066,
+            "lid": 0.28762048290377645,
+            "carrot": 0.0224478431892634
+          }
+        },
+        {
+          "step": 1550,
+          "z_m": {
+            "pot": 0.06578988746008355,
+            "lid": 0.2816409568315453,
+            "carrot": 0.02244787915069128
+          }
+        },
+        {
+          "step": 1600,
+          "z_m": {
+            "pot": 0.06578976910906802,
+            "lid": 0.2759704636104154,
+            "carrot": 0.022447763558627043
+          }
+        },
+        {
+          "step": 1650,
+          "z_m": {
+            "pot": 0.06578973367028028,
+            "lid": 0.2715747156249146,
+            "carrot": 0.022447727299003132
+          }
+        },
+        {
+          "step": 1700,
+          "z_m": {
+            "pot": 0.06578955869348427,
+            "lid": 0.269845088733222,
+            "carrot": 0.022447551992949833
+          }
+        },
+        {
+          "step": 1750,
+          "z_m": {
+            "pot": 0.06578917302462409,
+            "lid": 0.269603907798562,
+            "carrot": 0.0224471690039239
+          }
+        },
+        {
+          "step": 1800,
+          "z_m": {
+            "pot": 0.06578924604534879,
+            "lid": 0.2696608476216637,
+            "carrot": 0.02244723918246982
+          }
+        },
+        {
+          "step": 1850,
+          "z_m": {
+            "pot": 0.06578972200691553,
+            "lid": 0.26969434022213756,
+            "carrot": 0.022447717073597002
+          }
+        },
+        {
+          "step": 1900,
+          "z_m": {
+            "pot": 0.06578927999089776,
+            "lid": 0.26975994498790185,
+            "carrot": 0.022447272258646477
+          }
+        },
+        {
+          "step": 1950,
+          "z_m": {
+            "pot": 0.06578931896236785,
+            "lid": 0.2697861455333286,
+            "carrot": 0.0224473160551802
+          }
+        },
+        {
+          "step": 2000,
+          "z_m": {
+            "pot": 0.06578901992526406,
+            "lid": 0.2698115381930603,
+            "carrot": 0.02244701136479427
+          }
+        },
+        {
+          "step": 2050,
+          "z_m": {
+            "pot": 0.06578947565823799,
+            "lid": 0.269836416068718,
+            "carrot": 0.022447469839276372
+          }
+        },
+        {
+          "step": 2100,
+          "z_m": {
+            "pot": 0.06578951054482475,
+            "lid": 0.2698608693993951,
+            "carrot": 0.02244750336944779
+          }
+        },
+        {
+          "step": 2150,
+          "z_m": {
+            "pot": 0.06578910802472925,
+            "lid": 0.2698849411244023,
+            "carrot": 0.02244710199882797
+          }
+        },
+        {
+          "step": 2200,
+          "z_m": {
+            "pot": 0.06578964255763965,
+            "lid": 0.26990864791662794,
+            "carrot": 0.022447637467030393
+          }
+        },
+        {
+          "step": 2250,
+          "z_m": {
+            "pot": 0.06578947829258364,
+            "lid": 0.2699319929139207,
+            "carrot": 0.02244747127293151
+          }
+        },
+        {
+          "step": 2300,
+          "z_m": {
+            "pot": 0.06578931486226317,
+            "lid": 0.2699549727051043,
+            "carrot": 0.02244731112481001
+          }
+        },
+        {
+          "step": 2350,
+          "z_m": {
+            "pot": 0.06577625298229045,
+            "lid": 0.26997758108673464,
+            "carrot": 0.021927067477010842
+          }
+        },
+        {
+          "step": 2400,
+          "z_m": {
+            "pot": 0.06577605483435449,
+            "lid": 0.2699998110394802,
+            "carrot": 0.021997724133028532
+          }
+        },
+        {
+          "step": 2450,
+          "z_m": {
+            "pot": 0.06579059972409783,
+            "lid": 0.27002165573692116,
+            "carrot": 0.034163273111763905
+          }
+        },
+        {
+          "step": 2500,
+          "z_m": {
+            "pot": 0.06579135171033683,
+            "lid": 0.2700431090364494,
+            "carrot": 0.058541147025641636
+          }
+        },
+        {
+          "step": 2550,
+          "z_m": {
+            "pot": 0.06579130463594053,
+            "lid": 0.2700641656964823,
+            "carrot": 0.08359865477135144
+          }
+        },
+        {
+          "step": 2600,
+          "z_m": {
+            "pot": 0.06579093586851949,
+            "lid": 0.27008482145079943,
+            "carrot": 0.12784103122714552
+          }
+        },
+        {
+          "step": 2650,
+          "z_m": {
+            "pot": 0.06579112394008964,
+            "lid": 0.2701050730095337,
+            "carrot": 0.16132113931805742
+          }
+        },
+        {
+          "step": 2700,
+          "z_m": {
+            "pot": 0.06579118933499298,
+            "lid": 0.27012491802361166,
+            "carrot": 0.2009265575384836
+          }
+        },
+        {
+          "step": 2750,
+          "z_m": {
+            "pot": 0.06579118921633265,
+            "lid": 0.2701443550320416,
+            "carrot": 0.25029042713024086
+          }
+        },
+        {
+          "step": 2800,
+          "z_m": {
+            "pot": 0.06579135571645088,
+            "lid": 0.27016338340220986,
+            "carrot": 0.27410930811746975
+          }
+        }
+      ],
+      "resource": {
+        "sha256": "62d78a5cf38dac160de8c9fbe071d97c8db29e007e46162e41ed51b6586f6fef",
+        "wall_s": 0.5014180052094162,
+        "returncode": 0,
+        "effective_limits": {
+          "memory.max": "4294967296",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "final": {
+          "memory.peak": "322637824",
+          "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+          "cpu.stat": "usage_usec 666249\nuser_usec 565149\nsystem_usec 101100\ncore_sched.force_idle_usec 0\nnr_periods 6\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+          "pids.peak": "19",
+          "io.stat": "259:0 rbytes=557056 wbytes=0 rios=136 wios=0 dbytes=0 dios=0"
+        },
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ]
+      },
+      "source_readback_sha256": "58099ca1c64767042d2731db715417c0595da5d3a3f3359170fec39f3ad910f3"
+    },
+    "native": {
+      "initial_position_errors_m": {
+        "table": 0.0,
+        "left\\base_link": 1.170701270406882e-08,
+        "left\\shoulder_link": 1.3588952185723635e-08,
+        "left\\upper_arm_link": 1.4273402535291137e-08,
+        "left\\upper_forearm_link": 8.533379577726231e-08,
+        "left\\lower_forearm_link": 6.234248557927842e-08,
+        "left\\wrist_link": 8.231321913911573e-08,
+        "left\\gripper_link": 8.080371465453379e-08,
+        "left\\gripper_base": 8.293810368711675e-08,
+        "left\\left_finger_link": 7.109389837710164e-08,
+        "left\\right_finger_link": 4.1122145768823655e-08,
+        "right\\base_link": 1.170701270406882e-08,
+        "right\\shoulder_link": 1.3588952185723635e-08,
+        "right\\upper_arm_link": 1.4273402535291137e-08,
+        "right\\upper_forearm_link": 4.5204017494246293e-08,
+        "right\\lower_forearm_link": 2.7842735314934968e-08,
+        "right\\wrist_link": 2.5425398550289796e-08,
+        "right\\gripper_link": 2.850898882455977e-08,
+        "right\\gripper_base": 2.542733814295103e-08,
+        "right\\left_finger_link": 2.2487468728337534e-08,
+        "right\\right_finger_link": 5.5751094083317454e-08,
+        "pot": 2.98023217215615e-10,
+        "carrot": 8.843660352642058e-10,
+        "lid": 3.719329844109609e-09
+      },
+      "max_error_m": 8.533379577726231e-08,
+      "converted_finger_couplers": [
+        {
+          "joint0": "left\\left_finger",
+          "joint1": "left\\right_finger",
+          "offset": 0.0,
+          "ratio": 1.0
+        },
+        {
+          "joint0": "right\\left_finger",
+          "joint1": "right\\right_finger",
+          "offset": 0.0,
+          "ratio": 1.0
+        }
+      ],
+      "kp": [
+        43.0,
+        265.0,
+        227.0,
+        78.0,
+        37.0,
+        10.4,
+        2000.0,
+        43.0,
+        265.0,
+        227.0,
+        78.0,
+        37.0,
+        10.4,
+        2000.0
+      ],
+      "detection_gap_range_m": [
+        0.0,
+        0.0
+      ],
+      "steps_attempted": 2800,
+      "trace": [
+        {
+          "step": 1,
+          "count": 111,
+          "object_height_m": {
+            "pot": 0.06996075809001923,
+            "lid": 0.12606076896190643,
+            "carrot": 0.026939060539007187
+          },
+          "reference_height_m": {
+            "pot": 0.06996076000000001,
+            "lid": 0.12606076,
+            "carrot": 0.02693906
+          },
+          "max_finger_position_error_m": 0.0004666907548188791
+        },
+        {
+          "step": 50,
+          "count": 114,
+          "object_height_m": {
+            "pot": 0.06584393978118896,
+            "lid": 0.12181847542524338,
+            "carrot": 0.022607557475566864
+          },
+          "reference_height_m": {
+            "pot": 0.06544633087538604,
+            "lid": 0.12118427234208418,
+            "carrot": 0.02188370940690458
+          },
+          "max_finger_position_error_m": 0.031108809837308647
+        },
+        {
+          "step": 100,
+          "count": 106,
+          "object_height_m": {
+            "pot": 0.06584561616182327,
+            "lid": 0.12182029336690903,
+            "carrot": 0.022609392181038857
+          },
+          "reference_height_m": {
+            "pot": 0.06576832920945495,
+            "lid": 0.12160729522300069,
+            "carrot": 0.0224215453912428
+          },
+          "max_finger_position_error_m": 0.046296227343492286
+        },
+        {
+          "step": 150,
+          "count": 123,
+          "object_height_m": {
+            "pot": 0.06584569811820984,
+            "lid": 0.12182057648897171,
+            "carrot": 0.02260959893465042
+          },
+          "reference_height_m": {
+            "pot": 0.06577545208785696,
+            "lid": 0.12161557919383184,
+            "carrot": 0.02243333454801105
+          },
+          "max_finger_position_error_m": 0.05948842438610101
+        },
+        {
+          "step": 200,
+          "count": 101,
+          "object_height_m": {
+            "pot": 0.06584642082452774,
+            "lid": 0.1218198910355568,
+            "carrot": 0.022608870640397072
+          },
+          "reference_height_m": {
+            "pot": 0.06577536376712477,
+            "lid": 0.12161548535941585,
+            "carrot": 0.022433355235281217
+          },
+          "max_finger_position_error_m": 0.06223998669964282
+        },
+        {
+          "step": 250,
+          "count": 99,
+          "object_height_m": {
+            "pot": 0.06584551930427551,
+            "lid": 0.1218203529715538,
+            "carrot": 0.022609416395425797
+          },
+          "reference_height_m": {
+            "pot": 0.06577523280977057,
+            "lid": 0.1216153612504939,
+            "carrot": 0.022433231999949406
+          },
+          "max_finger_position_error_m": 0.050246406605474005
+        },
+        {
+          "step": 300,
+          "count": 97,
+          "object_height_m": {
+            "pot": 0.06584355235099792,
+            "lid": 0.12181777507066727,
+            "carrot": 0.022607069462537766
+          },
+          "reference_height_m": {
+            "pot": 0.06577564947870099,
+            "lid": 0.12161577288992294,
+            "carrot": 0.022433645887049006
+          },
+          "max_finger_position_error_m": 0.044088214344201494
+        },
+        {
+          "step": 350,
+          "count": 99,
+          "object_height_m": {
+            "pot": 0.0658436119556427,
+            "lid": 0.12181824445724487,
+            "carrot": 0.02260739915072918
+          },
+          "reference_height_m": {
+            "pot": 0.0657755672191464,
+            "lid": 0.12161568827902342,
+            "carrot": 0.022433560765786634
+          },
+          "max_finger_position_error_m": 0.06502802240604127
+        },
+        {
+          "step": 400,
+          "count": 94,
+          "object_height_m": {
+            "pot": 0.0658457800745964,
+            "lid": 0.12181910127401352,
+            "carrot": 0.022608190774917603
+          },
+          "reference_height_m": {
+            "pot": 0.06577544293816692,
+            "lid": 0.12161556321929225,
+            "carrot": 0.022433437308168956
+          },
+          "max_finger_position_error_m": 0.04490017031407028
+        },
+        {
+          "step": 450,
+          "count": 97,
+          "object_height_m": {
+            "pot": 0.06584276258945465,
+            "lid": 0.12181874364614487,
+            "carrot": 0.0226072259247303
+          },
+          "reference_height_m": {
+            "pot": 0.0657760976544088,
+            "lid": 0.12161621999272171,
+            "carrot": 0.02243409203356451
+          },
+          "max_finger_position_error_m": 0.03804314943687638
+        },
+        {
+          "step": 500,
+          "count": 95,
+          "object_height_m": {
+            "pot": 0.0658421739935875,
+            "lid": 0.1218162253499031,
+            "carrot": 0.02260572835803032
+          },
+          "reference_height_m": {
+            "pot": 0.06577584910755625,
+            "lid": 0.12161597367482471,
+            "carrot": 0.022433844765940816
+          },
+          "max_finger_position_error_m": 0.02358583713040441
+        },
+        {
+          "step": 550,
+          "count": 98,
+          "object_height_m": {
+            "pot": 0.06584544479846954,
+            "lid": 0.12181837111711502,
+            "carrot": 0.022607693448662758
+          },
+          "reference_height_m": {
+            "pot": 0.06577570649235316,
+            "lid": 0.1216158336895565,
+            "carrot": 0.022433703750916828
+          },
+          "max_finger_position_error_m": 0.012854861410912763
+        },
+        {
+          "step": 600,
+          "count": 91,
+          "object_height_m": {
+            "pot": 0.06584034860134125,
+            "lid": 0.12181489169597626,
+            "carrot": 0.022604135796427727
+          },
+          "reference_height_m": {
+            "pot": 0.06577545665173475,
+            "lid": 0.12161557846702824,
+            "carrot": 0.022433452368446603
+          },
+          "max_finger_position_error_m": 0.01780173743365177
+        },
+        {
+          "step": 650,
+          "count": 100,
+          "object_height_m": {
+            "pot": 0.06584335118532181,
+            "lid": 0.121817447245121,
+            "carrot": 0.02260693907737732
+          },
+          "reference_height_m": {
+            "pot": 0.06577560241481172,
+            "lid": 0.12161572073867877,
+            "carrot": 0.022433595986485193
+          },
+          "max_finger_position_error_m": 0.018350295540435577
+        },
+        {
+          "step": 700,
+          "count": 100,
+          "object_height_m": {
+            "pot": 0.06584717333316803,
+            "lid": 0.12182080745697021,
+            "carrot": 0.022609779611229897
+          },
+          "reference_height_m": {
+            "pot": 0.06577571282234783,
+            "lid": 0.12161583734308108,
+            "carrot": 0.02243370892103054
+          },
+          "max_finger_position_error_m": 0.019020879844831678
+        },
+        {
+          "step": 750,
+          "count": 97,
+          "object_height_m": {
+            "pot": 0.06584586203098297,
+            "lid": 0.12181902676820755,
+            "carrot": 0.02260824851691723
+          },
+          "reference_height_m": {
+            "pot": 0.06577597744920782,
+            "lid": 0.12161609948687262,
+            "carrot": 0.02243397113318267
+          },
+          "max_finger_position_error_m": 0.010010871491351535
+        },
+        {
+          "step": 800,
+          "count": 96,
+          "object_height_m": {
+            "pot": 0.06584224104881287,
+            "lid": 0.12181627750396729,
+            "carrot": 0.022605715319514275
+          },
+          "reference_height_m": {
+            "pot": 0.0657757935381436,
+            "lid": 0.1216159180280411,
+            "carrot": 0.02243378969721259
+          },
+          "max_finger_position_error_m": 0.008883397289849871
+        },
+        {
+          "step": 850,
+          "count": 96,
+          "object_height_m": {
+            "pot": 0.06584647297859192,
+            "lid": 0.1218213364481926,
+            "carrot": 0.022610420361161232
+          },
+          "reference_height_m": {
+            "pot": 0.06577595875290088,
+            "lid": 0.1216160838016366,
+            "carrot": 0.0224339560740157
+          },
+          "max_finger_position_error_m": 0.02035379199214498
+        },
+        {
+          "step": 900,
+          "count": 95,
+          "object_height_m": {
+            "pot": 0.0658445730805397,
+            "lid": 0.12181928008794785,
+            "carrot": 0.022608470171689987
+          },
+          "reference_height_m": {
+            "pot": 0.06577620155962442,
+            "lid": 0.12161632451900317,
+            "carrot": 0.022434196831632783
+          },
+          "max_finger_position_error_m": 0.008836224765727914
+        },
+        {
+          "step": 950,
+          "count": 104,
+          "object_height_m": {
+            "pot": 0.06586311012506485,
+            "lid": 0.12771297991275787,
+            "carrot": 0.022626161575317383
+          },
+          "reference_height_m": {
+            "pot": 0.06576865946022543,
+            "lid": 0.12172570513109811,
+            "carrot": 0.022426733445483033
+          },
+          "max_finger_position_error_m": 0.014662681883399056
+        },
+        {
+          "step": 1000,
+          "count": 103,
+          "object_height_m": {
+            "pot": 0.0658588856458664,
+            "lid": 0.13270173966884613,
+            "carrot": 0.02262250706553459
+          },
+          "reference_height_m": {
+            "pot": 0.0657856756869694,
+            "lid": 0.1236877332365864,
+            "carrot": 0.022443672035351348
+          },
+          "max_finger_position_error_m": 0.014864239272079787
+        },
+        {
+          "step": 1050,
+          "count": 102,
+          "object_height_m": {
+            "pot": 0.06586399674415588,
+            "lid": 0.18020564317703247,
+            "carrot": 0.02262735739350319
+          },
+          "reference_height_m": {
+            "pot": 0.06578958075915087,
+            "lid": 0.14196152785641,
+            "carrot": 0.022447585306493233
+          },
+          "max_finger_position_error_m": 0.042649917522819804
+        },
+        {
+          "step": 1100,
+          "count": 99,
+          "object_height_m": {
+            "pot": 0.0658622533082962,
+            "lid": 0.22403982281684875,
+            "carrot": 0.022625070065259933
+          },
+          "reference_height_m": {
+            "pot": 0.0657893365386448,
+            "lid": 0.1807690913518815,
+            "carrot": 0.022447329563607087
+          },
+          "max_finger_position_error_m": 0.047960054006701926
+        },
+        {
+          "step": 1150,
+          "count": 102,
+          "object_height_m": {
+            "pot": 0.06586038321256638,
+            "lid": 0.2600890100002289,
+            "carrot": 0.02262437343597412
+          },
+          "reference_height_m": {
+            "pot": 0.0657894549830738,
+            "lid": 0.22612583248789803,
+            "carrot": 0.022447449702632738
+          },
+          "max_finger_position_error_m": 0.04520504628998887
+        },
+        {
+          "step": 1200,
+          "count": 108,
+          "object_height_m": {
+            "pot": 0.0658600851893425,
+            "lid": 0.2804245054721832,
+            "carrot": 0.02262408845126629
+          },
+          "reference_height_m": {
+            "pot": 0.0657893415354997,
+            "lid": 0.2605900102388502,
+            "carrot": 0.022447336333836648
+          },
+          "max_finger_position_error_m": 0.039474132405883794
+        },
+        {
+          "step": 1250,
+          "count": 97,
+          "object_height_m": {
+            "pot": 0.06585743278265,
+            "lid": 0.2693524956703186,
+            "carrot": 0.02262045070528984
+          },
+          "reference_height_m": {
+            "pot": 0.06578878819392504,
+            "lid": 0.27199577722663304,
+            "carrot": 0.02244678571772814
+          },
+          "max_finger_position_error_m": 0.020107672977567877
+        },
+        {
+          "step": 1300,
+          "count": 105,
+          "object_height_m": {
+            "pot": 0.06586158275604248,
+            "lid": 0.29487118124961853,
+            "carrot": 0.022625792771577835
+          },
+          "reference_height_m": {
+            "pot": 0.0657895165798403,
+            "lid": 0.2759108076696224,
+            "carrot": 0.022447512125289577
+          },
+          "max_finger_position_error_m": 0.05481867689111221
+        },
+        {
+          "step": 1350,
+          "count": 101,
+          "object_height_m": {
+            "pot": 0.06586070358753204,
+            "lid": 0.2945391833782196,
+            "carrot": 0.02262287586927414
+          },
+          "reference_height_m": {
+            "pot": 0.06578937324546293,
+            "lid": 0.2859192829621558,
+            "carrot": 0.022447369081261943
+          },
+          "max_finger_position_error_m": 0.08926114678165675
+        },
+        {
+          "step": 1400,
+          "count": 86,
+          "object_height_m": {
+            "pot": 0.0658612847328186,
+            "lid": 0.28901416063308716,
+            "carrot": 0.02262568473815918
+          },
+          "reference_height_m": {
+            "pot": 0.06578964534644717,
+            "lid": 0.2924140224616413,
+            "carrot": 0.022447638486649876
+          },
+          "max_finger_position_error_m": 0.06461485700322774
+        },
+        {
+          "step": 1450,
+          "count": 100,
+          "object_height_m": {
+            "pot": 0.06586090475320816,
+            "lid": 0.28335893154144287,
+            "carrot": 0.02262529358267784
+          },
+          "reference_height_m": {
+            "pot": 0.06578953419821938,
+            "lid": 0.29242946461072505,
+            "carrot": 0.022447525692937474
+          },
+          "max_finger_position_error_m": 0.008327517939771252
+        },
+        {
+          "step": 1500,
+          "count": 91,
+          "object_height_m": {
+            "pot": 0.06586373597383499,
+            "lid": 0.26738765835762024,
+            "carrot": 0.02262706495821476
+          },
+          "reference_height_m": {
+            "pot": 0.065789847721066,
+            "lid": 0.28762048290377645,
+            "carrot": 0.0224478431892634
+          },
+          "max_finger_position_error_m": 0.02915454965907475
+        },
+        {
+          "step": 1550,
+          "count": 106,
+          "object_height_m": {
+            "pot": 0.0658564642071724,
+            "lid": 0.17950206995010376,
+            "carrot": 0.02261933870613575
+          },
+          "reference_height_m": {
+            "pot": 0.06578988746008355,
+            "lid": 0.2816409568315453,
+            "carrot": 0.02244787915069128
+          },
+          "max_finger_position_error_m": 0.08295171093939394
+        },
+        {
+          "step": 1600,
+          "count": 111,
+          "object_height_m": {
+            "pot": 0.06586235761642456,
+            "lid": 0.10374650359153748,
+            "carrot": 0.022624937817454338
+          },
+          "reference_height_m": {
+            "pot": 0.06578976910906802,
+            "lid": 0.2759704636104154,
+            "carrot": 0.022447763558627043
+          },
+          "max_finger_position_error_m": 0.04932978273375571
+        },
+        {
+          "step": 1650,
+          "count": 106,
+          "object_height_m": {
+            "pot": 0.06585583090782166,
+            "lid": 0.05454687029123306,
+            "carrot": 0.022618668153882027
+          },
+          "reference_height_m": {
+            "pot": 0.06578973367028028,
+            "lid": 0.2715747156249146,
+            "carrot": 0.022447727299003132
+          },
+          "max_finger_position_error_m": 0.049495574362685514
+        },
+        {
+          "step": 1700,
+          "count": 120,
+          "object_height_m": {
+            "pot": 0.06586110591888428,
+            "lid": 0.050253815948963165,
+            "carrot": 0.022625554352998734
+          },
+          "reference_height_m": {
+            "pot": 0.06578955869348427,
+            "lid": 0.269845088733222,
+            "carrot": 0.022447551992949833
+          },
+          "max_finger_position_error_m": 0.02810499378652626
+        },
+        {
+          "step": 1750,
+          "count": 109,
+          "object_height_m": {
+            "pot": 0.06586094945669174,
+            "lid": 0.03666897118091583,
+            "carrot": 0.022625276818871498
+          },
+          "reference_height_m": {
+            "pot": 0.06578917302462409,
+            "lid": 0.269603907798562,
+            "carrot": 0.0224471690039239
+          },
+          "max_finger_position_error_m": 0.024577961193342216
+        },
+        {
+          "step": 1800,
+          "count": 110,
+          "object_height_m": {
+            "pot": 0.06586011499166489,
+            "lid": 0.0021129189990460873,
+            "carrot": 0.022624045610427856
+          },
+          "reference_height_m": {
+            "pot": 0.06578924604534879,
+            "lid": 0.2696608476216637,
+            "carrot": 0.02244723918246982
+          },
+          "max_finger_position_error_m": 0.04243986093841002
+        },
+        {
+          "step": 1850,
+          "count": 103,
+          "object_height_m": {
+            "pot": 0.06586112082004547,
+            "lid": -0.018358618021011353,
+            "carrot": 0.02262558788061142
+          },
+          "reference_height_m": {
+            "pot": 0.06578972200691553,
+            "lid": 0.26969434022213756,
+            "carrot": 0.022447717073597002
+          },
+          "max_finger_position_error_m": 0.024563790226058493
+        },
+        {
+          "step": 1900,
+          "count": 123,
+          "object_height_m": {
+            "pot": 0.06586211919784546,
+            "lid": -0.018492838367819786,
+            "carrot": 0.022624732926487923
+          },
+          "reference_height_m": {
+            "pot": 0.06578927999089776,
+            "lid": 0.26975994498790185,
+            "carrot": 0.022447272258646477
+          },
+          "max_finger_position_error_m": 0.02978010139013925
+        },
+        {
+          "step": 1950,
+          "count": 109,
+          "object_height_m": {
+            "pot": 0.06586167961359024,
+            "lid": -0.01852240413427353,
+            "carrot": 0.022626295685768127
+          },
+          "reference_height_m": {
+            "pot": 0.06578931896236785,
+            "lid": 0.2697861455333286,
+            "carrot": 0.0224473160551802
+          },
+          "max_finger_position_error_m": 0.032392502993447814
+        },
+        {
+          "step": 2000,
+          "count": 118,
+          "object_height_m": {
+            "pot": 0.06585557758808136,
+            "lid": -0.018551748245954514,
+            "carrot": 0.022619297727942467
+          },
+          "reference_height_m": {
+            "pot": 0.06578901992526406,
+            "lid": 0.2698115381930603,
+            "carrot": 0.02244701136479427
+          },
+          "max_finger_position_error_m": 0.018932106313085544
+        },
+        {
+          "step": 2050,
+          "count": 110,
+          "object_height_m": {
+            "pot": 0.06586243957281113,
+            "lid": -0.0185813307762146,
+            "carrot": 0.02262723632156849
+          },
+          "reference_height_m": {
+            "pot": 0.06578947565823799,
+            "lid": 0.269836416068718,
+            "carrot": 0.022447469839276372
+          },
+          "max_finger_position_error_m": 0.02570839363686111
+        },
+        {
+          "step": 2100,
+          "count": 117,
+          "object_height_m": {
+            "pot": 0.06585826724767685,
+            "lid": -0.018610689789056778,
+            "carrot": 0.02262164279818535
+          },
+          "reference_height_m": {
+            "pot": 0.06578951054482475,
+            "lid": 0.2698608693993951,
+            "carrot": 0.02244750336944779
+          },
+          "max_finger_position_error_m": 0.018213455209423534
+        },
+        {
+          "step": 2150,
+          "count": 105,
+          "object_height_m": {
+            "pot": 0.06586025655269623,
+            "lid": -0.018640095368027687,
+            "carrot": 0.02262425608932972
+          },
+          "reference_height_m": {
+            "pot": 0.06578910802472925,
+            "lid": 0.2698849411244023,
+            "carrot": 0.02244710199882797
+          },
+          "max_finger_position_error_m": 0.03829275690106565
+        },
+        {
+          "step": 2200,
+          "count": 131,
+          "object_height_m": {
+            "pot": 0.06586213409900665,
+            "lid": -0.018669368699193,
+            "carrot": 0.02262653410434723
+          },
+          "reference_height_m": {
+            "pot": 0.06578964255763965,
+            "lid": 0.26990864791662794,
+            "carrot": 0.022447637467030393
+          },
+          "max_finger_position_error_m": 0.024446894824033102
+        },
+        {
+          "step": 2250,
+          "count": 104,
+          "object_height_m": {
+            "pot": 0.06609886139631271,
+            "lid": -0.01869877614080906,
+            "carrot": 0.02298068068921566
+          },
+          "reference_height_m": {
+            "pot": 0.06578947829258364,
+            "lid": 0.2699319929139207,
+            "carrot": 0.02244747127293151
+          },
+          "max_finger_position_error_m": 0.016914045288611446
+        },
+        {
+          "step": 2300,
+          "count": 117,
+          "object_height_m": {
+            "pot": 0.06586921215057373,
+            "lid": -0.018727954477071762,
+            "carrot": 0.022632872685790062
+          },
+          "reference_height_m": {
+            "pot": 0.06578931486226317,
+            "lid": 0.2699549727051043,
+            "carrot": 0.02244731112481001
+          },
+          "max_finger_position_error_m": 0.020620700137984917
+        },
+        {
+          "step": 2350,
+          "count": 113,
+          "object_height_m": {
+            "pot": 0.06589755415916443,
+            "lid": -0.018757160753011703,
+            "carrot": 0.038217950612306595
+          },
+          "reference_height_m": {
+            "pot": 0.06577625298229045,
+            "lid": 0.26997758108673464,
+            "carrot": 0.021927067477010842
+          },
+          "max_finger_position_error_m": 0.01795109128696797
+        },
+        {
+          "step": 2400,
+          "count": 115,
+          "object_height_m": {
+            "pot": 0.06589750200510025,
+            "lid": -0.018786445260047913,
+            "carrot": 0.04806585982441902
+          },
+          "reference_height_m": {
+            "pot": 0.06577605483435449,
+            "lid": 0.2699998110394802,
+            "carrot": 0.021997724133028532
+          },
+          "max_finger_position_error_m": 0.021952792326466766
+        },
+        {
+          "step": 2450,
+          "count": 113,
+          "object_height_m": {
+            "pot": 0.06589756906032562,
+            "lid": -0.01881556585431099,
+            "carrot": 0.08520263433456421
+          },
+          "reference_height_m": {
+            "pot": 0.06579059972409783,
+            "lid": 0.27002165573692116,
+            "carrot": 0.034163273111763905
+          },
+          "max_finger_position_error_m": 0.047013761567440054
+        },
+        {
+          "step": 2500,
+          "count": 120,
+          "object_height_m": {
+            "pot": 0.06589744985103607,
+            "lid": -0.018844667822122574,
+            "carrot": 0.09766127914190292
+          },
+          "reference_height_m": {
+            "pot": 0.06579135171033683,
+            "lid": 0.2700431090364494,
+            "carrot": 0.058541147025641636
+          },
+          "max_finger_position_error_m": 0.030525736324000213
+        },
+        {
+          "step": 2550,
+          "count": 115,
+          "object_height_m": {
+            "pot": 0.06589753180742264,
+            "lid": -0.01887139491736889,
+            "carrot": 0.1410500556230545
+          },
+          "reference_height_m": {
+            "pot": 0.06579130463594053,
+            "lid": 0.2700641656964823,
+            "carrot": 0.08359865477135144
+          },
+          "max_finger_position_error_m": 0.049233850554405705
+        },
+        {
+          "step": 2600,
+          "count": 130,
+          "object_height_m": {
+            "pot": 0.06589743494987488,
+            "lid": -0.01890045776963234,
+            "carrot": 0.20239530503749847
+          },
+          "reference_height_m": {
+            "pot": 0.06579093586851949,
+            "lid": 0.27008482145079943,
+            "carrot": 0.12784103122714552
+          },
+          "max_finger_position_error_m": 0.06612093034782883
+        },
+        {
+          "step": 2650,
+          "count": 116,
+          "object_height_m": {
+            "pot": 0.06589750945568085,
+            "lid": -0.018927277997136116,
+            "carrot": 0.1852276623249054
+          },
+          "reference_height_m": {
+            "pot": 0.06579112394008964,
+            "lid": 0.2701050730095337,
+            "carrot": 0.16132113931805742
+          },
+          "max_finger_position_error_m": 0.01599423966955444
+        },
+        {
+          "step": 2700,
+          "count": 126,
+          "object_height_m": {
+            "pot": 0.06589743494987488,
+            "lid": -0.018947526812553406,
+            "carrot": 0.29145991802215576
+          },
+          "reference_height_m": {
+            "pot": 0.06579118933499298,
+            "lid": 0.27012491802361166,
+            "carrot": 0.2009265575384836
+          },
+          "max_finger_position_error_m": 0.08280466508446847
+        },
+        {
+          "step": 2750,
+          "count": 114,
+          "object_height_m": {
+            "pot": 0.06589758396148682,
+            "lid": -0.018965452909469604,
+            "carrot": 0.2786150574684143
+          },
+          "reference_height_m": {
+            "pot": 0.06579118921633265,
+            "lid": 0.2701443550320416,
+            "carrot": 0.25029042713024086
+          },
+          "max_finger_position_error_m": 0.01762016368818682
+        },
+        {
+          "step": 2800,
+          "count": 119,
+          "object_height_m": {
+            "pot": 0.06589743494987488,
+            "lid": -0.018983030691742897,
+            "carrot": 0.31032732129096985
+          },
+          "reference_height_m": {
+            "pot": 0.06579135571645088,
+            "lid": 0.27016338340220986,
+            "carrot": 0.27410930811746975
+          },
+          "max_finger_position_error_m": 0.03146217319372744
+        }
+      ],
+      "first_contact_step": {
+        "left\\right_finger_link / lid": 918,
+        "left\\left_finger_link / lid": 927,
+        "pot / right\\left_finger_link": 2228,
+        "pot / right\\right_finger_link": 2228,
+        "carrot / right\\left_finger_link": 2316,
+        "carrot / right\\right_finger_link": 2319
+      },
+      "native_contact_samples": {
+        "left\\right_finger_link / lid": 2083,
+        "left\\left_finger_link / lid": 2178,
+        "pot / right\\left_finger_link": 97,
+        "pot / right\\right_finger_link": 82,
+        "carrot / right\\left_finger_link": 2769,
+        "carrot / right\\right_finger_link": 2681
+      },
+      "mean_native_candidates": 107.10071428571429,
+      "timed_repeats": [
+        {
+          "us_per_step": 2663.161798571429,
+          "final_z_m": {
+            "pot": 0.06589757651090622,
+            "lid": -0.01874873973429203,
+            "carrot": 0.3109024465084076
+          }
+        },
+        {
+          "us_per_step": 2664.204005,
+          "final_z_m": {
+            "pot": 0.06589744985103607,
+            "lid": 0.00888733472675085,
+            "carrot": 0.31102946400642395
+          }
+        },
+        {
+          "us_per_step": 2709.842485714286,
+          "final_z_m": {
+            "pot": 0.06589758396148682,
+            "lid": 0.008887343108654022,
+            "carrot": 0.31148862838745117
+          }
+        },
+        {
+          "us_per_step": 2703.508792857143,
+          "final_z_m": {
+            "pot": 0.06589758396148682,
+            "lid": 0.00888712890446186,
+            "carrot": 0.3091842234134674
+          }
+        },
+        {
+          "us_per_step": 2691.408175,
+          "final_z_m": {
+            "pot": 0.06589754670858383,
+            "lid": -0.6351955533027649,
+            "carrot": 0.31236132979393005
+          }
+        }
+      ]
+    },
+    "resource": {
+      "sha256": "93d9f2dd7f65e8e9219c76f2bfaf3c4ebd094d6efaca45b29877ac0134baedf3",
+      "wall_s": 55.86981208389625,
+      "returncode": 0,
+      "effective_limits": {
+        "memory.max": "12884901888",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "final": {
+        "memory.peak": "616263680",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.stat": "usage_usec 55967457\nuser_usec 55320659\nsystem_usec 646797\ncore_sched.force_idle_usec 0\nnr_periods 559\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids.peak": "18",
+        "io.stat": "259:0 rbytes=0 wbytes=49152 rios=0 wios=3 dbytes=0 dios=0"
+      },
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    "primary_metric": "lid_z_m",
+    "checkpoints": [
+      {
+        "step": 1,
+        "newton": {
+          "pot_z_m": 0.06996075809001923,
+          "lid_z_m": 0.12606076896190643,
+          "carrot_z_m": 0.026939060539007187
+        },
+        "mujoco": {
+          "pot_z_m": 0.06996076000000001,
+          "lid_z_m": 0.12606076,
+          "carrot_z_m": 0.02693906
+        }
+      },
+      {
+        "step": 50,
+        "newton": {
+          "pot_z_m": 0.06584393978118896,
+          "lid_z_m": 0.12181847542524338,
+          "carrot_z_m": 0.022607557475566864
+        },
+        "mujoco": {
+          "pot_z_m": 0.06544633087538604,
+          "lid_z_m": 0.12118427234208418,
+          "carrot_z_m": 0.02188370940690458
+        }
+      },
+      {
+        "step": 100,
+        "newton": {
+          "pot_z_m": 0.06584561616182327,
+          "lid_z_m": 0.12182029336690903,
+          "carrot_z_m": 0.022609392181038857
+        },
+        "mujoco": {
+          "pot_z_m": 0.06576832920945495,
+          "lid_z_m": 0.12160729522300069,
+          "carrot_z_m": 0.0224215453912428
+        }
+      },
+      {
+        "step": 150,
+        "newton": {
+          "pot_z_m": 0.06584569811820984,
+          "lid_z_m": 0.12182057648897171,
+          "carrot_z_m": 0.02260959893465042
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577545208785696,
+          "lid_z_m": 0.12161557919383184,
+          "carrot_z_m": 0.02243333454801105
+        }
+      },
+      {
+        "step": 200,
+        "newton": {
+          "pot_z_m": 0.06584642082452774,
+          "lid_z_m": 0.1218198910355568,
+          "carrot_z_m": 0.022608870640397072
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577536376712477,
+          "lid_z_m": 0.12161548535941585,
+          "carrot_z_m": 0.022433355235281217
+        }
+      },
+      {
+        "step": 250,
+        "newton": {
+          "pot_z_m": 0.06584551930427551,
+          "lid_z_m": 0.1218203529715538,
+          "carrot_z_m": 0.022609416395425797
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577523280977057,
+          "lid_z_m": 0.1216153612504939,
+          "carrot_z_m": 0.022433231999949406
+        }
+      },
+      {
+        "step": 300,
+        "newton": {
+          "pot_z_m": 0.06584355235099792,
+          "lid_z_m": 0.12181777507066727,
+          "carrot_z_m": 0.022607069462537766
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577564947870099,
+          "lid_z_m": 0.12161577288992294,
+          "carrot_z_m": 0.022433645887049006
+        }
+      },
+      {
+        "step": 350,
+        "newton": {
+          "pot_z_m": 0.0658436119556427,
+          "lid_z_m": 0.12181824445724487,
+          "carrot_z_m": 0.02260739915072918
+        },
+        "mujoco": {
+          "pot_z_m": 0.0657755672191464,
+          "lid_z_m": 0.12161568827902342,
+          "carrot_z_m": 0.022433560765786634
+        }
+      },
+      {
+        "step": 400,
+        "newton": {
+          "pot_z_m": 0.0658457800745964,
+          "lid_z_m": 0.12181910127401352,
+          "carrot_z_m": 0.022608190774917603
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577544293816692,
+          "lid_z_m": 0.12161556321929225,
+          "carrot_z_m": 0.022433437308168956
+        }
+      },
+      {
+        "step": 450,
+        "newton": {
+          "pot_z_m": 0.06584276258945465,
+          "lid_z_m": 0.12181874364614487,
+          "carrot_z_m": 0.0226072259247303
+        },
+        "mujoco": {
+          "pot_z_m": 0.0657760976544088,
+          "lid_z_m": 0.12161621999272171,
+          "carrot_z_m": 0.02243409203356451
+        }
+      },
+      {
+        "step": 500,
+        "newton": {
+          "pot_z_m": 0.0658421739935875,
+          "lid_z_m": 0.1218162253499031,
+          "carrot_z_m": 0.02260572835803032
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577584910755625,
+          "lid_z_m": 0.12161597367482471,
+          "carrot_z_m": 0.022433844765940816
+        }
+      },
+      {
+        "step": 550,
+        "newton": {
+          "pot_z_m": 0.06584544479846954,
+          "lid_z_m": 0.12181837111711502,
+          "carrot_z_m": 0.022607693448662758
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577570649235316,
+          "lid_z_m": 0.1216158336895565,
+          "carrot_z_m": 0.022433703750916828
+        }
+      },
+      {
+        "step": 600,
+        "newton": {
+          "pot_z_m": 0.06584034860134125,
+          "lid_z_m": 0.12181489169597626,
+          "carrot_z_m": 0.022604135796427727
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577545665173475,
+          "lid_z_m": 0.12161557846702824,
+          "carrot_z_m": 0.022433452368446603
+        }
+      },
+      {
+        "step": 650,
+        "newton": {
+          "pot_z_m": 0.06584335118532181,
+          "lid_z_m": 0.121817447245121,
+          "carrot_z_m": 0.02260693907737732
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577560241481172,
+          "lid_z_m": 0.12161572073867877,
+          "carrot_z_m": 0.022433595986485193
+        }
+      },
+      {
+        "step": 700,
+        "newton": {
+          "pot_z_m": 0.06584717333316803,
+          "lid_z_m": 0.12182080745697021,
+          "carrot_z_m": 0.022609779611229897
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577571282234783,
+          "lid_z_m": 0.12161583734308108,
+          "carrot_z_m": 0.02243370892103054
+        }
+      },
+      {
+        "step": 750,
+        "newton": {
+          "pot_z_m": 0.06584586203098297,
+          "lid_z_m": 0.12181902676820755,
+          "carrot_z_m": 0.02260824851691723
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577597744920782,
+          "lid_z_m": 0.12161609948687262,
+          "carrot_z_m": 0.02243397113318267
+        }
+      },
+      {
+        "step": 800,
+        "newton": {
+          "pot_z_m": 0.06584224104881287,
+          "lid_z_m": 0.12181627750396729,
+          "carrot_z_m": 0.022605715319514275
+        },
+        "mujoco": {
+          "pot_z_m": 0.0657757935381436,
+          "lid_z_m": 0.1216159180280411,
+          "carrot_z_m": 0.02243378969721259
+        }
+      },
+      {
+        "step": 850,
+        "newton": {
+          "pot_z_m": 0.06584647297859192,
+          "lid_z_m": 0.1218213364481926,
+          "carrot_z_m": 0.022610420361161232
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577595875290088,
+          "lid_z_m": 0.1216160838016366,
+          "carrot_z_m": 0.0224339560740157
+        }
+      },
+      {
+        "step": 900,
+        "newton": {
+          "pot_z_m": 0.0658445730805397,
+          "lid_z_m": 0.12181928008794785,
+          "carrot_z_m": 0.022608470171689987
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577620155962442,
+          "lid_z_m": 0.12161632451900317,
+          "carrot_z_m": 0.022434196831632783
+        }
+      },
+      {
+        "step": 950,
+        "newton": {
+          "pot_z_m": 0.06586311012506485,
+          "lid_z_m": 0.12771297991275787,
+          "carrot_z_m": 0.022626161575317383
+        },
+        "mujoco": {
+          "pot_z_m": 0.06576865946022543,
+          "lid_z_m": 0.12172570513109811,
+          "carrot_z_m": 0.022426733445483033
+        }
+      },
+      {
+        "step": 1000,
+        "newton": {
+          "pot_z_m": 0.0658588856458664,
+          "lid_z_m": 0.13270173966884613,
+          "carrot_z_m": 0.02262250706553459
+        },
+        "mujoco": {
+          "pot_z_m": 0.0657856756869694,
+          "lid_z_m": 0.1236877332365864,
+          "carrot_z_m": 0.022443672035351348
+        }
+      },
+      {
+        "step": 1050,
+        "newton": {
+          "pot_z_m": 0.06586399674415588,
+          "lid_z_m": 0.18020564317703247,
+          "carrot_z_m": 0.02262735739350319
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578958075915087,
+          "lid_z_m": 0.14196152785641,
+          "carrot_z_m": 0.022447585306493233
+        }
+      },
+      {
+        "step": 1100,
+        "newton": {
+          "pot_z_m": 0.0658622533082962,
+          "lid_z_m": 0.22403982281684875,
+          "carrot_z_m": 0.022625070065259933
+        },
+        "mujoco": {
+          "pot_z_m": 0.0657893365386448,
+          "lid_z_m": 0.1807690913518815,
+          "carrot_z_m": 0.022447329563607087
+        }
+      },
+      {
+        "step": 1150,
+        "newton": {
+          "pot_z_m": 0.06586038321256638,
+          "lid_z_m": 0.2600890100002289,
+          "carrot_z_m": 0.02262437343597412
+        },
+        "mujoco": {
+          "pot_z_m": 0.0657894549830738,
+          "lid_z_m": 0.22612583248789803,
+          "carrot_z_m": 0.022447449702632738
+        }
+      },
+      {
+        "step": 1200,
+        "newton": {
+          "pot_z_m": 0.0658600851893425,
+          "lid_z_m": 0.2804245054721832,
+          "carrot_z_m": 0.02262408845126629
+        },
+        "mujoco": {
+          "pot_z_m": 0.0657893415354997,
+          "lid_z_m": 0.2605900102388502,
+          "carrot_z_m": 0.022447336333836648
+        }
+      },
+      {
+        "step": 1250,
+        "newton": {
+          "pot_z_m": 0.06585743278265,
+          "lid_z_m": 0.2693524956703186,
+          "carrot_z_m": 0.02262045070528984
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578878819392504,
+          "lid_z_m": 0.27199577722663304,
+          "carrot_z_m": 0.02244678571772814
+        }
+      },
+      {
+        "step": 1300,
+        "newton": {
+          "pot_z_m": 0.06586158275604248,
+          "lid_z_m": 0.29487118124961853,
+          "carrot_z_m": 0.022625792771577835
+        },
+        "mujoco": {
+          "pot_z_m": 0.0657895165798403,
+          "lid_z_m": 0.2759108076696224,
+          "carrot_z_m": 0.022447512125289577
+        }
+      },
+      {
+        "step": 1350,
+        "newton": {
+          "pot_z_m": 0.06586070358753204,
+          "lid_z_m": 0.2945391833782196,
+          "carrot_z_m": 0.02262287586927414
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578937324546293,
+          "lid_z_m": 0.2859192829621558,
+          "carrot_z_m": 0.022447369081261943
+        }
+      },
+      {
+        "step": 1400,
+        "newton": {
+          "pot_z_m": 0.0658612847328186,
+          "lid_z_m": 0.28901416063308716,
+          "carrot_z_m": 0.02262568473815918
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578964534644717,
+          "lid_z_m": 0.2924140224616413,
+          "carrot_z_m": 0.022447638486649876
+        }
+      },
+      {
+        "step": 1450,
+        "newton": {
+          "pot_z_m": 0.06586090475320816,
+          "lid_z_m": 0.28335893154144287,
+          "carrot_z_m": 0.02262529358267784
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578953419821938,
+          "lid_z_m": 0.29242946461072505,
+          "carrot_z_m": 0.022447525692937474
+        }
+      },
+      {
+        "step": 1500,
+        "newton": {
+          "pot_z_m": 0.06586373597383499,
+          "lid_z_m": 0.26738765835762024,
+          "carrot_z_m": 0.02262706495821476
+        },
+        "mujoco": {
+          "pot_z_m": 0.065789847721066,
+          "lid_z_m": 0.28762048290377645,
+          "carrot_z_m": 0.0224478431892634
+        }
+      },
+      {
+        "step": 1550,
+        "newton": {
+          "pot_z_m": 0.0658564642071724,
+          "lid_z_m": 0.17950206995010376,
+          "carrot_z_m": 0.02261933870613575
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578988746008355,
+          "lid_z_m": 0.2816409568315453,
+          "carrot_z_m": 0.02244787915069128
+        }
+      },
+      {
+        "step": 1600,
+        "newton": {
+          "pot_z_m": 0.06586235761642456,
+          "lid_z_m": 0.10374650359153748,
+          "carrot_z_m": 0.022624937817454338
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578976910906802,
+          "lid_z_m": 0.2759704636104154,
+          "carrot_z_m": 0.022447763558627043
+        }
+      },
+      {
+        "step": 1650,
+        "newton": {
+          "pot_z_m": 0.06585583090782166,
+          "lid_z_m": 0.05454687029123306,
+          "carrot_z_m": 0.022618668153882027
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578973367028028,
+          "lid_z_m": 0.2715747156249146,
+          "carrot_z_m": 0.022447727299003132
+        }
+      },
+      {
+        "step": 1700,
+        "newton": {
+          "pot_z_m": 0.06586110591888428,
+          "lid_z_m": 0.050253815948963165,
+          "carrot_z_m": 0.022625554352998734
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578955869348427,
+          "lid_z_m": 0.269845088733222,
+          "carrot_z_m": 0.022447551992949833
+        }
+      },
+      {
+        "step": 1750,
+        "newton": {
+          "pot_z_m": 0.06586094945669174,
+          "lid_z_m": 0.03666897118091583,
+          "carrot_z_m": 0.022625276818871498
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578917302462409,
+          "lid_z_m": 0.269603907798562,
+          "carrot_z_m": 0.0224471690039239
+        }
+      },
+      {
+        "step": 1800,
+        "newton": {
+          "pot_z_m": 0.06586011499166489,
+          "lid_z_m": 0.0021129189990460873,
+          "carrot_z_m": 0.022624045610427856
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578924604534879,
+          "lid_z_m": 0.2696608476216637,
+          "carrot_z_m": 0.02244723918246982
+        }
+      },
+      {
+        "step": 1850,
+        "newton": {
+          "pot_z_m": 0.06586112082004547,
+          "lid_z_m": -0.018358618021011353,
+          "carrot_z_m": 0.02262558788061142
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578972200691553,
+          "lid_z_m": 0.26969434022213756,
+          "carrot_z_m": 0.022447717073597002
+        }
+      },
+      {
+        "step": 1900,
+        "newton": {
+          "pot_z_m": 0.06586211919784546,
+          "lid_z_m": -0.018492838367819786,
+          "carrot_z_m": 0.022624732926487923
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578927999089776,
+          "lid_z_m": 0.26975994498790185,
+          "carrot_z_m": 0.022447272258646477
+        }
+      },
+      {
+        "step": 1950,
+        "newton": {
+          "pot_z_m": 0.06586167961359024,
+          "lid_z_m": -0.01852240413427353,
+          "carrot_z_m": 0.022626295685768127
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578931896236785,
+          "lid_z_m": 0.2697861455333286,
+          "carrot_z_m": 0.0224473160551802
+        }
+      },
+      {
+        "step": 2000,
+        "newton": {
+          "pot_z_m": 0.06585557758808136,
+          "lid_z_m": -0.018551748245954514,
+          "carrot_z_m": 0.022619297727942467
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578901992526406,
+          "lid_z_m": 0.2698115381930603,
+          "carrot_z_m": 0.02244701136479427
+        }
+      },
+      {
+        "step": 2050,
+        "newton": {
+          "pot_z_m": 0.06586243957281113,
+          "lid_z_m": -0.0185813307762146,
+          "carrot_z_m": 0.02262723632156849
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578947565823799,
+          "lid_z_m": 0.269836416068718,
+          "carrot_z_m": 0.022447469839276372
+        }
+      },
+      {
+        "step": 2100,
+        "newton": {
+          "pot_z_m": 0.06585826724767685,
+          "lid_z_m": -0.018610689789056778,
+          "carrot_z_m": 0.02262164279818535
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578951054482475,
+          "lid_z_m": 0.2698608693993951,
+          "carrot_z_m": 0.02244750336944779
+        }
+      },
+      {
+        "step": 2150,
+        "newton": {
+          "pot_z_m": 0.06586025655269623,
+          "lid_z_m": -0.018640095368027687,
+          "carrot_z_m": 0.02262425608932972
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578910802472925,
+          "lid_z_m": 0.2698849411244023,
+          "carrot_z_m": 0.02244710199882797
+        }
+      },
+      {
+        "step": 2200,
+        "newton": {
+          "pot_z_m": 0.06586213409900665,
+          "lid_z_m": -0.018669368699193,
+          "carrot_z_m": 0.02262653410434723
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578964255763965,
+          "lid_z_m": 0.26990864791662794,
+          "carrot_z_m": 0.022447637467030393
+        }
+      },
+      {
+        "step": 2250,
+        "newton": {
+          "pot_z_m": 0.06609886139631271,
+          "lid_z_m": -0.01869877614080906,
+          "carrot_z_m": 0.02298068068921566
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578947829258364,
+          "lid_z_m": 0.2699319929139207,
+          "carrot_z_m": 0.02244747127293151
+        }
+      },
+      {
+        "step": 2300,
+        "newton": {
+          "pot_z_m": 0.06586921215057373,
+          "lid_z_m": -0.018727954477071762,
+          "carrot_z_m": 0.022632872685790062
+        },
+        "mujoco": {
+          "pot_z_m": 0.06578931486226317,
+          "lid_z_m": 0.2699549727051043,
+          "carrot_z_m": 0.02244731112481001
+        }
+      },
+      {
+        "step": 2350,
+        "newton": {
+          "pot_z_m": 0.06589755415916443,
+          "lid_z_m": -0.018757160753011703,
+          "carrot_z_m": 0.038217950612306595
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577625298229045,
+          "lid_z_m": 0.26997758108673464,
+          "carrot_z_m": 0.021927067477010842
+        }
+      },
+      {
+        "step": 2400,
+        "newton": {
+          "pot_z_m": 0.06589750200510025,
+          "lid_z_m": -0.018786445260047913,
+          "carrot_z_m": 0.04806585982441902
+        },
+        "mujoco": {
+          "pot_z_m": 0.06577605483435449,
+          "lid_z_m": 0.2699998110394802,
+          "carrot_z_m": 0.021997724133028532
+        }
+      },
+      {
+        "step": 2450,
+        "newton": {
+          "pot_z_m": 0.06589756906032562,
+          "lid_z_m": -0.01881556585431099,
+          "carrot_z_m": 0.08520263433456421
+        },
+        "mujoco": {
+          "pot_z_m": 0.06579059972409783,
+          "lid_z_m": 0.27002165573692116,
+          "carrot_z_m": 0.034163273111763905
+        }
+      },
+      {
+        "step": 2500,
+        "newton": {
+          "pot_z_m": 0.06589744985103607,
+          "lid_z_m": -0.018844667822122574,
+          "carrot_z_m": 0.09766127914190292
+        },
+        "mujoco": {
+          "pot_z_m": 0.06579135171033683,
+          "lid_z_m": 0.2700431090364494,
+          "carrot_z_m": 0.058541147025641636
+        }
+      },
+      {
+        "step": 2550,
+        "newton": {
+          "pot_z_m": 0.06589753180742264,
+          "lid_z_m": -0.01887139491736889,
+          "carrot_z_m": 0.1410500556230545
+        },
+        "mujoco": {
+          "pot_z_m": 0.06579130463594053,
+          "lid_z_m": 0.2700641656964823,
+          "carrot_z_m": 0.08359865477135144
+        }
+      },
+      {
+        "step": 2600,
+        "newton": {
+          "pot_z_m": 0.06589743494987488,
+          "lid_z_m": -0.01890045776963234,
+          "carrot_z_m": 0.20239530503749847
+        },
+        "mujoco": {
+          "pot_z_m": 0.06579093586851949,
+          "lid_z_m": 0.27008482145079943,
+          "carrot_z_m": 0.12784103122714552
+        }
+      },
+      {
+        "step": 2650,
+        "newton": {
+          "pot_z_m": 0.06589750945568085,
+          "lid_z_m": -0.018927277997136116,
+          "carrot_z_m": 0.1852276623249054
+        },
+        "mujoco": {
+          "pot_z_m": 0.06579112394008964,
+          "lid_z_m": 0.2701050730095337,
+          "carrot_z_m": 0.16132113931805742
+        }
+      },
+      {
+        "step": 2700,
+        "newton": {
+          "pot_z_m": 0.06589743494987488,
+          "lid_z_m": -0.018947526812553406,
+          "carrot_z_m": 0.29145991802215576
+        },
+        "mujoco": {
+          "pot_z_m": 0.06579118933499298,
+          "lid_z_m": 0.27012491802361166,
+          "carrot_z_m": 0.2009265575384836
+        }
+      },
+      {
+        "step": 2750,
+        "newton": {
+          "pot_z_m": 0.06589758396148682,
+          "lid_z_m": -0.018965452909469604,
+          "carrot_z_m": 0.2786150574684143
+        },
+        "mujoco": {
+          "pot_z_m": 0.06579118921633265,
+          "lid_z_m": 0.2701443550320416,
+          "carrot_z_m": 0.25029042713024086
+        }
+      },
+      {
+        "step": 2800,
+        "newton": {
+          "pot_z_m": 0.06589743494987488,
+          "lid_z_m": -0.018983030691742897,
+          "carrot_z_m": 0.31032732129096985
+        },
+        "mujoco": {
+          "pot_z_m": 0.06579135571645088,
+          "lid_z_m": 0.27016338340220986,
+          "carrot_z_m": 0.27410930811746975
+        }
+      }
+    ],
+    "first_sampled_lid_rise_step": 1050,
+    "first_sampled_lid_drop_step": 1600,
+    "last_sample": {
+      "step": 2800,
+      "newton": {
+        "pot_z_m": 0.06589743494987488,
+        "lid_z_m": -0.018983030691742897,
+        "carrot_z_m": 0.31032732129096985
+      },
+      "mujoco": {
+        "pot_z_m": 0.06579135571645088,
+        "lid_z_m": 0.27016338340220986,
+        "carrot_z_m": 0.27410930811746975
+      }
+    },
+    "readback": "Unchanged gravity, controls, time step and XPBD solver. Candidate count includes detection points, not just positive contact impulses.",
+    "timing_scope": "Per native step: clear forces, collision detection, one XPBD step and CUDA completion. Input upload, setup, reference replay and queries are outside the timer.",
+    "next_check": "Record left-finger/lid tangential impulses and relative slip between sampled lift and drop to isolate the loss of retention."
+  }
+}

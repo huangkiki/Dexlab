@@ -29,6 +29,16 @@
 <p><a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=boxpile&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fboxpile.json&amp;lb=records%2Fchaos%2Fjf-4090%2Fboxpile-cpu.json">对照 Chaos 与 MuJoCo 的箱堆</a> · <a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=flex_gripper&amp;device=gpu&amp;la=records%2Fnewton%2Fjf-4090%2Fflex_gripper-gpu.json">查看 Newton 软夹爪的箱体高度</a></p>
 ```
 
+## 第二台主机补齐了哪些任务？
+
+上一轮受阻的 85 个引擎与任务组合在主机 02 上逐项重试。17 项完成全程并取得近似移植的计时，5 项推进到仿真但出现明显的运动偏差或求解失败，63 项仍受阻。其中 10 项停在 RaiSim 的本机授权检查。其余 53 项的记录给出实际停下的位置，例如 PhysX 读取 MuJoCo 的 ALOHA 模型返回 0 个对象，Bullet 读入肌肉人后得到 0 个可动关节轴，无法施加原来的 700 路控制。每格可点开查看原始错误和模型要求。
+
+Sharpa 盘球说明了为什么计时前要看动作。在 Genesis 中，球离目标一直不到 11 毫米，但 20 秒只转了 **0.100 圈**。第一步就能看出原因：转靶导入时多了 0.1 kg·m² 转子惯量，同样的电机扭矩只把靶加速到 0.000006 rad/s，MuJoCo 达到 0.006 rad/s。把转子惯量改回原值 0 后，Genesis 转了 **6.261 圈**，MuJoCo 转了 **6.255 圈**。这时计时才有意义。Genesis 的五次 CPU 计时中位数为 **282.299 微秒/步**。它仍过滤了一对碰撞几何，表中标为近似。
+
+```{raw} html
+<p><a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=sharpa_baoding&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fsharpa_baoding.json&amp;lb=records%2Fgenesis%2Fjf-4090%2Fsharpa_baoding.json">比较三次盘球的实际圈数</a> · <a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=go1_terrain&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fgo1_terrain.json&amp;lb=records%2Fgenesis%2Fjf-4090%2Fgo1_terrain.json">查看 Go1 的 100 秒地形回放记录</a></p>
+```
+
 ## 数据与口径
 
 作者历史来自 Kevin Zakka 的 mjbench 快照 `99ba1d5`。Threadripper 7960X 上的 **607 个实测构建**各有一份记录，另有一份空的未构建清单。原始 JSON 保存各次计时，历史曲线展示单构建的漂移校正耗时，拟合平台用于比较跨版本变化。打开下面的预览，观察软夹爪在选定 A、B 版本的曲线、平均接触数和约束行。

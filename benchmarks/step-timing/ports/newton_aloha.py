@@ -2,6 +2,8 @@
 
 import argparse
 import json
+import os
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -14,9 +16,11 @@ def leaf(label):
     return label.rsplit("/", 1)[-1]
 
 
-def replay(source, reference, device, limit):
+def replay(source, reference, device, limit, detection_gap=None, timed=False):
     wp.set_device(device)
     b = newton.ModelBuilder(gravity=tuple(source["gravity"]))
+    if detection_gap is not None:
+        b.rigid_gap = detection_gap
     b.add_mjcf(source["path"])
     joints = {leaf(label): idx for idx, label in enumerate(b.joint_label)}
     bodies = {leaf(label): idx for idx, label in enumerate(b.body_label)}
@@ -58,22 +62,50 @@ def replay(source, reference, device, limit):
         "max_error_m": max(errors.values()),
         "converted_finger_couplers": reference["couplers"],
         "kp": stiffness.tolist(),
+        "detection_gap_range_m": [
+            float(model.shape_gap.numpy().min()),
+            float(model.shape_gap.numpy().max()),
+        ],
         "steps_attempted": 0,
     }
     if max(errors.values()) > 1e-4:
         return output
+    if timed:
+        elapsed = 0
+        for command in commands[:limit]:
+            targets[channels] = command
+            control.joint_target_q.assign(targets)
+            wp.synchronize_device(device)
+            start = time.perf_counter_ns()
+            state.clear_forces()
+            detector.collide(state, contacts)
+            solver.step(state, next_state, control, contacts, source["timestep_s"])
+            wp.synchronize_device(device)
+            elapsed += time.perf_counter_ns() - start
+            state, next_state = next_state, state
+        end = state.body_q.numpy()
+        if not np.isfinite(end).all():
+            raise ValueError("Nonfinite timed endpoint")
+        return {
+            "us_per_step": elapsed / (1000 * limit),
+            "final_z_m": {
+                name: float(end[bodies[name], 2]) for name in ("pot", "lid", "carrot")
+            },
+        }
     source_frames = {row["step"]: row for row in reference["source_trace"]}
     shape_to_body = model.shape_body.numpy()
     labels = list(map(leaf, b.body_label))
     pairing = Counter()
     first_contacts = {}
     trace = []
+    counts = []
     for step, command in enumerate(commands[:limit], 1):
         targets[channels] = command
         control.joint_target_q.assign(targets)
         state.clear_forces()
         detector.collide(state, contacts)
         n = int(contacts.rigid_contact_count.numpy()[0])
+        counts.append(n)
         shapes_a = contacts.rigid_contact_shape0.numpy()[:n]
         shapes_b = contacts.rigid_contact_shape1.numpy()[:n]
         for a, c in zip(shapes_a, shapes_b):
@@ -89,11 +121,11 @@ def replay(source, reference, device, limit):
                 pairing[key] += 1
         solver.step(state, next_state, control, contacts, source["timestep_s"])
         state, next_state = next_state, state
+        xyz = state.body_q.numpy()[:, :3]
+        if not np.isfinite(xyz).all():
+            output.update(nonfinite_frame=step)
+            break
         if step in source_frames:
-            xyz = state.body_q.numpy()[:, :3]
-            if not np.isfinite(xyz).all():
-                output.update(nonfinite_frame=step)
-                break
             frame = source_frames[step]
             trace.append(
                 {
@@ -117,6 +149,7 @@ def replay(source, reference, device, limit):
         trace=trace,
         first_contact_step=first_contacts,
         native_contact_samples=dict(pairing),
+        mean_native_candidates=float(np.mean(counts)),
     )
     return output
 
@@ -128,11 +161,24 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--steps", type=int, default=2800)
+    parser.add_argument("--detection-gap", type=float)
+    parser.add_argument("--time-complete", action="store_true")
     args = parser.parse_args()
-    result = replay(
-        json.loads(args.source.read_text()),
-        json.loads(args.reference.read_text()),
-        args.device,
-        args.steps,
-    )
+    if os.environ.get("WARP_CACHE_PATH"):
+        wp.config.kernel_cache_dir = os.environ["WARP_CACHE_PATH"]
+    source = json.loads(args.source.read_text())
+    ref = json.loads(args.reference.read_text())
+    result = replay(source, ref, args.device, args.steps, args.detection_gap)
+    if args.time_complete and result["steps_attempted"] == args.steps == len(
+        np.loadtxt(Path(source["path"]).with_suffix(".ctrl"))
+    ):
+        runs = []
+        for repeat in range(5):
+            trial = replay(
+                source, ref, args.device, args.steps, args.detection_gap, timed=True
+            )
+            runs.append(trial)
+            if repeat == 0 and trial["us_per_step"] * args.steps > 8e6:
+                break
+        result["timed_repeats"] = runs
     args.output.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")

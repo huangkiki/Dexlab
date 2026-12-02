@@ -217,6 +217,171 @@ def gripper_model(scene, spec, ground):
     return pads, actors, drive
 
 
+def sphere_surface(radius):
+    import trimesh
+
+    mesh = trimesh.creation.icosphere(subdivisions=2, radius=radius)
+    return p.create_tri_mesh_shape(
+        mesh.vertices.ravel(), mesh.faces.astype(np.int32).ravel()
+    )
+
+
+def bag_model(scene, spec):
+    bodies = spec["bodies"]
+    actors = {}
+    bead_ids = {}
+    anchor = scene.create_rigid_actor(
+        p.RigidActorParams(
+            name="fixed slider base",
+            shape=sphere_surface(0.001),
+            collider_type=p.ColliderType.NONE,
+            mass=1,
+            center_of_mass=[0, 0, 0],
+            moment_of_inertia=[1, 0, 0, 1, 0, 1],
+            world_from_local=p.TransformRT(translation=[0, 0, -1]),
+        )
+    )
+    anchor.add_boundary_condition_dofs_world_permanent(
+        [0, 1, 2, 3, 4, 5], [0, 0, -1, 0, 0, 0]
+    )
+    for i, body in enumerate(bodies):
+        name = body["name"]
+        if name not in ("beadA", "beadB"):
+            continue
+        actor = scene.create_rigid_actor(
+            p.RigidActorParams(
+                name=name,
+                shape=sphere_surface(0.005),
+                collider_type=p.ColliderType.NONE,
+                world_from_local=p.TransformRT(translation=body["position"]),
+                mass=body["mass"],
+                center_of_mass=body["inertial_position"],
+                moment_of_inertia=np.asarray(body["inertia_tensor"])[
+                    np.triu_indices(3)
+                ],
+            )
+        )
+        constraint = p.RigidPrismaticJointConstraintParams()
+        constraint.actor_a = anchor.get_handle()
+        constraint.actor_b = actor.get_handle()
+        constraint.free_axis = np.array(
+            [-0.33333 if name == "beadA" else 0.33333, 0, 1]
+        ) / np.hypot(0.33333, 1.0)
+        scene.create_rigid_prismatic_joint_constraint(constraint)
+        actors[name] = actor
+        bead_ids[i] = actor
+    for g in spec["geoms"]:
+        if g["type"] == "mjGEOM_SPHERE":
+            body = bodies[g["body"]]
+            key = "sphere" + str(g["body"])
+            actors[key] = scene.create_rigid_actor(
+                p.RigidActorParams(
+                    name=key,
+                    shape=sphere_surface(g["size"][0]),
+                    collider_type=p.ColliderType.SPHERE,
+                    world_from_local=p.TransformRT(translation=g["position"]),
+                    mass=body["mass"],
+                    center_of_mass=body["inertial_position"],
+                    moment_of_inertia=np.asarray(body["inertia_tensor"])[
+                        np.triu_indices(3)
+                    ],
+                )
+            )
+        elif g["type"] == "mjGEOM_CYLINDER":
+            radius, half, _ = g["size"]
+            angles = np.arange(64) * 2 * np.pi / 64
+            ring = np.column_stack((radius * np.cos(angles), radius * np.sin(angles)))
+            verts = (
+                np.vstack(
+                    [np.column_stack((ring, np.full(64, z))) for z in [-half, half]]
+                )
+                + g["position"]
+            )
+            faces = []
+            for i in range(64):
+                j = (i + 1) % 64
+                faces.extend([(i, j, j + 64), (i, j + 64, i + 64)])
+                if 0 < i < 63:
+                    faces.extend([(0, i + 1, i), (64, 64 + i, 65 + i)])
+            scene.create_rigid_actor(
+                p.RigidActorParams(
+                    name="bin-base",
+                    is_static=True,
+                    shape=p.create_tri_mesh_shape(
+                        verts.ravel(), np.asarray(faces).ravel()
+                    ),
+                    collider_type=p.ColliderType.MESH,
+                )
+            )
+    flexes = {}
+    for f in spec["flexes"]:
+        name = f["name"]
+        v, t = np.asarray(f["vertices"]), np.asarray(f["elements"])
+        shape = p.create_tri_mesh_shape(v.ravel(), t.ravel())
+        if name == "bin":
+            scene.create_rigid_actor(
+                p.RigidActorParams(
+                    name="bin",
+                    shape=shape,
+                    collider_type=p.ColliderType.MESH,
+                    is_static=True,
+                )
+            )
+            continue
+        area = (
+            0.5
+            * np.linalg.norm(
+                np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1
+            ).sum()
+        )
+        mass = sum(bodies[i]["mass"] for i in set(f["owners"]) if i not in bead_ids)
+        m = f["material"]
+        h = float(m["thickness"])
+        params = p.experimental.ShellActorParams()
+        params.name = name
+        params.shape = shape
+        params.material = p.experimental.shell_material_params_from3d_isotropic(
+            float(m["young"]), float(m["poisson"]), mass / (area * h), h
+        )
+        params.material.stiffness_damping_coefficient = float(m["damping"])
+        if name == "bag" and "liner_bending_factor" in spec:
+            params.material.bending_alpha *= spec["liner_bending_factor"]
+            params.material.bending_beta *= spec["liner_bending_factor"]
+        params.contact.penalty_threshold_default = f["radius"]
+        params.point_cloud_collider.self_contact = False
+        params.point_cloud_collider.radius = 2 * f["radius"]
+        actor = p.experimental.create_shell_actor(scene, params)
+        for idx, owner in enumerate(f["owners"]):
+            if owner in bead_ids:
+                pin = p.DeformableNodeToRigidConstraintParams()
+                pin.deformable_actor = actor.get_handle()
+                pin.deformable_node_index = idx
+                pin.rigid_actor = bead_ids[owner].get_handle()
+                scene.create_deformable_node_to_rigid_constraint(pin)
+        flexes[name] = (actor, v)
+    attr = spec["actuators"][0]
+    rest = {
+        b["name"]: b["position"][2] for b in bodies if b["name"] in ("beadA", "beadB")
+    }
+
+    def drive(row):
+        for name, initial_z in rest.items():
+            a = actors[name]
+            slope = -0.33333 if name == "beadA" else 0.33333
+            force = (
+                0.5
+                * (
+                    attr["kp"]
+                    * (np.clip(row[0], *attr["range"]) - (xyz(a)[2] - initial_z))
+                    - attr["kv"] * a.get_linear_velocity()[2]
+                )
+                / (1 + slope * slope)
+            )
+            a.set_external_forces_on_dofs([0, 2], [slope * force, force])
+
+    return flexes, actors, drive
+
+
 def run(spec, receipt, observe, diagnostic_iterations=None):
     scene = p.create_scene("replay")
     try:
@@ -234,6 +399,8 @@ def run(spec, receipt, observe, diagnostic_iterations=None):
         )
         if spec.get("scene") == "flex_gripper":
             flexes, actors, drive = gripper_model(scene, spec, ground)
+        elif spec.get("scene") == "flex_bag":
+            flexes, actors, drive = bag_model(scene, spec)
         else:
             flexes, actors, drive = shell_model(scene, spec)
         for actor, _ in flexes.values():
@@ -297,6 +464,16 @@ def run(spec, receipt, observe, diagnostic_iterations=None):
                             },
                         }
                     )
+                    if "bag" in flexes:
+                        rim = next(
+                            f["top_ring"] for f in spec["flexes"] if f["name"] == "bag"
+                        )
+                        xy = np.asarray(
+                            flexes["bag"][0].get_node_positions_local()
+                        ).reshape(-1, 3)[rim, :2]
+                        receipt["trace"][-1]["mouth_radius_m"] = float(
+                            np.linalg.norm(xy - xy.mean(axis=0), axis=1).mean()
+                        )
             if status == "DIVERGED":
                 raise ArithmeticError(f"Native nonlinear solve diverged at step {step}")
         if observe:
@@ -316,7 +493,11 @@ if __name__ == "__main__":
         help="Untimed diagnostic using a different nonlinear iteration cap",
     )
     args = parser.parse_args()
-    assert version("superdex-physics") == version("superdex-physics-fp64") == "1.0.1"
+    if (
+        version("superdex-physics") != "1.0.1"
+        or version("superdex-physics-fp64") != "1.0.1"
+    ):
+        raise ValueError("Requires superdex-physics and superdex-physics-fp64 1.0.1")
     if not p.uses_double_precision():
         raise ValueError("Requires FP64")
     p.initialize(num_worker_threads=0)

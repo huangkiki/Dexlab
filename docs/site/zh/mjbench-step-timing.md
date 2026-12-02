@@ -97,6 +97,8 @@ $$
 
 这道示意题比较的是 **60 和 45 微秒**。用完预算还没达到门槛，就记录“未达标”。MuJoCo 用 `tolerance` 判断是否继续迭代，依据包括目标函数改善量、梯度等。要知道力误差是否在 0.1 N 以内，还得拿算出的力和参考力相减。本文夹爪的 **24.74×** 来自作者的整步计时，作者的记录没有测“达到某个力误差需要多久”。[MuJoCo 停止条件](https://mujoco.readthedocs.io/en/4.0.0/XMLreference.html#option-tolerance) · [夹爪所在构建的计时记录](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/data/threadripper-7960x/8892bf44b.json)
 
+DexLab 在另一台主机上跑了一个实际对照。SuperDex 的软夹爪执行相同的 700 步指令。每步最多迭代 4 次时，求解器有 629 步返回 `STOPPED`，盒子最后升到 96.2 毫米。只把上限提高到 12 次，`STOPPED` 降到 308 步，盒子升到 97.1 毫米。MuJoCo 的盒子升到 96.6 毫米。盒子高度回答的是“提起来多少”，还要有逐点参考接触力才能回答“力差多少”。[打开软夹爪的两条记录](https://huangkiki.github.io/Dexlab/zh-cn/latest/step-timing.html#source=local&machine=i9-14900k-rtx4090-host02&scene=flex_gripper&device=cpu&la=records%2Fmujoco%2Fjf-4090%2Fflex_gripper.json&lb=records%2Fsuperdex%2Fjf-4090%2Fflex_gripper-cpu.json)
+
 ## 看板能把原因追多深？
 
 分析器在对数耗时上找持续的平台变化，用引擎可达机器码哈希和状态指纹都相同的相邻构建估计背景波动。603 个相邻比较里有 265 对的规范化机器码哈希相同。对机器码改变的点，平均接触数或约束行变动超过 5%、或迭代超过 10%，会标作 `workload`，其他标作 `code`。机器码相同再看状态指纹，区分 `layout`、`model` 和缺少有效指纹的 `unverified`。这些标签决定下一步查哪里；阈值以内也可能发生接触位置交换，平均数看不出来。[分类实现](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/analysis/build.py) · [可达机器码哈希](https://github.com/kevinzakka/mjbench/blob/51c1fb3628ef9998d580b2611db70de52a3d30e4/bench/engine_hash.py)

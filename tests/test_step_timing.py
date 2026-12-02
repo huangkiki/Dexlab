@@ -63,16 +63,26 @@ class TestStepTiming(unittest.TestCase):
         count = 0
         for path in paths:
             prior, rerun = board.read(root / path.name), board.read(path)
-            for key in ("model_xml_sha256", "core_sha256", "benchmark_sha", "steps",
-                        "timestep_s", "ncon", "nefc", "runner_source_sha256"):
+            for key in (
+                "model_xml_sha256",
+                "core_sha256",
+                "benchmark_sha",
+                "steps",
+                "timestep_s",
+                "ncon",
+                "nefc",
+                "runner_source_sha256",
+            ):
                 self.assertEqual(prior[key], rerun[key], (path, key))
             self.assertNotEqual(prior["machine"], rerun["machine"])
             item = board.summarize(path.relative_to(board.SOURCE).as_posix(), rerun)
             self.assertIn(rerun["machine"], item["series_id"])
             count += item["sample_count"]
             if prior["runner"] == "policy":
-                self.assertEqual({r["state_hash"] for r in rerun["native_samples"]},
-                                 {r["state_hash"] for r in prior["native_samples"]})
+                self.assertEqual(
+                    {r["state_hash"] for r in rerun["native_samples"]},
+                    {r["state_hash"] for r in prior["native_samples"]},
+                )
         self.assertEqual(count, 86)
         receipt = board.read(board.SOURCE / "mujoco/host02-receipt.json")
         self.assertEqual((receipt["state"], receipt["returncode"]), ("completed", 0))
@@ -107,6 +117,36 @@ class TestStepTiming(unittest.TestCase):
             observed.add((item["engine"], item["scene"]))
         self.assertEqual(observed, expected)
 
+    def test_second_host_has_native_evidence_for_every_original_block(self):
+        from collections import defaultdict
+
+        root = board.SOURCE / "records"
+        original = defaultdict(set)
+        retests = set()
+        workloads = {
+            p.stem
+            for p in (root / "mujoco").glob("*.json")
+            if board.read(p).get("kind") == "workload"
+        }
+        for path in root.rglob("*.json"):
+            r = board.read(path)
+            if (
+                not isinstance(r, dict)
+                or r.get("scene") not in workloads
+                or "status" not in r
+            ):
+                continue
+            key = (r["engine"], r["scene"])
+            if r["machine"] == "i9-14900k-rtx4090":
+                original[key].add(r["status"])
+            if r["machine"] == "i9-14900k-rtx4090-host02" and (
+                r.get("evidence") or r.get("native_samples")
+            ):
+                retests.add(key)
+        blocked = {k for k, v in original.items() if v == {"blocked"}}
+        self.assertEqual(len(blocked), 85)
+        self.assertFalse(blocked - retests, blocked - retests)
+
     def test_releases_keep_the_initial_series_and_require_compatible_new_records(self):
         path = "records/mujoco/boxpile.json"
         original = board.read(board.SOURCE / path)
@@ -119,6 +159,18 @@ class TestStepTiming(unittest.TestCase):
         self.assertEqual(
             board.summarize(later_path, later)["series_id"], initial["series_id"]
         )
+
+    def test_ball_rotation_plot_keeps_both_inertia_settings_on_the_same_steps(self):
+        path = "records/genesis/jf-4090/sharpa_baoding.json"
+        record = board.read(board.SOURCE / path)
+        series = board.summarize(path, record)
+        rows = series["ball_turn_checkpoints"]
+        self.assertEqual(len(rows), 51)
+        self.assertEqual((rows[0][0], rows[-1][0]), (10, 10000))
+        self.assertGreater(series["ball_turns"]["mujoco"], 6)
+        self.assertLess(series["ball_turns"]["default"], 0.11)
+        for value, key in zip(rows[-1][1:], ("mujoco", "default", "matched")):
+            self.assertAlmostEqual(value, series["ball_turns"][key])
 
     def test_reject_empty_or_nonfinite_measurements(self):
         for samples in [[], [float("nan")], [-1]]:

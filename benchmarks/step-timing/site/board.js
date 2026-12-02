@@ -136,16 +136,7 @@
     }
     return panel;
   }
-  function motionReplay(record) {
-    const rows=record.motion_checkpoints_mm;
-    const metric={
-      box_z_m:t("Box origin height","箱体原点高度"),
-      mouth_radius_m:t("Bag mouth radius","袋口半径"),
-      shell_height_m:t("Shell height","兔壳高度")
-    }[record.motion_metric];
-    const figure=el("figure",null,"sb-motion");
-    const title=names[record.engine]+" · "+metric+" (mm)";
-    figure.append(el("figcaption",title));
+  function trajectoryPlot(title, rows, lines) {
     const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
     svg.setAttribute("viewBox","0 0 640 145");
     svg.setAttribute("role","img");
@@ -159,18 +150,30 @@
     const values=rows.flatMap(r=>r.slice(1)), min=Math.min(0,...values), max=Math.max(1,...values);
     const start=rows[0][0], end=rows.at(-1)[0];
     const x=step=>62+540*(step-start)/Math.max(end-start,1);
-    const y=mm=>116-98*(mm-min)/(max-min);
+    const y=value=>116-98*(value-min)/(max-min);
     for (const value of [min,(min+max)/2,max]) {
       draw("line",{x1:62,x2:602,y1:y(value),y2:y(value),class:"sb-grid"});
       draw("text",{x:55,y:y(value)+3,"text-anchor":"end"},number(value,1));
     }
-    for(const [col,color] of [[1,"#427b63"],[2,"#ae793c"]]) {
+    for(const [col,color,dash] of lines) {
       draw("polyline",{points:rows.map(r=>x(r[0])+","+y(r[col])).join(" "),fill:"none",
-        stroke:color,"stroke-width":2.7,"stroke-dasharray":col===1?"6 3":"none"});
+        stroke:color,"stroke-width":2.7,"stroke-dasharray":dash});
     }
     draw("text",{x:62,y:138},start);
     draw("text",{x:602,y:138,"text-anchor":"end"},end+" "+t("steps","步"));
-    figure.append(svg,caption(t("Dashed green shows the MuJoCo replay. Solid ochre shows the native replay. Both use the same original commands.",
+    return svg;
+  }
+  function motionReplay(record) {
+    const metric={
+      box_z_m:t("Box origin height","箱体原点高度"),
+      lid_z_m:t("Lid origin height","锅盖原点高度"),
+      mouth_radius_m:t("Bag mouth radius","袋口半径"),
+      shell_height_m:t("Shell height","兔壳高度")
+    }[record.motion_metric];
+    const figure=el("figure",null,"sb-motion");
+    const title=names[record.engine]+" · "+metric+" (mm)";
+    const svg=trajectoryPlot(title,record.motion_checkpoints_mm,[[2,"#ae793c","none"],[1,"#427b63","6 3"]]);
+    figure.append(el("figcaption",title),svg,caption(t("Dashed green shows the MuJoCo replay. Solid ochre shows the native replay. Both use the same original commands.",
       "绿虚线为 MuJoCo，赭色实线为所选引擎。两条回放都使用原始控制指令。")),
       link(t("Trajectory samples","查看轨迹采样"),new URL(record.path,base)+location.hash));
     return figure;
@@ -326,6 +329,20 @@
       for (const r of new Set([a,b].filter(r=>r?.motion_checkpoints_mm?.length))) {
         summary.push(motionReplay(r));
       }
+      for (const r of new Set([a,b].filter(r=>r?.ball_turns))) {
+        const figure=el("figure",null,"sb-motion sb-turns");
+        const title=t("Ball revolutions over 20 seconds","两颗球在 20 秒里转了多少圈");
+        figure.append(el("figcaption",title));
+        if (r.ball_turn_checkpoints) {
+          figure.append(trajectoryPlot(title,r.ball_turn_checkpoints,[[3,"#ae793c","none"],[2,"#5a779e","2 2"],[1,"#427b63","6 3"]]));
+        }
+        const turns=r.ball_turns;
+        figure.append(caption(t("Blue dotted · default Genesis","蓝点线 · 默认 Genesis")+" "+number(turns.default,3)+
+          t(" turns. Ochre · original rotor inertia"," 圈。赭实线 · 恢复原版转子惯量")+" "+number(turns.matched,3)+
+          t(" turns. Green dashed · MuJoCo"," 圈。绿虚线 · MuJoCo")+" "+number(turns.mujoco,3)+t(" turns."," 圈。")));
+        figure.append(link(t("Target motor and ball tracking samples","查看转靶电机与两球读数"),new URL(r.path,base)+location.hash));
+        summary.push(figure);
+      }
       if (scene==="aloha_pot") {
         const replay=alohaReplay(a,b);
         if (replay) {
@@ -336,7 +353,7 @@
     } else summary.push(caption(empty));
     refs.detail.replaceChildren(...summary);
     const examples=el("p",null,"sb-links");
-    for (const [s,e] of [["boxpile","bullet"],["stonehenge","physx"],["aloha_pot","genesis"],["aloha_pot","drake"]]) {
+    for (const [s,e] of [["boxpile","bullet"],["stonehenge","physx"],["aloha_pot","genesis"],["aloha_pot","drake"],["sharpa_baoding","genesis"],["go1_terrain","genesis"]]) {
       const pair=["mujoco",e].map(engine=>hostRecords.find(r=>r.engine===engine && r.scene===s
         && r.version===index.protocol.engines[engine] && r.backend==="cpu" && Number.isFinite(r.us)));
       if (pair.every(Boolean)) {

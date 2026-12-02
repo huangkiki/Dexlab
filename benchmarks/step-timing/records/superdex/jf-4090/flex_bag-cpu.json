@@ -1,0 +1,835 @@
+{
+  "engine": "superdex",
+  "version": "1.0.1",
+  "scene": "flex_bag",
+  "backend": "cpu",
+  "native_backend": "SuperDex FP64",
+  "protocol": "mjbench-99ba1d5-v1",
+  "machine": "i9-14900k-rtx4090-host02",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "samples_us": [],
+  "status": "diverged",
+  "reason_zh": "两片柔性体的顶点初态与原版一致，第一步求解即发散。零重力下只留下袋布仍会发散；移除袋布后第一步返回 STOPPED。此次未取得完整的 700 步耗时。",
+  "reason_en": "The two soft meshes matched the source at reset. The first solve diverged, including with just the liner in zero gravity. Removing the liner changed the first-step status to STOPPED. No complete 700-step timing was available.",
+  "evidence": {
+    "model_sha256": "8b6eb5ade48c6f12cbe51559b0e7d18b3d2a523dccc63dd524e218c9cebf0755",
+    "controls_sha256": "216c3be373fd97ef091a2ca0a06db02e18ddf1f33ebf0a5378a7412f1bafd771",
+    "compiled_inputs_sha256": "df45f5c59fe3161f31b57cef39102408a8595ed04f25ee2498084aa6bc4fbe4c",
+    "raw_native_sha256": "99ebc27a20ce980c0fb133f90b27ad693319c23dd077726fa6da7f7ae681eef3",
+    "native_reset": {
+      "string": {
+        "dofs": 384,
+        "mass_kg": 0.0252,
+        "rest_error_m": 0.0
+      },
+      "bag": {
+        "dofs": 1629,
+        "mass_kg": 0.0600000000000003,
+        "rest_error_m": 0.0
+      }
+    },
+    "model_mapping": "The native model uses two experimental membrane and bending shell actors, six free spheres, the frozen 672-triangle bin and a 64-sided base cylinder. Two driven sliders and two node-to-body attachments represent the pull. Their lateral motion, compliant constraints and penalty contact differ from the source slider equalities and IPC.",
+    "status_counts": {
+      "DIVERGED": 1
+    },
+    "native_trace": [
+      {
+        "step": 1,
+        "status": "DIVERGED",
+        "iterations": 1,
+        "residual_norm": 1.6286596934909345e+48,
+        "bounds": {
+          "string": [
+            [
+              -0.175,
+              -0.152,
+              0.2245
+            ],
+            [
+              0.175,
+              0.152,
+              0.2355
+            ]
+          ],
+          "bag": [
+            [
+              -0.1526,
+              -0.158,
+              0.03
+            ],
+            [
+              0.1526,
+              0.158,
+              0.294
+            ]
+          ]
+        },
+        "origins": {
+          "beadA": [
+            0.175,
+            0.0,
+            0.23
+          ],
+          "beadB": [
+            -0.175,
+            0.0,
+            0.23
+          ],
+          "sphere672": [
+            0.041,
+            0.0,
+            0.06
+          ],
+          "sphere673": [
+            -0.02,
+            0.035,
+            0.06
+          ],
+          "sphere674": [
+            -0.02,
+            -0.035,
+            0.06
+          ],
+          "sphere675": [
+            0.0,
+            0.0,
+            0.125
+          ],
+          "sphere676": [
+            0.04,
+            0.03,
+            0.185
+          ],
+          "sphere677": [
+            -0.04,
+            -0.01,
+            0.19
+          ]
+        },
+        "mouth_radius_m": 0.13198897515243102
+      }
+    ],
+    "primary_metric": "mouth_radius_m",
+    "checkpoints": [
+      {
+        "step": 1,
+        "superdex": {
+          "mouth_radius_m": 0.13198897515243102,
+          "bead_z_m": 0.23
+        },
+        "mujoco": {
+          "mouth_radius_m": 0.131989084765066,
+          "bead_z_m": 0.22999535781835417
+        }
+      }
+    ],
+    "first_sampled_5mm_difference": null,
+    "timer": "Synchronous CPU wall time for PD drive evaluation and one scene.step(dt), after model creation. Node positions are queried from the SDK outside the clock.",
+    "resource": {
+      "receipt_sha256": "65256689780b3fc98e0a1e7e24db88a368a90422d70f6c70d064fb30012ec3eb",
+      "effective_limits": {
+        "memory.max": "8589934592",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "state": "failed",
+      "returncode": 1,
+      "wall_s": 0.5013792971149087,
+      "final": {
+        "memory.peak": "72785920",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "cpu.stat": "usage_usec 366206\nuser_usec 319051\nsystem_usec 47155\ncore_sched.force_idle_usec 0\nnr_periods 5\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "pids.peak": "6",
+        "io.stat": "259:0"
+      }
+    },
+    "failure": "Native nonlinear solve diverged at step 1",
+    "next_check": "Rebuild the liner in sections and isolate its first ill-conditioned element or stitched edge in the native material model.",
+    "first_step_controls": {
+      "receipt_sha256": "5f253c3b648ec15ccf20881034f4fcab08a81d90ed9d26f2359740e2df77c74c",
+      "cases": {
+        "source": {
+          "raw_sha256": "99ebc27a20ce980c0fb133f90b27ad693319c23dd077726fa6da7f7ae681eef3",
+          "native_reset": {
+            "string": {
+              "dofs": 384,
+              "mass_kg": 0.0252,
+              "rest_error_m": 0.0
+            },
+            "bag": {
+              "dofs": 1629,
+              "mass_kg": 0.0600000000000003,
+              "rest_error_m": 0.0
+            }
+          },
+          "first_step": [
+            {
+              "step": 1,
+              "status": "DIVERGED",
+              "iterations": 1,
+              "residual_norm": 1.6286596934909345e+48,
+              "bounds": {
+                "string": [
+                  [
+                    -0.175,
+                    -0.152,
+                    0.2245
+                  ],
+                  [
+                    0.175,
+                    0.152,
+                    0.2355
+                  ]
+                ],
+                "bag": [
+                  [
+                    -0.1526,
+                    -0.158,
+                    0.03
+                  ],
+                  [
+                    0.1526,
+                    0.158,
+                    0.294
+                  ]
+                ]
+              },
+              "origins": {
+                "beadA": [
+                  0.175,
+                  0.0,
+                  0.23
+                ],
+                "beadB": [
+                  -0.175,
+                  0.0,
+                  0.23
+                ],
+                "sphere672": [
+                  0.041,
+                  0.0,
+                  0.06
+                ],
+                "sphere673": [
+                  -0.02,
+                  0.035,
+                  0.06
+                ],
+                "sphere674": [
+                  -0.02,
+                  -0.035,
+                  0.06
+                ],
+                "sphere675": [
+                  0.0,
+                  0.0,
+                  0.125
+                ],
+                "sphere676": [
+                  0.04,
+                  0.03,
+                  0.185
+                ],
+                "sphere677": [
+                  -0.04,
+                  -0.01,
+                  0.19
+                ]
+              },
+              "mouth_radius_m": 0.13198897515243102
+            }
+          ],
+          "failure": "Native nonlinear solve diverged at step 1"
+        },
+        "closed-bin": {
+          "raw_sha256": "a9beb89b4a1fe6ff9f7c79cca1e92e95ac9b5c56c6c0fac43ab7c54cf51932e0",
+          "native_reset": {
+            "string": {
+              "dofs": 384,
+              "mass_kg": 0.0252,
+              "rest_error_m": 0.0
+            },
+            "bag": {
+              "dofs": 1629,
+              "mass_kg": 0.0600000000000003,
+              "rest_error_m": 0.0
+            }
+          },
+          "first_step": [
+            {
+              "step": 1,
+              "status": "DIVERGED",
+              "iterations": 1,
+              "residual_norm": 1.7026053449833496e+49,
+              "bounds": {
+                "string": [
+                  [
+                    -0.175,
+                    -0.152,
+                    0.2245
+                  ],
+                  [
+                    0.175,
+                    0.152,
+                    0.2355
+                  ]
+                ],
+                "bag": [
+                  [
+                    -0.1526,
+                    -0.158,
+                    0.03
+                  ],
+                  [
+                    0.1526,
+                    0.158,
+                    0.294
+                  ]
+                ]
+              },
+              "origins": {
+                "beadA": [
+                  0.175,
+                  0.0,
+                  0.23
+                ],
+                "beadB": [
+                  -0.175,
+                  0.0,
+                  0.23
+                ],
+                "sphere672": [
+                  0.041,
+                  0.0,
+                  0.06
+                ],
+                "sphere673": [
+                  -0.02,
+                  0.035,
+                  0.06
+                ],
+                "sphere674": [
+                  -0.02,
+                  -0.035,
+                  0.06
+                ],
+                "sphere675": [
+                  0.0,
+                  0.0,
+                  0.125
+                ],
+                "sphere676": [
+                  0.04,
+                  0.03,
+                  0.185
+                ],
+                "sphere677": [
+                  -0.04,
+                  -0.01,
+                  0.19
+                ]
+              },
+              "mouth_radius_m": 0.13198897515243102
+            }
+          ],
+          "failure": "Native nonlinear solve diverged at step 1"
+        },
+        "omit-bin": {
+          "raw_sha256": "64a780e0ac0a81e513efa6b4eb5e09092e5ec761f79225353fa06bc66ed51231",
+          "native_reset": {
+            "string": {
+              "dofs": 384,
+              "mass_kg": 0.0252,
+              "rest_error_m": 0.0
+            },
+            "bag": {
+              "dofs": 1629,
+              "mass_kg": 0.0600000000000003,
+              "rest_error_m": 0.0
+            }
+          },
+          "first_step": [
+            {
+              "step": 1,
+              "status": "DIVERGED",
+              "iterations": 1,
+              "residual_norm": 1.7026053449833496e+49,
+              "bounds": {
+                "string": [
+                  [
+                    -0.175,
+                    -0.152,
+                    0.2245
+                  ],
+                  [
+                    0.175,
+                    0.152,
+                    0.2355
+                  ]
+                ],
+                "bag": [
+                  [
+                    -0.1526,
+                    -0.158,
+                    0.03
+                  ],
+                  [
+                    0.1526,
+                    0.158,
+                    0.294
+                  ]
+                ]
+              },
+              "origins": {
+                "beadA": [
+                  0.175,
+                  0.0,
+                  0.23
+                ],
+                "beadB": [
+                  -0.175,
+                  0.0,
+                  0.23
+                ],
+                "sphere672": [
+                  0.041,
+                  0.0,
+                  0.06
+                ],
+                "sphere673": [
+                  -0.02,
+                  0.035,
+                  0.06
+                ],
+                "sphere674": [
+                  -0.02,
+                  -0.035,
+                  0.06
+                ],
+                "sphere675": [
+                  0.0,
+                  0.0,
+                  0.125
+                ],
+                "sphere676": [
+                  0.04,
+                  0.03,
+                  0.185
+                ],
+                "sphere677": [
+                  -0.04,
+                  -0.01,
+                  0.19
+                ]
+              },
+              "mouth_radius_m": 0.13198897515243102
+            }
+          ],
+          "failure": "Native nonlinear solve diverged at step 1"
+        },
+        "omit-string": {
+          "raw_sha256": "dbf854fc73e1991fec1e9717cf413f601c8be7f6e690b51e1f63032fcbd08750",
+          "native_reset": {
+            "bag": {
+              "dofs": 1629,
+              "mass_kg": 0.0600000000000003,
+              "rest_error_m": 0.0
+            }
+          },
+          "first_step": [
+            {
+              "step": 1,
+              "status": "DIVERGED",
+              "iterations": 1,
+              "residual_norm": 1.6286596934909345e+48,
+              "bounds": {
+                "bag": [
+                  [
+                    -0.1526,
+                    -0.158,
+                    0.03
+                  ],
+                  [
+                    0.1526,
+                    0.158,
+                    0.294
+                  ]
+                ]
+              },
+              "origins": {
+                "beadA": [
+                  0.175,
+                  0.0,
+                  0.23
+                ],
+                "beadB": [
+                  -0.175,
+                  0.0,
+                  0.23
+                ],
+                "sphere672": [
+                  0.041,
+                  0.0,
+                  0.06
+                ],
+                "sphere673": [
+                  -0.02,
+                  0.035,
+                  0.06
+                ],
+                "sphere674": [
+                  -0.02,
+                  -0.035,
+                  0.06
+                ],
+                "sphere675": [
+                  0.0,
+                  0.0,
+                  0.125
+                ],
+                "sphere676": [
+                  0.04,
+                  0.03,
+                  0.185
+                ],
+                "sphere677": [
+                  -0.04,
+                  -0.01,
+                  0.19
+                ]
+              },
+              "mouth_radius_m": 0.13198897515243102
+            }
+          ],
+          "failure": "Native nonlinear solve diverged at step 1"
+        },
+        "omit-liner": {
+          "raw_sha256": "04f6aa703c995fe1e8216da9850b978b8fb6404e59499f31918247080d6033c6",
+          "native_reset": {
+            "string": {
+              "dofs": 384,
+              "mass_kg": 0.0252,
+              "rest_error_m": 0.0
+            }
+          },
+          "first_step": [
+            {
+              "step": 1,
+              "status": "STOPPED",
+              "iterations": 4,
+              "residual_norm": 632597.0671257838,
+              "bounds": {
+                "string": [
+                  [
+                    -0.1749999981534296,
+                    -0.15200137564741065,
+                    0.2244856311624391
+                  ],
+                  [
+                    0.17500131135942387,
+                    0.15200137564741065,
+                    0.23548853357646243
+                  ]
+                ]
+              },
+              "origins": {
+                "beadA": [
+                  0.1750119410810294,
+                  -9.34140213136855e-09,
+                  0.22996417443677214
+                ],
+                "beadB": [
+                  -0.17501190502194372,
+                  -8.712735470128963e-09,
+                  0.22996428261509583
+                ],
+                "sphere672": [
+                  0.04306195103702197,
+                  -4.681934683480557e-05,
+                  0.059710345259301
+                ],
+                "sphere673": [
+                  -0.020963526183605637,
+                  0.036774843808626875,
+                  0.05971317147506403
+                ],
+                "sphere674": [
+                  -0.020958598270800828,
+                  -0.03677257792842269,
+                  0.05971447137160709
+                ],
+                "sphere675": [
+                  0.0,
+                  0.0,
+                  0.12496075999996624
+                ],
+                "sphere676": [
+                  0.04336902416604911,
+                  0.032265455511550335,
+                  0.18452192880437449
+                ],
+                "sphere677": [
+                  -0.04214583619639434,
+                  -0.010445119835139806,
+                  0.18968214176635317
+                ]
+              }
+            }
+          ],
+          "failure": null
+        },
+        "zero-gravity": {
+          "raw_sha256": "99ebc27a20ce980c0fb133f90b27ad693319c23dd077726fa6da7f7ae681eef3",
+          "native_reset": {
+            "string": {
+              "dofs": 384,
+              "mass_kg": 0.0252,
+              "rest_error_m": 0.0
+            },
+            "bag": {
+              "dofs": 1629,
+              "mass_kg": 0.0600000000000003,
+              "rest_error_m": 0.0
+            }
+          },
+          "first_step": [
+            {
+              "step": 1,
+              "status": "DIVERGED",
+              "iterations": 1,
+              "residual_norm": 1.6286596934909345e+48,
+              "bounds": {
+                "string": [
+                  [
+                    -0.175,
+                    -0.152,
+                    0.2245
+                  ],
+                  [
+                    0.175,
+                    0.152,
+                    0.2355
+                  ]
+                ],
+                "bag": [
+                  [
+                    -0.1526,
+                    -0.158,
+                    0.03
+                  ],
+                  [
+                    0.1526,
+                    0.158,
+                    0.294
+                  ]
+                ]
+              },
+              "origins": {
+                "beadA": [
+                  0.175,
+                  0.0,
+                  0.23
+                ],
+                "beadB": [
+                  -0.175,
+                  0.0,
+                  0.23
+                ],
+                "sphere672": [
+                  0.041,
+                  0.0,
+                  0.06
+                ],
+                "sphere673": [
+                  -0.02,
+                  0.035,
+                  0.06
+                ],
+                "sphere674": [
+                  -0.02,
+                  -0.035,
+                  0.06
+                ],
+                "sphere675": [
+                  0.0,
+                  0.0,
+                  0.125
+                ],
+                "sphere676": [
+                  0.04,
+                  0.03,
+                  0.185
+                ],
+                "sphere677": [
+                  -0.04,
+                  -0.01,
+                  0.19
+                ]
+              },
+              "mouth_radius_m": 0.13198897515243102
+            }
+          ],
+          "failure": "Native nonlinear solve diverged at step 1"
+        },
+        "isolated-liner": {
+          "raw_sha256": "e1aa34f0c74ce18bc0a3faa7097fdad41b3d25dd394ef9a8f10be9cf2475f9f9",
+          "native_reset": {
+            "bag": {
+              "dofs": 1629,
+              "mass_kg": 0.0600000000000003,
+              "rest_error_m": 0.0
+            }
+          },
+          "first_step": [
+            {
+              "step": 1,
+              "status": "DIVERGED",
+              "iterations": 1,
+              "residual_norm": 3.791253372427438e+47,
+              "bounds": {
+                "bag": [
+                  [
+                    -0.1526,
+                    -0.158,
+                    0.03
+                  ],
+                  [
+                    0.1526,
+                    0.158,
+                    0.294
+                  ]
+                ]
+              },
+              "origins": {
+                "beadA": [
+                  0.175,
+                  0.0,
+                  0.23
+                ],
+                "beadB": [
+                  -0.175,
+                  0.0,
+                  0.23
+                ]
+              },
+              "mouth_radius_m": 0.13198897515243102
+            }
+          ],
+          "failure": "Native nonlinear solve diverged at step 1"
+        },
+        "membrane-liner": {
+          "raw_sha256": "668aae5dd296445d78565c7cbf6c269f6244b9ff7c4585840c13cd62b3a67a10",
+          "native_reset": null,
+          "first_step": [],
+          "failure": "Invalid shell material params: bendingBeta must be positive."
+        },
+        "weak-bend-liner": {
+          "raw_sha256": "fd6201eea8921efea9ee5734ddf039781ec7cfed68036f974885489e97433f27",
+          "native_reset": {
+            "string": {
+              "dofs": 384,
+              "mass_kg": 0.0252,
+              "rest_error_m": 0.0
+            },
+            "bag": {
+              "dofs": 1629,
+              "mass_kg": 0.0600000000000003,
+              "rest_error_m": 0.0
+            }
+          },
+          "first_step": [
+            {
+              "step": 1,
+              "status": "DIVERGED",
+              "iterations": 1,
+              "residual_norm": 5.344211453393802e+43,
+              "bounds": {
+                "string": [
+                  [
+                    -0.175,
+                    -0.152,
+                    0.2245
+                  ],
+                  [
+                    0.175,
+                    0.152,
+                    0.2355
+                  ]
+                ],
+                "bag": [
+                  [
+                    -0.1526,
+                    -0.158,
+                    0.03
+                  ],
+                  [
+                    0.1526,
+                    0.158,
+                    0.294
+                  ]
+                ]
+              },
+              "origins": {
+                "beadA": [
+                  0.175,
+                  0.0,
+                  0.23
+                ],
+                "beadB": [
+                  -0.175,
+                  0.0,
+                  0.23
+                ],
+                "sphere672": [
+                  0.041,
+                  0.0,
+                  0.06
+                ],
+                "sphere673": [
+                  -0.02,
+                  0.035,
+                  0.06
+                ],
+                "sphere674": [
+                  -0.02,
+                  -0.035,
+                  0.06
+                ],
+                "sphere675": [
+                  0.0,
+                  0.0,
+                  0.125
+                ],
+                "sphere676": [
+                  0.04,
+                  0.03,
+                  0.185
+                ],
+                "sphere677": [
+                  -0.04,
+                  -0.01,
+                  0.19
+                ]
+              },
+              "mouth_radius_m": 0.13198897515243102
+            }
+          ],
+          "failure": "Native nonlinear solve diverged at step 1"
+        }
+      }
+    }
+  },
+  "ncon": null,
+  "nefc": null,
+  "iters": null
+}

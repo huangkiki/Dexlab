@@ -1,4 +1,4 @@
-"""Join SuperDex shell or gripper results to the frozen MuJoCo reference."""
+"""Join SuperDex deformable replays to the frozen MuJoCo reference."""
 
 import argparse
 import hashlib
@@ -26,7 +26,15 @@ def main():
     )
     parser.add_argument("--iteration-control", type=Path)
     parser.add_argument("--control-receipt", type=Path)
+    parser.add_argument("--bag-controls", type=Path)
+    parser.add_argument("--bag-receipt", type=Path)
     a = parser.parse_args()
+    for first, second in (
+        (a.iteration_control, a.control_receipt),
+        (a.bag_controls, a.bag_receipt),
+    ):
+        if bool(first) != bool(second):
+            parser.error("Provide both the diagnostic and its run receipt")
     spec, reference, native, guard = map(
         read, (a.model, a.reference, a.native, a.receipt)
     )
@@ -62,7 +70,31 @@ def main():
             )
 
         mapping = "All 2,503 source vertices and 4,968 triangles form an experimental native shell with 7,509 translational DOFs. Source bending coefficients inform the finite shell material. The MuJoCo 64-node trilinear cage and 54 equalities are not reproduced. The 6.4 kg plate uses the original target, 1,000 N/m gain and 500 N s/m damping, and is free along z."
-    else:
+    elif a.scene == "flex_bag":
+        frames = {r["step"]: r for r in reference["reference"]}
+        metric = "mouth_radius_m"
+        beads = [
+            str(i)
+            for i, b in enumerate(spec["bodies"])
+            if b["name"] in {"beadA", "beadB"}
+        ]
+
+        def metrics(row):
+            src = frames[row["step"]]
+            return (
+                {
+                    metric: row[metric],
+                    "bead_z_m": sum(row["origins"][k][2] for k in ["beadA", "beadB"])
+                    / 2,
+                },
+                {
+                    metric: src[metric],
+                    "bead_z_m": sum(src["body_origins"][i][2] for i in beads) / 2,
+                },
+            )
+
+        mapping = "The native model uses two experimental membrane and bending shell actors, six free spheres, the frozen 672-triangle bin and a 64-sided base cylinder. Two driven sliders and two node-to-body attachments represent the pull. Their lateral motion, compliant constraints and penalty contact differ from the source slider equalities and IPC."
+    elif a.scene == "flex_gripper":
         frames = {r["step"]: r for r in reference["reference"]}
         metric = "box_z_m"
         hand = str(next(i for i, b in enumerate(spec["bodies"]) if b["name"] == "hand"))
@@ -88,8 +120,12 @@ def main():
             )
 
         mapping = "Two native tetrahedral pads (218 vertices and 384 tets each) are pinned to the moving jaws through 90 finite-stiffness point constraints. Two native prismatic constraints and one summed tendon PD force close the fingers. Independent solver, volume material, distributed mass and pad friction differ from MuJoCo's edge equalities and six-dimensional box contact."
+    else:
+        raise ValueError(f"Unknown workload {a.scene}")
     traces = []
     for row in native["trace"]:
+        if row["step"] not in frames:
+            continue
         observed, source = metrics(row)
         traces.append({"step": row["step"], "superdex": observed, "mujoco": source})
     gap = next(
@@ -144,7 +180,11 @@ def main():
         }
     if samples:
         status = "approximate"
-        cn, en = ("兔壳高度", "Shell height") if shell else ("箱体高度", "Box height")
+        cn, en = {
+            "shell_height_m": ("兔壳高度", "Shell height"),
+            "box_z_m": ("箱体高度", "Box height"),
+            "mouth_radius_m": ("袋口半径", "Mouth radius"),
+        }[metric]
         zh = f"原始 {count} 步控制回放完成。"
         reason = f"Completed all {count} original control steps. "
         if gap:
@@ -167,10 +207,17 @@ def main():
             zh += f"原生求解器在 {stops} 步报告 STOPPED。"
             reason += f"The native solver reported STOPPED on {stops} steps."
         if (
-            not shell
+            a.scene == "flex_gripper"
             and traces[-1]["superdex"][metric] < 0.05 <= traces[-1]["mujoco"][metric]
         ):
             status = "diverged"
+        if a.scene == "flex_bag":
+            initial = reference["reference"][0][metric]
+            if (
+                traces[-1]["superdex"][metric] > 0.8 * initial
+                and traces[-1]["mujoco"][metric] < 0.5 * initial
+            ):
+                status = "diverged"
         e["next_check"] = (
             "Compare the first deviating motion with contact impulse, material strain and an increased solver iteration cap. The solver status and shape trace alone do not give contact force error."
         )
@@ -186,6 +233,48 @@ def main():
         e["next_check"] = (
             "Recover the first failing native solve with the same model and controls before qualifying step times."
         )
+    if a.bag_controls:
+        receipt = read(a.bag_receipt)
+        if (
+            a.scene != "flex_bag"
+            or receipt["state"] != "completed"
+            or receipt["returncode"] != 0
+        ):
+            raise ValueError("Expected a completed bag diagnostic batch")
+        cases = {}
+        for name in (
+            "source",
+            "closed-bin",
+            "omit-bin",
+            "omit-string",
+            "omit-liner",
+            "zero-gravity",
+            "isolated-liner",
+            "membrane-liner",
+            "weak-bend-liner",
+        ):
+            path = a.bag_controls / f"{name}.json"
+            run = read(path)
+            cases[name] = {
+                "raw_sha256": digest(path),
+                "native_reset": run.get("native_reset"),
+                "first_step": run["trace"][:1],
+                "failure": run.get("failure"),
+            }
+        e["first_step_controls"] = {
+            "receipt_sha256": digest(a.bag_receipt),
+            "cases": cases,
+        }
+        if (
+            cases["source"]["first_step"][0]["status"] == "DIVERGED"
+            and cases["isolated-liner"]["first_step"][0]["status"] == "DIVERGED"
+            and cases["omit-liner"]["first_step"][0]["status"] == "STOPPED"
+        ):
+            zh = "两片柔性体的顶点初态与原版一致，第一步求解即发散。零重力下只留下袋布仍会发散；移除袋布后第一步返回 STOPPED。此次未取得完整的 700 步耗时。"
+            reason = "The two soft meshes matched the source at reset. The first solve diverged, including with just the liner in zero gravity. Removing the liner changed the first-step status to STOPPED. No complete 700-step timing was available."
+            e["next_check"] = (
+                "Rebuild the liner in sections and isolate its first ill-conditioned element or stitched edge in the native material model."
+            )
     record = {
         "engine": "superdex",
         "version": "1.0.1",

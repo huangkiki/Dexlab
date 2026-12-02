@@ -29,6 +29,16 @@ The source gripper permits the pads to collide with the box. With that filter, N
 <p><a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=boxpile&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fboxpile.json&amp;lb=records%2Fchaos%2Fjf-4090%2Fboxpile-cpu.json">Compare Chaos and MuJoCo boxpiles</a> · <a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=flex_gripper&amp;device=gpu&amp;la=records%2Fnewton%2Fjf-4090%2Fflex_gripper-gpu.json">Inspect the box height in the Newton gripper replay</a></p>
 ```
 
+## What ran on the second host?
+
+Host 02 retried all 85 previously blocked engine–workload pairs. Seventeen completed the full window with a timed approximation. Five reached simulation and showed a trajectory discrepancy or a solver failure. Of the 63 still blocked, ten stopped at the RaiSim host activation check. The other 53 records identify where the port stopped. For example, the PhysX reader returned zero objects for the MuJoCo ALOHA model. Bullet's muscle humanoid import returned zero movable joint axes for the original 700 controls. Select a cell to inspect the error and the model features it affects.
+
+In Sharpa, the Genesis balls stayed within 11 mm of their targets but turned only **0.100 revolutions** in 20 seconds. The importer added 0.1 kg·m² of rotor inertia to the target. At the same motor torque, its first-step angular speed was 0.000006 rad/s against 0.006 rad/s in MuJoCo. Restoring the original zero rotor inertia gave **6.261 revolutions** in Genesis and **6.255** in MuJoCo. The median of five CPU timings with the restored inertia was **282.299 µs per step**. Genesis filtered one collision geometry pair, so the board labels the result an approximation.
+
+```{raw} html
+<p><a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=sharpa_baoding&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fsharpa_baoding.json&amp;lb=records%2Fgenesis%2Fjf-4090%2Fsharpa_baoding.json">Compare ball revolutions in the three replays</a> · <a data-step-selection href="#source=local&amp;machine=i9-14900k-rtx4090-host02&amp;scene=go1_terrain&amp;device=cpu&amp;la=records%2Fmujoco%2Fjf-4090%2Fgo1_terrain.json&amp;lb=records%2Fgenesis%2Fjf-4090%2Fgo1_terrain.json">Inspect the 100-second Go1 terrain replay</a></p>
+```
+
 ## Data and timing
 
 The upstream history comes from Kevin Zakka’s mjbench snapshot `99ba1d5`. The Threadripper 7960X series has **607 measured builds**, one file per build, plus an empty ledger of unbuilt commits. The raw JSON holds repeated timings, the history plot shows drift-corrected builds, and the fitted levels describe sustained changes. Open the preview to inspect the soft gripper’s step time, contact count and constraint rows at A and B.
