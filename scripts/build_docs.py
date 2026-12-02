@@ -35,7 +35,7 @@ def main():
         copy_course_assets(destination, courses)
         for path, html in papers.items():
             (destination / path).write_text(html, encoding='utf-8')
-    prepare_performance_board(output)
+    prepare_performance_board(output, require_reviewed=os.environ.get("GITHUB_REF") == "refs/heads/main")
     (output / 'index.html').write_text(
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta http-equiv="refresh" content="0;url=zh-cn/latest/index.html">'
