@@ -1,4 +1,4 @@
-"""Qualify exact frozen control inputs and geometry on Genesis CUDA before timing."""
+"""Qualify exact frozen control inputs and geometry in Genesis before timing."""
 
 import argparse
 import fcntl
@@ -12,14 +12,11 @@ from time import perf_counter_ns
 import genesis as gs
 import numpy as np
 import torch
+from genesis.utils.misc import qd_to_numpy
 
 
 def array(value):
     return value.detach().cpu().numpy() if hasattr(value, "detach") else np.asarray(value)
-
-
-def sync():
-    torch.cuda.synchronize()
 
 
 def tensor(value):
@@ -27,6 +24,7 @@ def tensor(value):
 
 
 def run(a, rec):
+    gpu = a.backend == "gpu"
     r = json.loads(a.reference.read_text())
     e = rec["evidence"]
     controls = np.fromfile(a.controls, dtype="<f8").reshape((-1, r["nu"]))
@@ -43,10 +41,10 @@ def run(a, rec):
         reference_frames=r["frames"],
         geometry_sha256=hashlib.sha256(a.model.read_bytes()).hexdigest(),
         torch=torch.__version__,
-        gpu=torch.cuda.get_device_name(),
+        gpu=torch.cuda.get_device_name() if gpu else None,
         cpu_affinity=sorted(os.sched_getaffinity(0)),
     )
-    gs.init(backend=gs.cuda, logging_level="error", precision="32")
+    gs.init(backend=gs.cuda if gpu else gs.cpu, logging_level="error", precision="32")
     e["stage"] = "native import"
     scene = gs.Scene(
         show_viewer=False,
@@ -117,9 +115,19 @@ def run(a, rec):
     e["stage"] = "native controlled replay"
     print("checking full native control replay", a.name, flush=True)
     ref_frames = {frame["step"]: frame for frame in r["frames"]}
+    counters = {
+        "ncon": entity.solver.collider.collider_state.n_contacts,
+        "nefc": entity.solver.constraint_solver.constraint_state.n_constraints,
+    }
+    totals = {key: [] for key in counters}
     for index in range(len(torque)):
         entity.control_dofs_force(torque[index], dofs_idx_local=indices)
         scene.step(update_visualizer=False)
+        if not gpu:
+            for key, field in counters.items():
+                count = qd_to_numpy(field)
+                if count is not None:
+                    totals[key].append(int(count.item()))
         if index == 0:
             cmd = array(entity.get_dofs_control_force(dofs_idx_local=indices)).reshape(-1)
             e["first_command_max_abs_error_Nm"] = float(np.max(abs(cmd - controls[0] * r["gears"])))
@@ -141,6 +149,10 @@ def run(a, rec):
             if not np.isfinite(xyz).all() or not np.isfinite(dpos).all():
                 raise ValueError(f"Nonfinite torso or joint coordinates at step {index + 1}")
             trace.append({"step": index + 1, "torso_xyz_m": xyz.tolist()})
+    for key, values in totals.items():
+        if len(values) == len(torque):
+            rec[key] = sum(values) / len(values)
+            rec["unavailable"].pop(key, None)
     e.update(replay=trace, first_native_tendon_excursion=first_limited)
     e["stage"] = "timing"
     samples = []
@@ -153,10 +165,12 @@ def run(a, rec):
         elapsed = 0
         for command in torque:
             entity.control_dofs_force(command, dofs_idx_local=indices)
-            sync()
+            if gpu:
+                torch.cuda.synchronize()
             before = perf_counter_ns()
             scene.step(update_visualizer=False)
-            sync()
+            if gpu:
+                torch.cuda.synchronize()
             elapsed += perf_counter_ns() - before
         samples.append(elapsed / len(torque) / 1000)
         print("completed", rec["scene"], repeat + 1, samples[-1], flush=True)
@@ -187,14 +201,16 @@ def main():
     for name in ("model", "reference", "controls", "lock", "output"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--name", choices=("humanoid", "humanoid100"), required=True)
+    p.add_argument("--backend", choices=("cpu", "gpu"), default="gpu")
+    p.add_argument("--machine", default="i9-14900k-rtx4090")
     args = p.parse_args()
     ref = json.loads(args.reference.read_text())
     rec = {
         "engine": "genesis",
         "version": importlib.metadata.version("genesis-world"),
-        "backend": "gpu",
+        "backend": args.backend,
         "scene": args.name,
-        "machine": "i9-14900k-rtx4090",
+        "machine": args.machine,
         "protocol": "mjbench-99ba1d5-v1",
         "steps": 20000 if args.name == "humanoid" else 1500,
         "timestep_s": ref["dt"],
@@ -213,6 +229,17 @@ def main():
         with args.lock.open("a") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             run(args, rec)
+            if args.backend == "cpu":
+                rec["evidence"]["timing"] = (
+                    "CPU synchronous scene.step; warm-up, controller issue and contact diagnostics outside timing."
+                )
+                if ref.get("first_frictionless"):
+                    rec.update(
+                        status="approximate",
+                        reason_en="The complete 21-channel rollout uses Genesis sliding friction on a hand–thigh pair that MuJoCo treats as frictionless.",
+                        reason_zh="相同的 21 路输入完成全程回放。MuJoCo 的手碰大腿为无摩擦接触，Genesis 为这两处保留滑动摩擦。",
+                    )
+                    rec["evidence"]["first_reference_frictionless_contact"] = ref["first_frictionless"]
     except Exception as error:  # noqa: BLE001 — retain the first error from the external native SDK.
         msg = str(error).replace(str(args.model), args.model.name)
         rec["reason_en"] = f"{rec['evidence']['stage']}: {type(error).__name__}: {msg}"

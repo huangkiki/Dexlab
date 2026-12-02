@@ -1,80 +1,307 @@
 {
   "engine": "bullet",
   "version": "3.2.7",
-  "backend": "cpu",
-  "scene": "humanoid100",
   "machine": "i9-14900k-rtx4090-host02",
+  "scene": "humanoid100",
+  "backend": "cpu",
   "protocol": "mjbench-99ba1d5-v1",
-  "status": "blocked",
   "steps": 1500,
   "timestep_s": 0.005,
-  "reason_en": "The imported scene exposes 0 movable joints for a model with 627 velocity DOFs. The source includes a 21-actuator humanoid and 100 free primitives. Its articulated controls cannot execute.",
-  "reason_zh": "原模型包含 21 路驱动的人形与 100 个自由物体，共 627 个速度自由度。导入后有 0 个可动关节，无法执行人形控制。",
+  "status": "approximate",
+  "nefc": null,
+  "iters": null,
+  "unavailable": {
+    "nefc": "PyBullet DIRECT exposes no matching row counter",
+    "iters": "Native executed iteration count not returned"
+  },
   "evidence": {
-    "source_sha256": "d882bfa612177ccacf809259df85adc1b324747341d12883d5f3efcbb1a95b4b",
-    "reference_counts": {
-      "nbody": 117,
-      "ngeom": 128,
-      "nv": 627,
-      "nu": 21,
-      "nq": 728,
-      "nsensor": 0,
-      "nflex": 0,
-      "nflexvert": 0,
-      "ntendon": 2,
-      "neq": 0
-    },
-    "initial_state": "qpos0",
-    "control": "noise",
-    "direct_import": {
-      "native_objects": 9,
-      "movable_joints": 0,
-      "sample_joint_names": [],
-      "external_constraints": 0,
-      "collision_shapes": 1,
-      "last_phase": "loaded 9 objects",
-      "returncode": 0,
-      "messages": [
-        "humanoid100.xml:72: unhandled root element 'attach'",
-        "humanoid100.xml:73: unhandled root element 'light'",
-        "humanoid100.xml:84: unhandled root element 'frame'",
-        "humanoid100.xml:97: unhandled root element 'frame'",
-        "humanoid100.xml:110: unhandled root element 'frame'",
-        "humanoid100.xml:123: unhandled root element 'frame'"
-      ],
-      "log_sha256": "cb866d2ac69f73d0558f24221b32985299153b9d44bfdab43171fd4a9854e8e2"
-    },
-    "expanded_import": {
-      "native_objects": 10,
-      "movable_joints": 0,
-      "sample_joint_names": [],
-      "external_constraints": 0,
-      "collision_shapes": 2,
-      "last_phase": "loaded 10 objects",
-      "returncode": 0,
-      "messages": [
-        "humanoid100.xml:130: unhandled root element 'light'",
-        "humanoid100.xml:132: unknown field 'joint'",
-        "humanoid100.xml:135: unknown field 'camera'",
-        "humanoid100.xml:136: unknown field 'camera'",
-        "humanoid100.xml:139: unknown field 'camera'",
-        "humanoid100.xml:207: unhandled root element 'frame'"
-      ],
-      "log_sha256": "79ea971f46b02804e67e7a37b38fe0cadd941b1e5a7b0e68a02fae3d3efeabe1"
-    },
-    "selected_path": "expanded",
+    "stage": "complete",
     "native_api": 202010061,
+    "process_cpu_affinity": [
+      8
+    ],
+    "source_sha256": "d882bfa612177ccacf809259df85adc1b324747341d12883d5f3efcbb1a95b4b",
+    "control_sha256": "096342d3bd9d468157fa959a38f83a16cb4de7d5b5b7551fe92f9ab3bdd59492",
+    "reference_frames": [
+      {
+        "step": 1,
+        "torso_xyz_m": [
+          9.584445209221143e-06,
+          -2.5736150841901925e-07,
+          1.2819559511527794
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 10,
+        "torso_xyz_m": [
+          0.0005716498489676785,
+          -2.5486107461037305e-05,
+          1.2814180156094468
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 50,
+        "torso_xyz_m": [
+          0.01254156640944138,
+          -0.0008045090732748399,
+          1.2682453027294864
+        ],
+        "ncon": 9
+      },
+      {
+        "step": 100,
+        "torso_xyz_m": [
+          -0.016685893246805646,
+          -0.017194560396307047,
+          0.9646484444264827
+        ],
+        "ncon": 24
+      },
+      {
+        "step": 250,
+        "torso_xyz_m": [
+          -0.6064249452154871,
+          -0.06780811775005713,
+          0.09189217442044752
+        ],
+        "ncon": 135
+      },
+      {
+        "step": 500,
+        "torso_xyz_m": [
+          -0.5796254183802952,
+          -0.06875721866813914,
+          0.1008794822719433
+        ],
+        "ncon": 197
+      },
+      {
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.5745715723842466,
+          -0.07631158646717748,
+          0.09132682050812577
+        ],
+        "ncon": 209
+      },
+      {
+        "step": 1500,
+        "torso_xyz_m": [
+          -0.5741275110392611,
+          -0.07655388127592497,
+          0.09071482708291695
+        ],
+        "ncon": 215
+      }
+    ],
+    "source_armature": [
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.01
+    ],
+    "native_actuators": 21,
+    "native_collision_shapes": 128,
+    "source_collision_shapes": 128,
+    "extra_free_objects": 100,
+    "max_body_origin_error_m": 1.0681175727355986e-07,
+    "max_mass_error_kg": 0.0,
+    "virtual_massless_hinge_links": 9,
+    "excluded_anatomical_pairs": 22,
+    "ellipsoid_hull_segments": [
+      32,
+      16
+    ],
+    "replay": [
+      {
+        "step": 1,
+        "torso_xyz_m": [
+          4.642858483548153e-06,
+          2.074168528786879e-07,
+          1.2817584525741503
+        ]
+      },
+      {
+        "step": 10,
+        "torso_xyz_m": [
+          0.0005190833869940215,
+          -2.2996134029266992e-05,
+          1.2817827723971662
+        ]
+      },
+      {
+        "step": 50,
+        "torso_xyz_m": [
+          0.00653112083436389,
+          -0.001071742060277776,
+          1.2627943262297117
+        ]
+      },
+      {
+        "step": 100,
+        "torso_xyz_m": [
+          -0.030689265058542234,
+          -0.018949049941433933,
+          0.9066113655010958
+        ]
+      },
+      {
+        "step": 250,
+        "torso_xyz_m": [
+          -0.4440949523986596,
+          -0.058950805026446874,
+          0.0908748100072687
+        ]
+      },
+      {
+        "step": 500,
+        "torso_xyz_m": [
+          -0.43354196638116893,
+          -0.04819491551301919,
+          0.09776839510094668
+        ]
+      },
+      {
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.43354568946104716,
+          -0.04820566718049021,
+          0.09766443350956366
+        ]
+      },
+      {
+        "step": 1500,
+        "torso_xyz_m": [
+          -0.43364213414012537,
+          -0.04824523635743559,
+          0.09761218211575659
+        ]
+      }
+    ],
+    "first_native_tendon_excursion": null,
+    "source_first_frictionless": {
+      "step": 82,
+      "geom_indices": [
+        27,
+        18
+      ],
+      "body_names": [
+        "humanoid_hand_left",
+        "humanoid_thigh_left"
+      ],
+      "geom_slide_coefficients": [
+        0.7,
+        0.7
+      ]
+    },
+    "timing": "Five synchronous single-env stepSimulation repeats after untimed replay. Motor computation and native state sampling outside timer.",
+    "initial_native_mjcf_import": {
+      "source_sha256": "d882bfa612177ccacf809259df85adc1b324747341d12883d5f3efcbb1a95b4b",
+      "reference_counts": {
+        "nbody": 117,
+        "ngeom": 128,
+        "nv": 627,
+        "nu": 21,
+        "nq": 728,
+        "nsensor": 0,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 2,
+        "neq": 0
+      },
+      "initial_state": "qpos0",
+      "control": "noise",
+      "direct_import": {
+        "native_objects": 9,
+        "movable_joints": 0,
+        "sample_joint_names": [],
+        "external_constraints": 0,
+        "collision_shapes": 1,
+        "last_phase": "loaded 9 objects",
+        "returncode": 0,
+        "messages": [
+          "humanoid100.xml:72: unhandled root element 'attach'",
+          "humanoid100.xml:73: unhandled root element 'light'",
+          "humanoid100.xml:84: unhandled root element 'frame'",
+          "humanoid100.xml:97: unhandled root element 'frame'",
+          "humanoid100.xml:110: unhandled root element 'frame'",
+          "humanoid100.xml:123: unhandled root element 'frame'"
+        ],
+        "log_sha256": "cb866d2ac69f73d0558f24221b32985299153b9d44bfdab43171fd4a9854e8e2"
+      },
+      "expanded_import": {
+        "native_objects": 10,
+        "movable_joints": 0,
+        "sample_joint_names": [],
+        "external_constraints": 0,
+        "collision_shapes": 2,
+        "last_phase": "loaded 10 objects",
+        "returncode": 0,
+        "messages": [
+          "humanoid100.xml:130: unhandled root element 'light'",
+          "humanoid100.xml:132: unknown field 'joint'",
+          "humanoid100.xml:135: unknown field 'camera'",
+          "humanoid100.xml:136: unknown field 'camera'",
+          "humanoid100.xml:139: unknown field 'camera'",
+          "humanoid100.xml:207: unhandled root element 'frame'"
+        ],
+        "log_sha256": "79ea971f46b02804e67e7a37b38fe0cadd941b1e5a7b0e68a02fae3d3efeabe1"
+      },
+      "selected_path": "expanded",
+      "native_api": 202010061,
+      "resources": {
+        "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_s": 19.772147034760565,
+        "returncode": 0,
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "peak_host_bytes": 545026048,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "peak_sampled_gpu_mib": null
+      }
+    },
     "resources": {
       "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
       "limits": {
-        "memory.max": "5368709120",
+        "memory.max": "6442450944",
         "memory.swap.max": "0",
         "cpu.max": "400000 100000",
         "pids.max": "256",
         "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
         "cpuset.cpus.effective": "8,10,12,14"
       },
-      "wall_s": 19.772147034760565,
+      "wall_s": 11.262155245989561,
       "returncode": 0,
       "cpu_affinity": [
         8,
@@ -82,9 +309,20 @@
         12,
         14
       ],
-      "peak_host_bytes": 545026048,
+      "peak_host_bytes": 80470016,
       "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
       "peak_sampled_gpu_mib": null
-    }
-  }
+    },
+    "repeat_count": 5
+  },
+  "ncon": 254.75733333333332,
+  "samples_us": [
+    1195.347144,
+    1194.1383353333333,
+    1196.7422139999999,
+    1195.2725633333332,
+    1197.96165
+  ],
+  "reason_en": "All 21 actuators replayed the frozen controls. Bullet uses native tangential friction for anatomical contacts and omits the rotor armatures and coupled tendon limits.",
+  "reason_zh": "21 路执行器完成原控制回放。Bullet 的人体接触带滑动摩擦，转子惯量、耦合肌腱限位与源模型存在差异。"
 }
