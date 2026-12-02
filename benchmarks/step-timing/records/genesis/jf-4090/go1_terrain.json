@@ -1,49 +1,417 @@
 {
   "engine": "genesis",
   "version": "1.5.0",
-  "backend": "cpu",
   "scene": "go1_terrain",
   "machine": "i9-14900k-rtx4090-host02",
+  "backend": "cpu",
   "protocol": "mjbench-99ba1d5-v1",
   "steps": 20000,
   "timestep_s": 0.005,
-  "status": "blocked",
+  "status": "approximate",
   "evidence": {
-    "stage": "native model admission",
+    "stage": "complete",
     "source_sha256": "30fd7cf6e49c8250bbd2968d9d21ff8dacd5d9c8d25b00c09aaa90ba9fd9e614",
-    "required_counts": {
-      "nbody": 15,
-      "ngeom": 31,
-      "nv": 18,
-      "nu": 12,
-      "nq": 19,
-      "nsensor": 27,
-      "nflex": 0,
-      "nflexvert": 0,
-      "ntendon": 0,
-      "neq": 0
+    "process_cpu_affinity": [
+      8
+    ],
+    "policy": {
+      "implementation": "frozen mjbench runner/policy.h",
+      "control_hz": 50,
+      "physics_hz": 200,
+      "native_sensor_scalars": 33,
+      "previous_actions": 12,
+      "source_first_observation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.1,
+        0.9,
+        -1.8,
+        -0.1,
+        0.9,
+        -1.8,
+        0.1,
+        0.9,
+        -1.8,
+        -0.1,
+        0.9,
+        -1.8,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_first_action": [
+        0.011848346904701074,
+        0.9886033842779111,
+        -1.6412939246793012,
+        -0.24734166701173224,
+        1.0083222310074387,
+        -1.7318650680440062,
+        0.3025309260750121,
+        1.0891707506345596,
+        -1.557989199492209,
+        -0.0753816185528389,
+        1.0428764795770602,
+        -1.5255766731112455
+      ]
     },
-    "control": "policy",
-    "initial_keyframe": "init",
-    "readback": {
-      "native_body_count": 14,
-      "nv": 18,
-      "native_shapes": 30,
-      "native_joints": 13,
-      "solver_type": "RigidSolver"
+    "timing": "A single synchronous CPU scene step. Policy inference, native controls, state acquisition and contact diagnostics are excluded.",
+    "robot_collision_shapes": 30,
+    "terrain_collision_shapes": 1,
+    "native_height_shape_x_y": [
+      160,
+      160
+    ],
+    "ordered_joint_names": [
+      "robot/FR_hip_joint",
+      "robot/FR_thigh_joint",
+      "robot/FR_calf_joint",
+      "robot/FL_hip_joint",
+      "robot/FL_thigh_joint",
+      "robot/FL_calf_joint",
+      "robot/RR_hip_joint",
+      "robot/RR_thigh_joint",
+      "robot/RR_calf_joint",
+      "robot/RL_hip_joint",
+      "robot/RL_thigh_joint",
+      "robot/RL_calf_joint"
+    ],
+    "max_link_origin_error_m": 1.450266189829588e-07,
+    "max_link_mass_error_kg": 5.6266784564940053e-08,
+    "height_rounding_max_m": 1.1920928966180355e-08,
+    "native_terrain_aabb": [
+      [
+        -4.0,
+        -4.0,
+        -0.23702000081539154
+      ],
+      [
+        4.0,
+        4.0,
+        0.06298001110553741
+      ]
+    ],
+    "terrain_vertex_max_error_m": 2.2214399793753121e-07,
+    "native_armature_max_error": 6.334781657568733e-11,
+    "replay": {
+      "initial_sensor_error": 4.768371586472142e-08,
+      "frames": {
+        "1": {
+          "xyz": [
+            6.228006532182917e-05,
+            -1.1999834775924683,
+            0.2759554982185364
+          ],
+          "up": 0.999999463558197,
+          "reference_xyz": [
+            5.240814200854118e-05,
+            -1.1999994197203239,
+            0.2758492904139258
+          ],
+          "reference_up": 0.9999999369014058,
+          "distance_m": 0.00010785037816653622
+        },
+        "4": {
+          "xyz": [
+            0.0005593365058302879,
+            -1.1998586654663086,
+            0.2750467360019684
+          ],
+          "up": 0.9999591708183289,
+          "reference_xyz": [
+            0.00045647403553978797,
+            -1.1998761619613671,
+            0.27441855290788286
+          ],
+          "reference_up": 0.9999660101866514,
+          "distance_m": 0.0006367894587918815
+        },
+        "20": {
+          "xyz": [
+            0.01592830941081047,
+            -1.1979515552520752,
+            0.2764958143234253
+          ],
+          "up": 0.99985671043396,
+          "reference_xyz": [
+            0.013836256036890622,
+            -1.1977196799836027,
+            0.2766338405047914
+          ],
+          "reference_up": 0.9999191336309896,
+          "distance_m": 0.0021093849070762554
+        },
+        "100": {
+          "xyz": [
+            0.20153206586837769,
+            -1.167106032371521,
+            0.2985369861125946
+          ],
+          "up": 0.9996992349624634,
+          "reference_xyz": [
+            0.19058597426208337,
+            -1.1566610330061262,
+            0.29750669623144976
+          ],
+          "reference_up": 0.9996504044550178,
+          "distance_m": 0.015164973802670205
+        },
+        "200": {
+          "xyz": [
+            0.45901209115982056,
+            -1.069667100906372,
+            0.31319233775138855
+          ],
+          "up": 0.9996330738067627,
+          "reference_xyz": [
+            0.4508756967343848,
+            -1.0611120699467886,
+            0.31341308570309195
+          ],
+          "reference_up": 0.9997459873221284,
+          "distance_m": 0.011808395260316872
+        },
+        "500": {
+          "xyz": [
+            0.9634554386138916,
+            -0.4633321464061737,
+            0.30324193835258484
+          ],
+          "up": 0.999604344367981,
+          "reference_xyz": [
+            0.9752019144044192,
+            -0.4655965849818866,
+            0.30562234258478865
+          ],
+          "reference_up": 0.999378946234377,
+          "distance_m": 0.012197282478868837
+        },
+        "1000": {
+          "xyz": [
+            0.5569822192192078,
+            0.7273156046867371,
+            0.31406518816947937
+          ],
+          "up": 0.9996088743209839,
+          "reference_xyz": [
+            0.6819258276083873,
+            0.7717994017580208,
+            0.3114311048442908
+          ],
+          "reference_up": 0.9998782688471547,
+          "distance_m": 0.13265237228995128
+        },
+        "2000": {
+          "xyz": [
+            -1.0668383836746216,
+            -0.4154232442378998,
+            0.2961927354335785
+          ],
+          "up": 0.9998691082000732,
+          "reference_xyz": [
+            -1.1329274297324343,
+            -0.12179902963255833,
+            0.2818389610716123
+          ],
+          "reference_up": 0.9999779165485958,
+          "distance_m": 0.30131208447367247
+        },
+        "5000": {
+          "xyz": [
+            -0.0821237862110138,
+            -1.1894493103027344,
+            0.30269336700439453
+          ],
+          "up": 0.9997783303260803,
+          "reference_xyz": [
+            -0.537145708840379,
+            -0.9844210239167543,
+            0.33443921031917756
+          ],
+          "reference_up": 0.9984301393761328,
+          "distance_m": 0.5000893388780271
+        },
+        "10000": {
+          "xyz": [
+            -0.13193748891353607,
+            -1.1937267780303955,
+            0.3101184666156769
+          ],
+          "up": 0.9996747970581055,
+          "reference_xyz": [
+            -0.9125650433207566,
+            -0.5352401366270841,
+            0.3105061499433011
+          ],
+          "reference_up": 0.9994250375743245,
+          "distance_m": 1.021265972166298
+        },
+        "15000": {
+          "xyz": [
+            -0.10676918923854828,
+            -1.1664257049560547,
+            0.305683434009552
+          ],
+          "up": 0.9995934963226318,
+          "reference_xyz": [
+            -1.026017840257991,
+            0.043563090792036664,
+            0.2789634359402496
+          ],
+          "reference_up": 0.9998681833294494,
+          "distance_m": 1.5198042395433053
+        },
+        "20000": {
+          "xyz": [
+            -0.10028699785470963,
+            -1.1259794235229492,
+            0.3027818500995636
+          ],
+          "up": 0.9998018741607666,
+          "reference_xyz": [
+            -0.8124532010902349,
+            0.6873466667465368,
+            0.24068118792640805
+          ],
+          "reference_up": 0.9996441592382006,
+          "distance_m": 1.9491507645447206
+        }
+      },
+      "first_action_error": 2.185777736585237e-08,
+      "completed": 20000,
+      "first_tilt_over_60deg": null,
+      "first_checkpoint_over_10cm": 1000,
+      "mean_contacts": 3.2362,
+      "trunk_xy_path_m": 53.687756415543845,
+      "min_up_z": 0.9937868118286133
     },
-    "next_check": "Compare the first mismatching model dimension, transmission or ordered sensor channel before replay.",
+    "prior_four_cpu_affinity_run": {
+      "process_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "resources": {
+        "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+        "limits": {
+          "memory.max": "15032385536",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_s": 86.58704154193401,
+        "returncode": 0,
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "peak_host_bytes": 904187904,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "peak_sampled_gpu_mib": null
+      },
+      "samples_us": [
+        236.8839189,
+        234.62817115000001,
+        236.87500135000002,
+        235.52942050000001,
+        236.6972983
+      ],
+      "ncon": 3.2362,
+      "final_frame": {
+        "xyz": [
+          -0.10028699785470963,
+          -1.1259794235229492,
+          0.3027818500995636
+        ],
+        "up": 0.9998018741607666,
+        "reference_xyz": [
+          -0.8124532010902349,
+          0.6873466667465368,
+          0.24068118792640805
+        ],
+        "reference_up": 0.9996441592382006,
+        "distance_m": 1.9491507645447206
+      }
+    },
+    "initial_native_mjcf_import": {
+      "stage": "native model admission",
+      "source_sha256": "30fd7cf6e49c8250bbd2968d9d21ff8dacd5d9c8d25b00c09aaa90ba9fd9e614",
+      "required_counts": {
+        "nbody": 15,
+        "ngeom": 31,
+        "nv": 18,
+        "nu": 12,
+        "nq": 19,
+        "nsensor": 27,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 0,
+        "neq": 0
+      },
+      "control": "policy",
+      "initial_keyframe": "init",
+      "readback": {
+        "native_body_count": 14,
+        "nv": 18,
+        "native_shapes": 30,
+        "native_joints": 13,
+        "solver_type": "RigidSolver"
+      },
+      "next_check": "Compare the first mismatching model dimension, transmission or ordered sensor channel before replay.",
+      "resources": {
+        "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+        "limits": {
+          "memory.max": "15032385536",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_s": 13.014949379954487,
+        "returncode": 0,
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "peak_host_bytes": 912322560,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "peak_sampled_gpu_mib": null
+      }
+    },
     "resources": {
       "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
       "limits": {
-        "memory.max": "15032385536",
+        "memory.max": "8589934592",
         "memory.swap.max": "0",
         "cpu.max": "400000 100000",
         "pids.max": "256",
         "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
         "cpuset.cpus.effective": "8,10,12,14"
       },
-      "wall_s": 13.014949379954487,
+      "wall_s": 86.08381637558341,
       "returncode": 0,
       "cpu_affinity": [
         8,
@@ -51,11 +419,26 @@
         12,
         14
       ],
-      "peak_host_bytes": 912322560,
+      "peak_host_bytes": 904327168,
       "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
       "peak_sampled_gpu_mib": null
-    }
+    },
+    "repeat_count": 5
   },
-  "reason_en": "Model import returned. The go1_terrain policy requires 27 native sensor records before its first 12-element action; this import exposes no equivalent observation mapping.",
-  "reason_zh": "模型导入返回。原策略首次输出 12 维动作前，需要 27 项传感器读数。此次导入未得到对应观测映射。"
+  "ncon": 3.2362,
+  "nefc": null,
+  "iters": null,
+  "unavailable": {
+    "nefc": "Native row counter not sampled during this replay",
+    "iters": "Native active iteration count not sampled"
+  },
+  "samples_us": [
+    235.3997642,
+    231.25625520000003,
+    234.06016195,
+    229.6980097,
+    232.68149830000002
+  ],
+  "reason_en": "The live, frozen policy completed the terrain course. See native contact-model and trajectory differences in the readback.",
+  "reason_zh": "原策略读取本引擎的状态，完成了 100 秒地形回放。碰撞模型与运动轨迹的差异可在原始记录中核对。"
 }
