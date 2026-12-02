@@ -132,6 +132,24 @@
     }
     return panel;
   }
+  function latencyBars(a,b) {
+    const rows = [a,b].map((r,i)=>({r,label:i ? "B" : "A"}))
+      .filter(({r})=>Number.isFinite(r?.us));
+    if (!rows.length) return null;
+    const chart=el("figure",null,"sb-latency");
+    chart.append(el("figcaption",t("Median wall time per physics step","每个物理步的耗时中位数")));
+    const max=Math.max(...rows.map(({r})=>r.us));
+    for (const {r,label} of rows) {
+      const row=el("div",null,"sb-latency-row");
+      const bar=el("span",null,"sb-latency-track");
+      const fill=el("span",null,"sb-fill-"+label.toLowerCase());
+      fill.style.width=(100*r.us/max)+"%";
+      bar.append(fill);
+      row.append(el("span",label+" · "+names[r.engine]+" · "+statuses[r.status]),bar,el("strong",number(r.us)+" µs"));
+      chart.append(row);
+    }
+    return chart;
+  }
   function localHistory(selected) {
     const container = el("div", null, "sb-release-series");
     const added = new Set();
@@ -182,15 +200,21 @@
       field(t("Scene","场景"),index.scenes.map(s=>[s.name,sceneName(s.name)]),scene,
         v=>set({scene:v,la:null,lb:null})),
       field("A",options,a?.path,v=>set({la:v})),field("B",available.length>1 ? options : [],b?.path,v=>set({lb:v})));
-    refs.controls.replaceChildren(controls);
+    const overview = el("button",t("View 10 × 12 coverage","查看 10 × 12 覆盖表"),"sb-jump");
+    overview.type="button";
+    overview.onclick=()=>{refs.matrix.tabIndex=-1;refs.matrix.focus();refs.matrix.scrollIntoView({block:"start"});};
+    refs.controls.replaceChildren(controls,overview);
     const summary = [];
     if (a) {
       const both = (label, f) => [label,f(a),b ? f(b) : "—"];
       const val = (r,key) => number(r[key]);
       const hasSamples = r => Number.isFinite(r.us);
+      const bars = latencyBars(a,b);
+      if(bars) summary.push(bars);
       summary.push(metrics([
         both(t("Record","记录"),r=>title(r)),
         both(t("Outcome","状态"),r=>statuses[r.status]),
+        both(t("Machine","测量机器"),r=>r.machine),
         both(t("Median µs / step","每步中位耗时 · µs"),r=>val(r,"us")),
         both(t("Wall seconds / simulated second","模拟 1 秒所需真实秒数"),r=>hasSamples(r) && r.timestep_s ? number(r.us*1e-6/r.timestep_s,5) : "—"),
         both(t("Range · µs / step","样本范围 · µs/步"),r=>hasSamples(r) ? number(r.low)+" – "+number(r.high) : "—"),
@@ -262,6 +286,9 @@
           url({source:"local",scene:s.name,device,lb:r.path,la:peer?.path || null}));
         cell.className="sb-cell sb-"+r.status;
         cell.title=names[engine]+" · "+sceneName(s.name)+" · "+statuses[r.status];
+        cell.addEventListener("click",event=>{
+          if(!event.ctrlKey && !event.metaKey && !event.shiftKey) root.scrollIntoView({block:"start"});
+        });
         row.push(cell);
       }
       return row;
