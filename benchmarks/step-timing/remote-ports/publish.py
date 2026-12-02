@@ -1,61 +1,171 @@
 """Publish the native attempt and confirm the bounded host02 receipt before exposing timing."""
+
 import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
 import statistics
+from pathlib import Path
+
+VERSIONS = {
+    "drake": "1.59.0",
+    "newton": "1.8.0",
+    "physx": "5.9.1",
+    "sofa": "26.06.00",
+    "superdex": "1.0.1",
+    "raisim": "2.19.0",
+}
 
 
-VERSIONS={"drake":"1.59.0","newton":"1.8.0","physx":"5.9.1","sofa":"26.06.00","superdex":"1.0.1","raisim":"2.19.0"}
-
-
-def publish(engine,scene,raw_path,receipt_path,out):
-    raw=json.loads(raw_path.read_text()); receipt=json.loads(receipt_path.read_text())
-    limits=receipt["effective_limits"]; samples=raw.get("samples_us", [])
-    if limits["memory.swap.max"]!="0" or not receipt.get("final"): raise ValueError("Missing bounded telemetry")
-    if samples and (receipt["returncode"]!=0 or any(not math.isfinite(x) or x<=0 for x in samples)):raise ValueError("Invalid timing")
-    ev={k:v for k,v in raw.items() if k not in ("samples_us","scene","dt","status","engine","steps")}
-    ev["resource"]={"receipt_sha256":hashlib.sha256(receipt_path.read_bytes()).hexdigest(),"limits":limits,
-                     "returncode":receipt["returncode"],"state":receipt["state"],"wall_seconds":receipt["wall_s"],
-                     "peak_memory_bytes":int(receipt["final"]["memory.peak"]),"cpu_affinity":receipt.get("affinity")}
-    r=dict(engine=engine,version=VERSIONS[engine],backend="cpu",scene=scene,machine="i9-14900k-rtx4090-host02",protocol="mjbench-99ba1d5-v1",status=raw["status"],steps=raw["steps"],timestep_s=raw["dt"],evidence=ev)
-    if raw.get("native_backend"):r["native_backend"]=raw["native_backend"]
-    r["ncon"]=raw.get("mean_contacts",raw.get("mean_contact_groups"));r["nefc"]=raw.get("mean_rows");r["iters"]=raw.get("mean_iterations",10 if engine=="newton" and samples else None)
-    if samples:
-        median=statistics.median(samples)
-        r.update(samples_us=samples,median_us_per_step=median,mad_us_per_step=statistics.median(abs(t-median) for t in samples),wall_seconds_per_simulated_second=median/(1e6*r["timestep_s"]))
-        ev["timing_scope"]="Three fresh native runs. Model construction, policy observations and command assignment outside the per-step physics clock; one CPU scene."
-    if scene in ("humanoid","humanoid100") and samples:
-        last=raw["trace"][-1]
-        first=next((f for f in raw["trace"] if f["gap_m"]>.05),None)
-        if engine=="drake": model="SAP point contacts; the importer omits passive MJCF joint stiffness and fixed tendon limits.";model_zh="SAP 点接触；导入器略去了源模型的被动关节刚度与固定肌腱限位。"
-        elif engine=="physx": model="Series hinges contain 1 g intermediate bodies. Tendon limit and armature are unmatched.";model_zh="多轴关节由串联铰链实现，额外中间体质量为 1 克。肌腱限位和电机转子惯量未匹配。"
-        else: model="Native XPBD maps multi-axis hinges into D6 joints; tendon-limit equivalence is unqualified.";model_zh="XPBD 将多个转轴合并为 D6 关节，肌腱限位的等价性尚未核实。"
-        r["reason_en"]=f"All 21 original motor commands ran for {r['steps']:,} steps. Final torso displacement from the reference is {last['gap_m']:.3f} m. {model}"
-        r["reason_zh"]=f"21 路原电机指令回放了 {r['steps']:,} 步，结束时躯干距参考位置 {last['gap_m']:.3f} 米。{model_zh}"
-        ev["first_sampled_torso_gap_over_5cm"]=first;ev["next_check"]="Match each joint's passive response without floor contact, then compare the first differing support impulse."
-    elif scene=="flex_bunny_shell" and samples:
-        last=raw["trace"][-1];r["reason_en"]="All 600 press targets ran on the triangulated surface. The source uses a 64-node trilinear cage, 54 equalities and bending elasticity; the SOFA port uses corotational triangles and bending springs."
-        r["reason_zh"]="600 行压板目标完成回放。源模型使用 64 节点三线性笼、54 条等式约束和弯曲弹性；SOFA 使用共旋三角形和弯曲弹簧。"
-        ev["next_check"]="Use the first low-load ramp to calibrate the cage-to-surface bending response before comparing contact loads."
-    elif scene=="go1_terrain" and samples:
-        last=raw["trace"][-1];r["reason_en"]=f"The original policy ran closed loop every fourth step. Its first action agreed within {raw['first_action_error']:.2g}; final trunk position is {last['gap_m']:.3f} m from MuJoCo."
-        r["reason_zh"]=f"原策略每四个物理步闭环运算一次。首个动作最大误差 {raw['first_action_error']:.2g}，结束时躯干位置距 MuJoCo {last['gap_m']:.3f} 米。"
-        ev["next_check"]="Compare per-foot contact onset, normal impulses and joint tracking at the first divergence."
+def publish(engine, scene, raw_path, receipt_path, out):
+    raw = json.loads(raw_path.read_text())
+    receipt = json.loads(receipt_path.read_text())
+    limits = receipt["effective_limits"]
+    samples = raw.get("samples_us", [])
+    if limits["memory.swap.max"] != "0" or not receipt.get("final"):
+        raise ValueError("Missing bounded telemetry")
+    if samples and (
+        receipt["state"] != "completed"
+        or receipt["returncode"] != 0
+        or any(not math.isfinite(x) or x <= 0 for x in samples)
+    ):
+        raise ValueError("Invalid timing")
+    ev = {
+        k: v
+        for k, v in raw.items()
+        if k not in ("samples_us", "scene", "dt", "status", "engine", "steps")
+    }
+    ev["resource"] = {
+        "receipt_sha256": hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
+        "limits": limits,
+        "returncode": receipt["returncode"],
+        "state": receipt["state"],
+        "wall_seconds": receipt["wall_s"],
+        "peak_memory_bytes": int(receipt["final"]["memory.peak"]),
+        "cpu_affinity": receipt["cpu_affinity"],
+    }
+    r = {
+        "engine": engine,
+        "version": VERSIONS[engine],
+        "backend": "cpu",
+        "scene": scene,
+        "machine": "i9-14900k-rtx4090-host02",
+        "protocol": "mjbench-99ba1d5-v1",
+        "status": raw["status"],
+        "steps": raw["steps"],
+        "timestep_s": raw["dt"],
+        "evidence": ev,
+    }
+    if raw.get("native_backend"):
+        r["native_backend"] = raw["native_backend"]
+    r["ncon"] = raw.get("mean_contacts", raw.get("mean_contact_groups"))
+    r["nefc"] = raw.get("mean_rows")
+    r["iters"] = raw.get("mean_iterations")
+    if engine == "newton" and samples and "XPBD" in r.get("native_backend", ""):
+        r["iters"] = 10
+        ev["iteration_definition"] = "Fixed XPBD position sweeps per physical step"
+    elif engine == "sofa" and r["iters"] is not None:
+        ev["iteration_definition"] = (
+            "Mean observed BlockGaussSeidel currentIterations across the full native replay"
+        )
     else:
-        en=raw.get("reason_en",raw.get("error","The native diagnostic stopped before timing."))
-        r["reason_en"]=en;r["reason_zh"]=raw.get("reason_zh","原生诊断在计时前停止。"+en)
-        ev.setdefault("next_check","Resolve the first observed native-model mismatch or numerical failure before comparing runtimes.")
-    if not r["ncon"]:ev.setdefault("contact_count_definition","No whole-horizon native contact counter was returned.")
-    if engine=="newton" and r["ncon"]:ev["contact_count_definition"]="Pre-solver collision-pipeline rigid-contact candidates per step"
-    if engine=="drake" and r["ncon"]:ev["contact_count_definition"]="Number of native point-pair contacts per step"
-    if engine=="sofa" and r["ncon"]:ev["contact_count_definition"]="Contact constraint groups in the native BlockGaussSeidel solve"
-    folder=out/engine/"jf-4090";folder.mkdir(parents=True,exist_ok=True)
-    (folder/f"{scene}-cpu.json").write_text(json.dumps(r,ensure_ascii=False,indent=2,allow_nan=False)+"\n")
+        ev["iteration_definition"] = "No realized iteration count collected"
+    if samples:
+        median = statistics.median(samples)
+        r.update(
+            samples_us=samples,
+            median_us_per_step=median,
+            mad_us_per_step=statistics.median(abs(t - median) for t in samples),
+            wall_seconds_per_simulated_second=median / (1e6 * r["timestep_s"]),
+        )
+        ev["timing_repetitions"] = len(samples)
+        ev["timing_scope"] = (
+            "Fresh native runs of one CPU scene. Model construction, observations and control assignment "
+            "were outside each elapsed physics-step interval."
+        )
+    if scene in ("humanoid", "humanoid100") and samples:
+        last = raw["trace"][-1]
+        first = next((f for f in raw["trace"] if f["gap_m"] > 0.05), None)
+        if engine == "drake":
+            model = "SAP point contacts; the importer omits passive MJCF joint stiffness and fixed tendon limits."
+            model_zh = "SAP 点接触；导入器略去了源模型的被动关节刚度与固定肌腱限位。"
+        elif engine == "physx":
+            model = "Series hinges contain 1 g intermediate bodies. Tendon limit and armature are unmatched."
+            model_zh = "多轴关节由串联铰链实现，额外中间体质量为 1 克。肌腱限位和电机转子惯量未匹配。"
+        else:
+            model = "Native XPBD maps multi-axis hinges into D6 joints; tendon-limit equivalence is unqualified."
+            model_zh = "XPBD 将多个转轴合并为 D6 关节，肌腱限位的等价性尚未核实。"
+        r["reason_en"] = (
+            f"All 21 original motor commands ran for {r['steps']:,} steps. Final torso displacement from the reference is {last['gap_m']:.3f} m. {model}"
+        )
+        r["reason_zh"] = (
+            f"21 路原电机指令回放了 {r['steps']:,} 步，结束时躯干距参考位置 {last['gap_m']:.3f} 米。{model_zh}"
+        )
+        ev["first_sampled_torso_gap_over_5cm"] = first
+        ev["next_check"] = (
+            "Match each joint's passive response without floor contact, then compare the first differing support impulse."
+        )
+    elif scene == "flex_bunny_shell" and samples:
+        last = raw["trace"][-1]
+        r["reason_en"] = (
+            "All 600 press targets ran on the triangulated surface. The source uses a 64-node trilinear cage, 54 equalities and bending elasticity; the SOFA port uses corotational triangles and bending springs."
+        )
+        r["reason_zh"] = (
+            "600 行压板目标完成回放。源模型使用 64 节点三线性笼、54 条等式约束和弯曲弹性；SOFA 使用共旋三角形和弯曲弹簧。"
+        )
+        ev["next_check"] = (
+            "Use the first low-load ramp to calibrate the cage-to-surface bending response before comparing contact loads."
+        )
+    elif scene == "go1_terrain" and samples:
+        last = raw["trace"][-1]
+        r["reason_en"] = (
+            f"The original policy ran closed loop every fourth step. Its first action agreed within {raw['first_action_error']:.2g}; final trunk position is {last['gap_m']:.3f} m from MuJoCo."
+        )
+        r["reason_zh"] = (
+            f"原策略每四个物理步闭环运算一次。首个动作最大误差 {raw['first_action_error']:.2g}，结束时躯干位置距 MuJoCo {last['gap_m']:.3f} 米。"
+        )
+        ev["next_check"] = (
+            "Compare per-foot contact onset, normal impulses and joint tracking at the first divergence."
+        )
+    else:
+        en = raw.get(
+            "reason_en",
+            raw.get("error", "The native diagnostic stopped before timing."),
+        )
+        r["reason_en"] = en
+        r["reason_zh"] = raw.get("reason_zh", "原生诊断在计时前停止。" + en)
+        ev.setdefault(
+            "next_check",
+            "Resolve the first observed native-model mismatch or numerical failure before comparing runtimes.",
+        )
+    if not r["ncon"]:
+        ev.setdefault(
+            "contact_count_definition",
+            "No whole-horizon native contact counter was returned.",
+        )
+    if engine == "newton" and r["ncon"]:
+        ev["contact_count_definition"] = (
+            "Pre-solver collision-pipeline rigid-contact candidates per step"
+        )
+    if engine == "drake" and r["ncon"]:
+        ev["contact_count_definition"] = "Number of native point-pair contacts per step"
+    if engine == "sofa" and r["ncon"]:
+        ev["contact_count_definition"] = (
+            "Contact constraint groups in the native BlockGaussSeidel solve"
+        )
+    folder = out / engine / "jf-4090"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{scene}-cpu.json").write_text(
+        json.dumps(r, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+    )
 
 
-if __name__=="__main__":
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("engine",choices=VERSIONS);p.add_argument("scene");p.add_argument("raw",type=Path);p.add_argument("receipt",type=Path);p.add_argument("records",type=Path)
-    a=p.parse_args();publish(a.engine,a.scene,a.raw,a.receipt,a.records)
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("engine", choices=VERSIONS)
+    p.add_argument("scene")
+    p.add_argument("raw", type=Path)
+    p.add_argument("receipt", type=Path)
+    p.add_argument("records", type=Path)
+    a = p.parse_args()
+    publish(a.engine, a.scene, a.raw, a.receipt, a.records)

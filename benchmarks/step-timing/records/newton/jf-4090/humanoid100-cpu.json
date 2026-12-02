@@ -187,9 +187,16 @@
       "state": "completed",
       "wall_seconds": 34.53544862009585,
       "peak_memory_bytes": 389210112,
-      "cpu_affinity": null
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ]
     },
-    "timing_scope": "Three fresh native runs. Model construction, policy observations and command assignment outside the per-step physics clock; one CPU scene.",
+    "iteration_definition": "Fixed XPBD position sweeps per physical step",
+    "timing_repetitions": 3,
+    "timing_scope": "Fresh native runs of one CPU scene. Model construction, observations and control assignment were outside each elapsed physics-step interval.",
     "first_sampled_torso_gap_over_5cm": {
       "step": 50,
       "torso_xyz_m": [

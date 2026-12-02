@@ -1,0 +1,231 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "approximate",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "evidence": {
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "normalized_sha256": "a653a034fb8a203e2a66c0568386d150cf92d327d99352a2ba15cce35ac95e76",
+    "control_sha256": "d21f7f3c66abce9f92ae058c74cf41e1bae41ac9ce05321864badc4daadf427f",
+    "trace": [
+      {
+        "step": 1,
+        "torso_xyz_m": [
+          7.336493581533432e-07,
+          -3.5017376376345055e-07,
+          1.2817559242248535
+        ],
+        "reference_torso_xyz_m": [
+          9.584445209221301e-06,
+          -2.5736150841890537e-07,
+          1.2819559511527794
+        ],
+        "gap_m": 0.00020022266878845672
+      },
+      {
+        "step": 10,
+        "torso_xyz_m": [
+          0.0008069791365414858,
+          -1.0897297215706203e-05,
+          1.2766602039337158
+        ],
+        "reference_torso_xyz_m": [
+          0.0005717466863455064,
+          -2.563205900742441e-05,
+          1.2814226724087376
+        ],
+        "gap_m": 0.004768297116833946
+      },
+      {
+        "step": 50,
+        "torso_xyz_m": [
+          0.021556777879595757,
+          -0.00022620744130108505,
+          1.1527255773544312
+        ],
+        "reference_torso_xyz_m": [
+          0.012909893821704169,
+          0.0001374155202731259,
+          1.2704347709344934
+        ],
+        "gap_m": 0.11802692522826042
+      },
+      {
+        "step": 100,
+        "torso_xyz_m": [
+          0.034947238862514496,
+          -0.006628101691603661,
+          0.5173879861831665
+        ],
+        "reference_torso_xyz_m": [
+          -0.004454773896327713,
+          0.003963483454404661,
+          1.0296093791305743
+        ],
+        "gap_m": 0.5138438047484233
+      },
+      {
+        "step": 250,
+        "torso_xyz_m": [
+          -0.33472341299057007,
+          -0.0743761658668518,
+          0.1759430468082428
+        ],
+        "reference_torso_xyz_m": [
+          -0.44189436641750995,
+          0.002577510546216602,
+          0.16864667444070416
+        ],
+        "gap_m": 0.13213901248931875
+      },
+      {
+        "step": 500,
+        "torso_xyz_m": [
+          -0.3329212963581085,
+          -0.07408984005451202,
+          0.17049936950206757
+        ],
+        "reference_torso_xyz_m": [
+          -0.4549350322546073,
+          0.0020340684241774397,
+          0.15489172768039355
+        ],
+        "gap_m": 0.144657525461782
+      },
+      {
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.3291996717453003,
+          -0.0733269676566124,
+          0.17083211243152618
+        ],
+        "reference_torso_xyz_m": [
+          -0.48437923611339156,
+          0.01849680262717719,
+          0.08502904578801092
+        ],
+        "gap_m": 0.1996859239707002
+      },
+      {
+        "step": 20000,
+        "torso_xyz_m": [
+          -0.34013283252716064,
+          -0.7738926410675049,
+          0.16288234293460846
+        ],
+        "reference_torso_xyz_m": [
+          -0.51137340335649,
+          0.0011743797550503624,
+          0.1038382078617152
+        ],
+        "gap_m": 0.7959512734779761
+      }
+    ],
+    "reference_tendon_active_steps": 0,
+    "compiled_model_checks": [
+      "body_mass",
+      "body_inertia",
+      "body_pos",
+      "body_quat",
+      "body_ipos",
+      "geom_pos",
+      "geom_size",
+      "geom_contype",
+      "geom_conaffinity",
+      "jnt_axis",
+      "jnt_pos",
+      "actuator_gear",
+      "tendon_range"
+    ],
+    "native_nv": 27,
+    "mapped_control_channels": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "native_backend": "Warp SolverXPBD, 10 position sweeps",
+    "max_origin_error_m": 2.135339044711961e-07,
+    "max_mass_error_kg": 6.623157009499892e-07,
+    "max_error_body": "foot_right",
+    "mean_contacts": 86.7065,
+    "first_sample_gap_over_5cm": 50,
+    "first_sample_torso_below_40cm": 250,
+    "resource": {
+      "receipt_sha256": "df090ac0061e2ab138edeea1d22589b2862d8f07debad4f8bd9a26d815d37f6f",
+      "limits": {
+        "memory.max": "5368709120",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "returncode": 0,
+      "state": "completed",
+      "wall_seconds": 95.84483793517575,
+      "peak_memory_bytes": 238145536,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    "iteration_definition": "Fixed XPBD position sweeps per physical step",
+    "timing_repetitions": 3,
+    "timing_scope": "Fresh native runs of one CPU scene. Model construction, observations and control assignment were outside each elapsed physics-step interval.",
+    "first_sampled_torso_gap_over_5cm": {
+      "step": 50,
+      "torso_xyz_m": [
+        0.021556777879595757,
+        -0.00022620744130108505,
+        1.1527255773544312
+      ],
+      "reference_torso_xyz_m": [
+        0.012909893821704169,
+        0.0001374155202731259,
+        1.2704347709344934
+      ],
+      "gap_m": 0.11802692522826042
+    },
+    "next_check": "Match each joint's passive response without floor contact, then compare the first differing support impulse.",
+    "contact_count_definition": "Pre-solver collision-pipeline rigid-contact candidates per step"
+  },
+  "native_backend": "Warp SolverXPBD, 10 position sweeps",
+  "ncon": 86.7065,
+  "nefc": null,
+  "iters": 10,
+  "samples_us": [
+    1158.7903804500002,
+    1171.2595471000002,
+    1164.50301205
+  ],
+  "median_us_per_step": 1164.50301205,
+  "mad_us_per_step": 5.712631599999895,
+  "wall_seconds_per_simulated_second": 0.23290060241000002,
+  "reason_en": "All 21 original motor commands ran for 20,000 steps. Final torso displacement from the reference is 0.796 m. Native XPBD maps multi-axis hinges into D6 joints; tendon-limit equivalence is unqualified.",
+  "reason_zh": "21 路原电机指令回放了 20,000 步，结束时躯干距参考位置 0.796 米。XPBD 将多个转轴合并为 D6 关节，肌腱限位的等价性尚未核实。"
+}
