@@ -45,3 +45,9 @@ python3 "$D/export_result.py" "$BATCH" "$BATCH/native.receipt.json" \
 ```
 
 The native timer includes force clearing, collision detection, the VBD step, Python dispatch and CUDA completion. Model construction, public trace readback, prepared target upload and rendering are outside the timer. The device peak in the receipt is sampled total memory on the RTX 4090. The cgroup memory and CPU counters are specific to the benchmark process tree.
+
+The dashboard height figure uses both 600-step traces in the exported record. Height is the difference between the highest and lowest surface vertex in each completed step. The shaded interval marks contact points between the MuJoCo plate and shell. Regenerate the figure with Matplotlib from the step-timing directory.
+
+```sh
+python newton-shell/plot_height.py records/newton/flex_bunny_shell-gpu.json site/newton-shell-height.png
+```

@@ -258,6 +258,18 @@
         if (reason) evidence.append(el("p",title(r)+" · "+reason));
       }
       summary.push(evidence);
+      const shell = [a,b].find(r=>r?.path==="records/newton/flex_bunny_shell-gpu.json" && r.version==="1.8.0");
+      if (shell) {
+        const figure=el("figure",null,"sb-shell");
+        const img=Object.assign(el("img"),{
+          src:new URL("newton-shell-height.png",base).href,
+          alt:t("After landing, Newton's shell collapses before the plate reaches it. At step 100 it is 21.1 mm high, against 74.2 mm in MuJoCo.",
+            "落地后，Newton 的兔壳在压板到达前已经塌下。第 100 步壳高 21.1 毫米，MuJoCo 为 74.2 毫米。")});
+        figure.append(img,el("figcaption",t("Height of the 2,503-vertex shell over all 600 steps. Shading marks MuJoCo plate contact. Both traces come from untimed replays.",
+          "图中逐步绘出 2,503 个顶点的最大高度减最小高度。底色标出 MuJoCo 压板与兔壳接触的步。两条曲线均来自独立的 600 步未计时回放。")),
+          link(t("Both raw trajectories","两条原始轨迹"),new URL(shell.path,base)+location.hash));
+        summary.unshift(figure);
+      }
       if (scene==="aloha_pot") {
         const replay=alohaReplay(a,b);
         if (replay) {
