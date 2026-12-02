@@ -240,6 +240,7 @@
       <span>01 / Experiment findings</span>
       <h3>Results are failure boundaries, not engine rankings.</h3>
       <p>Contact model, geometry, coupling and assisted retention can change the task verdict. Smaller steps and more iterations are not universal fixes.</p>
+      <a href="step-timing.html">Physics step performance →</a>
       <a href="experiments.html">Open the experiment catalogue →</a>
     </article>
     <article id="solver-map">

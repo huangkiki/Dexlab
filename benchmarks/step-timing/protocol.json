@@ -1,0 +1,10 @@
+{
+  "id": "mjbench-99ba1d5-v1",
+  "snapshot": "99ba1d5ef1fac415136e7c54c328e7ad2c129568",
+  "machine": "i9-14900k-rtx4090",
+  "engines": {"mujoco":"4.0.1","bullet":"3.2.7","physx":"5.9.1","drake":"1.59.0","genesis":"1.5.0","newton":"1.8.0","superdex":"1.0.1","chaos":"5.8.4","sofa":"26.06.00","raisim":"2.19.0"},
+  "timing": "one native scene, wall time per physics step, excluding model loading, policy evaluation, rendering and observer queries; synchronize GPU completion",
+  "qualification": "match the frozen initial model, actuators, controls and full window; retain evidence of the first mismatch; keep approximate ports and incomplete timings separate",
+  "comparison": "version speed ratios require a measured record from the same engine, machine, device, native backend, task protocol and step size",
+  "maintenance": "manual stable release measurements; append a new record; use a new protocol or machine series for incompatible changes"
+}

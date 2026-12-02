@@ -2,6 +2,8 @@
 
 每项任务列出实际运行的引擎、版本和结果。复测按该任务原有的共同工况和判据计分，未复测的任务保留历史结果与版本。
 
+[比较物理步耗时](step-timing.md)
+
 [近期复测记录](historical-retests.md) · [求解器与版本矩阵](coverage.md) · [并排回放](visual-comparisons.md) · [失败判因](failure-root-cause-atlas.md)
 
 ```{toctree}
@@ -9,6 +11,7 @@
 :hidden:
 :caption: 本栏目录
 
+物理步性能看板 <step-timing>
 历史实验复测 <historical-retests>
 Wuji 抓持与抗扭接触 <wuji-contact>
 海绵擦拭与辅助保持对照 <rss-wiping>

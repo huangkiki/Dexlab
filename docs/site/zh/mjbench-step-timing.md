@@ -1,5 +1,7 @@
 # mjbench 测到 MuJoCo 快了 9.34 倍，快在哪？
 
+[物理步性能看板 · DexLab](step-timing.md)
+
 一只软夹爪合拢、夹住盒子并向上提。换一版 MuJoCo，同一个场景每步从 116 毫秒降到不到 5 毫秒。**怎样知道是求解变快了，还是手指碰到盒子的地方变少了？** Kevin Zakka 的 mjbench 把每个受测引擎提交的耗时、接触数、约束行数、求解迭代和阶段计时保存在一起。这样，曲线上一个突然变快或变慢的点，就能追到两个具体构建，检查那一刻引擎在做什么。**[打开 mjbench 作者交互看板](https://mjbench.org/)** · [固定版本源码](https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4)
 
 [![Kevin Zakka 的 mjbench 原版看板，柔性组曲线在 11 月初跃升，至 11 月 30 日累计达到 9.34 倍](../_static/research/mjbench-author-dashboard.png)](https://mjbench.org/#a=05c862b5b&b=fa79308f9&mean=deformable)

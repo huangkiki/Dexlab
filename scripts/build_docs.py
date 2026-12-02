@@ -9,6 +9,7 @@ import sys
 from concept_atlas import prepare_concept_pages
 from learning_docs import copy_course_assets, prepare_courses
 from paper_sharing import prepare_paper_readers
+from performance_board import prepare_performance_board
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,6 +35,7 @@ def main():
         copy_course_assets(destination, courses)
         for path, html in papers.items():
             (destination / path).write_text(html, encoding='utf-8')
+    prepare_performance_board(output)
     (output / 'index.html').write_text(
         '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
         '<meta http-equiv="refresh" content="0;url=zh-cn/latest/index.html">'

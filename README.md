@@ -35,6 +35,9 @@ The improved simulation helps the Agent learn new Skills. With those Skills, the
 
 <!-- stable-engines:end -->
 
+[Physics step performance](https://huangkiki.github.io/Dexlab/en/latest/step-timing.html)
+
+
 ## Selected experiments
 
 - **Contact model changes the verdict:** point versus torsional contact in a two-finger sphere grasp.

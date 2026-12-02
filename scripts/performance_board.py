@@ -1,0 +1,130 @@
+"""Build the frozen author archive and the local evidence index for both languages."""
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import shutil
+import statistics
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "benchmarks/step-timing"
+ARCHIVE = SOURCE / "mjbench-99ba1d5.tar.gz"
+DIGEST = "f41633dc7cf3af4598a2fde9ff4f8eaabe0d51d9317539433e244bee9f714290"
+HISTORY_MACHINE = "threadripper-7960x"
+STATUSES = {"measured", "approximate", "diverged", "blocked"}
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
+
+
+def mirror_history(dest):
+    if hashlib.sha256(ARCHIVE.read_bytes()).hexdigest() != DIGEST:
+        raise ValueError("Frozen mjbench archive checksum changed")
+    with tempfile.TemporaryDirectory() as tmp:
+        upstream = Path(tmp)
+        with tarfile.open(ARCHIVE, "r:gz") as archive:
+            for entry in archive:
+                if entry.isdir():
+                    continue
+                target = upstream / entry.name
+                if not entry.isfile() or not target.resolve().is_relative_to(upstream):
+                    raise ValueError(f"Unexpected snapshot entry {entry.name}")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with target.open("wb") as output:
+                    shutil.copyfileobj(archive.extractfile(entry), output)
+        raw = upstream / "data" / HISTORY_MACHINE
+        if len(list(raw.glob("*.json"))) != 608 or not (raw / "unbuilt.json").is_file():
+            raise ValueError("Expected 607 commit records and an unbuilt ledger")
+        history = dest / "history"
+        shutil.copytree(upstream / "site", history, dirs_exist_ok=True)
+        shutil.copytree(raw, history / "raw", dirs_exist_ok=True)
+        shutil.copytree(upstream / "licenses", history / "licenses", dirs_exist_ok=True)
+        for name in ["LICENSE", "THIRD_PARTY.md"]:
+            shutil.copy(upstream / name, history / name)
+        # Only distribute media shipped in this snapshot. Rights for motion assets vary.
+        media = read(history / "media/index.json")
+        write(history / "media/index.json", {
+            scene: clip for scene, clip in media.items()
+            if (history / "media" / f"{clip}.light.jpg").is_file()
+        })
+        subprocess.run([sys.executable, str(upstream / "analysis/build.py"),
+                        "--machine", HISTORY_MACHINE, "--out", str(history / "data.json")], check=True)
+        series = read(history / "data.json")
+        series["generated"] = "2026-12-01T16:15:12+00:00"  # Snapshot commit, independent of Pages rebuild time
+        write(history / "data.json", series)
+        page = history / "index.html"
+        page.write_text(page.read_text().replace("</body>", '<script src="../mirror-links.js"></script>\n</body>'))
+        return read(upstream / "config/scenes.json")["scenes"]
+
+
+def summarize(path, record):
+    status = record["status"]
+    if status not in STATUSES:
+        raise ValueError(f"Unknown status {status} in {path}")
+    samples = record.get("samples_us") or []
+    if samples and (not all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0 for x in samples)):
+        raise ValueError(f"Invalid timings in {path}")
+    if status == "measured" and (not samples or not record.get("timestep_s") or not record.get("steps")):
+        raise ValueError(f"Missing timing or simulation duration in {path}")
+    if status != "measured" and not record.get("reason_en"):
+        raise ValueError(f"Missing reason in {path}")
+    fields = ("engine", "version", "backend", "machine", "protocol", "scene", "steps", "timestep_s", "status",
+              "ncon", "nefc", "iters", "reason_en", "reason_zh", "native_backend", "series_id")
+    item = {key: record.get(key) for key in fields}
+    item["path"] = path
+    item["sample_count"] = len(samples)
+    if samples:
+        median = statistics.median(samples)
+        item.update(us=median, low=min(samples), high=max(samples),
+                    mad=statistics.median(abs(x-median) for x in samples))
+    return item
+
+
+def prepare_performance_board(output, *, require_reviewed=False):
+    dest = output / "step-timing"
+    dest.mkdir(parents=True, exist_ok=True)
+    scenes = mirror_history(dest)
+    protocol = read(SOURCE / "protocol.json")
+    shutil.copytree(SOURCE / "site", dest, dirs_exist_ok=True)
+    records = []
+    raw = SOURCE / "records"
+    if raw.is_dir():
+        staging = dest / "records"
+        if staging.exists():
+            shutil.rmtree(staging)
+        shutil.copytree(raw, staging)
+        for path in sorted(raw.rglob("*.json")):
+            doc = read(path)
+            if not isinstance(doc, dict) or not {"engine", "scene", "status"} <= doc.keys():
+                continue  # Supplementary receipts and diagnostic traces retain their original formats
+            if doc["engine"] not in protocol["engines"] or doc["scene"] not in {s["name"] for s in scenes}:
+                raise ValueError(f"Unregistered engine or scene in {path}")
+            records.append(summarize(path.relative_to(SOURCE).as_posix(), doc))
+    workloads = [s["name"] for s in scenes if s["kind"] == "workload"]
+    expected = {(e, s) for e in protocol["engines"] for s in workloads}
+    observed = {(r["engine"], r["scene"]) for r in records}
+    if require_reviewed and expected - observed:
+        raise ValueError(f"Missing cell evidence: {sorted(expected - observed)}")
+    write(dest / "index.json", {"protocol": protocol, "scenes": scenes, "records": records,
+                                "reviewed": len(expected & observed), "expected": len(expected)})
+    shutil.copy(SOURCE / "protocol.json", dest / "protocol.json")
+    return records
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path, help="Public documentation output root")
+    parser.add_argument("--require-reviewed", action="store_true")
+    args = parser.parse_args()
+    prepare_performance_board(args.output.resolve(), require_reviewed=args.require_reviewed)

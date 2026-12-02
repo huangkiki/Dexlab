@@ -2,6 +2,8 @@
 
 Each task shows its tested engines, versions and measured outcome. Retest rankings use the original shared cases and criteria. Tasks awaiting retests retain their historical versions and results.
 
+[Compare physics step times](step-timing.md)
+
 [Recent retests](historical-retests.md) · [Solver and version matrix](coverage.md) · [Side-by-side replays](visual-comparisons.md) · [Failure analysis](failure-root-cause-atlas.md)
 
 ```{toctree}
@@ -9,6 +11,7 @@ Each task shows its tested engines, versions and measured outcome. Retest rankin
 :hidden:
 :caption: In this section
 
+Physics step performance <step-timing>
 Historical experiment retests <historical-retests>
 Wuji grasp and torsional contact <wuji-contact>
 Sponge wiping and grasp-assistance comparison <rss-wiping>

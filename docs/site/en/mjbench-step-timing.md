@@ -1,5 +1,7 @@
 # Where does mjbench’s 9.34× MuJoCo speedup come from?
 
+[Physics step performance · DexLab](step-timing.md)
+
 A soft gripper closes on a box and lifts it. Change the MuJoCo build, and the same scene goes from 116 milliseconds per physics step to less than five. **Did the solver get faster, or did the fingers make fewer contacts with the box?** Kevin Zakka’s mjbench preserves contact counts, constraint rows, solver iterations and stage timings alongside the elapsed time for each measured engine commit. A jump in its chart can be traced to two specific builds and the work the engine did on each. **[Open the author’s interactive mjbench dashboard](https://mjbench.org/)** · [Pinned repository](https://github.com/kevinzakka/mjbench/tree/51c1fb3628ef9998d580b2611db70de52a3d30e4)
 
 [![Kevin Zakka’s original mjbench dashboard showing an early-November jump in the deformable curve and a cumulative 9.34× speedup by November 30](../_static/research/mjbench-author-dashboard.png)](https://mjbench.org/#a=05c862b5b&b=fa79308f9&mean=deformable)

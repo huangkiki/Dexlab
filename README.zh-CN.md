@@ -44,6 +44,9 @@
 
 <!-- stable-engines:end -->
 
+[物理步性能看板](https://huangkiki.github.io/Dexlab/zh-cn/latest/step-timing.html)
+
+
 ## 代表性实验
 
 <p align="center">

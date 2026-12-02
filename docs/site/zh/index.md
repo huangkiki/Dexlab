@@ -234,6 +234,7 @@
       <span>01 / 实验结论</span>
       <h3>结果是失效边界，不是引擎排行榜。</h3>
       <p>接触模型、几何离散、耦合方式和辅助保持都可能直接改变任务结果。小步长和更多迭代不是通用修复。</p>
+      <a href="step-timing.html">物理步性能看板 →</a>
       <a href="experiments.html">查看实验目录 →</a>
     </article>
     <article id="solver-map">
