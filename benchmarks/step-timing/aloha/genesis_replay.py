@@ -128,6 +128,10 @@ def main():
         }
     frames = []
     contact_points = 0
+    finger_names = {link.idx: link.name for link in entity.links if "finger" in link.name}
+    object_names = {entity.get_link(name).idx: name for name in ("lid", "carrot")}
+    finger_contacts = {name: {} for name in object_names.values()}
+    first_both_fingers = {name: None for name in object_names.values()}
     for step in range(ref["steps"] + 1):
         if step % 100 == 0:
             z = (
@@ -139,7 +143,27 @@ def main():
         if step < ref["steps"]:
             entity.control_dofs_position(targets[step], dofs)
             scene.step(update_visualizer=False)
-            contact_points += len(entity.get_contacts()["link_a"])
+            contacts = entity.get_contacts()
+            contact_points += len(contacts["link_a"])
+            loaded = {name: set() for name in object_names.values()}
+            for a, b, force in zip(
+                contacts["link_a"].cpu().tolist(),
+                contacts["link_b"].cpu().tolist(),
+                torch.linalg.vector_norm(contacts["force_a"], dim=-1).cpu().tolist(),
+            ):
+                if b in object_names:
+                    a, b = b, a
+                if a not in object_names or b not in finger_names or force <= 0.01:
+                    continue
+                obj, finger = object_names[a], finger_names[b]
+                entry = finger_contacts[obj].setdefault(
+                    finger, {"first_step": step + 1, "last_step": None, "peak_N": 0.0}
+                )
+                entry.update(last_step=step + 1, peak_N=max(entry["peak_N"], force))
+                loaded[obj].add(finger)
+            for obj, fingers in loaded.items():
+                if len(fingers) >= 2 and first_both_fingers[obj] is None:
+                    first_both_fingers[obj] = step + 1
     baseline = ref["frames"]
     offset = {
         name: float(frames[0]["z_m"][name] - baseline[0]["z_m"][name])
@@ -177,6 +201,8 @@ def main():
         "gpu": args.backend == "gpu",
         "frames": frames,
         "events_lift_5cm": events,
+        "finger_object_contacts_above_0_01_N": finger_contacts,
+        "first_two_loaded_fingers_step": first_both_fingers,
         "control_rows": len(targets),
     }
     if args.time:

@@ -27,7 +27,7 @@ def export(replay, receipt, reference):
     if len(samples) != 5 or min(samples) <= 0:
         raise ValueError("Expected five complete CPU samples")
     us = median(samples)
-    cg = receipt["telemetry"]
+    cg = receipt.get("telemetry", receipt)
     body_errors = replay["body_readback"].values()
     events = replay["events_lift_5cm"]
     return {
