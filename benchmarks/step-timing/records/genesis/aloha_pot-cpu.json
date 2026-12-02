@@ -1,39 +1,730 @@
 {
   "engine": "genesis",
   "version": "1.5.0",
-  "backend": "cpu",
   "scene": "aloha_pot",
+  "backend": "cpu",
+  "native_backend": "RigidSolver, elliptic cone, torsional friction",
   "machine": "i9-14900k-rtx4090",
   "protocol": "mjbench-99ba1d5-v1",
   "steps": 2800,
   "timestep_s": 0.002,
-  "status": "blocked",
+  "status": "approximate",
+  "samples_us": [
+    239.5309242857143,
+    248.8971275,
+    249.8288017857143,
+    251.90634642857142,
+    250.71113321428572
+  ],
+  "median_us": 249.8288017857143,
+  "median_absolute_deviation_us": 0.9316742857142799,
+  "wall_s_per_sim_s": 0.12491440089285713,
+  "ncon": 12.304285714285715,
+  "nefc": null,
+  "iters": null,
+  "reason_en": "The lid and carrot first rose 5 cm at saved steps 1100 and 2600. Genesis filtered two pairs at the neutral pose and reported a convex-hull inertia fallback. This timing belongs to the imported model.",
+  "reason_zh": "在采样步 1100、2600 首次观测到锅盖、胡萝卜各抬高 5 厘米。Genesis 导入时过滤了初始中立姿势的两对碰撞几何，并报告用凸包估算惯量。这条计时按近似移植展示。",
   "evidence": {
-    "stage": "native model admission",
-    "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
-    "required_counts": {
-      "nbody": 25,
-      "ngeom": 127,
-      "nv": 34,
-      "nu": 14,
-      "nq": 37,
-      "nsensor": 0,
-      "nflex": 0,
-      "nflexvert": 0,
-      "ntendon": 0,
-      "neq": 2
-    },
-    "control": "targets",
+    "model_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+    "controls_sha256": "c63aa7e6ab0f05b0fe8f3a4f5e73d2883f4d7756ba944685d275969a35fe85d2",
+    "reference_replay": "aloha-reference.json",
     "initial_keyframe": "test",
-    "readback": {
-      "native_body_count": 25,
-      "nv": 34,
-      "native_shapes": 97,
-      "native_joints": 19,
-      "solver_type": "RigidSolver"
+    "control": "14 ordered source joint position targets with verified native servo gains, 2 ms",
+    "timer": "perf_counter_ns around one scene.step(update_visualizer=False); command, loading, warmup and observers excluded",
+    "native_contacts": "Mean count of native link_a point entries on each step of a separate 2,800-step replay",
+    "missing_statistics": "This recorder did not sample effective solver rows or iterations",
+    "import_warnings": [
+      "Non-watertight mesh; importer enabled convex hull fallback for estimating inertia",
+      "Neutral-pose self-collision filter excluded native shape pairs (43, 47) and (61, 65)"
+    ],
+    "max_initial_position_error_m": 7.225842324532045e-08,
+    "max_mass_error_kg": 2.4414062522737368e-06,
+    "replay": {
+      "runtime": {
+        "engine": "1.5.0",
+        "torch": "2.9.1+cpu",
+        "affinity": [
+          8
+        ],
+        "backend": "cpu"
+      },
+      "native_dofs": 34,
+      "equality_count": 2,
+      "body_readback": {
+        "table": {
+          "position_error_m": 0.0,
+          "absolute_quat_dot": 1.0,
+          "mass_kg": 180.55999755859375,
+          "source_mass_kg": 180.56,
+          "inertia_eigenvalues": [
+            8.841421127319336,
+            22.997325897216797,
+            30.635013580322266
+          ],
+          "source_inertia": [
+            8.841421333333335,
+            22.997325333333333,
+            30.635013333333333
+          ]
+        },
+        "left\\base_link": {
+          "position_error_m": 1.170701270406882e-08,
+          "absolute_quat_dot": 1.0,
+          "mass_kg": 0.9690340161323547,
+          "source_mass_kg": 0.969034,
+          "inertia_eigenvalues": [
+            0.0016981899971142411,
+            0.006024510134011507,
+            0.0071633001789450645
+          ],
+          "source_inertia": [
+            0.00169819,
+            0.00602451,
+            0.0071633
+          ]
+        },
+        "left\\shoulder_link": {
+          "position_error_m": 1.3588952185723635e-08,
+          "absolute_quat_dot": 1.0,
+          "mass_kg": 0.7986140251159668,
+          "source_mass_kg": 0.798614,
+          "inertia_eigenvalues": [
+            0.0009387999889440835,
+            0.0011374399764463305,
+            0.0012015600223094225
+          ],
+          "source_inertia": [
+            0.0009388,
+            0.00113744,
+            0.00120156
+          ]
+        },
+        "left\\upper_arm_link": {
+          "position_error_m": 1.4273402535291137e-08,
+          "absolute_quat_dot": 1.0000000319338167,
+          "mass_kg": 0.7925919890403748,
+          "source_mass_kg": 0.792592,
+          "inertia_eigenvalues": [
+            0.0007593170157633722,
+            0.008925000205636024,
+            0.009113379754126072
+          ],
+          "source_inertia": [
+            0.000759317,
+            0.008925,
+            0.00911338
+          ]
+        },
+        "left\\upper_forearm_link": {
+          "position_error_m": 2.1871336565672867e-08,
+          "absolute_quat_dot": 1.0000000707949417,
+          "mass_kg": 0.32222801446914673,
+          "source_mass_kg": 0.322228,
+          "inertia_eigenvalues": [
+            0.0001520469959359616,
+            0.0013422799529507756,
+            0.0014410699950531125
+          ],
+          "source_inertia": [
+            0.000152047,
+            0.00134228,
+            0.00144107
+          ]
+        },
+        "left\\lower_forearm_link": {
+          "position_error_m": 4.005791063880127e-08,
+          "absolute_quat_dot": 1.0000000707949417,
+          "mass_kg": 0.4148229956626892,
+          "source_mass_kg": 0.414823,
+          "inertia_eigenvalues": [
+            0.00015570700634270906,
+            0.0005464929854497313,
+            0.0005911000189371407
+          ],
+          "source_inertia": [
+            0.000155707,
+            0.000546493,
+            0.0005911
+          ]
+        },
+        "left\\wrist_link": {
+          "position_error_m": 4.25156216569378e-08,
+          "absolute_quat_dot": 1.0000000694504056,
+          "mass_kg": 0.11539500206708908,
+          "source_mass_kg": 0.115395,
+          "inertia_eigenvalues": [
+            4.326919952291064e-05,
+            4.631009869626723e-05,
+            5.457070074044168e-05
+          ],
+          "source_inertia": [
+            4.32692e-05,
+            4.63101e-05,
+            5.45707e-05
+          ]
+        },
+        "left\\gripper_link": {
+          "position_error_m": 4.25517798376718e-08,
+          "absolute_quat_dot": 1.0000000694504056,
+          "mass_kg": 0.2516520023345947,
+          "source_mass_kg": 0.251652,
+          "inertia_eigenvalues": [
+            0.00046814201050437987,
+            0.0006503160111606121,
+            0.0006895459955558181
+          ],
+          "source_inertia": [
+            0.000468142,
+            0.000650316,
+            0.000689546
+          ]
+        },
+        "left\\gripper_base": {
+          "position_error_m": 4.3756329656328e-08,
+          "absolute_quat_dot": 0.9999999494904055,
+          "mass_kg": 0.4215799868106842,
+          "source_mass_kg": 0.42158,
+          "inertia_eigenvalues": [
+            0.0004697270051110536,
+            0.000790536985732615,
+            0.0011043800041079521
+          ],
+          "source_inertia": [
+            0.000469727,
+            0.000790537,
+            0.00110438
+          ]
+        },
+        "left\\left_finger_link": {
+          "position_error_m": 7.225842324532045e-08,
+          "absolute_quat_dot": 1.00000006853707,
+          "mass_kg": 0.08629369735717773,
+          "source_mass_kg": 0.0862937,
+          "inertia_eigenvalues": [
+            1.839700053096749e-05,
+            4.468869883567095e-05,
+            5.868480002391152e-05
+          ],
+          "source_inertia": [
+            1.8397e-05,
+            4.46887e-05,
+            5.86848e-05
+          ]
+        },
+        "left\\right_finger_link": {
+          "position_error_m": 3.883809788953443e-08,
+          "absolute_quat_dot": 1.0000000685370702,
+          "mass_kg": 0.08629319816827774,
+          "source_mass_kg": 0.0862932,
+          "inertia_eigenvalues": [
+            1.8394899598206393e-05,
+            4.468869883567095e-05,
+            5.868279913556762e-05
+          ],
+          "source_inertia": [
+            1.83949e-05,
+            4.46887e-05,
+            5.86828e-05
+          ]
+        },
+        "right\\base_link": {
+          "position_error_m": 1.170701270406882e-08,
+          "absolute_quat_dot": 1.0,
+          "mass_kg": 0.9690340161323547,
+          "source_mass_kg": 0.969034,
+          "inertia_eigenvalues": [
+            0.0016981899971142411,
+            0.006024510134011507,
+            0.0071633001789450645
+          ],
+          "source_inertia": [
+            0.00169819,
+            0.00602451,
+            0.0071633
+          ]
+        },
+        "right\\shoulder_link": {
+          "position_error_m": 1.3588952185723635e-08,
+          "absolute_quat_dot": 1.0,
+          "mass_kg": 0.7986140251159668,
+          "source_mass_kg": 0.798614,
+          "inertia_eigenvalues": [
+            0.0009387999889440835,
+            0.0011374399764463305,
+            0.0012015600223094225
+          ],
+          "source_inertia": [
+            0.0009388,
+            0.00113744,
+            0.00120156
+          ]
+        },
+        "right\\upper_arm_link": {
+          "position_error_m": 1.4273402535291137e-08,
+          "absolute_quat_dot": 1.0000000319338167,
+          "mass_kg": 0.7925919890403748,
+          "source_mass_kg": 0.792592,
+          "inertia_eigenvalues": [
+            0.0007593170157633722,
+            0.008925000205636024,
+            0.009113379754126072
+          ],
+          "source_inertia": [
+            0.000759317,
+            0.008925,
+            0.00911338
+          ]
+        },
+        "right\\upper_forearm_link": {
+          "position_error_m": 2.1871336565672867e-08,
+          "absolute_quat_dot": 1.0000000707949417,
+          "mass_kg": 0.32222801446914673,
+          "source_mass_kg": 0.322228,
+          "inertia_eigenvalues": [
+            0.0001520469959359616,
+            0.0013422799529507756,
+            0.0014410699950531125
+          ],
+          "source_inertia": [
+            0.000152047,
+            0.00134228,
+            0.00144107
+          ]
+        },
+        "right\\lower_forearm_link": {
+          "position_error_m": 4.005791063880127e-08,
+          "absolute_quat_dot": 1.0000000707949417,
+          "mass_kg": 0.4148229956626892,
+          "source_mass_kg": 0.414823,
+          "inertia_eigenvalues": [
+            0.00015570700634270906,
+            0.0005464929854497313,
+            0.0005911000189371407
+          ],
+          "source_inertia": [
+            0.000155707,
+            0.000546493,
+            0.0005911
+          ]
+        },
+        "right\\wrist_link": {
+          "position_error_m": 4.25156216569378e-08,
+          "absolute_quat_dot": 1.0000000694504056,
+          "mass_kg": 0.11539500206708908,
+          "source_mass_kg": 0.115395,
+          "inertia_eigenvalues": [
+            4.326919952291064e-05,
+            4.631009869626723e-05,
+            5.457070074044168e-05
+          ],
+          "source_inertia": [
+            4.32692e-05,
+            4.63101e-05,
+            5.45707e-05
+          ]
+        },
+        "right\\gripper_link": {
+          "position_error_m": 4.25517798376718e-08,
+          "absolute_quat_dot": 1.0000000694504056,
+          "mass_kg": 0.2516520023345947,
+          "source_mass_kg": 0.251652,
+          "inertia_eigenvalues": [
+            0.00046814201050437987,
+            0.0006503160111606121,
+            0.0006895459955558181
+          ],
+          "source_inertia": [
+            0.000468142,
+            0.000650316,
+            0.000689546
+          ]
+        },
+        "right\\gripper_base": {
+          "position_error_m": 4.3756329656328e-08,
+          "absolute_quat_dot": 0.9999999494904056,
+          "mass_kg": 0.4215799868106842,
+          "source_mass_kg": 0.42158,
+          "inertia_eigenvalues": [
+            0.0004697270051110536,
+            0.000790536985732615,
+            0.0011043800041079521
+          ],
+          "source_inertia": [
+            0.000469727,
+            0.000790537,
+            0.00110438
+          ]
+        },
+        "right\\left_finger_link": {
+          "position_error_m": 7.216058358317586e-08,
+          "absolute_quat_dot": 1.00000006853707,
+          "mass_kg": 0.08629369735717773,
+          "source_mass_kg": 0.0862937,
+          "inertia_eigenvalues": [
+            1.839700053096749e-05,
+            4.468869883567095e-05,
+            5.868480002391152e-05
+          ],
+          "source_inertia": [
+            1.8397e-05,
+            4.46887e-05,
+            5.86848e-05
+          ]
+        },
+        "right\\right_finger_link": {
+          "position_error_m": 3.885137177161987e-08,
+          "absolute_quat_dot": 1.00000006853707,
+          "mass_kg": 0.08629319816827774,
+          "source_mass_kg": 0.0862932,
+          "inertia_eigenvalues": [
+            1.8394899598206393e-05,
+            4.468869883567095e-05,
+            5.868279913556762e-05
+          ],
+          "source_inertia": [
+            1.83949e-05,
+            4.46887e-05,
+            5.86828e-05
+          ]
+        },
+        "pot": {
+          "position_error_m": 7.748603814139443e-09,
+          "absolute_quat_dot": 1.0,
+          "mass_kg": 1.9001485109329224,
+          "source_mass_kg": 1.9001485696000004,
+          "inertia_eigenvalues": [
+            0.010173086076974869,
+            0.012065591290593147,
+            0.017430799081921577
+          ],
+          "source_inertia": [
+            0.01017308590693801,
+            0.012065591604595624,
+            0.017430799565450367
+          ]
+        },
+        "carrot": {
+          "position_error_m": 8.843660352642058e-10,
+          "absolute_quat_dot": 1.0000000525182058,
+          "mass_kg": 0.029999999329447746,
+          "source_mass_kg": 0.03,
+          "inertia_eigenvalues": [
+            3.821254267677432e-06,
+            2.887954360630829e-05,
+            2.887954360630829e-05
+          ],
+          "source_inertia": [
+            3.821254302115299e-06,
+            2.887954276951844e-05,
+            2.887954276951844e-05
+          ]
+        },
+        "lid": {
+          "position_error_m": 3.719329844109609e-09,
+          "absolute_quat_dot": 1.0,
+          "mass_kg": 0.25123560428619385,
+          "source_mass_kg": 0.2512356011815411,
+          "inertia_eigenvalues": [
+            0.0008189388317987323,
+            0.000832523568533361,
+            0.0016032218700274825
+          ],
+          "source_inertia": [
+            0.0008189388552318535,
+            0.0008325235889416534,
+            0.001603221853676515
+          ]
+        }
+      },
+      "mean_native_contact_points": 12.304285714285715,
+      "actuator_names": [
+        "left\\waist",
+        "left\\shoulder",
+        "left\\elbow",
+        "left\\forearm_roll",
+        "left\\wrist_angle",
+        "left\\wrist_rotate",
+        "left\\gripper",
+        "right\\waist",
+        "right\\shoulder",
+        "right\\elbow",
+        "right\\forearm_roll",
+        "right\\wrist_angle",
+        "right\\wrist_rotate",
+        "right\\gripper"
+      ],
+      "initial_z_error_m": {
+        "pot": 7.748603814139443e-09,
+        "lid": 3.719329844109609e-09,
+        "carrot": 8.843660352642058e-10
+      },
+      "gpu": false,
+      "frames": [
+        {
+          "step": 0,
+          "z_m": {
+            "pot": 0.07000000774860382,
+            "lid": 0.12610000371932983,
+            "carrot": 0.026978300884366035
+          }
+        },
+        {
+          "step": 100,
+          "z_m": {
+            "pot": 0.06586802005767822,
+            "lid": 0.12182682752609253,
+            "carrot": 0.022615710273385048
+          }
+        },
+        {
+          "step": 200,
+          "z_m": {
+            "pot": 0.06586791574954987,
+            "lid": 0.12182676792144775,
+            "carrot": 0.02261563390493393
+          }
+        },
+        {
+          "step": 300,
+          "z_m": {
+            "pot": 0.06586791574954987,
+            "lid": 0.12182676792144775,
+            "carrot": 0.02261563204228878
+          }
+        },
+        {
+          "step": 400,
+          "z_m": {
+            "pot": 0.06586791574954987,
+            "lid": 0.12182676792144775,
+            "carrot": 0.022615628316998482
+          }
+        },
+        {
+          "step": 500,
+          "z_m": {
+            "pot": 0.06586791574954987,
+            "lid": 0.12182676792144775,
+            "carrot": 0.022615628316998482
+          }
+        },
+        {
+          "step": 600,
+          "z_m": {
+            "pot": 0.06586790829896927,
+            "lid": 0.12182676792144775,
+            "carrot": 0.022615626454353333
+          }
+        },
+        {
+          "step": 700,
+          "z_m": {
+            "pot": 0.06586791574954987,
+            "lid": 0.12182676792144775,
+            "carrot": 0.02261563017964363
+          }
+        },
+        {
+          "step": 800,
+          "z_m": {
+            "pot": 0.06586790829896927,
+            "lid": 0.12182676792144775,
+            "carrot": 0.02261563017964363
+          }
+        },
+        {
+          "step": 900,
+          "z_m": {
+            "pot": 0.06586791574954987,
+            "lid": 0.12182676792144775,
+            "carrot": 0.02261563204228878
+          }
+        },
+        {
+          "step": 1000,
+          "z_m": {
+            "pot": 0.0658733993768692,
+            "lid": 0.12358639389276505,
+            "carrot": 0.022621121257543564
+          }
+        },
+        {
+          "step": 1100,
+          "z_m": {
+            "pot": 0.06587354838848114,
+            "lid": 0.1808321177959442,
+            "carrot": 0.022621260955929756
+          }
+        },
+        {
+          "step": 1200,
+          "z_m": {
+            "pot": 0.06587348878383636,
+            "lid": 0.26069778203964233,
+            "carrot": 0.02262120507657528
+          }
+        },
+        {
+          "step": 1300,
+          "z_m": {
+            "pot": 0.06587358564138412,
+            "lid": 0.27586600184440613,
+            "carrot": 0.02262129634618759
+          }
+        },
+        {
+          "step": 1400,
+          "z_m": {
+            "pot": 0.06587345898151398,
+            "lid": 0.29190927743911743,
+            "carrot": 0.022621171548962593
+          }
+        },
+        {
+          "step": 1500,
+          "z_m": {
+            "pot": 0.06587336957454681,
+            "lid": 0.28704583644866943,
+            "carrot": 0.02262108400464058
+          }
+        },
+        {
+          "step": 1600,
+          "z_m": {
+            "pot": 0.06587344408035278,
+            "lid": 0.27537092566490173,
+            "carrot": 0.022621165961027145
+          }
+        },
+        {
+          "step": 1700,
+          "z_m": {
+            "pot": 0.06587344408035278,
+            "lid": 0.26917535066604614,
+            "carrot": 0.022621160373091698
+          }
+        },
+        {
+          "step": 1800,
+          "z_m": {
+            "pot": 0.06587335467338562,
+            "lid": 0.2689400613307953,
+            "carrot": 0.022621072828769684
+          }
+        },
+        {
+          "step": 1900,
+          "z_m": {
+            "pot": 0.06587342917919159,
+            "lid": 0.26897454261779785,
+            "carrot": 0.02262115105986595
+          }
+        },
+        {
+          "step": 2000,
+          "z_m": {
+            "pot": 0.06587342917919159,
+            "lid": 0.2690006196498871,
+            "carrot": 0.022621149197220802
+          }
+        },
+        {
+          "step": 2100,
+          "z_m": {
+            "pot": 0.06587333977222443,
+            "lid": 0.26902446150779724,
+            "carrot": 0.02262105979025364
+          }
+        },
+        {
+          "step": 2200,
+          "z_m": {
+            "pot": 0.06587330996990204,
+            "lid": 0.26904821395874023,
+            "carrot": 0.0226210318505764
+          }
+        },
+        {
+          "step": 2300,
+          "z_m": {
+            "pot": 0.06587329506874084,
+            "lid": 0.2690719664096832,
+            "carrot": 0.02262107841670513
+          }
+        },
+        {
+          "step": 2400,
+          "z_m": {
+            "pot": 0.0658685490489006,
+            "lid": 0.2690957188606262,
+            "carrot": 0.022460490465164185
+          }
+        },
+        {
+          "step": 2500,
+          "z_m": {
+            "pot": 0.0658721849322319,
+            "lid": 0.2691194713115692,
+            "carrot": 0.058697160333395004
+          }
+        },
+        {
+          "step": 2600,
+          "z_m": {
+            "pot": 0.0658721849322319,
+            "lid": 0.2691420912742615,
+            "carrot": 0.12801024317741394
+          }
+        },
+        {
+          "step": 2700,
+          "z_m": {
+            "pot": 0.0658721849322319,
+            "lid": 0.2691628634929657,
+            "carrot": 0.20101478695869446
+          }
+        },
+        {
+          "step": 2800,
+          "z_m": {
+            "pot": 0.0658721849322319,
+            "lid": 0.2691836357116699,
+            "carrot": 0.27453500032424927
+          }
+        }
+      ],
+      "events_lift_5cm": {
+        "lid": {
+          "genesis": 1100,
+          "mujoco": 1100
+        },
+        "carrot": {
+          "genesis": 2600,
+          "mujoco": 2600
+        }
+      },
+      "control_rows": 2800,
+      "samples_us": [
+        239.5309242857143,
+        248.8971275,
+        249.8288017857143,
+        251.90634642857142,
+        250.71113321428572
+      ]
     },
-    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
-  },
-  "reason_en": "Geometry import returned; replay needs 14 ordered target channels and 2 coupled constraints validated at frame zero.",
-  "reason_zh": "几何导入返回。回放需要在第零帧匹配 14 路控制目标和 2 条耦合约束。"
+    "resource_receipt": {
+      "returncode": 0,
+      "wall_s": 140.54494837200036,
+      "effective_limits": {
+        "memory.max": "25769803776",
+        "memory.high": "24696061952",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 1019916288,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0"
+    }
+  }
 }
