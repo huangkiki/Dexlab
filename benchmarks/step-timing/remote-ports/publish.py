@@ -56,6 +56,12 @@ def publish(engine, scene, raw_path, receipt_path, out):
         "timestep_s": raw["dt"],
         "evidence": ev,
     }
+    if engine == "physx" and raw.get("passive_drive"):
+        r["native_backend"] = "PhysX CPU D6 rigid joints, " + raw["passive_drive"]
+        ev["configured_solver_iterations"] = {"position": 16, "velocity": 4}
+        ev["contact_model"] = (
+            "Native rigid Coulomb contact; torsional/rolling friction was not mapped."
+        )
     if raw.get("native_backend"):
         r["native_backend"] = raw["native_backend"]
     r["ncon"] = raw.get("mean_contacts", raw.get("mean_contact_groups"))
@@ -92,6 +98,14 @@ def publish(engine, scene, raw_path, receipt_path, out):
         elif engine == "physx":
             model = "Series hinges contain 1 g intermediate bodies. Tendon limit and armature are unmatched."
             model_zh = "多轴关节由串联铰链实现，额外中间体质量为 1 克。肌腱限位和电机转子惯量未匹配。"
+            if scene == "humanoid100":
+                model += " Cylinder and ellipsoid colliders use cooked 16-sector convex hulls."
+                model_zh += " 圆柱和椭球碰撞体使用 16 分段凸包。"
+        elif engine == "raisim":
+            model = (
+                "Matching the passive tendon and contact response remains unqualified."
+            )
+            model_zh = "被动肌腱和接触响应尚待对齐。"
         else:
             model = "Native XPBD maps multi-axis hinges into D6 joints; tendon-limit equivalence is unqualified."
             model_zh = "XPBD 将多个转轴合并为 D6 关节，肌腱限位的等价性尚未核实。"
@@ -137,6 +151,21 @@ def publish(engine, scene, raw_path, receipt_path, out):
             r["reason_zh"] += (
                 f" 第 {first['step']} 步，壳高 {first['shell_height_m']:.3f} 米，MuJoCo 为 {first['reference_shell_height_m']:.3f} 米。"
             )
+    elif scene == "go1_terrain" and "first_nonfinite_step" in raw:
+        step = raw["first_nonfinite_step"]
+        r["reason_en"] = (
+            f"The 33 initial sensor values matched within {raw['initial_obs_error']:.2g}. "
+            f"The original policy's first action matched within {raw['first_action_error']:.2g}. "
+            f"After {step} native physics steps at least one observation became nonfinite."
+        )
+        r["reason_zh"] = (
+            f"初始 33 项传感读数最大误差为 {raw['initial_obs_error']:.2g}，原策略首个动作误差为 {raw['first_action_error']:.2g}。"
+            f"完成 {step} 个物理步后，原生观测中出现非有限值，策略无法继续闭环。"
+        )
+        ev["completed_physics_steps"] = step
+        ev["next_check"] = (
+            "Check generalized velocities and body transforms on each opening step, then isolate actuator forcing and collision response."
+        )
     elif scene == "go1_terrain" and samples:
         last = raw["trace"][-1]
         r["reason_en"] = (

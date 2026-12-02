@@ -1,0 +1,190 @@
+{
+  "engine": "physx",
+  "version": "5.9.1",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "approximate",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "evidence": {
+    "control_sha256": "d21f7f3c66abce9f92ae058c74cf41e1bae41ac9ce05321864badc4daadf427f",
+    "max_origin_error_m": 2.686345013103164e-08,
+    "passive_drive": "implicit D6 spring and damper",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "trace": [
+      {
+        "gap_m": 0.00020160131680313498,
+        "reference_torso_xyz_m": [
+          9.584445209221301e-06,
+          -2.5736150841890537e-07,
+          1.2819559511527794
+        ],
+        "step": 1,
+        "torso_xyz_m": [
+          -5.846377462148666e-07,
+          1.9595553624185413e-08,
+          1.2817546129226685
+        ]
+      },
+      {
+        "gap_m": 0.012961328960955143,
+        "reference_torso_xyz_m": [
+          0.0005717466863455064,
+          -2.563205900742441e-05,
+          1.2814226724087376
+        ],
+        "step": 10,
+        "torso_xyz_m": [
+          -4.531792365014553e-05,
+          6.73510385240661e-08,
+          1.2684760093688965
+        ]
+      },
+      {
+        "gap_m": 0.29762619733810425,
+        "reference_torso_xyz_m": [
+          0.012909893821704169,
+          0.0001374155202731259,
+          1.2704347709344934
+        ],
+        "step": 50,
+        "torso_xyz_m": [
+          -0.006107327062636614,
+          -7.534876931458712e-05,
+          0.973416805267334
+        ]
+      },
+      {
+        "gap_m": 0.5791836380958557,
+        "reference_torso_xyz_m": [
+          -0.004454773896327713,
+          0.003963483454404661,
+          1.0296093791305743
+        ],
+        "step": 100,
+        "torso_xyz_m": [
+          -0.08430567383766174,
+          0.015629637986421585,
+          0.45607513189315796
+        ]
+      },
+      {
+        "gap_m": 0.17658202350139618,
+        "reference_torso_xyz_m": [
+          -0.44189436641750995,
+          0.002577510546216602,
+          0.16864667444070416
+        ],
+        "step": 250,
+        "torso_xyz_m": [
+          -0.5922776460647583,
+          0.019891079515218735,
+          0.07772737741470337
+        ]
+      },
+      {
+        "gap_m": 0.15853999555110931,
+        "reference_torso_xyz_m": [
+          -0.4549350322546073,
+          0.0020340684241774397,
+          0.15489172768039355
+        ],
+        "step": 500,
+        "torso_xyz_m": [
+          -0.5922747254371643,
+          0.019891375675797462,
+          0.0777304545044899
+        ]
+      },
+      {
+        "gap_m": 0.10814989358186722,
+        "reference_torso_xyz_m": [
+          -0.48437923611339156,
+          0.01849680262717719,
+          0.08502904578801092
+        ],
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.5922735929489136,
+          0.019890977069735527,
+          0.07773087173700333
+        ]
+      },
+      {
+        "gap_m": 0.08704351633787155,
+        "reference_torso_xyz_m": [
+          -0.51137340335649,
+          0.0011743797550503624,
+          0.1038382078617152
+        ],
+        "step": 20000,
+        "torso_xyz_m": [
+          -0.5922723412513733,
+          0.01989329606294632,
+          0.07773193717002869
+        ]
+      }
+    ],
+    "resource": {
+      "receipt_sha256": "20f3af7d73524c25a62d1b858ebb7b02df737e74bccaca366b3cab00a83a745c",
+      "limits": {
+        "memory.max": "4294967296",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "returncode": 0,
+      "state": "completed",
+      "wall_seconds": 2.7539446046575904,
+      "peak_memory_bytes": 11358208,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    "configured_solver_iterations": {
+      "position": 16,
+      "velocity": 4
+    },
+    "contact_model": "Native rigid Coulomb contact; torsional/rolling friction was not mapped.",
+    "iteration_definition": "No realized iteration count collected",
+    "timing_repetitions": 3,
+    "timing_scope": "Fresh native runs of one CPU scene. Model construction, observations and control assignment were outside each elapsed physics-step interval.",
+    "first_sampled_torso_gap_over_5cm": {
+      "gap_m": 0.29762619733810425,
+      "reference_torso_xyz_m": [
+        0.012909893821704169,
+        0.0001374155202731259,
+        1.2704347709344934
+      ],
+      "step": 50,
+      "torso_xyz_m": [
+        -0.006107327062636614,
+        -7.534876931458712e-05,
+        0.973416805267334
+      ]
+    },
+    "next_check": "Match each joint's passive response without floor contact, then compare the first differing support impulse.",
+    "contact_count_definition": "No whole-horizon native contact counter was returned."
+  },
+  "native_backend": "PhysX CPU D6 rigid joints, implicit D6 spring and damper",
+  "ncon": null,
+  "nefc": null,
+  "iters": null,
+  "samples_us": [
+    31.183552750000217,
+    31.168927549999708,
+    31.17706614999988
+  ],
+  "median_us_per_step": 31.17706614999988,
+  "mad_us_per_step": 0.006486600000336296,
+  "wall_seconds_per_simulated_second": 0.006235413229999976,
+  "reason_en": "All 21 original motor commands ran for 20,000 steps. Final torso displacement from the reference is 0.087 m. Series hinges contain 1 g intermediate bodies. Tendon limit and armature are unmatched.",
+  "reason_zh": "21 路原电机指令回放了 20,000 步，结束时躯干距参考位置 0.087 米。多轴关节由串联铰链实现，额外中间体质量为 1 克。肌腱限位和电机转子惯量未匹配。"
+}
