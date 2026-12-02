@@ -20,7 +20,7 @@ The upstream history comes from Kevin Zakka’s mjbench snapshot `99ba1d5`. The 
 [![Kevin Zakka’s mjbench dashboard preview](../_static/research/mjbench-author-dashboard.png)](https://mjbench.org/#scene=flex_gripper&a=8347901f3&b=8892bf44b&mean=deformable)
 
 ```{raw} html
-<p><a href="../../step-timing/index.json">Local evidence index</a> · <a href="../../step-timing/protocol.json">Frozen protocol</a></p>
+<p><a href="../../step-timing/history/index.html?lang=en#a=8347901f3&amp;b=8892bf44b&amp;scene=flex_gripper&amp;mean=deformable">Frozen author dashboard</a> · <a href="../../step-timing/index.json">Local evidence index</a> · <a href="../../step-timing/protocol.json">Frozen protocol</a></p>
 ```
 
 [Author’s gripper comparison](https://mjbench.org/#a=8347901f3&b=8892bf44b&scene=flex_gripper&mean=deformable) · [Reading the timings and contacts](mjbench-step-timing.md)

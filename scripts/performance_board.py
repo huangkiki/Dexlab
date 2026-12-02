@@ -4,13 +4,13 @@ import argparse
 import hashlib
 import json
 import math
-from pathlib import Path
 import shutil
 import statistics
 import subprocess
 import sys
 import tarfile
 import tempfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "benchmarks/step-timing"
@@ -25,7 +25,9 @@ def read(path):
 
 
 def write(path, obj):
-    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
+    path.write_text(
+        json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n"
+    )
 
 
 def mirror_history(dest):
@@ -54,17 +56,36 @@ def mirror_history(dest):
             shutil.copy(upstream / name, history / name)
         # Only distribute media shipped in this snapshot. Rights for motion assets vary.
         media = read(history / "media/index.json")
-        write(history / "media/index.json", {
-            scene: clip for scene, clip in media.items()
-            if (history / "media" / f"{clip}.light.jpg").is_file()
-        })
-        subprocess.run([sys.executable, str(upstream / "analysis/build.py"),
-                        "--machine", HISTORY_MACHINE, "--out", str(history / "data.json")], check=True)
+        write(
+            history / "media/index.json",
+            {
+                scene: clip
+                for scene, clip in media.items()
+                if (history / "media" / f"{clip}.light.jpg").is_file()
+            },
+        )
+        subprocess.run(
+            [
+                sys.executable,
+                str(upstream / "analysis/build.py"),
+                "--machine",
+                HISTORY_MACHINE,
+                "--out",
+                str(history / "data.json"),
+            ],
+            check=True,
+        )
         series = read(history / "data.json")
-        series["generated"] = "2026-12-01T16:15:12+00:00"  # Snapshot commit, independent of Pages rebuild time
+        series["generated"] = (
+            "2026-12-01T16:15:12+00:00"  # Snapshot commit, independent of Pages rebuild time
+        )
         write(history / "data.json", series)
         page = history / "index.html"
-        page.write_text(page.read_text().replace("</body>", '<script src="../mirror-links.js"></script>\n</body>'))
+        page.write_text(
+            page.read_text().replace(
+                "</body>", '<script src="../mirror-links.js"></script>\n</body>'
+            )
+        )
         return read(upstream / "config/scenes.json")["scenes"]
 
 
@@ -72,22 +93,79 @@ def summarize(path, record):
     status = record["status"]
     if status not in STATUSES:
         raise ValueError(f"Unknown status {status} in {path}")
+    if not all(record.get(k) for k in ("engine", "version", "machine", "scene", "protocol")):
+        raise ValueError(f"Missing measurement identity in {path}")
+    if record.get("backend") not in {"cpu", "gpu"}:
+        raise ValueError(f"Invalid device in {path}")
     samples = record.get("samples_us") or []
-    if samples and (not all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0 for x in samples)):
+    if samples and (
+        not all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0 for x in samples)
+    ):
         raise ValueError(f"Invalid timings in {path}")
-    if status == "measured" and (not samples or not record.get("timestep_s") or not record.get("steps")):
+    if status == "measured" and (
+        not samples or not record.get("timestep_s") or not record.get("steps")
+    ):
         raise ValueError(f"Missing timing or simulation duration in {path}")
-    if status != "measured" and not record.get("reason_en"):
+    if status != "measured" and not (
+        record.get("reason_en") and record.get("reason_zh") and record.get("evidence")
+    ):
         raise ValueError(f"Missing reason in {path}")
-    fields = ("engine", "version", "backend", "machine", "protocol", "scene", "steps", "timestep_s", "status",
-              "ncon", "nefc", "iters", "reason_en", "reason_zh", "native_backend", "series_id")
+    fields = (
+        "engine",
+        "version",
+        "backend",
+        "machine",
+        "protocol",
+        "scene",
+        "steps",
+        "timestep_s",
+        "status",
+        "ncon",
+        "nefc",
+        "iters",
+        "reason_en",
+        "reason_zh",
+        "native_backend",
+        "series_id",
+    )
     item = {key: record.get(key) for key in fields}
     item["path"] = path
     item["sample_count"] = len(samples)
     if samples:
         median = statistics.median(samples)
-        item.update(us=median, low=min(samples), high=max(samples),
-                    mad=statistics.median(abs(x-median) for x in samples))
+        item.update(
+            us=median,
+            low=min(samples),
+            high=max(samples),
+            mad=statistics.median(abs(x - median) for x in samples),
+        )
+    native = record.get("native_samples", [])
+    if record["engine"] == "mujoco" and native:
+        phases = ("pos_collision", "pos_make", "pos_project", "constraint", "advance")
+        item["stage_us"] = {
+            phase: statistics.median(sample["timers"][phase] for sample in native)
+            for phase in phases
+            if all(phase in sample.get("timers", {}) for sample in native)
+        }
+    if record["scene"] == "aloha_pot":
+        evidence = record.get("evidence", {})
+        if record["engine"] == "drake" and evidence.get("native_trace"):
+            item["height_trace"] = [
+                [f["step"], f["lid"][2], f["carrot"][2]] for f in evidence["native_trace"]
+            ]
+        elif record["engine"] == "genesis" and evidence.get("replay", {}).get("frames"):
+            item["height_trace"] = [
+                [f["step"], f["z_m"]["lid"], f["z_m"]["carrot"]]
+                for f in evidence["replay"]["frames"]
+            ]
+        elif record["engine"] == "mujoco" and record["version"] == "4.0.1":
+            ref = read(SOURCE / "aloha/reference.json")
+            if ref["model_sha256"] != record.get("model_xml_sha256"):
+                raise ValueError("ALOHA untimed replay and timed model do not match")
+            item["height_trace"] = [
+                [f["step"], f["z_m"]["lid"], f["z_m"]["carrot"]] for f in ref["frames"]
+            ]
+            item["replay_path"] = "aloha-reference.json"
     return item
 
 
@@ -108,18 +186,57 @@ def prepare_performance_board(output, *, require_reviewed=False):
             doc = read(path)
             if not isinstance(doc, dict) or not {"engine", "scene", "status"} <= doc.keys():
                 continue  # Supplementary receipts and diagnostic traces retain their original formats
-            if doc["engine"] not in protocol["engines"] or doc["scene"] not in {s["name"] for s in scenes}:
+            if doc["engine"] not in protocol["engines"] or doc["scene"] not in {
+                s["name"] for s in scenes
+            }:
                 raise ValueError(f"Unregistered engine or scene in {path}")
-            records.append(summarize(path.relative_to(SOURCE).as_posix(), doc))
+            summary = summarize(path.relative_to(SOURCE).as_posix(), doc)
+            if (
+                not summary["series_id"]
+                and doc["status"] == "measured"
+                and doc["version"] == protocol["engines"][doc["engine"]]
+                and doc["machine"] == protocol["machine"]
+                and doc["protocol"] == protocol["id"]
+            ):
+                summary["series_id"] = "/".join(
+                    str(doc[k]) for k in ("protocol", "machine", "engine", "backend", "scene")
+                )
+            records.append(summary)
     workloads = [s["name"] for s in scenes if s["kind"] == "workload"]
     expected = {(e, s) for e in protocol["engines"] for s in workloads}
     observed = {(r["engine"], r["scene"]) for r in records}
-    if require_reviewed and expected - observed:
-        raise ValueError(f"Missing cell evidence: {sorted(expected - observed)}")
+    totals = {kind: 0 for kind in ("measured", "approximate", "diverged", "blocked")}
+    for engine, scene in expected & observed:
+        states = {r["status"] for r in records if r["engine"] == engine and r["scene"] == scene}
+        best = next(kind for kind in totals if kind in states)
+        totals[best] += 1
+    if require_reviewed:
+        frozen = {
+            (r["engine"], r["scene"])
+            for r in records
+            if r["protocol"] == protocol["id"]
+            and r["machine"] == protocol["machine"]
+            and r["version"] == protocol["engines"][r["engine"]]
+        }
+        probes = {("mujoco", s["name"]) for s in scenes if s["kind"] == "probe"}
+        missing = (expected | probes) - frozen
+        if missing:
+            raise ValueError(f"Missing frozen cell evidence: {sorted(missing)}")
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    write(dest / "index.json", {"revision": revision, "protocol": protocol, "scenes": scenes, "records": records,
-                                "reviewed": len(expected & observed), "expected": len(expected)})
+    write(
+        dest / "index.json",
+        {
+            "revision": revision,
+            "protocol": protocol,
+            "scenes": scenes,
+            "records": records,
+            "outcomes": totals,
+            "reviewed": len(expected & observed),
+            "expected": len(expected),
+        },
+    )
     shutil.copy(SOURCE / "protocol.json", dest / "protocol.json")
+    shutil.copy(SOURCE / "aloha/reference.json", dest / "aloha-reference.json")
     return records
 
 

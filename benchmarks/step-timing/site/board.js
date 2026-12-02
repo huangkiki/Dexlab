@@ -8,6 +8,10 @@
   const base = new URL("../../step-timing/", location.href);
   const number = (n, digits=3) => Number.isFinite(n)
     ? new Intl.NumberFormat(zh ? "zh-CN" : "en", {maximumFractionDigits:digits}).format(n) : "—";
+  // Match the precision of the frozen viewer for its fitted ratios.
+  function fittedRatio(r) {
+    return r.toFixed(r >= 10 ? 1 : Math.abs(r - 1) < 0.0995 ? 3 : 2) + "×";
+  }
   const names = {mujoco:"MuJoCo",physx:"PhysX",bullet:"Bullet",drake:"Drake",genesis:"Genesis",
     newton:"Newton Physics",superdex:"SuperDex",chaos:"Chaos",sofa:"SOFA",raisim:"RaiSim"};
   const labels = {humanoid:"单人形",humanoid100:"人形与 100 个物体",boxpile:"箱堆",stonehenge:"石阵",
@@ -88,6 +92,46 @@
       button(t("DexLab · local","DexLab · 本机"),!historyMode,()=>set({source:"local",scene:"boxpile"})),
       button(t("MuJoCo · upstream history","MuJoCo · 作者历史"),historyMode,()=>set({source:"history",scene:"flex_gripper"})));
   }
+  function alohaReplay(a,b) {
+    const rows=[a,b].filter(r=>r?.height_trace?.length);
+    if (!rows.length) return null;
+    const panel=el("details");
+    panel.append(el("summary",t("Untimed replay · lid and carrot height","未计时回放 · 锅盖和胡萝卜的高度")));
+    const length=Math.max(...rows.flatMap(r=>r.height_trace.map(f=>f[0])));
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 800 205");
+    svg.setAttribute("role","img");
+    svg.setAttribute("aria-label",t("Height in metres at saved steps","各采样步的高度（米）"));
+    const zMax=Math.max(.3,...rows.flatMap(r=>r.height_trace.flatMap(f=>f.slice(1))));
+    const x=step=>60+670*step/length;
+    const y=height=>158-height/zMax*119;
+    const mark=(name,attrs,str)=>{
+      const node=document.createElementNS(svg.namespaceURI,name);
+      for(const [key,val] of Object.entries(attrs)) node.setAttribute(key,val);
+      if(str) node.textContent=str;
+      svg.append(node);
+    };
+    for(const z of [0,.1,.2,.3]) {
+      mark("line",{x1:60,x2:730,y1:y(z),y2:y(z),class:"sb-grid"});
+      mark("text",{x:51,y:y(z)+4,"text-anchor":"end"},z.toFixed(1));
+    }
+    [[a,"#287656"],[b,"#ac7025"]].forEach(([r,color])=>{
+      if(!r?.height_trace) return;
+      for(const col of [1,2]){
+        const points=r.height_trace.map(f=>[x(f[0]),y(f[col])].join(",")).join(" ");
+        mark("polyline",{points,fill:"none",stroke:color,"stroke-width":2.5,"stroke-dasharray":col===2?"6 3":"none"});
+      }
+    });
+    mark("text",{x:60,y:183},"0");
+    mark("text",{x:730,y:183,"text-anchor":"end"},String(length)+" "+t("steps","步"));
+    panel.append(svg,caption(t("Green A, ochre B. Solid lines track the lid, dashed lines the carrot. Heights are in metres at the stated simulation steps.",
+      "绿色为 A，赭色为 B。实线是锅盖，虚线是胡萝卜。纵轴是物体原点离地的高度（米），横轴是仿真步。")));
+    for(const r of rows) {
+      const href = r.replay_path || r.path;
+      panel.append(link(names[r.engine]+" · "+t("saved frames","回放采样"),new URL(href,base)+location.hash), " ");
+    }
+    return panel;
+  }
   function localHistory(selected) {
     const container = el("div", null, "sb-release-series");
     const added = new Set();
@@ -143,35 +187,68 @@
     if (a) {
       const both = (label, f) => [label,f(a),b ? f(b) : "—"];
       const val = (r,key) => number(r[key]);
-      const measured = r => ["measured","approximate"].includes(r.status) && Number.isFinite(r.us);
+      const hasSamples = r => Number.isFinite(r.us);
       summary.push(metrics([
         both(t("Record","记录"),r=>title(r)),
         both(t("Outcome","状态"),r=>statuses[r.status]),
         both(t("Median µs / step","每步中位耗时 · µs"),r=>val(r,"us")),
-        both(t("Wall seconds / simulated second","模拟 1 秒所需真实秒数"),r=>measured(r) && r.timestep_s ? number(r.us*1e-6/r.timestep_s,5) : "—"),
-        both(t("Range · µs / step","样本范围 · µs/步"),r=>measured(r) ? number(r.low)+" – "+number(r.high) : "—"),
-        both(t("Samples / median absolute deviation (µs)","样本数 / 中位绝对偏差（µs）"),r=>measured(r) ? r.sample_count+" / "+(r.sample_count>1?number(r.mad):"—") : "—"),
+        both(t("Wall seconds / simulated second","模拟 1 秒所需真实秒数"),r=>hasSamples(r) && r.timestep_s ? number(r.us*1e-6/r.timestep_s,5) : "—"),
+        both(t("Range · µs / step","样本范围 · µs/步"),r=>hasSamples(r) ? number(r.low)+" – "+number(r.high) : "—"),
+        both(t("Samples / median absolute deviation (µs)","样本数 / 中位绝对偏差（µs）"),r=>hasSamples(r) ? r.sample_count+" / "+(r.sample_count>1?number(r.mad):"—") : "—"),
         both(t("Steps / step size (ms)","步数 / 步长（ms）"),r=>number(r.steps)+" / "+number(r.timestep_s ? 1000*r.timestep_s:null)),
         both(t("Mean native contacts / step","每步平均原生接触数"),r=>val(r,"ncon")),
         both(t("Native rows / iterations","原生约束行 / 迭代数"),r=>val(r,"nefc")+" / "+val(r,"iters")),
         both(t("Raw evidence","原始证据"),r=>link(t("Open JSON","打开 JSON"),new URL(r.path,base)+location.hash)),
       ]));
-      const versionPair = b && a.version!==b.version && ["engine","machine","backend","native_backend","protocol","series_id","timestep_s","steps"].every(k=>a[k]===b[k]);
+      const versionPair = b && a.series_id && a.version!==b.version && ["engine","machine","backend","native_backend","protocol","series_id","timestep_s","steps"].every(k=>a[k]===b[k]);
       if (versionPair && a.status==="measured" && b.status==="measured")
         summary.unshift(el("p",t("Version speedup","版本加速比")+" · "+number(a.us/b.us)+"×","sb-kpi"));
+      if (b && a.path!==b.path && hasSamples(a) && hasSamples(b) &&
+          ["machine","backend","protocol","timestep_s","steps"].every(k=>a[k]===b[k])) {
+        const delta=b.us-a.us;
+        const sign=delta>0 ? "+" : "";
+        summary.push(caption(t("Observed difference (B − A)", "两条记录的实测差值（B − A）")+" · "+sign+number(delta)+" µs/"+t("step","步")));
+      }
+      if ([a,b].some(r=>r && ["ncon","nefc","iters"].some(k=>r[k]==null))) {
+        summary.push(caption(t("A dash marks a native statistic the saved run did not report. Blocked runs have no step samples.",
+          "横线表示该次运行没有记录这项原生统计。受阻项没有物理步样本。")));
+      }
+      if (a.stage_us || b?.stage_us) {
+        const stages=el("details");
+        const stageNames={pos_collision:t("Collision detection","碰撞检测"),pos_make:t("Constraint construction","构建约束"),
+          pos_project:t("Constraint projection","投影约束"),constraint:t("Constraint solver","约束求解"),advance:t("Integration","积分推进")};
+        stages.append(el("summary",t("Native stage timers · µs per step","引擎各阶段耗时 · µs/步")),
+          metrics(Object.entries(stageNames).map(([key,name])=>both(name,r=>number(r.stage_us?.[key])))),
+          caption(t("Median of each native timer over repeats. The selected stages cover part of the physics step.",
+          "各项取原生计时器在重复运行中的中位数。表中的阶段覆盖每个物理步的一部分。")));
+        summary.push(stages);
+      }
       const evidence = el("div",null,"sb-notes");
       for (const r of new Set([a,b].filter(Boolean))) {
         const reason = (zh ? r.reason_zh : r.reason_en) || r.reason_en;
         if (reason) evidence.append(el("p",title(r)+" · "+reason));
       }
       summary.push(evidence);
+      if (scene==="aloha_pot") {
+        const replay=alohaReplay(a,b);
+        if(replay) summary.push(replay);
+      }
     } else summary.push(caption(empty));
     refs.detail.replaceChildren(...summary);
+    const examples=el("p",null,"sb-links");
+    for (const [s,e] of [["boxpile","bullet"],["stonehenge","physx"],["aloha_pot","genesis"],["aloha_pot","drake"]]) {
+      const pair=["mujoco",e].map(engine=>index.records.find(r=>r.engine===engine && r.scene===s
+        && r.version===index.protocol.engines[engine] && r.backend==="cpu" && Number.isFinite(r.us)));
+      if (pair.every(Boolean)) {
+        examples.append(link(sceneName(s)+" · "+names[e],
+          url({source:"local",device:"cpu",scene:s,la:pair[0].path,lb:pair[1].path})));
+      }
+    }
     const provenance=el("p",null,"sb-links");
     const repo="https://github.com/huangkiki/Dexlab/tree/"+index.revision+"/benchmarks/step-timing";
     provenance.append(link(t("Collection code and resource receipts","采集代码与资源回执"),repo),
       link(t("Frozen protocol","冻结协议"),new URL("protocol.json",base)));
-    refs.extra.replaceChildren(localHistory([a,b]),provenance);
+    refs.extra.replaceChildren(localHistory([a,b]),examples,provenance);
     const workloads = index.scenes.filter(s=>s.kind==="workload");
     const cells = Object.keys(index.protocol.engines).map(engine=>{
       const row=[names[engine]];
@@ -189,7 +266,9 @@
       }
       return row;
     });
+    const totals=Object.entries(index.outcomes || {}).map(([key,count])=>statuses[key]+" "+count);
     refs.matrix.replaceChildren(el("h3",t("Coverage by scene","按任务查看覆盖")),
+      caption(t("Across CPU and GPU, each engine–scene pair counts once","合并 CPU 和 GPU 后，每个引擎与任务组合只计一次")+" · "+totals.join(" / ")),
       caption(t("Select a cell to inspect its evidence. Measured values are µs per step. A dash means no record for this device.",
         "点格子查看该引擎的证据。实测数字的单位是 µs/步，横线表示该设备暂无记录。")),
       table([t("Engine","引擎"),...workloads.map(s=>sceneName(s.name))],cells),
@@ -231,6 +310,20 @@
     }
     ns("text",{x:68,y:181},commits[0].date.slice(0,10));
     ns("text",{x:758,y:181,"text-anchor":"end"},commits.at(-1).date.slice(0,10));
+    svg.tabIndex=0;
+    svg.setAttribute("aria-describedby","sb-history-help");
+    const pick=(key,index)=>set({[key]:commits[Math.max(0,Math.min(commits.length-1,index))].short});
+    svg.addEventListener("click",event=>{
+      const pt=svg.createSVGPoint();
+      pt.x=event.clientX;pt.y=event.clientY;
+      const local=pt.matrixTransform(svg.getScreenCTM().inverse());
+      pick(event.shiftKey?"a":"b",Math.round((local.x-68)*(commits.length-1)/690));
+    });
+    svg.addEventListener("keydown",event=>{
+      if (event.key!=="ArrowLeft" && event.key!=="ArrowRight") return;
+      event.preventDefault();
+      pick(event.shiftKey?"a":"b",(event.shiftKey?ia:ib)+(event.key==="ArrowLeft"?-1:1));
+    });
     return svg;
   }
   async function historyView(params, scene, token) {
@@ -254,8 +347,11 @@
     refs.controls.replaceChildren(choices);
     const fit=i=>row.us[i]==null ? null : row.fit.find(seg=>seg.from<=i && i<=seg.to)?.us;
     const fa=fit(a), fb=fit(b);
+    const [rawA,rawB]=await Promise.all([ca,cb].map(sha=>json("history/raw/"+sha+".json")));
+    if(token!==renderToken) return;
     const lines=[
       [t("Build","构建"),ca,cb],
+      [t("Raw build µs / step","单构建原始耗时 · µs/步"),number(rawA.scenes[scene]?.us_per_step),number(rawB.scenes[scene]?.us_per_step)],
       [t("Fitted µs / step","拟合平台 · µs/步"),number(fa),number(fb)],
       [t("Drift-corrected µs / step","单构建漂移校正 · µs/步"),number(row.us[a]),number(row.us[b])],
       [t("Mean contacts / step","每步平均接触数"),number(row.ncon[a],5),number(row.ncon[b],5)],
@@ -263,9 +359,14 @@
       [t("Iterations / step","每步迭代数"),number(row.iters[a]),number(row.iters[b])],
       [t("Original samples","原始测量"),link(ca+" JSON",new URL("history/raw/"+ca+".json",base)+location.hash),
         link(cb+" JSON",new URL("history/raw/"+cb+".json",base)+location.hash)]];
-    refs.detail.replaceChildren(el("p",(fa&&fb ? number(fa/fb,2)+"×" : "—")+" · "+t("fitted speedup","拟合加速比"),"sb-kpi"),
+    const help=caption(t("Click a build to move B, or hold Shift to move A. Arrow keys move one build at a time.",
+      "点曲线可移动 B，按住 Shift 可移动 A。键盘左右键每次移动一个构建。"));
+    help.id="sb-history-help";
+    const hadChartFocus=document.activeElement===refs.detail.querySelector("svg");
+    refs.detail.replaceChildren(el("p",(fa&&fb ? fittedRatio(fa/fb) : "—")+" · "+t("fitted speedup","拟合加速比"),"sb-kpi"),
       plot(row,commits,a,b),caption(t("µs per physics step · corrected build measurements (green) and fitted levels (ochre).",
-      "纵轴为每物理步的微秒数。绿色是各构建的漂移校正测量，赭色是拟合平台。")),metrics(lines));
+      "纵轴为每物理步的微秒数。绿色是各构建的漂移校正测量，赭色是拟合平台。")),help,metrics(lines));
+    if (hadChartFocus) refs.detail.querySelector("svg").focus({preventScroll:true});
     const october=link(t("October gripper","十月夹爪"),url({a:"ea5e711c1",b:"871e3725b",scene:"flex_gripper"}));
     const november=link(t("November gripper","十一月夹爪"),url({a:"8347901f3",b:"8892bf44b",scene:"flex_gripper"}));
     const nav=el("p",null,"sb-links");

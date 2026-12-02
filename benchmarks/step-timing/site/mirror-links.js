@@ -15,8 +15,8 @@ function refreshSources() {
   state.set("b", b);
   sourceLinks.replaceChildren(
     makeLink("DexLab", "../../" + lang + "/latest/step-timing.html#" + state),
-    "  ·  ", makeLink("A · " + a + " JSON", "raw/" + a + ".json"),
-    "  ·  ", makeLink("B · " + b + " JSON", "raw/" + b + ".json"),
+    "  ·  ", makeLink("A · " + a + " JSON", "raw/" + a + ".json#" + state),
+    "  ·  ", makeLink("B · " + b + " JSON", "raw/" + b + ".json#" + state),
     "  ·  ", makeLink("Kevin Zakka · mjbench.org", "https://mjbench.org/" + location.hash)
   );
 }

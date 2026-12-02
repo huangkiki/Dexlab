@@ -20,7 +20,7 @@
 [![Kevin Zakka 的 mjbench 性能看板预览](../_static/research/mjbench-author-dashboard.png)](https://mjbench.org/#scene=flex_gripper&a=8347901f3&b=8892bf44b&mean=deformable)
 
 ```{raw} html
-<p><a href="../../step-timing/index.json">查看本机证据索引</a> · <a href="../../step-timing/protocol.json">冻结协议</a></p>
+<p><a href="../../step-timing/history/index.html?lang=zh#a=8347901f3&amp;b=8892bf44b&amp;scene=flex_gripper&amp;mean=deformable">冻结的作者看板</a> · <a href="../../step-timing/index.json">查看本机证据索引</a> · <a href="../../step-timing/protocol.json">冻结协议</a></p>
 ```
 
 [作者的夹爪对照](https://mjbench.org/#a=8347901f3&b=8892bf44b&scene=flex_gripper&mean=deformable) · [计时与接触数的解读](mjbench-step-timing.md)
