@@ -1,0 +1,432 @@
+{
+  "engine": "genesis",
+  "version": "1.5.0",
+  "backend": "gpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "approximate",
+  "ncon": 12.6284,
+  "nefc": 129.04425,
+  "iters": null,
+  "unavailable": {
+    "iters": "No per-step iteration count collected"
+  },
+  "evidence": {
+    "stage": "complete",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "controls_sha256": "d21f7f3c66abce9f92ae058c74cf41e1bae41ac9ce05321864badc4daadf427f",
+    "source_key": "qpos0",
+    "control_method": "Upstream testspeed.cc CtrlNoise 0.01 / 0.1",
+    "source_tendon_active_steps": 0,
+    "source_max_tendon_force": 0.0,
+    "source_compiled_tendons": [
+      {
+        "name": "hamstring_right",
+        "terms": [
+          [
+            "hip_y_right",
+            0.5
+          ],
+          [
+            "knee_right",
+            -0.5
+          ]
+        ],
+        "range": [
+          -0.3,
+          2.0
+        ]
+      },
+      {
+        "name": "hamstring_left",
+        "terms": [
+          [
+            "hip_y_left",
+            0.5
+          ],
+          [
+            "knee_left",
+            -0.5
+          ]
+        ],
+        "range": [
+          -0.3,
+          2.0
+        ]
+      }
+    ],
+    "reference_frames": [
+      {
+        "step": 1,
+        "torso_xyz_m": [
+          9.584445209221301e-06,
+          -2.5736150841890537e-07,
+          1.2819559511527794
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 10,
+        "torso_xyz_m": [
+          0.0005717466863455064,
+          -2.563205900742441e-05,
+          1.2814226724087376
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 50,
+        "torso_xyz_m": [
+          0.012909893821704169,
+          0.0001374155202731259,
+          1.2704347709344934
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 100,
+        "torso_xyz_m": [
+          -0.004454773896327713,
+          0.003963483454404661,
+          1.0296093791305743
+        ],
+        "ncon": 4
+      },
+      {
+        "step": 250,
+        "torso_xyz_m": [
+          -0.44189436641750995,
+          0.002577510546216602,
+          0.16864667444070416
+        ],
+        "ncon": 7
+      },
+      {
+        "step": 500,
+        "torso_xyz_m": [
+          -0.4549350322546073,
+          0.0020340684241774397,
+          0.15489172768039355
+        ],
+        "ncon": 13
+      },
+      {
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.48437923611339156,
+          0.01849680262717719,
+          0.08502904578801092
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 20000,
+        "torso_xyz_m": [
+          -0.51137340335649,
+          0.0011743797550503624,
+          0.1038382078617152
+        ],
+        "ncon": 13
+      }
+    ],
+    "geometry_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "torch": "2.10.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "native_static": {
+      "nbody": 17,
+      "nv": 27,
+      "ngeom": 20,
+      "source_counts": [
+        17,
+        27,
+        20
+      ]
+    },
+    "max_joint_axis_error": 0.0,
+    "max_motor_gain_error": 0.0,
+    "max_sorted_mass_error_kg": 1.5896730332087827e-07,
+    "max_named_pose_error_m": 2.1293794219195958e-07,
+    "initial_named_links": 16,
+    "initial_velocity_max_abs": 0.0,
+    "first_command_max_abs_error_Nm": 6.67747362959048e-09,
+    "replay": [
+      {
+        "step": 1,
+        "torso_xyz_m": [
+          9.585901352693327e-06,
+          -2.5736753173077886e-07,
+          1.2819559574127197
+        ]
+      },
+      {
+        "step": 10,
+        "torso_xyz_m": [
+          0.0005832358729094267,
+          -2.6078052542288788e-05,
+          1.2816126346588135
+        ]
+      },
+      {
+        "step": 50,
+        "torso_xyz_m": [
+          0.012954170815646648,
+          0.00014512374764308333,
+          1.270632028579712
+        ]
+      },
+      {
+        "step": 100,
+        "torso_xyz_m": [
+          -0.01192525401711464,
+          0.003937681205570698,
+          1.031285047531128
+        ]
+      },
+      {
+        "step": 250,
+        "torso_xyz_m": [
+          -0.31837624311447144,
+          -0.004599686712026596,
+          0.20766589045524597
+        ]
+      },
+      {
+        "step": 500,
+        "torso_xyz_m": [
+          -0.35840365290641785,
+          -0.00802160706371069,
+          0.19545075297355652
+        ]
+      },
+      {
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.3651285469532013,
+          -0.010245097801089287,
+          0.18597489595413208
+        ]
+      },
+      {
+        "step": 20000,
+        "torso_xyz_m": [
+          -0.4409656524658203,
+          -0.00388250476680696,
+          0.10063523799180984
+        ]
+      }
+    ],
+    "first_native_tendon_excursion": null,
+    "final_torso_difference_m": 0.07066174695362062,
+    "reference_tendon_active_steps": 0,
+    "native_integrator": "Euler",
+    "precision": "float32",
+    "solver_iteration_cap": 100,
+    "timing": "Single environment. Unchanged upstream OU motor commands applied and synchronized outside timing. Native step followed by device synchronization. Five resets, after first untimed whole rollout.",
+    "torso_fell": true,
+    "reference_contact_dimensions": {
+      "3": 203712,
+      "1": 55171
+    },
+    "first_reference_frictionless_contact": {
+      "step": 81,
+      "geom_indices": [
+        16,
+        6
+      ],
+      "body_names": [
+        "hand_right",
+        "thigh_right"
+      ],
+      "geom_slide_coefficients": [
+        0.7,
+        0.7
+      ]
+    },
+    "resources": {
+      "returncode": 0,
+      "effective_limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "host_peak_bytes": "1209344000",
+      "host_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "gpu_limit_mib": 14000,
+      "whole_gpu_peak_mib": 4348,
+      "host_sampling_interval_s": 0.25,
+      "gpu_sampling_interval_s": 2,
+      "gpu_budget_scope": "Sampled whole-device memory including other resident processes",
+      "service_wall_s": 618.4319618209847
+    },
+    "diagnostic_resources": {
+      "returncode": 0,
+      "effective_limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "host_peak_bytes": "1033539584",
+      "host_memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "gpu_limit_mib": 14000,
+      "whole_gpu_peak_mib": 2937,
+      "host_sampling_interval_s": 0.25,
+      "gpu_sampling_interval_s": 2,
+      "gpu_budget_scope": "Sampled whole-device memory including other resident processes",
+      "service_wall_s": 27.44939674300258
+    },
+    "initial_collision_geometry": {
+      "source_types": {
+        "plane": 1,
+        "capsule": 16,
+        "sphere": 3
+      },
+      "native_types": {
+        "plane": 1,
+        "capsule": 16,
+        "sphere": 3
+      },
+      "max_initial_position_error_m": {
+        "plane": 0.0,
+        "capsule": 2.2363991600061362e-07,
+        "sphere": 1.163482665766935e-07
+      },
+      "max_shape_parameter_error": {
+        "plane": 0.0,
+        "capsule": 0.0,
+        "sphere": 0.0
+      },
+      "collision_mask_mismatches": 0,
+      "controls_sha256": "d21f7f3c66abce9f92ae058c74cf41e1bae41ac9ce05321864badc4daadf427f",
+      "model_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+      "native_counters": {
+        "ncon": {
+          "sampled_steps": 20000,
+          "steps": 20000,
+          "mean": 12.6284,
+          "max": 17,
+          "checkpoints": {
+            "1": 8,
+            "10": 8,
+            "50": 8,
+            "100": 2,
+            "250": 8,
+            "500": 11,
+            "1000": 13,
+            "20000": 13
+          }
+        },
+        "nefc": {
+          "sampled_steps": 20000,
+          "steps": 20000,
+          "mean": 129.04425,
+          "max": 173,
+          "checkpoints": {
+            "1": 80,
+            "10": 80,
+            "50": 80,
+            "100": 22,
+            "250": 81,
+            "500": 114,
+            "1000": 132,
+            "20000": 133
+          }
+        }
+      }
+    },
+    "torso_separation_at_checkpoints": [
+      {
+        "step": 1,
+        "torso_separation_m": 6.4270711214502886e-09
+      },
+      {
+        "step": 10,
+        "torso_separation_m": 0.00019030989667384222
+      },
+      {
+        "step": 50,
+        "torso_separation_m": 0.00020231274690171003
+      },
+      {
+        "step": 100,
+        "torso_separation_m": 0.0076561480902430055
+      },
+      {
+        "step": 250,
+        "torso_separation_m": 0.12973333481868812
+      },
+      {
+        "step": 500,
+        "torso_separation_m": 0.10518772904247531
+      },
+      {
+        "step": 1000,
+        "torso_separation_m": 0.1588612236235441
+      },
+      {
+        "step": 20000,
+        "torso_separation_m": 0.07066174695362062
+      }
+    ],
+    "first_checkpoint_above_one_cm": 250,
+    "contact_definition": "Genesis collider n_contacts, after each step in an untimed replay.",
+    "constraint_definition": "Genesis constraint solver n_constraints (native rows), after each step in an untimed replay.",
+    "contact_law_basis": {
+      "source": "MuJoCo contact.dim == 1 in the same-input replay.",
+      "importer": "Genesis 1.5.0 genesis/utils/mjcf.py parse_geom stores geom friction[0] regardless of condim.",
+      "native_rule": "Genesis 1.5.0 rigid/collider/contact.py uses max(mu_a, mu_b, 0.01) for sliding friction.",
+      "scope": "The contact models differ. Each solver determines its own contact events and final poses."
+    }
+  },
+  "samples_us": [
+    798.2619074500001,
+    778.1921720500001,
+    793.7840562,
+    780.61561485,
+    791.95294255
+  ],
+  "reason_en": "At step 81 MuJoCo's hand–thigh contact constrains only the normal direction. Genesis retains both bodies' 0.7 sliding coefficients. Both humanoids fall, with a final torso separation of 7.1 cm.",
+  "reason_zh": "MuJoCo 在第 81 步首次出现手碰大腿，两者之间只限制法向运动。Genesis 为这两处保留 0.7 的滑动摩擦系数。两边都倒地，末帧躯干相距 7.1 厘米。"
+}
