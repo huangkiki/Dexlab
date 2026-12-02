@@ -27,7 +27,7 @@ def probe(scene, roots):
     return result, path
 
 
-def import_asset(result,path):
+def import_asset(result, path):
     task = unreal.AssetImportTask()
     task.filename = str(path)
     task.destination_path = "/Game/DexLabAdmission/" + result["scene"]
@@ -49,10 +49,14 @@ destination = (
     Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()))
     / "mjbench-imports.json"
 )
-workloads = [s for s in json.loads((root / "config/scenes.json").read_text())["scenes"] if s["kind"]=="workload"]
-readbacks = [probe(s,roots) for s in workloads]
-output = [item for item,_ in readbacks]
-destination.write_text(json.dumps(output, indent=2)+"\n")
+workloads = [
+    s
+    for s in json.loads((root / "config/scenes.json").read_text())["scenes"]
+    if s["kind"] == "workload"
+]
+readbacks = [probe(s, roots) for s in workloads]
+output = [item for item, _ in readbacks]
+destination.write_text(json.dumps(output, indent=2) + "\n")
 for row, source_path in readbacks:
     import_asset(row, source_path)
-    destination.write_text(json.dumps(output, indent=2)+"\n")
+    destination.write_text(json.dumps(output, indent=2) + "\n")

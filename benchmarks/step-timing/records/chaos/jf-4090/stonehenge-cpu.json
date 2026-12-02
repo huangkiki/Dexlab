@@ -1560,7 +1560,7 @@
         "qw": "6.12323426293e-17"
       }
     ],
-    "contact_definition": "Enabled Chaos manifold points with IsManifoldPointActive. Each per-step sample follows WaitPhysScenes and EndFrame; the MuJoCo reference counts nonpositive-distance contacts.",
+    "contact_definition": "Enabled Chaos manifold points with IsManifoldPointActive. Each per-step sample follows WaitPhysScenes and EndFrame. The MuJoCo reference counts nonpositive-distance contacts.",
     "native_observation": {
       "event": "ball/stone contact",
       "first_event_step": 45,

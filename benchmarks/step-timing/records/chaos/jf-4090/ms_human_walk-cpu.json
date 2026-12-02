@@ -1,0 +1,95 @@
+{
+  "engine": "chaos",
+  "version": "5.8.4",
+  "backend": "cpu",
+  "scene": "ms_human_walk",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 3990,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "UE 5.8.4 Editor native model import",
+    "source_sha256": "fa20705cfef31743a65fd5ef453b1cef25dac881207fd991702102bf7490f0b2",
+    "required_counts": {
+      "nbody": 82,
+      "ngeom": 221,
+      "nv": 85,
+      "nu": 700,
+      "nq": 86,
+      "nsensor": 163,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 700,
+      "neq": 42
+    },
+    "control": "policy",
+    "initial_keyframe": "init",
+    "source_import": {
+      "scene": "ms_human_walk",
+      "source": "repo:scenes/ms_human_walk.xml",
+      "sha256": "fa20705cfef31743a65fd5ef453b1cef25dac881207fd991702102bf7490f0b2",
+      "interchange_can_translate_asset": false,
+      "interchange_can_translate_scene": false,
+      "returned_assets": [],
+      "imported_paths": []
+    },
+    "asset_tools_diagnostic": "Unknown extension 'xml'.",
+    "resource_cgroup": {
+      "memory.max": [
+        "17179869184"
+      ],
+      "memory.peak": [
+        "4508672000"
+      ],
+      "memory.events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0"
+      ],
+      "memory.swap.max": [
+        "0"
+      ],
+      "cpu.max": [
+        "400000 100000"
+      ],
+      "cpu.stat": [
+        "usage_usec 214528555",
+        "user_usec 147774669",
+        "system_usec 66753885",
+        "core_sched.force_idle_usec 0",
+        "nr_periods 1845",
+        "nr_throttled 0",
+        "throttled_usec 0",
+        "nr_bursts 0",
+        "burst_usec 0"
+      ],
+      "pids.max": [
+        "192"
+      ],
+      "pids.peak": [
+        "51"
+      ],
+      "io.max": [
+        "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "8:0 rbps=67108864 wbps=33554432 riops=max wiops=max"
+      ],
+      "io.stat": [
+        "259:0 rbytes=260931584 wbytes=188043264 rios=3657 wios=1790 dbytes=0 dios=0",
+        "8:0 rbytes=1722765312 wbytes=0 rios=44817 wios=0 dbytes=0 dios=0"
+      ]
+    },
+    "native_physics_steps": 0,
+    "attempt": "Interchange queried both asset and scene translators, then AssetTools executed an automated import task on the full source file and its available assets.",
+    "next_check": "Build a native model of the 700 muscle/tendon actuators and original tracking-policy inputs. Verify the initial state and key events against the source replay before admitting physics timing."
+  },
+  "reason_en": "UE 5.8.4 opened the import task for this MJCF and returned zero assets. A native port must supply the 700 muscle/tendon actuators and original tracking-policy inputs.",
+  "reason_zh": "UE 5.8.4 对这份 MJCF 执行导入后返回 0 个资产。接入这个场景还需要构建并核对700 组肌肉／肌腱执行器及原跟踪策略输入。",
+  "samples_us": [],
+  "ncon": null,
+  "nefc": null,
+  "iters": null
+}

@@ -1,0 +1,95 @@
+{
+  "engine": "chaos",
+  "version": "5.8.4",
+  "backend": "cpu",
+  "scene": "aloha_pot",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 2800,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "UE 5.8.4 Editor native model import",
+    "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+    "required_counts": {
+      "nbody": 25,
+      "ngeom": 127,
+      "nv": 34,
+      "nu": 14,
+      "nq": 37,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 2
+    },
+    "control": "targets",
+    "initial_keyframe": "test",
+    "source_import": {
+      "scene": "aloha_pot",
+      "source": "repo:scenes/aloha/pot.xml",
+      "sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+      "interchange_can_translate_asset": false,
+      "interchange_can_translate_scene": false,
+      "returned_assets": [],
+      "imported_paths": []
+    },
+    "asset_tools_diagnostic": "Unknown extension 'xml'.",
+    "resource_cgroup": {
+      "memory.max": [
+        "17179869184"
+      ],
+      "memory.peak": [
+        "4508672000"
+      ],
+      "memory.events": [
+        "low 0",
+        "high 0",
+        "max 0",
+        "oom 0",
+        "oom_kill 0",
+        "oom_group_kill 0"
+      ],
+      "memory.swap.max": [
+        "0"
+      ],
+      "cpu.max": [
+        "400000 100000"
+      ],
+      "cpu.stat": [
+        "usage_usec 214528555",
+        "user_usec 147774669",
+        "system_usec 66753885",
+        "core_sched.force_idle_usec 0",
+        "nr_periods 1845",
+        "nr_throttled 0",
+        "throttled_usec 0",
+        "nr_bursts 0",
+        "burst_usec 0"
+      ],
+      "pids.max": [
+        "192"
+      ],
+      "pids.peak": [
+        "51"
+      ],
+      "io.max": [
+        "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "8:0 rbps=67108864 wbps=33554432 riops=max wiops=max"
+      ],
+      "io.stat": [
+        "259:0 rbytes=260931584 wbytes=188043264 rios=3657 wios=1790 dbytes=0 dios=0",
+        "8:0 rbytes=1722765312 wbytes=0 rios=44817 wios=0 dbytes=0 dios=0"
+      ]
+    },
+    "native_physics_steps": 0,
+    "attempt": "Interchange queried both asset and scene translators, then AssetTools executed an automated import task on the full source file and its available assets.",
+    "next_check": "Build a native model of the two finger couplers, all 14 actuators, contact geometry and 2,800 recorded target rows. Verify the initial state and key events against the source replay before admitting physics timing."
+  },
+  "reason_en": "UE 5.8.4 opened the import task for this MJCF and returned zero assets. A native port must supply the two finger couplers, all 14 actuators, contact geometry and 2,800 recorded target rows.",
+  "reason_zh": "UE 5.8.4 对这份 MJCF 执行导入后返回 0 个资产。接入这个场景还需要构建并核对两组手指耦合、14 个执行器、接触几何，以及 2,800 行双臂指令。",
+  "samples_us": [],
+  "ncon": null,
+  "nefc": null,
+  "iters": null
+}

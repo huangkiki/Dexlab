@@ -620,7 +620,7 @@
         "qw": "1"
       }
     ],
-    "contact_definition": "Enabled Chaos manifold points with IsManifoldPointActive. Each per-step sample follows WaitPhysScenes and EndFrame; the MuJoCo reference counts nonpositive-distance contacts.",
+    "contact_definition": "Enabled Chaos manifold points with IsManifoldPointActive. Each per-step sample follows WaitPhysScenes and EndFrame. The MuJoCo reference counts nonpositive-distance contacts.",
     "native_observation": {
       "event": "box/side-wall contact",
       "first_event_step": 333,
@@ -8826,7 +8826,7 @@
       200,
       0.1257333400861082
     ],
-    "sequence": "Source reset matched. The first box has moved 0.126 m away from the reference by step 200, before wall contact. Chaos first generates an active wall manifold at 333; MuJoCo reports nonpositive-distance contact at 370. At the final step 11 Chaos box centers and 5 source box centers are outside the wall faces.",
+    "sequence": "Source reset matched. The first box has moved 0.126 m away from the reference by step 200, before wall contact. Chaos first generates an active wall manifold at 333. MuJoCo reports nonpositive-distance contact at 370. At the final step 11 Chaos box centers and 5 source box centers are outside the wall faces.",
     "next_control": "Measure signed surface separations and normal impulses over the first floor and wall encounter."
   },
   "reason_en": "Chaos first observed box/side-wall contact at step 333, versus MuJoCo step 370. The final centers of the first dynamic body differ by 26.146 m.",

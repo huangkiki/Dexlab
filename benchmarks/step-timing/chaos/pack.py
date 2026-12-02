@@ -109,6 +109,16 @@ def pack_primitive(batch, model, destination):
             initial_errors["inertia_relative"] = max(
                 initial_errors["inertia_relative"], abs(observed - expected) / expected
             )
+    tolerances = {
+        "position_m": 1e-6,
+        "velocity_m_s": 1e-5,
+        "angular_velocity_rad_s": 1e-5,
+        "quaternion_component": 1e-6,
+        "mass_relative": 1e-5,
+        "inertia_relative": 1e-5,
+    }
+    if any(initial_errors[key] > limit for key, limit in tolerances.items()):
+        raise ValueError(f"Rigid reset admission failed: {dict(initial_errors)}")
     by_step = defaultdict(list)
     for row in table(data("trace")):
         by_step[int(row["step"])].append(vector(row, ("px", "py", "pz")))
@@ -184,7 +194,7 @@ def pack_primitive(batch, model, destination):
         static_bodies=len(spec["bodies"]) - len(bodies),
         initial_maximum_errors=initial_errors,
         initial_native_state=initial,
-        contact_definition="Enabled Chaos manifold points with IsManifoldPointActive. Each per-step sample follows WaitPhysScenes and EndFrame; the MuJoCo reference counts nonpositive-distance contacts.",
+        contact_definition="Enabled Chaos manifold points with IsManifoldPointActive. Each per-step sample follows WaitPhysScenes and EndFrame. The MuJoCo reference counts nonpositive-distance contacts.",
         native_observation=dict(
             event=ref["event"],
             first_event_step=first,
@@ -232,7 +242,7 @@ def pack_primitive(batch, model, destination):
     )
     e["first_shared_checkpoint_with_center_gap_over_10cm"] = step_gap
     e["sequence"] = (
-        f"Source reset matched. The first box has moved {step_gap[1]:.3f} m away from the reference by step {step_gap[0]}, before wall contact. Chaos first generates an active wall manifold at {first}; MuJoCo reports nonpositive-distance contact at {ref['first_event_step']}. At the final step {at_end['box_centers_past_wall_outer_face']} Chaos box centers and {ref_end['box_centers_past_wall_outer_face']} source box centers are outside the wall faces."
+        f"Source reset matched. The first box has moved {step_gap[1]:.3f} m away from the reference by step {step_gap[0]}, before wall contact. Chaos first generates an active wall manifold at {first}. MuJoCo reports nonpositive-distance contact at {ref['first_event_step']}. At the final step {at_end['box_centers_past_wall_outer_face']} Chaos box centers and {ref_end['box_centers_past_wall_outer_face']} source box centers are outside the wall faces."
         if name == "boxpile"
         else f"The ball starts on the same path. The first active Chaos sphere/stone manifold appears at step {first}, and the MuJoCo nonpositive-distance pair at {ref['first_event_step']}. By the next common sampled state (step {step_gap[0]}) the centers differ by {step_gap[1]:.3f} m. The final ball centers differ by {drift:.3f} m."
     )
