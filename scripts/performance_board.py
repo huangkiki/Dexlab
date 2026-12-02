@@ -175,7 +175,9 @@ def summarize(path, record):
                 [f["step"], f["z_m"]["lid"], f["z_m"]["carrot"]]
                 for f in evidence["replay"]["frames"]
             ]
-        elif record["engine"] == "mujoco" and record["version"] == "4.0.1":
+        elif (record["engine"], record["version"], record["machine"]) == (
+            "mujoco", "4.0.1", "i9-14900k-rtx4090"
+        ):
             ref = read(SOURCE / "aloha/reference.json")
             if ref["model_sha256"] != record.get("model_xml_sha256"):
                 raise ValueError("ALOHA untimed replay and timed model do not match")

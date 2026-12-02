@@ -89,7 +89,7 @@
   const empty = t("No record for this device","该设备暂无记录");
   function sourceControls(historyMode) {
     refs.sources.replaceChildren(
-      button(t("DexLab · local","DexLab · 本机"),!historyMode,()=>set({source:"local",scene:"boxpile"})),
+      button(t("DexLab measurements","DexLab 实测"),!historyMode,()=>set({source:"local",scene:"boxpile"})),
       button(t("MuJoCo · upstream history","MuJoCo · 作者历史"),historyMode,()=>set({source:"history",scene:"flex_gripper"})));
   }
   function alohaReplay(a,b) {
@@ -192,12 +192,16 @@
   function local(state, scene) {
     const device = state.get("device")==="gpu" ? "gpu" : "cpu";
     const latestFirst=(a,b)=>String(b.version).localeCompare(String(a.version),"en",{numeric:true});
-    const available = index.records.filter(r=>r.scene===scene && r.backend===device).sort(latestFirst);
+    const machines=[...new Set(index.records.map(r=>r.machine))].sort();
+    const linked=index.records.find(r=>r.path===state.get("la") || r.path===state.get("lb"));
+    const machine=machines.includes(state.get("machine")) ? state.get("machine") : linked?.machine || index.protocol.machine;
+    const hostRecords=index.records.filter(r=>r.machine===machine);
+    const available = hostRecords.filter(r=>r.scene===scene && r.backend===device).sort(latestFirst);
     const choose = (key, preferred, fallback) => available.find(r=>r.path===state.get(key))
       || available.find(r=>r.engine===preferred) || fallback;
     const a = choose("la", "mujoco", available[0]);
     const b = available.length > 1 ? choose("lb", "bullet", available.find(r=>r!==a)) : null;
-    remember({source:"local",scene,device,view:scene==="aloha_pot" ? state.get("view") : null,la:a?.path || null,lb:b?.path || null});
+    remember({source:"local",scene,device,machine,view:scene==="aloha_pot" ? state.get("view") : null,la:a?.path || null,lb:b?.path || null});
     const title = r => names[r.engine]+" "+r.version + (r.native_backend ? " · "+r.native_backend : "");
     const options = available.map(r=>[r.path,title(r)]);
     const controls = el("div",null,"sb-controls");
@@ -205,6 +209,10 @@
       field(t("Scene","场景"),index.scenes.map(s=>[s.name,sceneName(s.name)]),scene,
         v=>set({scene:v,la:null,lb:null})),
       field("A",options,a?.path,v=>set({la:v})),field("B",available.length>1 ? options : [],b?.path,v=>set({lb:v})));
+    if (machines.length>1) {
+      controls.append(field(t("Test machine","测试主机"),machines.map(id=>[id,id===index.protocol.machine ? t("Host 01 · i9-14900K","主机 01 · i9-14900K") : id.endsWith("host02") ? t("Host 02 · i9-14900K","主机 02 · i9-14900K") : id]),
+        machine,v=>set({machine:v,la:null,lb:null})));
+    }
     const overview = el("button",t("View 10 × 12 coverage","查看 10 × 12 覆盖表"),"sb-jump");
     overview.type="button";
     overview.onclick=()=>{refs.matrix.tabIndex=-1;refs.matrix.focus();refs.matrix.scrollIntoView({block:"start"});};
@@ -281,7 +289,7 @@
     refs.detail.replaceChildren(...summary);
     const examples=el("p",null,"sb-links");
     for (const [s,e] of [["boxpile","bullet"],["stonehenge","physx"],["aloha_pot","genesis"],["aloha_pot","drake"]]) {
-      const pair=["mujoco",e].map(engine=>index.records.find(r=>r.engine===engine && r.scene===s
+      const pair=["mujoco",e].map(engine=>hostRecords.find(r=>r.engine===engine && r.scene===s
         && r.version===index.protocol.engines[engine] && r.backend==="cpu" && Number.isFinite(r.us)));
       if (pair.every(Boolean)) {
         examples.append(link(sceneName(s)+" · "+names[e],
@@ -297,11 +305,11 @@
     const cells = Object.keys(index.protocol.engines).map(engine=>{
       const row=[names[engine]];
       for (const s of workloads) {
-        const group=index.records.filter(r=>r.engine===engine && r.scene===s.name && r.backend===device);
+        const group=hostRecords.filter(r=>r.engine===engine && r.scene===s.name && r.backend===device);
         const selected = [b,a].find(p=>p && p.engine===engine && p.scene===s.name);
         const r=selected || group.sort(latestFirst)[0];
         if (!r) { row.push("—"); continue; }
-        const peer=index.records.find(candidate=>candidate.engine===a?.engine && candidate.version===a?.version
+        const peer=hostRecords.find(candidate=>candidate.engine===a?.engine && candidate.version===a?.version
           && candidate.backend===device && candidate.scene===s.name);
         const cell=link(r.status==="measured" ? number(r.us,1) : statuses[r.status],
           url({source:"local",scene:s.name,device,lb:r.path,la:peer?.path || null}));
@@ -312,11 +320,22 @@
       }
       return row;
     });
-    const totals=Object.entries(index.outcomes || {}).map(([key,count])=>statuses[key]+" "+count);
+    const hostCounts={measured:0, approximate:0, diverged:0, blocked:0};
+    for (const engine of Object.keys(index.protocol.engines)) {
+      for (const workload of workloads) {
+        const rows=hostRecords.filter(r=>r.engine===engine && r.scene===workload.name);
+        const best=Object.keys(hostCounts).find(key=>rows.some(row=>row.status===key));
+        if (best) hostCounts[best]++;
+      }
+    }
+    const hostReviewed=Object.values(hostCounts).reduce((sum,n)=>sum+n,0);
+    const summaryCounts=counts=>Object.entries(counts).map(([key,n])=>statuses[key]+" "+n).join(" / ");
+    const totals=summaryCounts(index.outcomes || {});
     refs.matrix.replaceChildren(el("h3",t("Coverage by scene","按任务查看覆盖")),
-      caption(t("Across CPU and GPU, each engine–scene pair counts once","合并 CPU 和 GPU 后，每个引擎与任务组合只计一次")+" · "+totals.join(" / ")),
-      caption(t("Select a cell to inspect its evidence. Measured values are µs per step. A dash means no record for this device.",
-        "点格子查看该引擎的证据。实测数字的单位是 µs/步，横线表示该设备暂无记录。")),
+      caption(t("On the selected machine","所选主机已有记录")+" "+hostReviewed+" / "+index.expected+" · "+summaryCounts(hostCounts)),
+      caption(t("Across all machines and devices, each engine–scene pair counts once","汇总所有主机和设备后，每个引擎与任务组合只计一次")+" · "+totals),
+      caption(t("Select a cell to inspect its evidence. Measured values are µs per step. A dash means no record on this machine and device.",
+        "点格子查看该引擎的证据。实测数字的单位是 µs/步，横线表示该主机和设备组合暂无记录。")),
       table([t("Engine","引擎"),...workloads.map(s=>sceneName(s.name))],cells),
       caption(t("Measured runs passed the recorded workload checks. Approximate ports changed part of the model or contact sequence. Diverged replays crossed a motion check. Blocked ports stopped before a usable run.",
         "实测表示通过了该任务已记录的核对。近似表示模型或接触过程有已知差异。行为偏差表示回放越过了运动检查的界限。受阻项记录了得到可用运行结果前遇到的问题。")),

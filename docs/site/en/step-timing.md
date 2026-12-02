@@ -35,4 +35,6 @@ The upstream history comes from Kevin Zakka’s mjbench snapshot `99ba1d5`. The 
 
 The upstream model named `humanoid100` contains one humanoid and 100 free objects. Twelve workloads form the ten-engine coverage table. Six additional MuJoCo configurations are available in the scene selector. Contact counts, constraint rows and iterations follow each backend’s native definition. A dash denotes a missing reading. When a port changes the inputs, control or motion, its evidence records the earliest observed discrepancy and the next check. Contact-force accuracy requires a separate experiment with a reference force.
 
+Host 01 and Host 02 both use an i9-14900K and RTX 4090. The test-machine selector keeps A/B, the coverage table and their raw records on the same host. Host 02 independently repeated the 12 workloads and six algorithm configurations. All four policy rollouts returned the same final state hashes as Host 01.
+
 Local measurements use pinned cores on a shared desktop. Raw JSON preserves the independent samples for each stable release. The upstream series uses paired reference builds on a dedicated host to correct drift.

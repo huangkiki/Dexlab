@@ -1,0 +1,37 @@
+{
+  "effective_limits": {
+    "memory.max": "8589934592",
+    "memory.swap.max": "0",
+    "cpu.max": "400000 100000",
+    "pids.max": "256",
+    "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+    "cpuset.cpus.effective": "8,10,12,14"
+  },
+  "initial": {
+    "memory.peak": "6144000",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 44235\nuser_usec 29810\nsystem_usec 14424\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.peak": "6",
+    "io.stat": "259:0"
+  },
+  "final": {
+    "memory.peak": "724930560",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 71993450\nuser_usec 70988360\nsystem_usec 1005090\ncore_sched.force_idle_usec 0\nnr_periods 712\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.peak": "21",
+    "io.stat": "259:0 rbytes=35430400 wbytes=135168 rios=1044 wios=17 dbytes=0 dios=0"
+  },
+  "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+  "cpu_affinity": [
+    8,
+    10,
+    12,
+    14
+  ],
+  "timeout_s": 1500,
+  "state": "completed",
+  "returncode": 0,
+  "wall_s": 71.07280147215351,
+  "scope": "Whole CPU batch including setup and model loads. Per-step latency comes from each native runner.",
+  "source_receipt_sha256": "67cf38348e50fb5c7a8bef9d3074d44b01eff40123dfdbdd7ef887ba469440b3"
+}

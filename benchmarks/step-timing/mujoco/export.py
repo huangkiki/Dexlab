@@ -26,7 +26,7 @@ def main():
 
     receipt_path = args.batch / "receipt.json"
     receipt = read(receipt_path)
-    telemetry = receipt["telemetry"]
+    telemetry = receipt.get("telemetry", receipt)
     if (receipt["state"], receipt["returncode"], telemetry["state"], telemetry["returncode"]) != ("completed", 0, "completed", 0):
         raise ValueError("Run did not complete under the declared resource limits")
     if not telemetry["final"] or telemetry["effective_limits"]["memory.swap.max"] != "0":
@@ -63,14 +63,19 @@ def main():
         "profile", "effective_service_properties", "effective_limits", "initial", "final",
         "initial_pressure", "final_pressure",
         "started_at_unix_s", "sampled_peak_cpu_cores", "sampled_peak_read_bytes_s",
-        "sampled_peak_write_bytes_s", "sampling_interval_s")}
+        "sampled_peak_write_bytes_s", "sampling_interval_s", "image", "cpu_affinity", "timeout_s") if key in telemetry}
     summary.update(state=receipt["state"], returncode=receipt["returncode"], wall_s=receipt["wall_s"],
                    scope="Whole CPU batch including setup and model loads. Per-step latency comes from each native runner.",
-                   source_receipt_sha256=hashlib.sha256(receipt_path.read_bytes()).hexdigest(),
-                   resource_plan=receipt["resource_plan"], admission=telemetry["admission"])
+                   source_receipt_sha256=hashlib.sha256(receipt_path.read_bytes()).hexdigest())
+    if "resource_plan" in receipt:
+        summary["resource_plan"] = receipt["resource_plan"]
+    if "admission" in telemetry:
+        summary["admission"] = telemetry["admission"]
     args.records.mkdir(parents=True, exist_ok=True)
     args.summary.parent.mkdir(parents=True, exist_ok=True)
     for name, record in actual.items():
+        if record["status"] == "measured":
+            record["series_id"] = "/".join(record[k] for k in ("protocol", "machine", "engine", "backend", "scene"))
         write(args.records / f"{name}.json", record)
     write(args.summary, summary)
     print(f"Exported {len(actual)} verified scene records")

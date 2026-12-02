@@ -56,6 +56,29 @@ class TestStepTiming(unittest.TestCase):
                 [v["us_per_step"] for v in r["native_samples"]], r["samples_us"]
             )
 
+    def test_second_host_reran_the_same_inputs_in_an_independent_series(self):
+        root = board.SOURCE / "records/mujoco"
+        paths = sorted((root / "jf-4090").glob("*.json"))
+        self.assertEqual({p.name for p in paths}, {p.name for p in root.glob("*.json")})
+        count = 0
+        for path in paths:
+            prior, rerun = board.read(root / path.name), board.read(path)
+            for key in ("model_xml_sha256", "core_sha256", "benchmark_sha", "steps",
+                        "timestep_s", "ncon", "nefc", "runner_source_sha256"):
+                self.assertEqual(prior[key], rerun[key], (path, key))
+            self.assertNotEqual(prior["machine"], rerun["machine"])
+            item = board.summarize(path.relative_to(board.SOURCE).as_posix(), rerun)
+            self.assertIn(rerun["machine"], item["series_id"])
+            count += item["sample_count"]
+            if prior["runner"] == "policy":
+                self.assertEqual({r["state_hash"] for r in rerun["native_samples"]},
+                                 {r["state_hash"] for r in prior["native_samples"]})
+        self.assertEqual(count, 86)
+        receipt = board.read(board.SOURCE / "mujoco/host02-receipt.json")
+        self.assertEqual((receipt["state"], receipt["returncode"]), ("completed", 0))
+        self.assertEqual(receipt["effective_limits"]["memory.swap.max"], "0")
+        self.assertGreater(int(receipt["final"]["memory.peak"]), 0)
+
     def test_every_frozen_workload_has_a_reviewable_engine_record(self):
         protocol = board.read(board.SOURCE / "protocol.json")
         with tarfile.open(board.ARCHIVE) as source:
