@@ -22,9 +22,267 @@
     "source_first_drop": null,
     "source_tracking": {
       "signed_turns": 6.255402614997767,
+      "mean_angular_speed_rad_s": 1.9651926900523364,
       "mean_target_error_mm": 2.0854922132166425,
       "max_target_error_mm": 13.918496640786772,
-      "control_ticks": 1000
+      "control_ticks": 1000,
+      "trajectory": [
+        {
+          "step": 10,
+          "turns": 0.0,
+          "angular_speed_rad_s": null
+        },
+        {
+          "step": 200,
+          "turns": 0.02824175743757132,
+          "angular_speed_rad_s": 0.44600965152487015
+        },
+        {
+          "step": 400,
+          "turns": 0.10833632110771775,
+          "angular_speed_rad_s": 2.2724129591742193
+        },
+        {
+          "step": 600,
+          "turns": 0.2740734258595872,
+          "angular_speed_rad_s": 1.335924294088775
+        },
+        {
+          "step": 800,
+          "turns": 0.4064693068635304,
+          "angular_speed_rad_s": 1.3112338108644206
+        },
+        {
+          "step": 1000,
+          "turns": 0.5280150922301263,
+          "angular_speed_rad_s": 2.0881640659498935
+        },
+        {
+          "step": 1200,
+          "turns": 0.6413920639383658,
+          "angular_speed_rad_s": 2.6735319809565894
+        },
+        {
+          "step": 1400,
+          "turns": 0.7812183315473065,
+          "angular_speed_rad_s": 1.334102217913813
+        },
+        {
+          "step": 1600,
+          "turns": 0.91060313322503,
+          "angular_speed_rad_s": 1.90366463563727
+        },
+        {
+          "step": 1800,
+          "turns": 1.0316956866462126,
+          "angular_speed_rad_s": 2.5214651273303357
+        },
+        {
+          "step": 2000,
+          "turns": 1.1700469107630727,
+          "angular_speed_rad_s": 3.155917951779852
+        },
+        {
+          "step": 2200,
+          "turns": 1.293544652830743,
+          "angular_speed_rad_s": 1.2955668521058783
+        },
+        {
+          "step": 2400,
+          "turns": 1.4210402278991412,
+          "angular_speed_rad_s": 1.705981431024295
+        },
+        {
+          "step": 2600,
+          "turns": 1.5420998899053633,
+          "angular_speed_rad_s": 0.17384036203198505
+        },
+        {
+          "step": 2800,
+          "turns": 1.6687010631895831,
+          "angular_speed_rad_s": 1.7236735959306415
+        },
+        {
+          "step": 3000,
+          "turns": 1.7977872492466715,
+          "angular_speed_rad_s": 1.8727408859392725
+        },
+        {
+          "step": 3200,
+          "turns": 1.9267191185016155,
+          "angular_speed_rad_s": 1.7119645404963357
+        },
+        {
+          "step": 3400,
+          "turns": 2.0627559448278974,
+          "angular_speed_rad_s": 4.146275836811064
+        },
+        {
+          "step": 3600,
+          "turns": 2.1897264147055355,
+          "angular_speed_rad_s": 3.103304755124281
+        },
+        {
+          "step": 3800,
+          "turns": 2.3107786078745556,
+          "angular_speed_rad_s": 1.5813272858212102
+        },
+        {
+          "step": 4000,
+          "turns": 2.4341927336596534,
+          "angular_speed_rad_s": 1.5414937316929667
+        },
+        {
+          "step": 4200,
+          "turns": 2.5505264369939225,
+          "angular_speed_rad_s": 1.3033939686348361
+        },
+        {
+          "step": 4400,
+          "turns": 2.6853670443519455,
+          "angular_speed_rad_s": 1.7243957684890177
+        },
+        {
+          "step": 4600,
+          "turns": 2.813419873126638,
+          "angular_speed_rad_s": 1.7385058515280605
+        },
+        {
+          "step": 4800,
+          "turns": 2.94171861479823,
+          "angular_speed_rad_s": 1.5340100051494332
+        },
+        {
+          "step": 5000,
+          "turns": 3.084914404670011,
+          "angular_speed_rad_s": 1.3223781947665714
+        },
+        {
+          "step": 5200,
+          "turns": 3.199986389511743,
+          "angular_speed_rad_s": 1.4123172371570902
+        },
+        {
+          "step": 5400,
+          "turns": 3.3255642573991455,
+          "angular_speed_rad_s": 1.8295529847160097
+        },
+        {
+          "step": 5600,
+          "turns": 3.4498301200874124,
+          "angular_speed_rad_s": 1.6930060640266476
+        },
+        {
+          "step": 5800,
+          "turns": 3.5650150478599487,
+          "angular_speed_rad_s": 1.9898080005493313
+        },
+        {
+          "step": 6000,
+          "turns": 3.7032632307283735,
+          "angular_speed_rad_s": 2.2239606153465985
+        },
+        {
+          "step": 6200,
+          "turns": 3.830519228617628,
+          "angular_speed_rad_s": 2.25344173501707
+        },
+        {
+          "step": 6400,
+          "turns": 3.9558445537608384,
+          "angular_speed_rad_s": 1.453260279208557
+        },
+        {
+          "step": 6600,
+          "turns": 4.09763430983505,
+          "angular_speed_rad_s": 1.6018686623738176
+        },
+        {
+          "step": 6800,
+          "turns": 4.22819861481205,
+          "angular_speed_rad_s": 1.7577410819907158
+        },
+        {
+          "step": 7000,
+          "turns": 4.3468450916673165,
+          "angular_speed_rad_s": 1.969416674842428
+        },
+        {
+          "step": 7200,
+          "turns": 4.46907621521554,
+          "angular_speed_rad_s": 2.332525410244024
+        },
+        {
+          "step": 7400,
+          "turns": 4.587520712879328,
+          "angular_speed_rad_s": 2.9226369973162747
+        },
+        {
+          "step": 7600,
+          "turns": 4.723720192388206,
+          "angular_speed_rad_s": 2.118966782137832
+        },
+        {
+          "step": 7800,
+          "turns": 4.845289388027997,
+          "angular_speed_rad_s": 2.0587890224804895
+        },
+        {
+          "step": 8000,
+          "turns": 4.971609421083649,
+          "angular_speed_rad_s": 1.6668623814620531
+        },
+        {
+          "step": 8200,
+          "turns": 5.110639088479488,
+          "angular_speed_rad_s": 1.305044238339903
+        },
+        {
+          "step": 8400,
+          "turns": 5.226712061316503,
+          "angular_speed_rad_s": 1.9611319334416066
+        },
+        {
+          "step": 8600,
+          "turns": 5.369989149456665,
+          "angular_speed_rad_s": 3.0651780446540045
+        },
+        {
+          "step": 8800,
+          "turns": 5.499130861940383,
+          "angular_speed_rad_s": 2.790176460509741
+        },
+        {
+          "step": 9000,
+          "turns": 5.617787761117768,
+          "angular_speed_rad_s": 1.802278027552262
+        },
+        {
+          "step": 9200,
+          "turns": 5.744685970245603,
+          "angular_speed_rad_s": 2.248268873348991
+        },
+        {
+          "step": 9400,
+          "turns": 5.8737874096432945,
+          "angular_speed_rad_s": 3.497863012839275
+        },
+        {
+          "step": 9600,
+          "turns": 5.990315731175124,
+          "angular_speed_rad_s": 2.314383128845421
+        },
+        {
+          "step": 9800,
+          "turns": 6.129032835564587,
+          "angular_speed_rad_s": 1.9282534498529458
+        },
+        {
+          "step": 10000,
+          "turns": 6.255402614997767,
+          "angular_speed_rad_s": 2.2714426397332232
+        }
+      ]
     },
     "source_simulated_steps": 10000,
     "source_first_observation": [
@@ -428,9 +686,271 @@
     "first_threshold_window": null,
     "native_tracking": {
       "signed_turns": 6.260639548242712,
+      "mean_angular_speed_rad_s": 1.9668379211533025,
       "mean_target_error_mm": 2.9044425953511945,
       "max_target_error_mm": 10.808244088160038,
-      "control_ticks": 1000
+      "control_ticks": 1000,
+      "trajectory": [
+        {
+          "step": 10,
+          "turns": 0.0,
+          "angular_speed_rad_s": null
+        },
+        {
+          "step": 200,
+          "turns": 0.08809098728102811,
+          "angular_speed_rad_s": 1.7230698801839583
+        },
+        {
+          "step": 400,
+          "turns": 0.1371167314157571,
+          "angular_speed_rad_s": 1.403197934339695
+        },
+        {
+          "step": 600,
+          "turns": 0.280540736972433,
+          "angular_speed_rad_s": 1.611955879048499
+        },
+        {
+          "step": 800,
+          "turns": 0.40737870176240737,
+          "angular_speed_rad_s": 1.0118280162781712
+        },
+        {
+          "step": 1000,
+          "turns": 0.5025656435251112,
+          "angular_speed_rad_s": 1.6380605010862581
+        },
+        {
+          "step": 1200,
+          "turns": 0.6518477694168249,
+          "angular_speed_rad_s": 2.6930473501622476
+        },
+        {
+          "step": 1400,
+          "turns": 0.7832656770015468,
+          "angular_speed_rad_s": 1.184260191219133
+        },
+        {
+          "step": 1600,
+          "turns": 0.8850385258472504,
+          "angular_speed_rad_s": 3.0630181660658895
+        },
+        {
+          "step": 1800,
+          "turns": 1.0450698079343388,
+          "angular_speed_rad_s": 2.5068112859669256
+        },
+        {
+          "step": 2000,
+          "turns": 1.1779702199637994,
+          "angular_speed_rad_s": 2.157574756832581
+        },
+        {
+          "step": 2200,
+          "turns": 1.2947311629055378,
+          "angular_speed_rad_s": 1.6189392957752347
+        },
+        {
+          "step": 2400,
+          "turns": 1.418647245111398,
+          "angular_speed_rad_s": 1.2348234232939959
+        },
+        {
+          "step": 2600,
+          "turns": 1.5211938874395285,
+          "angular_speed_rad_s": 2.223763349687413
+        },
+        {
+          "step": 2800,
+          "turns": 1.670270496850797,
+          "angular_speed_rad_s": 1.1092219602184095
+        },
+        {
+          "step": 3000,
+          "turns": 1.797815399236741,
+          "angular_speed_rad_s": 1.5006747991820113
+        },
+        {
+          "step": 3200,
+          "turns": 1.9186695079772622,
+          "angular_speed_rad_s": 3.3785667358556815
+        },
+        {
+          "step": 3400,
+          "turns": 2.0589147993402404,
+          "angular_speed_rad_s": 1.1105818258065447
+        },
+        {
+          "step": 3600,
+          "turns": 2.19569000046025,
+          "angular_speed_rad_s": 1.823780960162047
+        },
+        {
+          "step": 3800,
+          "turns": 2.311247120852872,
+          "angular_speed_rad_s": 1.8000110679382786
+        },
+        {
+          "step": 4000,
+          "turns": 2.4275009388964843,
+          "angular_speed_rad_s": 1.019092459820925
+        },
+        {
+          "step": 4200,
+          "turns": 2.5425412711317903,
+          "angular_speed_rad_s": 1.8573843616060515
+        },
+        {
+          "step": 4400,
+          "turns": 2.6901915331723125,
+          "angular_speed_rad_s": 2.561529589460143
+        },
+        {
+          "step": 4600,
+          "turns": 2.8107768732956777,
+          "angular_speed_rad_s": 1.32264579395045
+        },
+        {
+          "step": 4800,
+          "turns": 2.945063067004142,
+          "angular_speed_rad_s": 2.1838323866635534
+        },
+        {
+          "step": 5000,
+          "turns": 3.0739690938614626,
+          "angular_speed_rad_s": 1.577237940674614
+        },
+        {
+          "step": 5200,
+          "turns": 3.2156591805062438,
+          "angular_speed_rad_s": 2.0783439507672696
+        },
+        {
+          "step": 5400,
+          "turns": 3.3274132157639897,
+          "angular_speed_rad_s": 1.8037742843466376
+        },
+        {
+          "step": 5600,
+          "turns": 3.438393926752759,
+          "angular_speed_rad_s": 1.16444886136442
+        },
+        {
+          "step": 5800,
+          "turns": 3.563528787900114,
+          "angular_speed_rad_s": 2.3255997028323705
+        },
+        {
+          "step": 6000,
+          "turns": 3.710420644826118,
+          "angular_speed_rad_s": 2.085668555934994
+        },
+        {
+          "step": 6200,
+          "turns": 3.8211144667224657,
+          "angular_speed_rad_s": 0.999666970178481
+        },
+        {
+          "step": 6400,
+          "turns": 3.968048793521594,
+          "angular_speed_rad_s": 2.3456027782962963
+        },
+        {
+          "step": 6600,
+          "turns": 4.091797595075006,
+          "angular_speed_rad_s": 1.992192663614567
+        },
+        {
+          "step": 6800,
+          "turns": 4.226269879875856,
+          "angular_speed_rad_s": 1.0603271471071096
+        },
+        {
+          "step": 7000,
+          "turns": 4.350280130815061,
+          "angular_speed_rad_s": 2.510894462925606
+        },
+        {
+          "step": 7200,
+          "turns": 4.450235261574319,
+          "angular_speed_rad_s": 1.3801735183893271
+        },
+        {
+          "step": 7400,
+          "turns": 4.586378724378084,
+          "angular_speed_rad_s": 3.4192604196324083
+        },
+        {
+          "step": 7600,
+          "turns": 4.727490616781703,
+          "angular_speed_rad_s": 1.974527823436567
+        },
+        {
+          "step": 7800,
+          "turns": 4.827263980908316,
+          "angular_speed_rad_s": 0.9634722567186671
+        },
+        {
+          "step": 8000,
+          "turns": 4.977871709883583,
+          "angular_speed_rad_s": 1.863821241700947
+        },
+        {
+          "step": 8200,
+          "turns": 5.112100905163102,
+          "angular_speed_rad_s": 2.284769192663205
+        },
+        {
+          "step": 8400,
+          "turns": 5.241897280748254,
+          "angular_speed_rad_s": 1.7883411018278395
+        },
+        {
+          "step": 8600,
+          "turns": 5.379192083224973,
+          "angular_speed_rad_s": 3.2847353780116606
+        },
+        {
+          "step": 8800,
+          "turns": 5.468381261560732,
+          "angular_speed_rad_s": 2.2862454526489273
+        },
+        {
+          "step": 9000,
+          "turns": 5.608467134119931,
+          "angular_speed_rad_s": 3.7344409931943545
+        },
+        {
+          "step": 9200,
+          "turns": 5.747993587207227,
+          "angular_speed_rad_s": 1.946057133829271
+        },
+        {
+          "step": 9400,
+          "turns": 5.84337197369362,
+          "angular_speed_rad_s": 1.6575503887128917
+        },
+        {
+          "step": 9600,
+          "turns": 6.005885868364804,
+          "angular_speed_rad_s": 2.589546311442703
+        },
+        {
+          "step": 9800,
+          "turns": 6.1345006714567,
+          "angular_speed_rad_s": 2.60919157159627
+        },
+        {
+          "step": 10000,
+          "turns": 6.260639548242712,
+          "angular_speed_rad_s": 2.3147544132200437
+        }
+      ],
+      "first_ball_phase_error_over_0_1_rad": {
+        "step": 130,
+        "error_rad": 0.10226588363884104
+      }
     },
     "final_threshold_window": [
       {
@@ -860,15 +1380,535 @@
     "default_armature_counterfactual": {
       "native_tracking": {
         "signed_turns": 0.09988987724647114,
+        "mean_angular_speed_rad_s": 0.031381330452549996,
         "mean_target_error_mm": 5.531452762139968,
         "max_target_error_mm": 10.337484328192508,
-        "control_ticks": 1000
+        "control_ticks": 1000,
+        "trajectory": [
+          {
+            "step": 10,
+            "turns": 0.0,
+            "angular_speed_rad_s": null
+          },
+          {
+            "step": 200,
+            "turns": 0.0457616983251089,
+            "angular_speed_rad_s": -0.17849698729532903
+          },
+          {
+            "step": 400,
+            "turns": 0.05573603253539779,
+            "angular_speed_rad_s": 0.060041861350068615
+          },
+          {
+            "step": 600,
+            "turns": 0.05642201364659342,
+            "angular_speed_rad_s": -0.0018121982255370206
+          },
+          {
+            "step": 800,
+            "turns": 0.056360983091076365,
+            "angular_speed_rad_s": -0.0001702945850778903
+          },
+          {
+            "step": 1000,
+            "turns": 0.056360906376836155,
+            "angular_speed_rad_s": 4.9451488737251026e-05
+          },
+          {
+            "step": 1200,
+            "turns": 0.056364326284811514,
+            "angular_speed_rad_s": 6.478084515482152e-05
+          },
+          {
+            "step": 1400,
+            "turns": 0.05636793251970529,
+            "angular_speed_rad_s": 5.492149697250426e-05
+          },
+          {
+            "step": 1600,
+            "turns": 0.05637211452407156,
+            "angular_speed_rad_s": 8.039002947768381e-05
+          },
+          {
+            "step": 1800,
+            "turns": 0.05637822067124319,
+            "angular_speed_rad_s": 0.0001224760000861913
+          },
+          {
+            "step": 2000,
+            "turns": 0.05638825324708822,
+            "angular_speed_rad_s": 0.00020025938755052763
+          },
+          {
+            "step": 2200,
+            "turns": 0.05640406548500034,
+            "angular_speed_rad_s": 0.00028568740119139235
+          },
+          {
+            "step": 2400,
+            "turns": 0.05642725397734893,
+            "angular_speed_rad_s": 0.00043891373001647693
+          },
+          {
+            "step": 2600,
+            "turns": 0.05646016769611909,
+            "angular_speed_rad_s": 0.0006034485156347635
+          },
+          {
+            "step": 2800,
+            "turns": 0.056503144434271665,
+            "angular_speed_rad_s": 0.0007519533794519973
+          },
+          {
+            "step": 3000,
+            "turns": 0.05655745424258131,
+            "angular_speed_rad_s": 0.0009473670955384428
+          },
+          {
+            "step": 3200,
+            "turns": 0.056624663332680195,
+            "angular_speed_rad_s": 0.001161181146192014
+          },
+          {
+            "step": 3400,
+            "turns": 0.05670551381395763,
+            "angular_speed_rad_s": 0.0013673318752571717
+          },
+          {
+            "step": 3600,
+            "turns": 0.056800748667906104,
+            "angular_speed_rad_s": 0.0016138882300675839
+          },
+          {
+            "step": 3800,
+            "turns": 0.05691147270976297,
+            "angular_speed_rad_s": 0.0018493573635036675
+          },
+          {
+            "step": 4000,
+            "turns": 0.057038022572008774,
+            "angular_speed_rad_s": 0.0021112460146466283
+          },
+          {
+            "step": 4200,
+            "turns": 0.057181422877092894,
+            "angular_speed_rad_s": 0.002383396953609118
+          },
+          {
+            "step": 4400,
+            "turns": 0.05734256610379073,
+            "angular_speed_rad_s": 0.0026672902812219235
+          },
+          {
+            "step": 4600,
+            "turns": 0.057522897149388956,
+            "angular_speed_rad_s": 0.0029822453716299435
+          },
+          {
+            "step": 4800,
+            "turns": 0.057722729052847976,
+            "angular_speed_rad_s": 0.003284869770636689
+          },
+          {
+            "step": 5000,
+            "turns": 0.05176141195835651,
+            "angular_speed_rad_s": -0.613338879048575
+          },
+          {
+            "step": 5200,
+            "turns": 0.05331704372849058,
+            "angular_speed_rad_s": -0.0130354299375246
+          },
+          {
+            "step": 5400,
+            "turns": 0.053241687136593184,
+            "angular_speed_rad_s": 0.004228750752688359
+          },
+          {
+            "step": 5600,
+            "turns": 0.053632457225745916,
+            "angular_speed_rad_s": 0.00783337823569985
+          },
+          {
+            "step": 5800,
+            "turns": 0.05424024217281493,
+            "angular_speed_rad_s": 0.01070739799848841
+          },
+          {
+            "step": 6000,
+            "turns": 0.05496609670973061,
+            "angular_speed_rad_s": 0.011854564535374035
+          },
+          {
+            "step": 6200,
+            "turns": 0.05574070654166798,
+            "angular_speed_rad_s": 0.012402458274607397
+          },
+          {
+            "step": 6400,
+            "turns": 0.05654704438451983,
+            "angular_speed_rad_s": 0.012897863410632482
+          },
+          {
+            "step": 6600,
+            "turns": 0.05738915992676522,
+            "angular_speed_rad_s": 0.013516994407436478
+          },
+          {
+            "step": 6800,
+            "turns": 0.05827417854223917,
+            "angular_speed_rad_s": 0.014253816995490887
+          },
+          {
+            "step": 7000,
+            "turns": 0.059304016887747925,
+            "angular_speed_rad_s": 0.0193234331038461
+          },
+          {
+            "step": 7200,
+            "turns": 0.06056667830601698,
+            "angular_speed_rad_s": 0.020884549201738434
+          },
+          {
+            "step": 7400,
+            "turns": 0.061881549661391824,
+            "angular_speed_rad_s": 0.020603254384976566
+          },
+          {
+            "step": 7600,
+            "turns": 0.06318673858175197,
+            "angular_speed_rad_s": 0.02035955021528757
+          },
+          {
+            "step": 7800,
+            "turns": 0.06447249955404448,
+            "angular_speed_rad_s": 0.020017526285398546
+          },
+          {
+            "step": 8000,
+            "turns": 0.06573706201440138,
+            "angular_speed_rad_s": 0.019681833718698805
+          },
+          {
+            "step": 8200,
+            "turns": 0.06697600563927901,
+            "angular_speed_rad_s": 0.019221623070608818
+          },
+          {
+            "step": 8400,
+            "turns": 0.07093770347414644,
+            "angular_speed_rad_s": 0.07109171868160402
+          },
+          {
+            "step": 8600,
+            "turns": 0.07444025045689745,
+            "angular_speed_rad_s": 0.06983890448162278
+          },
+          {
+            "step": 8800,
+            "turns": 0.07965655050293931,
+            "angular_speed_rad_s": 0.09249571972456128
+          },
+          {
+            "step": 9000,
+            "turns": 0.08613050686750338,
+            "angular_speed_rad_s": 0.1171112911187544
+          },
+          {
+            "step": 9200,
+            "turns": 0.09085743846905144,
+            "angular_speed_rad_s": 0.03110537165007532
+          },
+          {
+            "step": 9400,
+            "turns": 0.09708235822596308,
+            "angular_speed_rad_s": -0.013249645386492759
+          },
+          {
+            "step": 9600,
+            "turns": 0.09745743467384732,
+            "angular_speed_rad_s": 0.017783519952874194
+          },
+          {
+            "step": 9800,
+            "turns": 0.09864323789598411,
+            "angular_speed_rad_s": 0.019218666224629644
+          },
+          {
+            "step": 10000,
+            "turns": 0.09988987724647114,
+            "angular_speed_rad_s": 0.01976642161678477
+          }
+        ],
+        "first_ball_phase_error_over_0_1_rad": {
+          "step": 140,
+          "error_rad": 0.10567596955107894
+        }
       },
       "source_tracking": {
         "signed_turns": 6.255402614997767,
+        "mean_angular_speed_rad_s": 1.9651926900523364,
         "mean_target_error_mm": 2.0854922132166425,
         "max_target_error_mm": 13.918496640786772,
-        "control_ticks": 1000
+        "control_ticks": 1000,
+        "trajectory": [
+          {
+            "step": 10,
+            "turns": 0.0,
+            "angular_speed_rad_s": null
+          },
+          {
+            "step": 200,
+            "turns": 0.02824175743757132,
+            "angular_speed_rad_s": 0.44600965152487015
+          },
+          {
+            "step": 400,
+            "turns": 0.10833632110771775,
+            "angular_speed_rad_s": 2.2724129591742193
+          },
+          {
+            "step": 600,
+            "turns": 0.2740734258595872,
+            "angular_speed_rad_s": 1.335924294088775
+          },
+          {
+            "step": 800,
+            "turns": 0.4064693068635304,
+            "angular_speed_rad_s": 1.3112338108644206
+          },
+          {
+            "step": 1000,
+            "turns": 0.5280150922301263,
+            "angular_speed_rad_s": 2.0881640659498935
+          },
+          {
+            "step": 1200,
+            "turns": 0.6413920639383658,
+            "angular_speed_rad_s": 2.6735319809565894
+          },
+          {
+            "step": 1400,
+            "turns": 0.7812183315473065,
+            "angular_speed_rad_s": 1.334102217913813
+          },
+          {
+            "step": 1600,
+            "turns": 0.91060313322503,
+            "angular_speed_rad_s": 1.90366463563727
+          },
+          {
+            "step": 1800,
+            "turns": 1.0316956866462126,
+            "angular_speed_rad_s": 2.5214651273303357
+          },
+          {
+            "step": 2000,
+            "turns": 1.1700469107630727,
+            "angular_speed_rad_s": 3.155917951779852
+          },
+          {
+            "step": 2200,
+            "turns": 1.293544652830743,
+            "angular_speed_rad_s": 1.2955668521058783
+          },
+          {
+            "step": 2400,
+            "turns": 1.4210402278991412,
+            "angular_speed_rad_s": 1.705981431024295
+          },
+          {
+            "step": 2600,
+            "turns": 1.5420998899053633,
+            "angular_speed_rad_s": 0.17384036203198505
+          },
+          {
+            "step": 2800,
+            "turns": 1.6687010631895831,
+            "angular_speed_rad_s": 1.7236735959306415
+          },
+          {
+            "step": 3000,
+            "turns": 1.7977872492466715,
+            "angular_speed_rad_s": 1.8727408859392725
+          },
+          {
+            "step": 3200,
+            "turns": 1.9267191185016155,
+            "angular_speed_rad_s": 1.7119645404963357
+          },
+          {
+            "step": 3400,
+            "turns": 2.0627559448278974,
+            "angular_speed_rad_s": 4.146275836811064
+          },
+          {
+            "step": 3600,
+            "turns": 2.1897264147055355,
+            "angular_speed_rad_s": 3.103304755124281
+          },
+          {
+            "step": 3800,
+            "turns": 2.3107786078745556,
+            "angular_speed_rad_s": 1.5813272858212102
+          },
+          {
+            "step": 4000,
+            "turns": 2.4341927336596534,
+            "angular_speed_rad_s": 1.5414937316929667
+          },
+          {
+            "step": 4200,
+            "turns": 2.5505264369939225,
+            "angular_speed_rad_s": 1.3033939686348361
+          },
+          {
+            "step": 4400,
+            "turns": 2.6853670443519455,
+            "angular_speed_rad_s": 1.7243957684890177
+          },
+          {
+            "step": 4600,
+            "turns": 2.813419873126638,
+            "angular_speed_rad_s": 1.7385058515280605
+          },
+          {
+            "step": 4800,
+            "turns": 2.94171861479823,
+            "angular_speed_rad_s": 1.5340100051494332
+          },
+          {
+            "step": 5000,
+            "turns": 3.084914404670011,
+            "angular_speed_rad_s": 1.3223781947665714
+          },
+          {
+            "step": 5200,
+            "turns": 3.199986389511743,
+            "angular_speed_rad_s": 1.4123172371570902
+          },
+          {
+            "step": 5400,
+            "turns": 3.3255642573991455,
+            "angular_speed_rad_s": 1.8295529847160097
+          },
+          {
+            "step": 5600,
+            "turns": 3.4498301200874124,
+            "angular_speed_rad_s": 1.6930060640266476
+          },
+          {
+            "step": 5800,
+            "turns": 3.5650150478599487,
+            "angular_speed_rad_s": 1.9898080005493313
+          },
+          {
+            "step": 6000,
+            "turns": 3.7032632307283735,
+            "angular_speed_rad_s": 2.2239606153465985
+          },
+          {
+            "step": 6200,
+            "turns": 3.830519228617628,
+            "angular_speed_rad_s": 2.25344173501707
+          },
+          {
+            "step": 6400,
+            "turns": 3.9558445537608384,
+            "angular_speed_rad_s": 1.453260279208557
+          },
+          {
+            "step": 6600,
+            "turns": 4.09763430983505,
+            "angular_speed_rad_s": 1.6018686623738176
+          },
+          {
+            "step": 6800,
+            "turns": 4.22819861481205,
+            "angular_speed_rad_s": 1.7577410819907158
+          },
+          {
+            "step": 7000,
+            "turns": 4.3468450916673165,
+            "angular_speed_rad_s": 1.969416674842428
+          },
+          {
+            "step": 7200,
+            "turns": 4.46907621521554,
+            "angular_speed_rad_s": 2.332525410244024
+          },
+          {
+            "step": 7400,
+            "turns": 4.587520712879328,
+            "angular_speed_rad_s": 2.9226369973162747
+          },
+          {
+            "step": 7600,
+            "turns": 4.723720192388206,
+            "angular_speed_rad_s": 2.118966782137832
+          },
+          {
+            "step": 7800,
+            "turns": 4.845289388027997,
+            "angular_speed_rad_s": 2.0587890224804895
+          },
+          {
+            "step": 8000,
+            "turns": 4.971609421083649,
+            "angular_speed_rad_s": 1.6668623814620531
+          },
+          {
+            "step": 8200,
+            "turns": 5.110639088479488,
+            "angular_speed_rad_s": 1.305044238339903
+          },
+          {
+            "step": 8400,
+            "turns": 5.226712061316503,
+            "angular_speed_rad_s": 1.9611319334416066
+          },
+          {
+            "step": 8600,
+            "turns": 5.369989149456665,
+            "angular_speed_rad_s": 3.0651780446540045
+          },
+          {
+            "step": 8800,
+            "turns": 5.499130861940383,
+            "angular_speed_rad_s": 2.790176460509741
+          },
+          {
+            "step": 9000,
+            "turns": 5.617787761117768,
+            "angular_speed_rad_s": 1.802278027552262
+          },
+          {
+            "step": 9200,
+            "turns": 5.744685970245603,
+            "angular_speed_rad_s": 2.248268873348991
+          },
+          {
+            "step": 9400,
+            "turns": 5.8737874096432945,
+            "angular_speed_rad_s": 3.497863012839275
+          },
+          {
+            "step": 9600,
+            "turns": 5.990315731175124,
+            "angular_speed_rad_s": 2.314383128845421
+          },
+          {
+            "step": 9800,
+            "turns": 6.129032835564587,
+            "angular_speed_rad_s": 1.9282534498529458
+          },
+          {
+            "step": 10000,
+            "turns": 6.255402614997767,
+            "angular_speed_rad_s": 2.2714426397332232
+          }
+        ]
       },
       "target_motor": {
         "source_rotor_armature": 0.0,
@@ -1079,7 +2119,29 @@
         "peak_sampled_gpu_mib": null
       },
       "status": "diverged",
-      "interpretation": "The default import adds 0.1 kg m^2 to the rotating target hinge. With identical 0.0003 N m initial torque, the first angular velocity is about 1,000 times smaller. Preserving the source zero armature restores the target speed and the turns. The default-import timing is excluded."
+      "interpretation": "The default import adds 0.1 kg m^2 to the rotating target hinge. With identical 0.0003 N m initial torque, the first angular velocity is about 1,000 times smaller. Preserving the source zero armature restores the target speed and the turns. The default-import timing is excluded.",
+      "trajectory_measurement_resources": {
+        "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+        "limits": {
+          "memory.max": "8589934592",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_s": 33.53277220297605,
+        "returncode": 0,
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "peak_host_bytes": 853352448,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "peak_sampled_gpu_mib": null
+      }
     },
     "native_import_warning": "Genesis filtered collision geometry pair (19, 23) in the neutral pose in both armature conditions.",
     "timing": "Native synchronous CPU scene.step only. Each repeat resets the initial state and network history. Motor commands, observation reads and the separate contact replay occur outside the timer.",
@@ -1105,7 +2167,29 @@
       "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
       "peak_sampled_gpu_mib": null
     },
-    "repeat_count": 5
+    "repeat_count": 5,
+    "trajectory_measurement_resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "8589934592",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 33.78542467392981,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 835330048,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    }
   },
   "ncon": 5.9585,
   "samples_us": [

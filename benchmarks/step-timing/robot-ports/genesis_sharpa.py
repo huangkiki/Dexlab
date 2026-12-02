@@ -51,15 +51,39 @@ def qualification(local_balls, local_targets):
     }
 
 
-def tracking_summary(checks):
+def tracking_summary(checks, reference=None):
     angles = np.unwrap([item["ball_line_angle_rad"] for item in checks])
     errors = np.asarray([item["target_gap_m"] for item in checks])
-    return {
-        "signed_turns": float((angles[-1] - angles[0]) / (2 * np.pi)),
+    displacement = angles - angles[0]
+    steps = np.arange(1, len(angles) + 1) * 10
+    report = {
+        "signed_turns": float(displacement[-1] / (2 * np.pi)),
+        "mean_angular_speed_rad_s": float(displacement[-1] / 20),
         "mean_target_error_mm": float(1000 * errors.mean()),
         "max_target_error_mm": float(1000 * errors.max()),
         "control_ticks": len(checks),
+        "trajectory": [
+            {
+                "step": int(steps[i]),
+                "turns": float(displacement[i] / (2 * np.pi)),
+                "angular_speed_rad_s": None
+                if i == 0
+                else float((angles[i] - angles[i - 1]) / 0.02),
+            }
+            for i in range(len(angles))
+            if i == 0 or steps[i] % 200 == 0
+        ],
     }
+    if reference is not None:
+        ref = np.unwrap([item["ball_line_angle_rad"] for item in reference])
+        diff = np.abs(displacement - (ref - ref[0]))
+        indices = np.flatnonzero(diff > 0.1)
+        report["first_ball_phase_error_over_0_1_rad"] = (
+            {"step": int(steps[indices[0]]), "error_rad": float(diff[indices[0]])}
+            if indices.size
+            else None
+        )
+    return report
 
 
 def run(a, rec):
@@ -325,7 +349,9 @@ def run(a, rec):
             e.update(
                 completed_steps=10000,
                 first_threshold_window=first_drop,
-                native_tracking=tracking_summary(native_checks),
+                native_tracking=tracking_summary(
+                    native_checks, reference_checks.values()
+                ),
                 final_threshold_window=list(trace),
             )
             rec["ncon"] = native_contacts / 10000
@@ -354,6 +380,13 @@ def run(a, rec):
                     reason_zh=f"原策略闭环跑完 10000 步。在第 {last['step']} 步，首次有球越过作者设定的跟踪门槛。",
                 )
                 break
+            if a.observe_only:
+                rec.update(
+                    status="approximate",
+                    reason_en="Complete control-rate observations from the untimed diagnostic replay.",
+                    reason_zh="已完成整段无计时诊断回放，保留每个控制周期的检查结果。",
+                )
+                break
         else:
             samples.append(elapsed / 1e7)
     if samples:
@@ -370,6 +403,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("upstream", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--observe-only",
+        action="store_true",
+        help="Skip timing after the diagnostic replay",
+    )
     parser.add_argument(
         "--importer-default-armature",
         action="store_true",
