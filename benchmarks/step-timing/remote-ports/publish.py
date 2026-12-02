@@ -113,9 +113,30 @@ def publish(engine, scene, raw_path, receipt_path, out):
         r["reason_zh"] = (
             "600 行压板目标完成回放。源模型使用 64 节点三线性笼、54 条等式约束和弯曲弹性；SOFA 使用共旋三角形和弯曲弹簧。"
         )
-        ev["next_check"] = (
-            "Use the first low-load ramp to calibrate the cage-to-surface bending response before comparing contact loads."
+        first = next(
+            (
+                f
+                for f in raw["trace"]
+                if abs(f["shell_height_m"] - f["reference_shell_height_m"]) > 0.01
+            ),
+            None,
         )
+        ev["first_sampled_shell_height_gap_over_1cm"] = first
+        ev["next_check"] = (
+            "Replay self-weight settling before plate contact, holding plate height fixed. "
+            "Check membrane and bending compliance, and compare direct linear-solve contact correction with the unapplied per-node compliance."
+        )
+        ev["solver_messages"] = [
+            "UncoupledConstraintCorrection reported that neither defaultCompliance nor compliance was explicitly set.",
+            "CG reported a denominator threshold on its first iteration.",
+        ]
+        if first:
+            r["reason_en"] += (
+                f" At step {first['step']}, shell height is {first['shell_height_m']:.3f} m versus {first['reference_shell_height_m']:.3f} m in MuJoCo."
+            )
+            r["reason_zh"] += (
+                f" 第 {first['step']} 步，壳高 {first['shell_height_m']:.3f} 米，MuJoCo 为 {first['reference_shell_height_m']:.3f} 米。"
+            )
     elif scene == "go1_terrain" and samples:
         last = raw["trace"][-1]
         r["reason_en"] = (

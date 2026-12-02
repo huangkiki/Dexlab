@@ -1,0 +1,169 @@
+{
+  "engine": "sofa",
+  "version": "26.06.00",
+  "backend": "cpu",
+  "scene": "flex_bunny_shell",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "approximate",
+  "steps": 600,
+  "timestep_s": 0.002,
+  "evidence": {
+    "source_sha256": "18cad49448345e7ec15e2f2e743301bf58164e1914664908de2a6c033e6cd369",
+    "control_sha256": "126938430dc401bce2ccf046d848c56ede8995f3b39c3318037853b2855b1b94",
+    "native_backend": "SOFA CPU, triangular corotational FEM with bending springs, frictional point/triangle contact",
+    "particle_count": 2503,
+    "triangle_count": 4968,
+    "source_cage_nodes": 64,
+    "source_equalities": 54,
+    "trace": [
+      {
+        "step": 1,
+        "plate_z_m": 0.49996076,
+        "reference_plate_z_m": 0.49996608103727713,
+        "shell_height_m": 0.15368611365556714,
+        "reference_shell_height_m": 0.15368611365556717,
+        "min_z_m": 0.03327065927053451,
+        "contact_groups": 0
+      },
+      {
+        "step": 10,
+        "plate_z_m": 0.4985984096962927,
+        "reference_plate_z_m": 0.4987225561798118,
+        "shell_height_m": 0.15368611365556722,
+        "reference_shell_height_m": 0.15368611365556714,
+        "min_z_m": 0.03291749927053449,
+        "contact_groups": 0
+      },
+      {
+        "step": 50,
+        "plate_z_m": 0.4880349994752141,
+        "reference_plate_z_m": 0.48833372090894406,
+        "shell_height_m": 0.1536861136555675,
+        "reference_shell_height_m": 0.1430366735674019,
+        "min_z_m": 0.03134789927053437,
+        "contact_groups": 0
+      },
+      {
+        "step": 100,
+        "plate_z_m": 0.4677419303598782,
+        "reference_plate_z_m": 0.46823542039051136,
+        "shell_height_m": 0.15368611365556767,
+        "reference_shell_height_m": 0.07415360596250171,
+        "min_z_m": 0.029385899270534394,
+        "contact_groups": 0
+      },
+      {
+        "step": 150,
+        "plate_z_m": 0.4359866484303309,
+        "reference_plate_z_m": 0.4367184773846768,
+        "shell_height_m": 0.15368611365556784,
+        "reference_shell_height_m": 0.07974880743571658,
+        "min_z_m": 0.027423899270534423,
+        "contact_groups": 0
+      },
+      {
+        "step": 200,
+        "plate_z_m": 0.3943393802261555,
+        "reference_plate_z_m": 0.3952364270212776,
+        "shell_height_m": 0.153686113655568,
+        "reference_shell_height_m": 0.06767847000532794,
+        "min_z_m": 0.025461899270534452,
+        "contact_groups": 0
+      },
+      {
+        "step": 300,
+        "plate_z_m": 0.32537798572914667,
+        "reference_plate_z_m": 0.31084877840038394,
+        "shell_height_m": 0.08834840765690066,
+        "reference_shell_height_m": 0.09276921560376603,
+        "min_z_m": -0.004185486888452793,
+        "contact_groups": 178
+      },
+      {
+        "step": 400,
+        "plate_z_m": 0.2660412463787096,
+        "reference_plate_z_m": 0.2562527708446337,
+        "shell_height_m": 0.0635656402179876,
+        "reference_shell_height_m": 0.056511509204824624,
+        "min_z_m": 0.0009999999999999783,
+        "contact_groups": 205
+      },
+      {
+        "step": 500,
+        "plate_z_m": 0.2929978466429658,
+        "reference_plate_z_m": 0.28453843840864357,
+        "shell_height_m": 0.06238283242232831,
+        "reference_shell_height_m": 0.08409542774364921,
+        "min_z_m": 0.0009999999999999898,
+        "contact_groups": 211
+      },
+      {
+        "step": 600,
+        "plate_z_m": 0.3414521860420943,
+        "reference_plate_z_m": 0.33581601963262997,
+        "shell_height_m": 0.06256549005047596,
+        "reference_shell_height_m": 0.08804540175551484,
+        "min_z_m": 0.0009999999999999955,
+        "contact_groups": 209
+      }
+    ],
+    "initial_position_error_m": 0.0,
+    "mean_contact_groups": 106.95666666666666,
+    "mean_rows": 320.87,
+    "mean_iterations": 1.8766666666666667,
+    "resource": {
+      "receipt_sha256": "9833e997fc60577239553bf786ec5cc057fac7646bca72ee3f70cdf7be53c316",
+      "limits": {
+        "memory.max": "4294967296",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "returncode": 0,
+      "state": "completed",
+      "wall_seconds": 83.32977153174579,
+      "peak_memory_bytes": 103940096,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    "iteration_definition": "Mean observed BlockGaussSeidel currentIterations across the full native replay",
+    "timing_repetitions": 3,
+    "timing_scope": "Fresh native runs of one CPU scene. Model construction, observations and control assignment were outside each elapsed physics-step interval.",
+    "first_sampled_shell_height_gap_over_1cm": {
+      "step": 50,
+      "plate_z_m": 0.4880349994752141,
+      "reference_plate_z_m": 0.48833372090894406,
+      "shell_height_m": 0.1536861136555675,
+      "reference_shell_height_m": 0.1430366735674019,
+      "min_z_m": 0.03134789927053437,
+      "contact_groups": 0
+    },
+    "next_check": "Replay self-weight settling before plate contact, holding plate height fixed. Check membrane and bending compliance, and compare direct linear-solve contact correction with the unapplied per-node compliance.",
+    "solver_messages": [
+      "UncoupledConstraintCorrection reported that neither defaultCompliance nor compliance was explicitly set.",
+      "CG reported a denominator threshold on its first iteration."
+    ],
+    "contact_count_definition": "Contact constraint groups in the native BlockGaussSeidel solve"
+  },
+  "native_backend": "SOFA CPU, triangular corotational FEM with bending springs, frictional point/triangle contact",
+  "ncon": 106.95666666666666,
+  "nefc": 320.87,
+  "iters": 1.8766666666666667,
+  "samples_us": [
+    34518.428855,
+    34466.081021666665,
+    34392.57155833333
+  ],
+  "median_us_per_step": 34466.081021666665,
+  "mad_us_per_step": 52.347833333333256,
+  "wall_seconds_per_simulated_second": 17.233040510833334,
+  "reason_en": "All 600 press targets ran on the triangulated surface. The source uses a 64-node trilinear cage, 54 equalities and bending elasticity; the SOFA port uses corotational triangles and bending springs. At step 50, shell height is 0.154 m versus 0.143 m in MuJoCo.",
+  "reason_zh": "600 行压板目标完成回放。源模型使用 64 节点三线性笼、54 条等式约束和弯曲弹性；SOFA 使用共旋三角形和弯曲弹簧。 第 50 步，壳高 0.154 米，MuJoCo 为 0.143 米。"
+}
