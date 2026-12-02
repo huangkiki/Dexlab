@@ -1,80 +1,477 @@
 {
   "engine": "bullet",
   "version": "3.2.7",
-  "backend": "cpu",
   "scene": "go1_terrain",
   "machine": "i9-14900k-rtx4090-host02",
+  "backend": "cpu",
   "protocol": "mjbench-99ba1d5-v1",
-  "status": "blocked",
   "steps": 20000,
   "timestep_s": 0.005,
-  "reason_en": "The native importer exposed zero movable joint axes for 12 source actuator commands. The prescribed controls cannot drive this imported model.",
-  "reason_zh": "原生导入后可动关节轴数为零，无法给源任务的 12 路执行器施加相同控制。",
+  "status": "diverged",
   "evidence": {
+    "stage": "complete",
     "source_sha256": "30fd7cf6e49c8250bbd2968d9d21ff8dacd5d9c8d25b00c09aaa90ba9fd9e614",
-    "reference_counts": {
-      "nbody": 15,
-      "ngeom": 31,
-      "nv": 18,
-      "nu": 12,
-      "nq": 19,
-      "nsensor": 27,
-      "nflex": 0,
-      "nflexvert": 0,
-      "ntendon": 0,
-      "neq": 0
-    },
-    "initial_state": "init",
-    "control": "policy",
-    "direct_import": {
-      "native_objects": 2,
-      "movable_joints": 0,
-      "sample_joint_names": [],
-      "external_constraints": 0,
-      "collision_shapes": 2,
-      "last_phase": "loaded 2 objects",
-      "returncode": 0,
-      "messages": [
-        "go1_walk.xml:217: unhandled root element 'light'",
-        "go1_walk.xml:219: unhandled geom type 'hfield'",
-        "go1_walk.xml:223: unknown field 'joint'",
-        "go1_walk.xml:228: unknown field 'camera'",
-        "go1_walk.xml:229: unknown field 'camera'",
-        "go1_walk.xml:230: unknown field 'camera'"
+    "process_cpu_affinity": [
+      8
+    ],
+    "policy": {
+      "implementation": "frozen mjbench runner/policy.h",
+      "control_hz": 50,
+      "physics_hz": 200,
+      "native_sensor_scalars": 33,
+      "previous_actions": 12,
+      "source_first_observation": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.1,
+        0.9,
+        -1.8,
+        -0.1,
+        0.9,
+        -1.8,
+        0.1,
+        0.9,
+        -1.8,
+        -0.1,
+        0.9,
+        -1.8,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
       ],
-      "log_sha256": "f33fa164ca8e480f583a37089a44498d24d6314ab2d4849a87a96aebcaa04d75"
+      "source_first_action": [
+        0.011848346904701074,
+        0.9886033842779111,
+        -1.6412939246793012,
+        -0.24734166701173224,
+        1.0083222310074387,
+        -1.7318650680440062,
+        0.3025309260750121,
+        1.0891707506345596,
+        -1.557989199492209,
+        -0.0753816185528389,
+        1.0428764795770602,
+        -1.5255766731112455
+      ]
     },
-    "expanded_import": {
-      "native_objects": 2,
-      "movable_joints": 0,
-      "sample_joint_names": [],
-      "external_constraints": 0,
-      "collision_shapes": 2,
-      "last_phase": "loaded 2 objects",
-      "returncode": 0,
-      "messages": [
-        "go1_terrain.xml:86: unhandled root element 'light'",
-        "go1_terrain.xml:88: unhandled geom type 'hfield'",
-        "go1_terrain.xml:92: unknown field 'joint'",
-        "go1_terrain.xml:97: unknown field 'camera'",
-        "go1_terrain.xml:98: unknown field 'camera'",
-        "go1_terrain.xml:99: unknown field 'camera'"
+    "timing": "A single synchronous CPU scene step. Policy inference, native controls, state acquisition and contact diagnostics are excluded.",
+    "robot_collision_shapes": 30,
+    "terrain_collision_shapes": 1,
+    "max_link_mass_error_kg": 0.0,
+    "ordered_joint_names": [
+      "robot/FR_hip_joint",
+      "robot/FR_thigh_joint",
+      "robot/FR_calf_joint",
+      "robot/FL_hip_joint",
+      "robot/FL_thigh_joint",
+      "robot/FL_calf_joint",
+      "robot/RR_hip_joint",
+      "robot/RR_thigh_joint",
+      "robot/RR_calf_joint",
+      "robot/RL_hip_joint",
+      "robot/RL_thigh_joint",
+      "robot/RL_calf_joint"
+    ],
+    "rotor_armature_kg_m2": [
+      0.00402631,
+      0.00402631,
+      0.0090592,
+      0.00402631,
+      0.00402631,
+      0.0090592,
+      0.00402631,
+      0.00402631,
+      0.0090592,
+      0.00402631,
+      0.00402631,
+      0.0090592
+    ],
+    "armature_mapping": "Native Bullet multibody does not set independent hinge rotor inertias.",
+    "terrain_ray_max_error_m": 7.893869113928531e-09,
+    "terrain_ray_count": 6,
+    "max_link_origin_error_m": 9.990606702928608e-08,
+    "replay": {
+      "initial_sensor_error": 2.697495005143935e-16,
+      "frames": {
+        "1": {
+          "xyz": [
+            6.550055920995917e-05,
+            -1.1999950155262025,
+            0.27607304016564965
+          ],
+          "up": 0.9999999821360821,
+          "reference_xyz": [
+            5.240814200854118e-05,
+            -1.1999994197203239,
+            0.2758492904139258
+          ],
+          "reference_up": 0.9999999369014058,
+          "distance_m": 0.00022417573399125361
+        },
+        "4": {
+          "xyz": [
+            0.0006323139736406219,
+            -1.1998647268160445,
+            0.2743460633297828
+          ],
+          "up": 0.999957218741175,
+          "reference_xyz": [
+            0.00045647403553978797,
+            -1.1998761619613671,
+            0.27441855290788286
+          ],
+          "reference_up": 0.9999660101866514,
+          "distance_m": 0.0001905391962641343
+        },
+        "20": {
+          "xyz": [
+            0.010295852549830474,
+            -1.2026623085935306,
+            0.28585835708803636
+          ],
+          "up": 0.9987270684619516,
+          "reference_xyz": [
+            0.013836256036890622,
+            -1.1977196799836027,
+            0.2766338405047914
+          ],
+          "reference_up": 0.9999191336309896,
+          "distance_m": 0.011047883988412749
+        },
+        "100": {
+          "xyz": [
+            0.14866348758926592,
+            -1.216750986839101,
+            0.30129515556157754
+          ],
+          "up": 0.9972520989561583,
+          "reference_xyz": [
+            0.19058597426208337,
+            -1.1566610330061262,
+            0.29750669623144976
+          ],
+          "reference_up": 0.9996504044550178,
+          "distance_m": 0.07336654458660052
+        },
+        "200": {
+          "xyz": [
+            0.36643491849780846,
+            -1.1467342151193305,
+            0.3072693897417982
+          ],
+          "up": 0.992676232441214,
+          "reference_xyz": [
+            0.4508756967343848,
+            -1.0611120699467886,
+            0.31341308570309195
+          ],
+          "reference_up": 0.9997459873221284,
+          "distance_m": 0.1204123821424164
+        },
+        "500": {
+          "xyz": [
+            0.6479280811897308,
+            -0.2726677162460697,
+            0.13129560920024208
+          ],
+          "up": -0.8316926826868332,
+          "reference_xyz": [
+            0.9752019144044192,
+            -0.4655965849818866,
+            0.30562234258478865
+          ],
+          "reference_up": 0.999378946234377,
+          "distance_m": 0.41799464143843346
+        },
+        "1000": {
+          "xyz": [
+            0.6308009893827302,
+            -0.4150442110283218,
+            0.09805474267448248
+          ],
+          "up": 0.20509974031866104,
+          "reference_xyz": [
+            0.6819258276083873,
+            0.7717994017580208,
+            0.3114311048442908
+          ],
+          "reference_up": 0.9998782688471547,
+          "distance_m": 1.2069552527861829
+        },
+        "2000": {
+          "xyz": [
+            1.0117624752615155,
+            -0.1867721099121037,
+            0.08072867185672207
+          ],
+          "up": 0.14073169633864852,
+          "reference_xyz": [
+            -1.1329274297324343,
+            -0.12179902963255833,
+            0.2818389610716123
+          ],
+          "reference_up": 0.9999779165485958,
+          "distance_m": 2.1550781048890237
+        },
+        "5000": {
+          "xyz": [
+            1.0425244632117376,
+            -0.17926387317645115,
+            0.0814481053898238
+          ],
+          "up": 0.1590415834723023,
+          "reference_xyz": [
+            -0.537145708840379,
+            -0.9844210239167543,
+            0.33443921031917756
+          ],
+          "reference_up": 0.9984301393761328,
+          "distance_m": 1.790988662452329
+        },
+        "10000": {
+          "xyz": [
+            1.01721529069117,
+            -0.14891053556886097,
+            0.0743128956208606
+          ],
+          "up": 0.01659066249821515,
+          "reference_xyz": [
+            -0.9125650433207566,
+            -0.5352401366270841,
+            0.3105061499433011
+          ],
+          "reference_up": 0.9994250375743245,
+          "distance_m": 1.9821932175195267
+        },
+        "15000": {
+          "xyz": [
+            1.0260674368293092,
+            -0.1850396292472319,
+            0.08148188341888339
+          ],
+          "up": -0.12672260033861887,
+          "reference_xyz": [
+            -1.026017840257991,
+            0.043563090792036664,
+            0.2789634359402496
+          ],
+          "reference_up": 0.9998681833294494,
+          "distance_m": 2.07420156967303
+        },
+        "20000": {
+          "xyz": [
+            1.1319082403544727,
+            -0.20585702807244538,
+            0.0883091209556603
+          ],
+          "up": -0.23873928951732937,
+          "reference_xyz": [
+            -0.8124532010902349,
+            0.6873466667465368,
+            0.24068118792640805
+          ],
+          "reference_up": 0.9996441592382006,
+          "distance_m": 2.145127386009549
+        }
+      },
+      "first_action_error": 5.551115123125783e-16,
+      "first_tilt_readbacks": [
+        {
+          "step": 364,
+          "xyz": [
+            0.7615481285936821,
+            -0.576911697304927,
+            0.16671010340609854
+          ],
+          "up_z": 0.7653530265818776,
+          "contacts": 2,
+          "linear_speed_m_s": 1.7081441717200632,
+          "angular_speed_rad_s": 1.9422792621033038,
+          "clipped_motors": 4,
+          "max_abs_motor_torque_nm": 35.55
+        },
+        {
+          "step": 368,
+          "xyz": [
+            0.7783588083022698,
+            -0.550286415260823,
+            0.15331881532670064
+          ],
+          "up_z": 0.723934753208146,
+          "contacts": 3,
+          "linear_speed_m_s": 1.848657854713084,
+          "angular_speed_rad_s": 2.354075502350762,
+          "clipped_motors": 4,
+          "max_abs_motor_torque_nm": 35.55
+        },
+        {
+          "step": 372,
+          "xyz": [
+            0.7834467194946333,
+            -0.5301862209011103,
+            0.15359464091027503
+          ],
+          "up_z": 0.6757057187125378,
+          "contacts": 8,
+          "linear_speed_m_s": 0.9640822320007948,
+          "angular_speed_rad_s": 6.58820310697642,
+          "clipped_motors": 2,
+          "max_abs_motor_torque_nm": 35.55
+        },
+        {
+          "step": 376,
+          "xyz": [
+            0.784631229569409,
+            -0.5139308019932614,
+            0.1577752031623243
+          ],
+          "up_z": 0.6119723353010622,
+          "contacts": 7,
+          "linear_speed_m_s": 0.852897446323075,
+          "angular_speed_rad_s": 7.982856154896191,
+          "clipped_motors": 5,
+          "max_abs_motor_torque_nm": 35.55
+        },
+        {
+          "step": 380,
+          "xyz": [
+            0.784494988934865,
+            -0.5015253738303317,
+            0.1614510514290795
+          ],
+          "up_z": 0.5362657423612802,
+          "contacts": 6,
+          "linear_speed_m_s": 0.5887950948010393,
+          "angular_speed_rad_s": 10.436588970150732,
+          "clipped_motors": 5,
+          "max_abs_motor_torque_nm": 35.55
+        },
+        {
+          "step": 384,
+          "xyz": [
+            0.7823431823271192,
+            -0.49399385726854683,
+            0.1663374499713836
+          ],
+          "up_z": 0.42319278370671587,
+          "contacts": 6,
+          "linear_speed_m_s": 0.4147479355324084,
+          "angular_speed_rad_s": 12.897636156019942,
+          "clipped_motors": 4,
+          "max_abs_motor_torque_nm": 35.55
+        }
       ],
-      "log_sha256": "c38b3a489361fb8584182689c2821fc6908cca55b5f77dfbbad9ea233b883d56"
+      "completed": 20000,
+      "first_tilt_over_60deg": 384,
+      "first_checkpoint_over_10cm": 200,
+      "mean_contacts": 31.23005,
+      "trunk_xy_path_m": 5.709044188621616,
+      "min_up_z": -0.9596310695851982
     },
-    "selected_path": "expanded",
-    "native_api": 202010061,
+    "initial_native_mjcf_import": {
+      "source_sha256": "30fd7cf6e49c8250bbd2968d9d21ff8dacd5d9c8d25b00c09aaa90ba9fd9e614",
+      "reference_counts": {
+        "nbody": 15,
+        "ngeom": 31,
+        "nv": 18,
+        "nu": 12,
+        "nq": 19,
+        "nsensor": 27,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 0,
+        "neq": 0
+      },
+      "initial_state": "init",
+      "control": "policy",
+      "direct_import": {
+        "native_objects": 2,
+        "movable_joints": 0,
+        "sample_joint_names": [],
+        "external_constraints": 0,
+        "collision_shapes": 2,
+        "last_phase": "loaded 2 objects",
+        "returncode": 0,
+        "messages": [
+          "go1_walk.xml:217: unhandled root element 'light'",
+          "go1_walk.xml:219: unhandled geom type 'hfield'",
+          "go1_walk.xml:223: unknown field 'joint'",
+          "go1_walk.xml:228: unknown field 'camera'",
+          "go1_walk.xml:229: unknown field 'camera'",
+          "go1_walk.xml:230: unknown field 'camera'"
+        ],
+        "log_sha256": "f33fa164ca8e480f583a37089a44498d24d6314ab2d4849a87a96aebcaa04d75"
+      },
+      "expanded_import": {
+        "native_objects": 2,
+        "movable_joints": 0,
+        "sample_joint_names": [],
+        "external_constraints": 0,
+        "collision_shapes": 2,
+        "last_phase": "loaded 2 objects",
+        "returncode": 0,
+        "messages": [
+          "go1_terrain.xml:86: unhandled root element 'light'",
+          "go1_terrain.xml:88: unhandled geom type 'hfield'",
+          "go1_terrain.xml:92: unknown field 'joint'",
+          "go1_terrain.xml:97: unknown field 'camera'",
+          "go1_terrain.xml:98: unknown field 'camera'",
+          "go1_terrain.xml:99: unknown field 'camera'"
+        ],
+        "log_sha256": "c38b3a489361fb8584182689c2821fc6908cca55b5f77dfbbad9ea233b883d56"
+      },
+      "selected_path": "expanded",
+      "native_api": 202010061,
+      "resources": {
+        "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_s": 19.772147034760565,
+        "returncode": 0,
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "peak_host_bytes": 545026048,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "peak_sampled_gpu_mib": null
+      }
+    },
     "resources": {
       "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
       "limits": {
-        "memory.max": "5368709120",
+        "memory.max": "6442450944",
         "memory.swap.max": "0",
         "cpu.max": "400000 100000",
         "pids.max": "256",
         "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
         "cpuset.cpus.effective": "8,10,12,14"
       },
-      "wall_s": 19.772147034760565,
+      "wall_s": 10.762185536324978,
       "returncode": 0,
       "cpu_affinity": [
         8,
@@ -82,9 +479,18 @@
         12,
         14
       ],
-      "peak_host_bytes": 545026048,
+      "peak_host_bytes": 117182464,
       "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
       "peak_sampled_gpu_mib": null
     }
-  }
+  },
+  "ncon": 31.23005,
+  "nefc": null,
+  "iters": null,
+  "unavailable": {
+    "nefc": "Native row counter not sampled during this replay",
+    "iters": "Native active iteration count not sampled"
+  },
+  "reason_en": "The live 12-axis policy was executed. The trunk tilted over 60 degrees at step 384.",
+  "reason_zh": "已用原策略闭环驱动 12 轴。第 384 步，躯干倾角超过 60 度。"
 }

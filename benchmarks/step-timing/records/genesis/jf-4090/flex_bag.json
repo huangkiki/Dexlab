@@ -1,0 +1,61 @@
+{
+  "engine": "genesis",
+  "version": "1.5.0",
+  "backend": "cpu",
+  "scene": "flex_bag",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "status": "blocked",
+  "evidence": {
+    "stage": "native model admission",
+    "source_sha256": "8b6eb5ade48c6f12cbe51559b0e7d18b3d2a523dccc63dd524e218c9cebf0755",
+    "required_counts": {
+      "nbody": 679,
+      "ngeom": 10,
+      "nv": 2049,
+      "nu": 1,
+      "nq": 2055,
+      "nsensor": 0,
+      "nflex": 3,
+      "nflexvert": 1055,
+      "ntendon": 0,
+      "neq": 3
+    },
+    "control": "targets",
+    "initial_keyframe": null,
+    "readback": {
+      "native_body_count": 679,
+      "nv": 2049,
+      "native_shapes": 8,
+      "native_joints": 2019,
+      "solver_type": "RigidSolver"
+    },
+    "next_check": "Compare the first mismatching model dimension, transmission or ordered sensor channel before replay.",
+    "resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "15032385536",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 13.014949379954487,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 912322560,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    }
+  },
+  "reason_en": "The native import registered only rigid entities. The source requires 3 flex objects and 1055 vertices before its first collision.",
+  "reason_zh": "导入对象全部进入刚体求解器。第一次碰撞前，源模型需要 3 个柔性体和 1055 个柔性顶点。"
+}

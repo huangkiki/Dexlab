@@ -1,0 +1,328 @@
+{
+  "engine": "genesis",
+  "version": "1.5.0",
+  "backend": "cpu",
+  "scene": "humanoid",
+  "machine": "i9-14900k-rtx4090-host02",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 20000,
+  "timestep_s": 0.005,
+  "status": "approximate",
+  "ncon": 12.8939,
+  "nefc": 131.67785,
+  "iters": null,
+  "unavailable": {
+    "iters": "No per-step iteration count collected"
+  },
+  "evidence": {
+    "stage": "complete",
+    "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "controls_sha256": "d21f7f3c66abce9f92ae058c74cf41e1bae41ac9ce05321864badc4daadf427f",
+    "source_key": "qpos0",
+    "control_method": "Upstream testspeed.cc CtrlNoise 0.01 / 0.1",
+    "source_tendon_active_steps": 0,
+    "source_max_tendon_force": 0.0,
+    "source_compiled_tendons": [
+      {
+        "name": "hamstring_right",
+        "terms": [
+          [
+            "hip_y_right",
+            0.5
+          ],
+          [
+            "knee_right",
+            -0.5
+          ]
+        ],
+        "range": [
+          -0.3,
+          2.0
+        ]
+      },
+      {
+        "name": "hamstring_left",
+        "terms": [
+          [
+            "hip_y_left",
+            0.5
+          ],
+          [
+            "knee_left",
+            -0.5
+          ]
+        ],
+        "range": [
+          -0.3,
+          2.0
+        ]
+      }
+    ],
+    "reference_frames": [
+      {
+        "step": 1,
+        "torso_xyz_m": [
+          9.584445209221301e-06,
+          -2.5736150841890537e-07,
+          1.2819559511527794
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 10,
+        "torso_xyz_m": [
+          0.0005717466863455064,
+          -2.563205900742441e-05,
+          1.2814226724087376
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 50,
+        "torso_xyz_m": [
+          0.012909893821704169,
+          0.0001374155202731259,
+          1.2704347709344934
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 100,
+        "torso_xyz_m": [
+          -0.004454773896327713,
+          0.003963483454404661,
+          1.0296093791305743
+        ],
+        "ncon": 4
+      },
+      {
+        "step": 250,
+        "torso_xyz_m": [
+          -0.44189436641750995,
+          0.002577510546216602,
+          0.16864667444070416
+        ],
+        "ncon": 7
+      },
+      {
+        "step": 500,
+        "torso_xyz_m": [
+          -0.4549350322546073,
+          0.0020340684241774397,
+          0.15489172768039355
+        ],
+        "ncon": 13
+      },
+      {
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.48437923611339156,
+          0.01849680262717719,
+          0.08502904578801092
+        ],
+        "ncon": 8
+      },
+      {
+        "step": 20000,
+        "torso_xyz_m": [
+          -0.51137340335649,
+          0.0011743797550503624,
+          0.1038382078617152
+        ],
+        "ncon": 13
+      }
+    ],
+    "geometry_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+    "torch": "2.9.1+cpu",
+    "gpu": null,
+    "cpu_affinity": [
+      8
+    ],
+    "native_static": {
+      "nbody": 17,
+      "nv": 27,
+      "ngeom": 20,
+      "source_counts": [
+        17,
+        27,
+        20
+      ]
+    },
+    "max_joint_axis_error": 0.0,
+    "max_motor_gain_error": 0.0,
+    "max_sorted_mass_error_kg": 1.5896730332087827e-07,
+    "max_named_pose_error_m": 2.1293794219195958e-07,
+    "initial_named_links": 16,
+    "initial_velocity_max_abs": 0.0,
+    "first_command_max_abs_error_Nm": 6.67747362959048e-09,
+    "replay": [
+      {
+        "step": 1,
+        "torso_xyz_m": [
+          9.585624866303988e-06,
+          -2.572466826222808e-07,
+          1.2819559574127197
+        ]
+      },
+      {
+        "step": 10,
+        "torso_xyz_m": [
+          0.0005832353490404785,
+          -2.6073608751175925e-05,
+          1.2816126346588135
+        ]
+      },
+      {
+        "step": 50,
+        "torso_xyz_m": [
+          0.012954086996614933,
+          0.00014510881737805903,
+          1.270632028579712
+        ]
+      },
+      {
+        "step": 100,
+        "torso_xyz_m": [
+          -0.011912975460290909,
+          0.003904936835169792,
+          1.0312672853469849
+        ]
+      },
+      {
+        "step": 250,
+        "torso_xyz_m": [
+          -0.3168952465057373,
+          -0.0064241401851177216,
+          0.208282932639122
+        ]
+      },
+      {
+        "step": 500,
+        "torso_xyz_m": [
+          -0.3609531819820404,
+          -0.009656636975705624,
+          0.19461409747600555
+        ]
+      },
+      {
+        "step": 1000,
+        "torso_xyz_m": [
+          -0.36767327785491943,
+          -0.0104371951892972,
+          0.1850876361131668
+        ]
+      },
+      {
+        "step": 20000,
+        "torso_xyz_m": [
+          -0.43802231550216675,
+          0.011198439635336399,
+          0.10125478357076645
+        ]
+      }
+    ],
+    "first_native_tendon_excursion": null,
+    "final_torso_difference_m": 0.07407791807929853,
+    "reference_tendon_active_steps": 0,
+    "native_integrator": "Euler",
+    "precision": "float32",
+    "solver_iteration_cap": 100,
+    "timing": "CPU synchronous scene.step; warm-up, controller issue and contact diagnostics outside timing.",
+    "torso_fell": true,
+    "first_reference_frictionless_contact": {
+      "step": 81,
+      "geom_indices": [
+        16,
+        6
+      ],
+      "body_names": [
+        "hand_right",
+        "thigh_right"
+      ],
+      "geom_slide_coefficients": [
+        0.7,
+        0.7
+      ]
+    },
+    "initial_native_mjcf_import": {
+      "stage": "native model admission",
+      "source_sha256": "acc9167550bf20580717a551467e6e8d0d03d1916d24bbe4b734ce11afb99406",
+      "required_counts": {
+        "nbody": 17,
+        "ngeom": 20,
+        "nv": 27,
+        "nu": 21,
+        "nq": 28,
+        "nsensor": 0,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 2,
+        "neq": 0
+      },
+      "control": "noise",
+      "initial_keyframe": null,
+      "readback": {
+        "native_body_count": 17,
+        "nv": 27,
+        "native_shapes": 20,
+        "native_joints": 22,
+        "solver_type": "RigidSolver"
+      },
+      "next_check": "Compare the first mismatching model dimension, transmission or ordered sensor channel before replay.",
+      "resources": {
+        "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+        "limits": {
+          "memory.max": "15032385536",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_s": 13.014949379954487,
+        "returncode": 0,
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "peak_host_bytes": 912322560,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "peak_sampled_gpu_mib": null
+      }
+    },
+    "resources": {
+      "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+      "limits": {
+        "memory.max": "15032385536",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "256",
+        "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+        "cpuset.cpus.effective": "8,10,12,14"
+      },
+      "wall_s": 83.08293349901214,
+      "returncode": 0,
+      "cpu_affinity": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "peak_host_bytes": 1111121920,
+      "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "peak_sampled_gpu_mib": null
+    },
+    "repeat_count": 5
+  },
+  "samples_us": [
+    333.4788495,
+    243.0656299,
+    244.07029985,
+    244.33986869999998,
+    244.71201835
+  ],
+  "reason_en": "The complete 21-channel rollout uses Genesis sliding friction on a hand–thigh pair that MuJoCo treats as frictionless.",
+  "reason_zh": "相同的 21 路输入完成全程回放。MuJoCo 的手碰大腿为无摩擦接触，Genesis 为这两处保留滑动摩擦。"
+}
