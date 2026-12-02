@@ -1,79 +1,902 @@
 {
   "engine": "bullet",
   "version": "3.2.7",
-  "backend": "cpu",
-  "scene": "aloha_pot",
   "machine": "i9-14900k-rtx4090-host02",
+  "scene": "aloha_pot",
+  "backend": "cpu",
   "protocol": "mjbench-99ba1d5-v1",
-  "status": "blocked",
   "steps": 2800,
   "timestep_s": 0.002,
-  "reason_en": "The native importer exposed zero movable joint axes for 14 source actuator commands. The prescribed controls cannot drive this imported model.",
-  "reason_zh": "原生导入后可动关节轴数为零，无法给源任务的 14 路执行器施加相同控制。",
+  "status": "diverged",
+  "nefc": null,
+  "iters": null,
+  "unavailable": {
+    "nefc": "PyBullet DIRECT exposes no matching row counter",
+    "iters": "Native executed iteration count not returned"
+  },
   "evidence": {
-    "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
-    "reference_counts": {
-      "nbody": 25,
-      "ngeom": 127,
-      "nv": 34,
-      "nu": 14,
-      "nq": 37,
-      "nsensor": 0,
-      "nflex": 0,
-      "nflexvert": 0,
-      "ntendon": 0,
-      "neq": 2
-    },
-    "initial_state": "test",
-    "control": "targets",
-    "direct_import": {
-      "native_objects": 38,
-      "movable_joints": 0,
-      "sample_joint_names": [],
-      "external_constraints": 0,
-      "last_phase": "loaded 38 objects",
-      "returncode": -11,
-      "messages": [
-        "pot.xml:104: unhandled root element 'light'",
-        "pot.xml:112: unhandled root element 'camera'",
-        "pot.xml:113: unhandled root element 'camera'",
-        "pot.xml:145: unhandled root element 'light'",
-        "pot.xml:146: unhandled root element 'light'",
-        "pot.xml:147: unhandled root element 'camera'"
-      ],
-      "log_sha256": "66c6f08014eecb564ea49001b7b7e3d415abcfe9c0b4677d66a67cedfbdf3258"
-    },
-    "expanded_import": {
-      "native_objects": 38,
-      "movable_joints": 0,
-      "sample_joint_names": [],
-      "external_constraints": 0,
-      "collision_shapes": 30,
-      "last_phase": "loaded 38 objects",
-      "returncode": 0,
-      "messages": [
-        "aloha_pot.xml:145: unhandled root element 'camera'",
-        "aloha_pot.xml:146: unhandled root element 'camera'",
-        "aloha_pot.xml:147: unhandled root element 'camera'",
-        "aloha_pot.xml:148: unhandled root element 'camera'",
-        "aloha_pot.xml:149: unhandled root element 'light'",
-        "aloha_pot.xml:150: unhandled root element 'light'"
-      ],
-      "log_sha256": "4823d3490a580bbbdc94fecde048b1603d13bab7a1f3b19b1ef52c203998de5d"
-    },
-    "selected_path": "expanded",
+    "stage": "complete",
     "native_api": 202010061,
+    "process_cpu_affinity": [
+      8
+    ],
+    "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+    "ctrl_sha256": "c63aa7e6ab0f05b0fe8f3a4f5e73d2883f4d7756ba944685d275969a35fe85d2",
+    "max_origin_error_m": 5.320464440242657e-08,
+    "largest_origin_offset": "right\\upper_arm_link",
+    "native_collision_count": 97,
+    "source_collision_count": 97,
+    "native_scalar_joints": 16,
+    "native_coupled_constraints": 2,
+    "ordered_actuators": [
+      "left\\waist",
+      "left\\shoulder",
+      "left\\elbow",
+      "left\\forearm_roll",
+      "left\\wrist_angle",
+      "left\\wrist_rotate",
+      "left\\left_finger",
+      "right\\waist",
+      "right\\shoulder",
+      "right\\elbow",
+      "right\\forearm_roll",
+      "right\\wrist_angle",
+      "right\\wrist_rotate",
+      "right\\left_finger"
+    ],
+    "rotor_armature": [
+      0.0,
+      0.395,
+      0.383,
+      0.14,
+      0.008,
+      0.0,
+      0.243,
+      0.243,
+      0.0,
+      0.395,
+      0.383,
+      0.14,
+      0.008,
+      0.0,
+      0.243,
+      0.243
+    ],
+    "per_link_friction_range": {
+      "lid": [
+        1.0,
+        2.0
+      ]
+    },
+    "source_frames": [
+      {
+        "step": 0,
+        "z_m": {
+          "pot": 0.07,
+          "lid": 0.1261,
+          "carrot": 0.0269783
+        }
+      },
+      {
+        "step": 100,
+        "z_m": {
+          "pot": 0.06576832920945495,
+          "lid": 0.12160729522300069,
+          "carrot": 0.0224215453912428
+        }
+      },
+      {
+        "step": 200,
+        "z_m": {
+          "pot": 0.06577536376712477,
+          "lid": 0.12161548535941585,
+          "carrot": 0.022433355235281217
+        }
+      },
+      {
+        "step": 300,
+        "z_m": {
+          "pot": 0.06577564947870099,
+          "lid": 0.12161577288992294,
+          "carrot": 0.022433645887049006
+        }
+      },
+      {
+        "step": 400,
+        "z_m": {
+          "pot": 0.06577544293816692,
+          "lid": 0.12161556321929225,
+          "carrot": 0.022433437308168956
+        }
+      },
+      {
+        "step": 500,
+        "z_m": {
+          "pot": 0.06577584910755625,
+          "lid": 0.12161597367482471,
+          "carrot": 0.022433844765940816
+        }
+      },
+      {
+        "step": 600,
+        "z_m": {
+          "pot": 0.06577545665173475,
+          "lid": 0.12161557846702824,
+          "carrot": 0.022433452368446603
+        }
+      },
+      {
+        "step": 700,
+        "z_m": {
+          "pot": 0.06577571282234783,
+          "lid": 0.12161583734308108,
+          "carrot": 0.02243370892103054
+        }
+      },
+      {
+        "step": 800,
+        "z_m": {
+          "pot": 0.0657757935381436,
+          "lid": 0.1216159180280411,
+          "carrot": 0.02243378969721259
+        }
+      },
+      {
+        "step": 900,
+        "z_m": {
+          "pot": 0.06577620155962442,
+          "lid": 0.12161632451900317,
+          "carrot": 0.022434196831632783
+        }
+      },
+      {
+        "step": 1000,
+        "z_m": {
+          "pot": 0.0657856756869694,
+          "lid": 0.1236877332365864,
+          "carrot": 0.022443672035351348
+        }
+      },
+      {
+        "step": 1100,
+        "z_m": {
+          "pot": 0.0657893365386448,
+          "lid": 0.1807690913518815,
+          "carrot": 0.022447329563607087
+        }
+      },
+      {
+        "step": 1200,
+        "z_m": {
+          "pot": 0.0657893415354997,
+          "lid": 0.2605900102388502,
+          "carrot": 0.022447336333836648
+        }
+      },
+      {
+        "step": 1300,
+        "z_m": {
+          "pot": 0.0657895165798403,
+          "lid": 0.2759108076696224,
+          "carrot": 0.022447512125289577
+        }
+      },
+      {
+        "step": 1400,
+        "z_m": {
+          "pot": 0.06578964534644717,
+          "lid": 0.2924140224616413,
+          "carrot": 0.022447638486649876
+        }
+      },
+      {
+        "step": 1500,
+        "z_m": {
+          "pot": 0.065789847721066,
+          "lid": 0.28762048290377645,
+          "carrot": 0.0224478431892634
+        }
+      },
+      {
+        "step": 1600,
+        "z_m": {
+          "pot": 0.06578976910906802,
+          "lid": 0.2759704636104154,
+          "carrot": 0.022447763558627043
+        }
+      },
+      {
+        "step": 1700,
+        "z_m": {
+          "pot": 0.06578955869348427,
+          "lid": 0.269845088733222,
+          "carrot": 0.022447551992949833
+        }
+      },
+      {
+        "step": 1800,
+        "z_m": {
+          "pot": 0.06578924604534879,
+          "lid": 0.2696608476216637,
+          "carrot": 0.02244723918246982
+        }
+      },
+      {
+        "step": 1900,
+        "z_m": {
+          "pot": 0.06578927999089776,
+          "lid": 0.26975994498790185,
+          "carrot": 0.022447272258646477
+        }
+      },
+      {
+        "step": 2000,
+        "z_m": {
+          "pot": 0.06578901992526406,
+          "lid": 0.2698115381930603,
+          "carrot": 0.02244701136479427
+        }
+      },
+      {
+        "step": 2100,
+        "z_m": {
+          "pot": 0.06578951054482475,
+          "lid": 0.2698608693993951,
+          "carrot": 0.02244750336944779
+        }
+      },
+      {
+        "step": 2200,
+        "z_m": {
+          "pot": 0.06578964255763965,
+          "lid": 0.26990864791662794,
+          "carrot": 0.022447637467030393
+        }
+      },
+      {
+        "step": 2300,
+        "z_m": {
+          "pot": 0.06578931486226317,
+          "lid": 0.2699549727051043,
+          "carrot": 0.02244731112481001
+        }
+      },
+      {
+        "step": 2400,
+        "z_m": {
+          "pot": 0.06577605483435449,
+          "lid": 0.2699998110394802,
+          "carrot": 0.021997724133028532
+        }
+      },
+      {
+        "step": 2500,
+        "z_m": {
+          "pot": 0.06579135171033683,
+          "lid": 0.2700431090364494,
+          "carrot": 0.058541147025641636
+        }
+      },
+      {
+        "step": 2600,
+        "z_m": {
+          "pot": 0.06579093586851949,
+          "lid": 0.27008482145079943,
+          "carrot": 0.12784103122714552
+        }
+      },
+      {
+        "step": 2700,
+        "z_m": {
+          "pot": 0.06579118933499298,
+          "lid": 0.27012491802361166,
+          "carrot": 0.2009265575384836
+        }
+      },
+      {
+        "step": 2800,
+        "z_m": {
+          "pot": 0.06579135571645088,
+          "lid": 0.27016338340220986,
+          "carrot": 0.27410930811746975
+        }
+      }
+    ],
+    "native_frames": [
+      {
+        "step": 100,
+        "z_m": {
+          "pot": 0.06688909723809935,
+          "lid": 0.12287786685882285,
+          "carrot": 0.025656168693938528
+        },
+        "contacts": 38
+      },
+      {
+        "step": 200,
+        "z_m": {
+          "pot": 0.8301959394239719,
+          "lid": 0.8507048084148503,
+          "carrot": 0.8545056506842148
+        },
+        "contacts": 49
+      },
+      {
+        "step": 300,
+        "z_m": {
+          "pot": 0.8022558550431494,
+          "lid": 1.8536905494961122,
+          "carrot": -0.6487242294173637
+        },
+        "contacts": 24
+      },
+      {
+        "step": 400,
+        "z_m": {
+          "pot": 0.7908450486971687,
+          "lid": 2.6267604766181094,
+          "carrot": -0.4889690119848611
+        },
+        "contacts": 23
+      },
+      {
+        "step": 500,
+        "z_m": {
+          "pot": 0.7899526275815778,
+          "lid": 3.0102209029962106,
+          "carrot": -0.7149544263724594
+        },
+        "contacts": 14
+      },
+      {
+        "step": 600,
+        "z_m": {
+          "pot": 0.418898077685814,
+          "lid": 2.9950843398677516,
+          "carrot": -0.6740498258773887
+        },
+        "contacts": 14
+      },
+      {
+        "step": 700,
+        "z_m": {
+          "pot": 0.42449540896268234,
+          "lid": 2.59395131400088,
+          "carrot": -0.6191750233193727
+        },
+        "contacts": 31
+      },
+      {
+        "step": 800,
+        "z_m": {
+          "pot": 0.2869596668526825,
+          "lid": 1.7966088559010986,
+          "carrot": -0.7182316871910139
+        },
+        "contacts": 19
+      },
+      {
+        "step": 900,
+        "z_m": {
+          "pot": -0.24711549213181633,
+          "lid": 0.6084190447483383,
+          "carrot": -0.7326710062723321
+        },
+        "contacts": 21
+      },
+      {
+        "step": 1000,
+        "z_m": {
+          "pot": -0.6037443219905176,
+          "lid": -0.49346707357052955,
+          "carrot": -0.7327345648789889
+        },
+        "contacts": 24
+      },
+      {
+        "step": 1100,
+        "z_m": {
+          "pot": -0.4964496716747845,
+          "lid": 0.5885973122989112,
+          "carrot": -0.7328847311780048
+        },
+        "contacts": 25
+      },
+      {
+        "step": 1200,
+        "z_m": {
+          "pot": -0.5873859046878035,
+          "lid": 1.2827182356200248,
+          "carrot": -0.7328213249041632
+        },
+        "contacts": 26
+      },
+      {
+        "step": 1300,
+        "z_m": {
+          "pot": -0.5743248593286637,
+          "lid": 1.5814964489065664,
+          "carrot": -0.7330549787796412
+        },
+        "contacts": 23
+      },
+      {
+        "step": 1400,
+        "z_m": {
+          "pot": -0.6544456453552076,
+          "lid": 1.4834181809444713,
+          "carrot": -0.7330780146164161
+        },
+        "contacts": 24
+      },
+      {
+        "step": 1500,
+        "z_m": {
+          "pot": -0.628897404746522,
+          "lid": 1.0018723853266815,
+          "carrot": -0.7330060753188432
+        },
+        "contacts": 25
+      },
+      {
+        "step": 1600,
+        "z_m": {
+          "pot": -0.6261292415380513,
+          "lid": 0.11833566787078513,
+          "carrot": -0.73318947195925
+        },
+        "contacts": 25
+      },
+      {
+        "step": 1700,
+        "z_m": {
+          "pot": -0.6337941304450537,
+          "lid": -0.596900840777167,
+          "carrot": -0.7331631349594097
+        },
+        "contacts": 29
+      },
+      {
+        "step": 1800,
+        "z_m": {
+          "pot": -0.6835544253955805,
+          "lid": -0.5498006909940828,
+          "carrot": -0.7329767646157771
+        },
+        "contacts": 41
+      },
+      {
+        "step": 1900,
+        "z_m": {
+          "pot": -0.6840120251830971,
+          "lid": -0.4900786451170251,
+          "carrot": -0.7332189821921653
+        },
+        "contacts": 61
+      },
+      {
+        "step": 2000,
+        "z_m": {
+          "pot": -0.6840117111287047,
+          "lid": -0.4773430479965569,
+          "carrot": -0.7331667541859425
+        },
+        "contacts": 61
+      },
+      {
+        "step": 2100,
+        "z_m": {
+          "pot": -0.6840113969586317,
+          "lid": -0.08617593950160615,
+          "carrot": -0.7329886076776083
+        },
+        "contacts": 63
+      },
+      {
+        "step": 2200,
+        "z_m": {
+          "pot": -0.6840115938163421,
+          "lid": -0.08614082090272016,
+          "carrot": -0.7330871460222339
+        },
+        "contacts": 61
+      },
+      {
+        "step": 2300,
+        "z_m": {
+          "pot": -0.6840116569149228,
+          "lid": -0.4771819956290031,
+          "carrot": -0.7331674358083308
+        },
+        "contacts": 61
+      },
+      {
+        "step": 2400,
+        "z_m": {
+          "pot": -0.6840115645876713,
+          "lid": -0.6018054083103727,
+          "carrot": -0.7329623059928658
+        },
+        "contacts": 63
+      },
+      {
+        "step": 2500,
+        "z_m": {
+          "pot": -0.6840112032252225,
+          "lid": -0.6716710217131234,
+          "carrot": -0.7329331815297413
+        },
+        "contacts": 72
+      },
+      {
+        "step": 2600,
+        "z_m": {
+          "pot": -0.6840114541801556,
+          "lid": -0.633129802233878,
+          "carrot": -0.7329531289803265
+        },
+        "contacts": 68
+      },
+      {
+        "step": 2700,
+        "z_m": {
+          "pot": -0.6840117111282925,
+          "lid": -0.6471423763584551,
+          "carrot": -0.7332537102792797
+        },
+        "contacts": 70
+      },
+      {
+        "step": 2800,
+        "z_m": {
+          "pot": -0.6840113969580924,
+          "lid": -0.632034915878402,
+          "carrot": -0.732928890254
+        },
+        "contacts": 69
+      }
+    ],
+    "first_lift_5cm_step": {
+      "lid": 156,
+      "carrot": 149
+    },
+    "finger_object_contact": {
+      "lid": {
+        "first": null,
+        "last": null,
+        "steps": 0,
+        "peak_normal_N": 0.0
+      },
+      "carrot": {
+        "first": null,
+        "last": null,
+        "steps": 0,
+        "peak_normal_N": 0.0
+      }
+    },
+    "first_upward_speed_over_0_2_m_s": {
+      "pot": [
+        {
+          "step": 140,
+          "z_m": 0.06687986382037811,
+          "vz_m_s": 0.0004406955022470127,
+          "vertical_normal_forces_N": {
+            "table": 21.357465370676604,
+            "lid": -2.4596547614761057,
+            "carrot": -0.29376588596545705
+          }
+        },
+        {
+          "step": 141,
+          "z_m": 0.06688067478296911,
+          "vz_m_s": 0.00040543747796442306,
+          "vertical_normal_forces_N": {
+            "table": 21.360753370158598,
+            "lid": -2.460052236521659,
+            "carrot": -0.2937428405777103
+          }
+        },
+        {
+          "step": 142,
+          "z_m": 0.06688142085806933,
+          "vz_m_s": 0.00037300046295853095,
+          "vertical_normal_forces_N": {
+            "table": 21.36384359274389,
+            "lid": -2.4604178924416336,
+            "carrot": -0.2937870171080402
+          }
+        },
+        {
+          "step": 143,
+          "z_m": 0.06688210723828845,
+          "vz_m_s": 0.0003431587189727907,
+          "vertical_normal_forces_N": {
+            "table": 21.36668713271519,
+            "lid": -2.460754275373799,
+            "carrot": -0.29382828617166534
+          }
+        },
+        {
+          "step": 144,
+          "z_m": 0.06688273870057994,
+          "vz_m_s": 0.0003157045767471327,
+          "vertical_normal_forces_N": {
+            "table": 21.36930288541782,
+            "lid": -2.4610637300834477,
+            "carrot": -0.29386602640091497
+          }
+        },
+        {
+          "step": 145,
+          "z_m": 0.06688331963953154,
+          "vz_m_s": 0.00029044698781121453,
+          "vertical_normal_forces_N": {
+            "table": 21.371709318674313,
+            "lid": -2.4613484135405557,
+            "carrot": -0.2939007531043247
+          }
+        },
+        {
+          "step": 146,
+          "z_m": 0.06688385409798685,
+          "vz_m_s": 0.0002672101938072727,
+          "vertical_normal_forces_N": {
+            "table": 21.373923173597532,
+            "lid": -2.461610309721166,
+            "carrot": -0.29393269292062785
+          }
+        },
+        {
+          "step": 147,
+          "z_m": 0.08303045793459571,
+          "vz_m_s": 8.400989188647541,
+          "vertical_normal_forces_N": {
+            "table": 7578.6474818087745,
+            "lid": -1049.274618272366,
+            "carrot": -132.63865751215025,
+            "left\\upper_forearm_link": -11647.843672664349
+          }
+        }
+      ],
+      "lid": [
+        {
+          "step": 140,
+          "z_m": 0.12286952597045221,
+          "vz_m_s": 0.00045464120353286286,
+          "vertical_normal_forces_N": {
+            "pot": 2.4596547614761057
+          }
+        },
+        {
+          "step": 141,
+          "z_m": 0.12287036402646698,
+          "vz_m_s": 0.0004182573888907165,
+          "vertical_normal_forces_N": {
+            "pot": 2.460052236521659
+          }
+        },
+        {
+          "step": 142,
+          "z_m": 0.12287113501747982,
+          "vz_m_s": 0.0003847862001435179,
+          "vertical_normal_forces_N": {
+            "pot": 2.4604178924416336
+          }
+        },
+        {
+          "step": 143,
+          "z_m": 0.12287184431184238,
+          "vz_m_s": 0.00035399433402203556,
+          "vertical_normal_forces_N": {
+            "pot": 2.460754275373799
+          }
+        },
+        {
+          "step": 144,
+          "z_m": 0.12287249684795407,
+          "vz_m_s": 0.0003256671947588913,
+          "vertical_normal_forces_N": {
+            "pot": 2.4610637300834477
+          }
+        },
+        {
+          "step": 145,
+          "z_m": 0.12287309716873294,
+          "vz_m_s": 0.00029960739272399256,
+          "vertical_normal_forces_N": {
+            "pot": 2.4613484135405557
+          }
+        },
+        {
+          "step": 146,
+          "z_m": 0.12287364945331682,
+          "vz_m_s": 0.0002756333618666798,
+          "vertical_normal_forces_N": {
+            "pot": 2.461610309721166
+          }
+        },
+        {
+          "step": 147,
+          "z_m": 0.13967357878734496,
+          "vz_m_s": 8.388147615091434,
+          "vertical_normal_forces_N": {
+            "pot": 1049.274618272366,
+            "left\\upper_forearm_link": -901.9330242214847
+          }
+        }
+      ],
+      "carrot": [
+        {
+          "step": 140,
+          "z_m": 0.02564770946393826,
+          "vz_m_s": 0.000464404682064358,
+          "vertical_normal_forces_N": {
+            "pot": 0.29376588596545705
+          }
+        },
+        {
+          "step": 141,
+          "z_m": 0.02564856398636542,
+          "vz_m_s": 0.0004272614567149245,
+          "vertical_normal_forces_N": {
+            "pot": 0.2937428405777103
+          }
+        },
+        {
+          "step": 142,
+          "z_m": 0.025649350112591174,
+          "vz_m_s": 0.0003930633365399755,
+          "vertical_normal_forces_N": {
+            "pot": 0.2937870171080402
+          }
+        },
+        {
+          "step": 143,
+          "z_m": 0.02565007334515587,
+          "vz_m_s": 0.000361616488118624,
+          "vertical_normal_forces_N": {
+            "pot": 0.29382828617166534
+          }
+        },
+        {
+          "step": 144,
+          "z_m": 0.025650738716075438,
+          "vz_m_s": 0.0003326856490896493,
+          "vertical_normal_forces_N": {
+            "pot": 0.29386602640091497
+          }
+        },
+        {
+          "step": 145,
+          "z_m": 0.025651350855557954,
+          "vz_m_s": 0.000306069915420263,
+          "vertical_normal_forces_N": {
+            "pot": 0.2939007531043247
+          }
+        },
+        {
+          "step": 146,
+          "z_m": 0.02565191402222332,
+          "vz_m_s": 0.0002815834929129485,
+          "vertical_normal_forces_N": {
+            "pot": 0.29393269292062785
+          }
+        },
+        {
+          "step": 147,
+          "z_m": 0.04329889128741743,
+          "vz_m_s": 8.823478549964364,
+          "vertical_normal_forces_N": {
+            "pot": 132.63865751215025
+          }
+        }
+      ]
+    },
+    "first_robot_object_contact": {
+      "lid": {
+        "step": 147,
+        "other_body": "left\\upper_forearm_link",
+        "normal_force_N": 239.57250873381508
+      },
+      "pot": {
+        "step": 147,
+        "other_body": "left\\upper_forearm_link",
+        "normal_force_N": 14664.378314400326
+      }
+    },
+    "finger_contact_before_lift": {
+      "lid": false,
+      "carrot": false
+    },
+    "contact_definition": "Native Bullet manifold points after each untimed step",
+    "finger_coupling": "Two native gear constraints, ratio -1, ERP 0.2, maximum force 1000",
+    "initial_native_mjcf_import": {
+      "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+      "reference_counts": {
+        "nbody": 25,
+        "ngeom": 127,
+        "nv": 34,
+        "nu": 14,
+        "nq": 37,
+        "nsensor": 0,
+        "nflex": 0,
+        "nflexvert": 0,
+        "ntendon": 0,
+        "neq": 2
+      },
+      "initial_state": "test",
+      "control": "targets",
+      "direct_import": {
+        "native_objects": 38,
+        "movable_joints": 0,
+        "sample_joint_names": [],
+        "external_constraints": 0,
+        "last_phase": "loaded 38 objects",
+        "returncode": -11,
+        "messages": [
+          "pot.xml:104: unhandled root element 'light'",
+          "pot.xml:112: unhandled root element 'camera'",
+          "pot.xml:113: unhandled root element 'camera'",
+          "pot.xml:145: unhandled root element 'light'",
+          "pot.xml:146: unhandled root element 'light'",
+          "pot.xml:147: unhandled root element 'camera'"
+        ],
+        "log_sha256": "66c6f08014eecb564ea49001b7b7e3d415abcfe9c0b4677d66a67cedfbdf3258"
+      },
+      "expanded_import": {
+        "native_objects": 38,
+        "movable_joints": 0,
+        "sample_joint_names": [],
+        "external_constraints": 0,
+        "collision_shapes": 30,
+        "last_phase": "loaded 38 objects",
+        "returncode": 0,
+        "messages": [
+          "aloha_pot.xml:145: unhandled root element 'camera'",
+          "aloha_pot.xml:146: unhandled root element 'camera'",
+          "aloha_pot.xml:147: unhandled root element 'camera'",
+          "aloha_pot.xml:148: unhandled root element 'camera'",
+          "aloha_pot.xml:149: unhandled root element 'light'",
+          "aloha_pot.xml:150: unhandled root element 'light'"
+        ],
+        "log_sha256": "4823d3490a580bbbdc94fecde048b1603d13bab7a1f3b19b1ef52c203998de5d"
+      },
+      "selected_path": "expanded",
+      "native_api": 202010061,
+      "resources": {
+        "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
+        "limits": {
+          "memory.max": "5368709120",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "256",
+          "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
+          "cpuset.cpus.effective": "8,10,12,14"
+        },
+        "wall_s": 19.772147034760565,
+        "returncode": 0,
+        "cpu_affinity": [
+          8,
+          10,
+          12,
+          14
+        ],
+        "peak_host_bytes": 545026048,
+        "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+        "peak_sampled_gpu_mib": null
+      }
+    },
     "resources": {
       "image": "sha256:0472e124d2c6bdc9b02078df07c4264d9136a165cedba05303c29090cb785004",
       "limits": {
-        "memory.max": "5368709120",
+        "memory.max": "8589934592",
         "memory.swap.max": "0",
         "cpu.max": "400000 100000",
         "pids.max": "256",
         "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
         "cpuset.cpus.effective": "8,10,12,14"
       },
-      "wall_s": 19.772147034760565,
+      "wall_s": 3.253902698867023,
       "returncode": 0,
       "cpu_affinity": [
         8,
@@ -81,9 +904,12 @@
         12,
         14
       ],
-      "peak_host_bytes": 545026048,
+      "peak_host_bytes": 320442368,
       "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
       "peak_sampled_gpu_mib": null
     }
-  }
+  },
+  "ncon": 41.245714285714286,
+  "reason_en": "The carrot rose 5 cm at step 149 and the lid at 156. Neither object touched a finger during the full 2,800-step replay.",
+  "reason_zh": "胡萝卜在第 149 步、锅盖在第 156 步上升了 5 厘米。整个 2800 步回放中，两者都没有碰到手指。"
 }

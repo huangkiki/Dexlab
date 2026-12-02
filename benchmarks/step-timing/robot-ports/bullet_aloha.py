@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import time
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -127,6 +128,10 @@ def run(args, record):
     frames = []
     events = {"lid": None, "carrot": None}
     initial = {n: float(xyz(n)[2]) for n in events}
+    traced = ("pot", "lid", "carrot")
+    recent = {name: deque(maxlen=8) for name in traced}
+    first_rise = {}
+    first_arm_contact = {}
     touches = {n: {"first": None, "last": None, "steps": 0, "peak_normal_N": 0.0} for n in events}
     contact_sum = 0
     e["source_frames"] = ref["frames"]
@@ -160,13 +165,44 @@ def run(args, record):
                 contacts = pb.getContactPoints()
                 contact_sum += len(contacts)
                 seen = {}
+                forces = {name: {} for name in traced}
                 for contact in contacts:
                     l = label.get((contact[1], contact[3]), "")
                     r = label.get((contact[2], contact[4]), "")
+                    for name, other, sign in ((l, r, 1), (r, l, -1)):
+                        if name in forces:
+                            vertical = sign * float(contact[7][2] * contact[9])
+                            forces[name][other or "ground"] = (
+                                forces[name].get(other or "ground", 0.0) + vertical
+                            )
+                            if (
+                                ("left" in other or "right" in other)
+                                and name not in first_arm_contact
+                                and contact[9] > 0.01
+                            ):
+                                first_arm_contact[name] = {
+                                    "step": step,
+                                    "other_body": other,
+                                    "normal_force_N": float(contact[9]),
+                                }
                     for n in events:
                         if (n == l and "finger" in r) or (n == r and "finger" in l):
                             seen[n] = max(seen.get(n, 0.0), float(contact[9]))
-                heights = {n: float(xyz(n)[2]) for n in events}
+                heights = {n: float(xyz(n)[2]) for n in traced}
+                for name in traced:
+                    body, _ = members[name]
+                    vz = pb.getBaseVelocity(body)[0][2]
+                    if name not in first_rise:
+                        recent[name].append(
+                            {
+                                "step": step,
+                                "z_m": heights[name],
+                                "vz_m_s": float(vz),
+                                "vertical_normal_forces_N": forces[name],
+                            }
+                        )
+                        if vz > 0.2:
+                            first_rise[name] = list(recent[name])
                 for n, first_lift in events.items():
                     if n in seen:
                         v = touches[n]
@@ -179,7 +215,13 @@ def run(args, record):
                 if step % 100 == 0:
                     frames.append({"step": step, "z_m": heights, "contacts": len(contacts)})
         if repeat == 0:
-            e.update(native_frames=frames, first_lift_5cm_step=events, finger_object_contact=touches)
+            e.update(
+                native_frames=frames,
+                first_lift_5cm_step=events,
+                finger_object_contact=touches,
+                first_upward_speed_over_0_2_m_s=first_rise,
+                first_robot_object_contact=first_arm_contact,
+            )
             record["ncon"] = contact_sum / len(targets)
             contact_before_lift = {
                 obj: bool(lift and touches[obj]["first"] and touches[obj]["first"] <= lift)
@@ -192,6 +234,11 @@ def run(args, record):
                     reason_en=f"The original 2,800 target rows ran on both arms. First 5 cm lifts: lid {events['lid']}, carrot {events['carrot']}. See the native finger contact intervals.",
                     reason_zh=f"双臂完成全部 2800 行原指令。抬升 5 厘米的首次步数为锅盖 {events['lid']}、胡萝卜 {events['carrot']}。记录列出了手指接触区间。",
                 )
+                if not any(v["steps"] for v in touches.values()) and all(events.values()):
+                    record.update(
+                        reason_en=f"The carrot rose 5 cm at step {events['carrot']} and the lid at {events['lid']}. Neither object touched a finger during the full 2,800-step replay.",
+                        reason_zh=f"胡萝卜在第 {events['carrot']} 步、锅盖在第 {events['lid']} 步上升了 5 厘米。整个 2800 步回放中，两者都没有碰到手指。",
+                    )
                 break
         else:
             samples.append(elapsed / len(targets) / 1000)
