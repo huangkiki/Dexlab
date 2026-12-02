@@ -167,7 +167,11 @@
       summary.push(evidence);
     } else summary.push(caption(empty));
     refs.detail.replaceChildren(...summary);
-    refs.extra.replaceChildren(localHistory([a,b]));
+    const provenance=el("p",null,"sb-links");
+    const repo="https://github.com/huangkiki/Dexlab/tree/"+index.revision+"/benchmarks/step-timing";
+    provenance.append(link(t("Collection code and resource receipts","采集代码与资源回执"),repo),
+      link(t("Frozen protocol","冻结协议"),new URL("protocol.json",base)));
+    refs.extra.replaceChildren(localHistory([a,b]),provenance);
     const workloads = index.scenes.filter(s=>s.kind==="workload");
     const cells = Object.keys(index.protocol.engines).map(engine=>{
       const row=[names[engine]];

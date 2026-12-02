@@ -116,7 +116,8 @@ def prepare_performance_board(output, *, require_reviewed=False):
     observed = {(r["engine"], r["scene"]) for r in records}
     if require_reviewed and expected - observed:
         raise ValueError(f"Missing cell evidence: {sorted(expected - observed)}")
-    write(dest / "index.json", {"protocol": protocol, "scenes": scenes, "records": records,
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    write(dest / "index.json", {"revision": revision, "protocol": protocol, "scenes": scenes, "records": records,
                                 "reviewed": len(expected & observed), "expected": len(expected)})
     shutil.copy(SOURCE / "protocol.json", dest / "protocol.json")
     return records
