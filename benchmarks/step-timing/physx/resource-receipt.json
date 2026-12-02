@@ -1,0 +1,69 @@
+{
+  "effective_limits": {
+    "memory.max": "8589934592",
+    "memory.high": "7516192768",
+    "memory.swap.max": "0",
+    "cpu.max": "400000 100000",
+    "pids.max": "128",
+    "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+  },
+  "effective_service_properties": {
+    "RuntimeMaxUSec": "8min 20s",
+    "TasksMax": "128",
+    "KillMode": "control-group",
+    "LoadState": "loaded"
+  },
+  "admission": {
+    "available_memory_bytes": 43744927744,
+    "data_free_bytes": 198349299712,
+    "desktop_reserve_bytes": 8589934592,
+    "data_device": "8:0"
+  },
+  "initial": {
+    "memory.current": "9207808",
+    "memory.peak": "9891840",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 20716\nuser_usec 17954\nsystem_usec 2762\ncore_sched.force_idle_usec 0\nnr_periods 1\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1",
+    "pids.peak": "2",
+    "pids.events": "max 0",
+    "io.stat": "8:0"
+  },
+  "final": {
+    "memory.current": "8888320",
+    "memory.peak": "38080512",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "cpu.stat": "usage_usec 3407678\nuser_usec 3342722\nsystem_usec 64955\ncore_sched.force_idle_usec 0\nnr_periods 36\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+    "pids.current": "1",
+    "pids.peak": "5",
+    "pids.events": "max 0",
+    "io.stat": "8:0 rbytes=0 wbytes=49152 rios=0 wios=12 dbytes=0 dios=0"
+  },
+  "initial_pressure": {
+    "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=8\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=8",
+    "io.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0"
+  },
+  "final_pressure": {
+    "memory.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=0\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0",
+    "cpu.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=1518\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=1501",
+    "io.pressure": "some avg10=0.00 avg60=0.00 avg300=0.00 total=20\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=20"
+  },
+  "started_at_unix_s": 1796193865.0481002,
+  "state": "completed",
+  "returncode": 0,
+  "wall_s": 3.5919559100002516,
+  "receipt_sha256": "f8ccd78b19b656f4d42a5dd2625ae07192c94fe793d9a61c840dc672b0028021",
+  "resource_plan": {
+    "schema_version": 1,
+    "profile": "adaptive-8g-4c",
+    "measurement": {
+      "sha256": "f60e9abf6ef78c5506d7cdd34d7ac95e576b8d085701ed0c4715d7a3f136a4f7",
+      "peak_mib": 25.9375
+    },
+    "complex_model": false,
+    "cpu_cores": 4,
+    "peak_margin": 1.5,
+    "desktop_reserve_gib": 8
+  }
+}

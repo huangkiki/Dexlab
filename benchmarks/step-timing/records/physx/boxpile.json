@@ -1,0 +1,402 @@
+{
+  "engine": "physx",
+  "version": "5.9.1",
+  "backend": "cpu",
+  "machine": "i9-14900k-rtx4090",
+  "scene": "boxpile",
+  "status": "approximate",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 2000,
+  "timestep_s": 0.002,
+  "median_us": 30.680137,
+  "median_absolute_deviation_us": 0.03494799999999998,
+  "samples_us": [
+    30.679576,
+    30.645189,
+    30.741854,
+    31.203074,
+    30.680137
+  ],
+  "wall_s_per_sim_s": 0.0153400685,
+  "ncon": 35.4225,
+  "nefc": null,
+  "iters": null,
+  "reason_en": "A side-wall contact first occurs at step 335 (MuJoCo 370). At the horizon 8 box centers cross a wall face (reference 5); the first box ends 21.77 m from the reference. The two solvers process materially different later contacts.",
+  "reason_zh": "箱子首次接触侧墙在第 335 步（MuJoCo 为 370）。末帧有 8 个箱子中心越过墙外侧，参考回放为 5 个；第一个箱子相距 21.77 米。后段两版处理的接触明显不同。",
+  "evidence": {
+    "timing": "whole native step loop, synchronous, one scene",
+    "native_trace": [
+      {
+        "bodies_displaced_over_0.1m": 0,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -0.3499999940395355,
+          -0.3499999940395355,
+          0.05999999865889549
+        ],
+        "minimum_body_z_m": 0.05999999865889549,
+        "step": 0
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -0.5363337397575378,
+          -0.5739170908927917,
+          0.07234445959329605
+        ],
+        "minimum_body_z_m": 0.05000808462500572,
+        "step": 200
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -0.8806052803993225,
+          -1.0250681638717651,
+          0.07204918563365936
+        ],
+        "minimum_body_z_m": 0.07113420963287354,
+        "step": 400
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -1.6914349794387817,
+          -1.794762372970581,
+          0.21590936183929443
+        ],
+        "minimum_body_z_m": 0.057273831218481064,
+        "step": 600
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -2.240401268005371,
+          -2.3393099308013916,
+          0.13904398679733276
+        ],
+        "minimum_body_z_m": 0.05000453069806099,
+        "step": 800
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -3.2492072582244873,
+          -3.394256353378296,
+          0.15255694091320038
+        ],
+        "minimum_body_z_m": 0.050003357231616974,
+        "step": 1000
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -4.8308491706848145,
+          -4.947032451629639,
+          0.1007409319281578
+        ],
+        "minimum_body_z_m": 0.04999874159693718,
+        "step": 1200
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -7.108645439147949,
+          -7.396904945373535,
+          0.10203511267900467
+        ],
+        "minimum_body_z_m": 0.04999873414635658,
+        "step": 1400
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -9.781158447265625,
+          -10.628314018249512,
+          0.22086353600025177
+        ],
+        "minimum_body_z_m": 0.04999873787164688,
+        "step": 1600
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -12.798334121704102,
+          -14.106062889099121,
+          0.543935239315033
+        ],
+        "minimum_body_z_m": 0.04999874159693718,
+        "step": 1800
+      },
+      {
+        "bodies_displaced_over_0.1m": 29,
+        "body_count": 29,
+        "first_dynamic_xyz_m": [
+          -16.597164154052734,
+          -17.901107788085938,
+          0.5203819274902344
+        ],
+        "minimum_body_z_m": 0.04999874159693718,
+        "step": 2000
+      }
+    ],
+    "native_contact_replay": {
+      "event": "box/side-wall contact",
+      "first_event_step": 335,
+      "mean_nonpositive_contact_points": 35.4225,
+      "trace": [
+        {
+          "box_centers_past_wall_outer_face": 0,
+          "first_dynamic_xyz_m": [
+            -0.3504638671875,
+            -0.3504638671875,
+            0.060391865670681
+          ],
+          "nonpositive_contact_points": 12,
+          "step": 1
+        },
+        {
+          "box_centers_past_wall_outer_face": 0,
+          "first_dynamic_xyz_m": [
+            -0.5363337397575378,
+            -0.5739170908927917,
+            0.07234445959329605
+          ],
+          "nonpositive_contact_points": 6,
+          "step": 200
+        },
+        {
+          "box_centers_past_wall_outer_face": 0,
+          "first_dynamic_xyz_m": [
+            -0.8806052803993225,
+            -1.0250681638717651,
+            0.07204918563365936
+          ],
+          "nonpositive_contact_points": 3,
+          "step": 400
+        },
+        {
+          "box_centers_past_wall_outer_face": 1,
+          "first_dynamic_xyz_m": [
+            -1.6914349794387817,
+            -1.794762372970581,
+            0.21590936183929443
+          ],
+          "nonpositive_contact_points": 33,
+          "step": 600
+        },
+        {
+          "box_centers_past_wall_outer_face": 7,
+          "first_dynamic_xyz_m": [
+            -2.240401268005371,
+            -2.3393099308013916,
+            0.13904398679733276
+          ],
+          "nonpositive_contact_points": 41,
+          "step": 800
+        },
+        {
+          "box_centers_past_wall_outer_face": 8,
+          "first_dynamic_xyz_m": [
+            -3.2492072582244873,
+            -3.394256353378296,
+            0.15255694091320038
+          ],
+          "nonpositive_contact_points": 42,
+          "step": 1000
+        },
+        {
+          "box_centers_past_wall_outer_face": 8,
+          "first_dynamic_xyz_m": [
+            -4.8308491706848145,
+            -4.947032451629639,
+            0.1007409319281578
+          ],
+          "nonpositive_contact_points": 47,
+          "step": 1200
+        },
+        {
+          "box_centers_past_wall_outer_face": 8,
+          "first_dynamic_xyz_m": [
+            -7.108645439147949,
+            -7.396904945373535,
+            0.10203511267900467
+          ],
+          "nonpositive_contact_points": 47,
+          "step": 1400
+        },
+        {
+          "box_centers_past_wall_outer_face": 8,
+          "first_dynamic_xyz_m": [
+            -9.781158447265625,
+            -10.628314018249512,
+            0.22086353600025177
+          ],
+          "nonpositive_contact_points": 47,
+          "step": 1600
+        },
+        {
+          "box_centers_past_wall_outer_face": 8,
+          "first_dynamic_xyz_m": [
+            -12.798334121704102,
+            -14.106062889099121,
+            0.543935239315033
+          ],
+          "nonpositive_contact_points": 47,
+          "step": 1800
+        },
+        {
+          "box_centers_past_wall_outer_face": 8,
+          "first_dynamic_xyz_m": [
+            -16.597164154052734,
+            -17.901107788085938,
+            0.5203819274902344
+          ],
+          "nonpositive_contact_points": 47,
+          "step": 2000
+        }
+      ]
+    },
+    "mujoco_reference_replay": {
+      "event": "box/side-wall contact",
+      "first_event_step": 370,
+      "mean_nonpositive_contact_points": 90.9735,
+      "trace": [
+        {
+          "step": 1,
+          "first_dynamic_xyz_m": [
+            -0.35003199999999995,
+            -0.35003199999999995,
+            0.05996
+          ],
+          "box_centers_past_wall_outer_face": 0,
+          "nonpositive_contact_points": 12
+        },
+        {
+          "step": 200,
+          "first_dynamic_xyz_m": [
+            -0.4871713997722154,
+            -0.5558112844808367,
+            0.07357166510602352
+          ],
+          "box_centers_past_wall_outer_face": 0,
+          "nonpositive_contact_points": 23
+        },
+        {
+          "step": 400,
+          "first_dynamic_xyz_m": [
+            -0.9809566385117646,
+            -1.146854977910456,
+            0.07648304343462475
+          ],
+          "box_centers_past_wall_outer_face": 1,
+          "nonpositive_contact_points": 20
+        },
+        {
+          "step": 600,
+          "first_dynamic_xyz_m": [
+            -1.7904630335642813,
+            -1.9099368848664926,
+            0.21401529011561965
+          ],
+          "box_centers_past_wall_outer_face": 2,
+          "nonpositive_contact_points": 64
+        },
+        {
+          "step": 800,
+          "first_dynamic_xyz_m": [
+            -1.8055232843987274,
+            -1.9289869059570328,
+            0.16596831943559023
+          ],
+          "box_centers_past_wall_outer_face": 3,
+          "nonpositive_contact_points": 91
+        },
+        {
+          "step": 1000,
+          "first_dynamic_xyz_m": [
+            -1.806588000873999,
+            -1.9300900587945022,
+            0.16541638344089477
+          ],
+          "box_centers_past_wall_outer_face": 5,
+          "nonpositive_contact_points": 117
+        },
+        {
+          "step": 1200,
+          "first_dynamic_xyz_m": [
+            -1.807114105850715,
+            -1.9300713016574156,
+            0.16520682760083974
+          ],
+          "box_centers_past_wall_outer_face": 5,
+          "nonpositive_contact_points": 127
+        },
+        {
+          "step": 1400,
+          "first_dynamic_xyz_m": [
+            -1.8079194433039663,
+            -1.9300616235938137,
+            0.1649145892874811
+          ],
+          "box_centers_past_wall_outer_face": 5,
+          "nonpositive_contact_points": 123
+        },
+        {
+          "step": 1600,
+          "first_dynamic_xyz_m": [
+            -1.8088347422226954,
+            -1.9300635666884032,
+            0.16458755057552113
+          ],
+          "box_centers_past_wall_outer_face": 5,
+          "nonpositive_contact_points": 128
+        },
+        {
+          "step": 1800,
+          "first_dynamic_xyz_m": [
+            -1.8096810266295087,
+            -1.9300600303307314,
+            0.16426522426109094
+          ],
+          "box_centers_past_wall_outer_face": 5,
+          "nonpositive_contact_points": 127
+        },
+        {
+          "step": 2000,
+          "first_dynamic_xyz_m": [
+            -1.8105179461466872,
+            -1.9300563557354018,
+            0.16388350008442587
+          ],
+          "box_centers_past_wall_outer_face": 5,
+          "nonpositive_contact_points": 133
+        }
+      ]
+    },
+    "initial_state": "qpos0",
+    "source_model_sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+    "gravity_m_s2": [
+      -8.0,
+      -8.0,
+      -10.0
+    ],
+    "contact_count_definition": "Mean number of reported contact points with separation <= 0 in an untimed callback replay",
+    "missing_fields": "PhysX does not expose comparable per-step constraint-row or effective iteration counts through this runner",
+    "native_options": "CPU PGS, patch friction, float32. Sliding friction used for static and dynamic coefficients, restitution zero, no damping or sleeping. Native margins and friction law remain engine-specific.",
+    "interpretation": "Native timestep, gravity, body size, mass, inertia, pose and velocities are ported. Contact forces and held-out task-success rates were not measured.",
+    "comparison_limit": "No ablation isolates which contact-law or integration difference drives the trajectory difference.",
+    "primitive_spec_sha256": "e3b33a38c4c2b2726d0ab6f824ef4d81db8f9e1323d14b8948b987dae8af6957",
+    "runner_sha256": "a113541e2f648fff20f50d1cd3ec577ff2df7f00957b7a67c79f5e9ed47db488",
+    "sdk_revision": "4f5f47733d72bc0966af6b1e469eb76acbae7d69",
+    "cpus": "8"
+  }
+}
