@@ -1,0 +1,66 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "ms_human_walk",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 3990,
+  "timestep_s": 0.002,
+  "reason_en": "The native importer exposed zero movable joint axes for 700 source actuator commands. The prescribed controls cannot drive this imported model.",
+  "reason_zh": "原生导入后可动关节轴数为零，无法给源任务的 700 路执行器施加相同控制。",
+  "evidence": {
+    "source_sha256": "fa20705cfef31743a65fd5ef453b1cef25dac881207fd991702102bf7490f0b2",
+    "reference_counts": {
+      "nbody": 82,
+      "ngeom": 221,
+      "nv": 85,
+      "nu": 700,
+      "nq": 86,
+      "nsensor": 163,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 700,
+      "neq": 42
+    },
+    "initial_state": "init",
+    "control": "policy",
+    "direct_import": {
+      "native_objects": 3,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 11,
+      "last_phase": "loaded 3 objects",
+      "returncode": 0,
+      "messages": [
+        "ms_human_walk.xml:65: unknown field 'joint'",
+        "ms_human_walk.xml:66: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:67: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:651: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:1346: unhandled geom type 'mesh'"
+      ],
+      "log_sha256": "c6a92eecb2820f8e10964d48000f9acc9cdd5f4e73bda2e54ee77392e3d1090d"
+    },
+    "expanded_import": {
+      "native_objects": 3,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 11,
+      "last_phase": "loaded 3 objects",
+      "returncode": 0,
+      "messages": [
+        "ms_human_walk.xml:66: unknown field 'joint'",
+        "ms_human_walk.xml:67: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:68: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:652: unhandled geom type 'mesh'",
+        "ms_human_walk.xml:1347: unhandled geom type 'mesh'"
+      ],
+      "log_sha256": "c5c87d5623e3586230e4fe5e8dec46646be827d6accf3e2d23544018b9ede0bd"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061
+  }
+}

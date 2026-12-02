@@ -1,0 +1,62 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "sharpa_baoding",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 10000,
+  "timestep_s": 0.002,
+  "reason_en": "The native importer exposed zero movable joint axes for 23 source actuator commands. The prescribed controls cannot drive this imported model.",
+  "reason_zh": "原生导入后可动关节轴数为零，无法给源任务的 23 路执行器施加相同控制。",
+  "evidence": {
+    "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
+    "reference_counts": {
+      "nbody": 27,
+      "ngeom": 28,
+      "nv": 35,
+      "nu": 23,
+      "nq": 37,
+      "nsensor": 50,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 0
+    },
+    "initial_state": "init",
+    "control": "policy",
+    "direct_import": {
+      "native_objects": 2,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 0,
+      "last_phase": "loaded 2 objects",
+      "returncode": 0,
+      "messages": [
+        "sharpa_baoding.xml:48: unhandled root element 'frame'",
+        "sharpa_baoding.xml:181: unknown field 'joint'",
+        "sharpa_baoding.xml:186: unknown field 'joint'"
+      ],
+      "log_sha256": "4af29bbf66ba64a5c427f3a6d865c2e31b372c039618f170aa32a70267e0bbc0"
+    },
+    "expanded_import": {
+      "native_objects": 2,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 0,
+      "last_phase": "loaded 2 objects",
+      "returncode": 0,
+      "messages": [
+        "sharpa_baoding.xml:49: unhandled root element 'frame'",
+        "sharpa_baoding.xml:182: unknown field 'joint'",
+        "sharpa_baoding.xml:187: unknown field 'joint'"
+      ],
+      "log_sha256": "98803ee32e217c09d8c58e59a0db519566f484e88ce261852c5ad641935daef0"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "flex_bag",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "reason_en": "The reference has 3 deformable meshes with 1055 vertices. The imported scene exposes 10 rigid collision shapes and no mapped flex state or control.",
+  "reason_zh": "原模型有 3 组柔性网格、1055 个顶点。导入后只核验到 10 个刚体碰撞形状，柔性顶点与控制尚无映射。",
+  "evidence": {
+    "source_sha256": "8b6eb5ade48c6f12cbe51559b0e7d18b3d2a523dccc63dd524e218c9cebf0755",
+    "reference_counts": {
+      "nbody": 679,
+      "ngeom": 10,
+      "nv": 2049,
+      "nu": 1,
+      "nq": 2055,
+      "nsensor": 0,
+      "nflex": 3,
+      "nflexvert": 1055,
+      "ntendon": 0,
+      "neq": 3
+    },
+    "initial_state": "qpos0",
+    "control": "targets",
+    "direct_import": {
+      "native_objects": 136,
+      "movable_joints": 384,
+      "sample_joint_names": [
+        "joint0_2_0",
+        "joint1_3_1",
+        "joint2_4_2",
+        "joint4_2_0",
+        "joint5_3_1"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 10,
+      "last_phase": "loaded 136 objects",
+      "returncode": 0,
+      "messages": [
+        "bag.xml:44: unhandled root element 'light'",
+        "bag.xml:45: unhandled root element 'light'",
+        "bag.xml:46: unhandled root element 'light'",
+        "bag.xml:48: unhandled root element 'flexcomp'",
+        "bag.xml:827: unknown field 'freejoint'",
+        "bag.xml:831: unknown field 'freejoint'"
+      ],
+      "log_sha256": "0964ece80cf2186a84b7361e4f7df9748c9729ea03155dccd7f365e22574ea65"
+    },
+    "expanded_import": {
+      "last_phase": "loadMJCF",
+      "returncode": 1,
+      "messages": [
+        "flex_bag.xml:25: unhandled root element 'light'",
+        "flex_bag.xml:26: unhandled root element 'light'",
+        "flex_bag.xml:27: unhandled root element 'light'",
+        "flex_bag.xml:4057: unknown field 'joint'",
+        "flex_bag.xml:4061: unknown field 'joint'",
+        "flex_bag.xml:4065: unknown field 'joint'"
+      ],
+      "log_sha256": "8987b0e38fd9e430adbea6e4c3f636a8f2150fd265476e6f6e4849bfe3a0bc37"
+    },
+    "selected_path": "direct",
+    "native_api": 202010061
+  }
+}

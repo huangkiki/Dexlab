@@ -1,0 +1,67 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "flex_bunny_shell",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 600,
+  "timestep_s": 0.002,
+  "reason_en": "The reference has 1 deformable meshes with 2503 vertices. The imported scene exposes 2 rigid collision shapes and no mapped flex state or control.",
+  "reason_zh": "原模型有 1 组柔性网格、2503 个顶点。导入后只核验到 2 个刚体碰撞形状，柔性顶点与控制尚无映射。",
+  "evidence": {
+    "source_sha256": "18cad49448345e7ec15e2f2e743301bf58164e1914664908de2a6c033e6cd369",
+    "reference_counts": {
+      "nbody": 58,
+      "ngeom": 2,
+      "nv": 169,
+      "nu": 1,
+      "nq": 169,
+      "nsensor": 0,
+      "nflex": 1,
+      "nflexvert": 2503,
+      "ntendon": 0,
+      "neq": 54
+    },
+    "initial_state": "qpos0",
+    "control": "targets",
+    "direct_import": {
+      "native_objects": 1,
+      "movable_joints": 1,
+      "sample_joint_names": [
+        "press"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 1,
+      "last_phase": "loaded 1 objects",
+      "returncode": 0,
+      "messages": [
+        "bunny_shell.xml:32: unhandled root element 'flexcomp'"
+      ],
+      "log_sha256": "4f0208d3c4931baa4fff5b276eeb42f372b99bef9d1556962c5867c8cd5e5249"
+    },
+    "expanded_import": {
+      "native_objects": 58,
+      "movable_joints": 169,
+      "sample_joint_names": [
+        "press",
+        "joint2_2_0",
+        "joint3_3_1",
+        "joint4_4_2",
+        "joint6_2_0"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 2,
+      "last_phase": "loaded 58 objects",
+      "returncode": 0,
+      "messages": [
+        "flex_bunny_shell.xml:24: unhandled root element 'light'",
+        "flex_bunny_shell.xml:25: unhandled root element 'light'"
+      ],
+      "log_sha256": "0b7084c540cedbf48820e03de107f3cdb3a0197dc4a49494109e18b9658bb5f6"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061
+  }
+}

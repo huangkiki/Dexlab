@@ -1,0 +1,68 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "humanoid100",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 1500,
+  "timestep_s": 0.005,
+  "reason_en": "The imported scene exposes 0 movable joints for a model with 627 velocity DOFs. The source includes a 21-actuator humanoid and 100 free primitives. Its articulated controls cannot execute.",
+  "reason_zh": "原模型包含 21 路驱动的人形与 100 个自由物体，共 627 个速度自由度。导入后有 0 个可动关节，无法执行人形控制。",
+  "evidence": {
+    "source_sha256": "d882bfa612177ccacf809259df85adc1b324747341d12883d5f3efcbb1a95b4b",
+    "reference_counts": {
+      "nbody": 117,
+      "ngeom": 128,
+      "nv": 627,
+      "nu": 21,
+      "nq": 728,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 2,
+      "neq": 0
+    },
+    "initial_state": "qpos0",
+    "control": "noise",
+    "direct_import": {
+      "native_objects": 9,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 1,
+      "last_phase": "loaded 9 objects",
+      "returncode": 0,
+      "messages": [
+        "humanoid100.xml:72: unhandled root element 'attach'",
+        "humanoid100.xml:73: unhandled root element 'light'",
+        "humanoid100.xml:84: unhandled root element 'frame'",
+        "humanoid100.xml:97: unhandled root element 'frame'",
+        "humanoid100.xml:110: unhandled root element 'frame'",
+        "humanoid100.xml:123: unhandled root element 'frame'"
+      ],
+      "log_sha256": "c3902a20e882650026abb8d4d602e1feb7c1b149e37fcf699ad1cad681b27c4e"
+    },
+    "expanded_import": {
+      "native_objects": 10,
+      "movable_joints": 0,
+      "sample_joint_names": [],
+      "external_constraints": 0,
+      "collision_shapes": 2,
+      "last_phase": "loaded 10 objects",
+      "returncode": 0,
+      "messages": [
+        "humanoid100.xml:130: unhandled root element 'light'",
+        "humanoid100.xml:132: unknown field 'joint'",
+        "humanoid100.xml:135: unknown field 'camera'",
+        "humanoid100.xml:136: unknown field 'camera'",
+        "humanoid100.xml:139: unknown field 'camera'",
+        "humanoid100.xml:207: unhandled root element 'frame'"
+      ],
+      "log_sha256": "66883df67e688e98a1c2e1e1aee69a0c1715383398bc6a54ab3a11876088667c"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061
+  }
+}

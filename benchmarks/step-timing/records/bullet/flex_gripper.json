@@ -1,0 +1,72 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "flex_gripper",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "blocked",
+  "steps": 700,
+  "timestep_s": 0.002,
+  "reason_en": "The reference has 2 deformable meshes with 436 vertices. The imported scene exposes 5 rigid collision shapes and no mapped flex state or control.",
+  "reason_zh": "原模型有 2 组柔性网格、436 个顶点。导入后只核验到 5 个刚体碰撞形状，柔性顶点与控制尚无映射。",
+  "evidence": {
+    "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",
+    "reference_counts": {
+      "nbody": 351,
+      "ngeom": 5,
+      "nv": 1047,
+      "nu": 2,
+      "nq": 1048,
+      "nsensor": 0,
+      "nflex": 2,
+      "nflexvert": 436,
+      "ntendon": 1,
+      "neq": 3
+    },
+    "initial_state": "qpos0",
+    "control": "targets",
+    "direct_import": {
+      "native_objects": 2,
+      "movable_joints": 3,
+      "sample_joint_names": [
+        "lift",
+        "right",
+        "left"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 4,
+      "last_phase": "loaded 2 objects",
+      "returncode": 0,
+      "messages": [
+        "gripper.xml:28: unknown field 'flexcomp'",
+        "gripper.xml:39: unknown field 'flexcomp'",
+        "gripper.xml:49: unknown field 'freejoint'"
+      ],
+      "log_sha256": "9fbd5d45506278b4d8409096a4a9be16b05968f2f29e1cefbbc5e425bc925168"
+    },
+    "expanded_import": {
+      "native_objects": 3,
+      "movable_joints": 1041,
+      "sample_joint_names": [
+        "lift",
+        "right",
+        "joint0_6_2",
+        "joint1_7_3",
+        "joint2_8_4"
+      ],
+      "external_constraints": 0,
+      "collision_shapes": 5,
+      "last_phase": "loaded 3 objects",
+      "returncode": 0,
+      "messages": [
+        "flex_gripper.xml:22: unhandled root element 'light'",
+        "flex_gripper.xml:23: unhandled root element 'light'",
+        "flex_gripper.xml:2113: unknown field 'joint'"
+      ],
+      "log_sha256": "2c9aae46cb8d65bf3336d82f4bb8a06fd2a9064b2d6c915ce274400290f95a70"
+    },
+    "selected_path": "expanded",
+    "native_api": 202010061
+  }
+}

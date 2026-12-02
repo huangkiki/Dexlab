@@ -1,0 +1,573 @@
+{
+  "engine": "bullet",
+  "version": "3.2.7",
+  "backend": "cpu",
+  "scene": "boxpile",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "status": "approximate",
+  "steps": 2000,
+  "timestep_s": 0.002,
+  "samples_us": [
+    254.32685,
+    255.5241245,
+    255.73221049999998,
+    255.87890950000002,
+    259.9922795
+  ],
+  "ncon": 53.3645,
+  "nefc": null,
+  "iters": null,
+  "unavailable": {
+    "nefc": "Bullet does not expose the native row count through this binding",
+    "iters": "This binding exposes the iteration cap, not iterations used per step"
+  },
+  "evidence": {
+    "bundle_sha256": "e3b33a38c4c2b2726d0ab6f824ef4d81db8f9e1323d14b8948b987dae8af6957",
+    "source_sha256": "5ad562dd2c7ffe43371b1946f6ca0003fe9ddee4841ecc89b9cc3a3edf0c6941",
+    "native_module_sha256": "6ef264fe07e719a39d4e058149da9c9e3d48febd0f53261de51400bc39a494dc",
+    "binding_api": 202010061,
+    "model_compiler": "4.0.1",
+    "initial_state": "qpos0",
+    "initial_max_errors": {
+      "pose_m": 0.0,
+      "quaternion": 0.0,
+      "velocity": 0.0,
+      "mass_kg": 0.0,
+      "inertia": 0.0
+    },
+    "body_count": 32,
+    "gravity": [
+      -8.0,
+      -8.0,
+      -10.0
+    ],
+    "native_settings": {
+      "fixedTimeStep": 0.002,
+      "numSubSteps": 0,
+      "numSolverIterations": 50,
+      "useRealTimeSimulation": 0,
+      "gravityAccelerationX": -8.0,
+      "gravityAccelerationY": -8.0,
+      "gravityAccelerationZ": -10.0,
+      "numNonContactInnerIterations": 1
+    },
+    "replay": {
+      "event": "box contacts side wall",
+      "event_step": 343,
+      "initial_centroid_m": [
+        -0.23034482758620686,
+        -0.23551724137931038,
+        0.16241379310344822
+      ],
+      "frames": [
+        {
+          "step": 1,
+          "centroid_m": [
+            -0.23037682758620687,
+            -0.23554924137931033,
+            0.1623737931034483
+          ],
+          "first_body_m": [
+            -0.35003199999999995,
+            -0.35003199999999995,
+            0.05996
+          ],
+          "contacts": 12
+        },
+        {
+          "step": 100,
+          "centroid_m": [
+            -0.3046127810923882,
+            -0.31688551972448453,
+            0.16010404090604713
+          ],
+          "first_body_m": [
+            -0.3884641117338796,
+            -0.38942809774073484,
+            0.08127949842234719
+          ],
+          "contacts": 38
+        },
+        {
+          "step": 200,
+          "centroid_m": [
+            -0.5205982071063431,
+            -0.5452682354881488,
+            0.11645122942567473
+          ],
+          "first_body_m": [
+            -0.5389385970928736,
+            -0.5094926701934789,
+            0.08080845142560783
+          ],
+          "contacts": 11
+        },
+        {
+          "step": 300,
+          "centroid_m": [
+            -0.8401679961808347,
+            -0.8623196531288023,
+            0.11600804389111179
+          ],
+          "first_body_m": [
+            -0.7794621443049837,
+            -0.7308329826292288,
+            0.05794217092892863
+          ],
+          "contacts": 8
+        },
+        {
+          "step": 400,
+          "centroid_m": [
+            -1.236461813871302,
+            -1.2525533999236678,
+            0.11784003185059086
+          ],
+          "first_body_m": [
+            -0.9902088544879492,
+            -0.9983148448519071,
+            0.08498100312041296
+          ],
+          "contacts": 12
+        },
+        {
+          "step": 500,
+          "centroid_m": [
+            -1.5371069323129816,
+            -1.5358574556625109,
+            0.11605473680480888
+          ],
+          "first_body_m": [
+            -1.365028398114637,
+            -1.339948587993445,
+            0.11280047946791502
+          ],
+          "contacts": 25
+        },
+        {
+          "step": 600,
+          "centroid_m": [
+            -1.7511193720856866,
+            -1.725741972624302,
+            0.1373857907785436
+          ],
+          "first_body_m": [
+            -1.6563085899721124,
+            -1.631716628911928,
+            0.1396519495802457
+          ],
+          "contacts": 40
+        },
+        {
+          "step": 700,
+          "centroid_m": [
+            -1.912561379573993,
+            -1.8880368460619221,
+            0.12649617467008212
+          ],
+          "first_body_m": [
+            -1.689986263745842,
+            -1.74281161067268,
+            0.1571498844752024
+          ],
+          "contacts": 47
+        },
+        {
+          "step": 800,
+          "centroid_m": [
+            -2.0825666734668116,
+            -2.0535233479658537,
+            0.11843556364833228
+          ],
+          "first_body_m": [
+            -1.7735844776051968,
+            -1.8113066525089014,
+            0.18952265040754512
+          ],
+          "contacts": 65
+        },
+        {
+          "step": 900,
+          "centroid_m": [
+            -2.2673506150508755,
+            -2.2118096489756134,
+            0.1362812454610187
+          ],
+          "first_body_m": [
+            -1.7882389942881751,
+            -1.8149117785395903,
+            0.19417767149577395
+          ],
+          "contacts": 61
+        },
+        {
+          "step": 1000,
+          "centroid_m": [
+            -2.4855153683338385,
+            -2.3954797748392944,
+            0.1357889227732943
+          ],
+          "first_body_m": [
+            -1.789071294140251,
+            -1.8149935029265234,
+            0.1942575261394157
+          ],
+          "contacts": 69
+        },
+        {
+          "step": 1100,
+          "centroid_m": [
+            -2.7412421909560654,
+            -2.6123617421901923,
+            0.13994790381099045
+          ],
+          "first_body_m": [
+            -1.7889778827961205,
+            -1.8150232251021925,
+            0.19411393862129997
+          ],
+          "contacts": 74
+        },
+        {
+          "step": 1200,
+          "centroid_m": [
+            -3.051331109379461,
+            -2.8679730916683184,
+            0.1303771921196915
+          ],
+          "first_body_m": [
+            -1.7888782104416237,
+            -1.8150698393074458,
+            0.1939493957404276
+          ],
+          "contacts": 74
+        },
+        {
+          "step": 1300,
+          "centroid_m": [
+            -3.382477378438079,
+            -3.159553939908608,
+            0.14921706371742172
+          ],
+          "first_body_m": [
+            -1.7887725311255873,
+            -1.815114279133585,
+            0.1937918532174953
+          ],
+          "contacts": 76
+        },
+        {
+          "step": 1400,
+          "centroid_m": [
+            -3.7767059154139093,
+            -3.49039169439832,
+            0.14083481162621658
+          ],
+          "first_body_m": [
+            -1.7886828974970148,
+            -1.8151250601646642,
+            0.19371491844096025
+          ],
+          "contacts": 72
+        },
+        {
+          "step": 1500,
+          "centroid_m": [
+            -4.2275095187922735,
+            -3.8417465236392716,
+            0.13732501548428994
+          ],
+          "first_body_m": [
+            -1.7886850205989548,
+            -1.8151119942671963,
+            0.19376288071485365
+          ],
+          "contacts": 75
+        },
+        {
+          "step": 1600,
+          "centroid_m": [
+            -4.697147279906112,
+            -4.180420244473262,
+            0.22289028536401528
+          ],
+          "first_body_m": [
+            -1.788669282765383,
+            -1.8151054672857077,
+            0.19374527881120227
+          ],
+          "contacts": 70
+        },
+        {
+          "step": 1700,
+          "centroid_m": [
+            -5.227221950867401,
+            -4.564613677041567,
+            0.2726470424246771
+          ],
+          "first_body_m": [
+            -1.7886875331835113,
+            -1.8150903943776173,
+            0.19375139616863615
+          ],
+          "contacts": 70
+        },
+        {
+          "step": 1800,
+          "centroid_m": [
+            -5.803770475826086,
+            -4.99543752307132,
+            0.2993218695100501
+          ],
+          "first_body_m": [
+            -1.7886987457911254,
+            -1.8150644218149787,
+            0.19372338654111815
+          ],
+          "contacts": 71
+        },
+        {
+          "step": 1900,
+          "centroid_m": [
+            -6.447173915798784,
+            -5.4938065694947396,
+            0.2558239247783564
+          ],
+          "first_body_m": [
+            -1.7887887079365379,
+            -1.8150915569321646,
+            0.19375772838644445
+          ],
+          "contacts": 67
+        },
+        {
+          "step": 2000,
+          "centroid_m": [
+            -7.081644740705,
+            -5.995385781507184,
+            0.3065160456601169
+          ],
+          "first_body_m": [
+            -1.7888881547691804,
+            -1.8150993207361226,
+            0.1937928652148653
+          ],
+          "contacts": 72
+        }
+      ],
+      "mean_nonpositive_contacts": 53.3645
+    },
+    "ncon_definition": "Bullet manifold points with nonpositive gap after each step in a separate replay",
+    "repeat_timing": [
+      {
+        "elapsed_ns": 508653700,
+        "process_cpu_ns": 508583167
+      },
+      {
+        "elapsed_ns": 511048249,
+        "process_cpu_ns": 510894460
+      },
+      {
+        "elapsed_ns": 511464421,
+        "process_cpu_ns": 511365503
+      },
+      {
+        "elapsed_ns": 511757819,
+        "process_cpu_ns": 511639691
+      },
+      {
+        "elapsed_ns": 519984559,
+        "process_cpu_ns": 519799515
+      }
+    ],
+    "runner_sha256": "7c442dc77c00795ec4e66a5ad6d76ee97b1d7e61c683995f2cd14ba9b74b3b04",
+    "timing": "Elapsed wall time for the complete explicit native step loop; five independently reset worlds",
+    "contact_law": "Bullet sequential impulses with native material mixing, including spinning friction for source condim >= 4 and rolling friction for condim 6",
+    "cpu_affinity": [
+      8
+    ],
+    "cgroup": {
+      "memory.max": "2147483648",
+      "memory.peak": "198750208",
+      "memory.swap.max": "0",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+      "pids.max": "32"
+    },
+    "crosscheck": {
+      "source": "Independent MuJoCo 4.0.1 native replay of the same frozen scene",
+      "native_collision_shapes_verified": 32,
+      "first_box_center_past_outer_wall_face_step": 411,
+      "reference_first_event_step": 370,
+      "trace": [
+        {
+          "step": 1,
+          "first_dynamic_xyz_m": [
+            -0.35003199999999995,
+            -0.35003199999999995,
+            0.05996
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -0.35003199999999995,
+            -0.35003199999999995,
+            0.05996
+          ],
+          "box_centers_past_wall_outer_face": 0,
+          "reference_box_centers_past_wall_outer_face": 0
+        },
+        {
+          "step": 200,
+          "first_dynamic_xyz_m": [
+            -0.5389385970928736,
+            -0.5094926701934789,
+            0.08080845142560783
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -0.4871713997722154,
+            -0.5558112844808367,
+            0.07357166510602352
+          ],
+          "box_centers_past_wall_outer_face": 0,
+          "reference_box_centers_past_wall_outer_face": 0
+        },
+        {
+          "step": 400,
+          "first_dynamic_xyz_m": [
+            -0.9902088544879492,
+            -0.9983148448519071,
+            0.08498100312041296
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -0.9809566385117646,
+            -1.146854977910456,
+            0.07648304343462475
+          ],
+          "box_centers_past_wall_outer_face": 0,
+          "reference_box_centers_past_wall_outer_face": 1
+        },
+        {
+          "step": 600,
+          "first_dynamic_xyz_m": [
+            -1.6563085899721124,
+            -1.631716628911928,
+            0.1396519495802457
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -1.7904630335642813,
+            -1.9099368848664926,
+            0.21401529011561965
+          ],
+          "box_centers_past_wall_outer_face": 1,
+          "reference_box_centers_past_wall_outer_face": 2
+        },
+        {
+          "step": 800,
+          "first_dynamic_xyz_m": [
+            -1.7735844776051968,
+            -1.8113066525089014,
+            0.18952265040754512
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -1.8055232843987274,
+            -1.9289869059570328,
+            0.16596831943559023
+          ],
+          "box_centers_past_wall_outer_face": 6,
+          "reference_box_centers_past_wall_outer_face": 3
+        },
+        {
+          "step": 1000,
+          "first_dynamic_xyz_m": [
+            -1.789071294140251,
+            -1.8149935029265234,
+            0.1942575261394157
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -1.806588000873999,
+            -1.9300900587945022,
+            0.16541638344089477
+          ],
+          "box_centers_past_wall_outer_face": 7,
+          "reference_box_centers_past_wall_outer_face": 5
+        },
+        {
+          "step": 1200,
+          "first_dynamic_xyz_m": [
+            -1.7888782104416237,
+            -1.8150698393074458,
+            0.1939493957404276
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -1.807114105850715,
+            -1.9300713016574156,
+            0.16520682760083974
+          ],
+          "box_centers_past_wall_outer_face": 7,
+          "reference_box_centers_past_wall_outer_face": 5
+        },
+        {
+          "step": 1400,
+          "first_dynamic_xyz_m": [
+            -1.7886828974970148,
+            -1.8151250601646642,
+            0.19371491844096025
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -1.8079194433039663,
+            -1.9300616235938137,
+            0.1649145892874811
+          ],
+          "box_centers_past_wall_outer_face": 7,
+          "reference_box_centers_past_wall_outer_face": 5
+        },
+        {
+          "step": 1600,
+          "first_dynamic_xyz_m": [
+            -1.788669282765383,
+            -1.8151054672857077,
+            0.19374527881120227
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -1.8088347422226954,
+            -1.9300635666884032,
+            0.16458755057552113
+          ],
+          "box_centers_past_wall_outer_face": 7,
+          "reference_box_centers_past_wall_outer_face": 5
+        },
+        {
+          "step": 1800,
+          "first_dynamic_xyz_m": [
+            -1.7886987457911254,
+            -1.8150644218149787,
+            0.19372338654111815
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -1.8096810266295087,
+            -1.9300600303307314,
+            0.16426522426109094
+          ],
+          "box_centers_past_wall_outer_face": 7,
+          "reference_box_centers_past_wall_outer_face": 5
+        },
+        {
+          "step": 2000,
+          "first_dynamic_xyz_m": [
+            -1.7888881547691804,
+            -1.8150993207361226,
+            0.1937928652148653
+          ],
+          "reference_first_dynamic_xyz_m": [
+            -1.8105179461466872,
+            -1.9300563557354018,
+            0.16388350008442587
+          ],
+          "box_centers_past_wall_outer_face": 7,
+          "reference_box_centers_past_wall_outer_face": 5
+        }
+      ]
+    }
+  },
+  "reason_en": "The first wall contact is at step 343 (reference 370). At the final step 7 box centers are outside the wall versus 5 in MuJoCo. The timing includes different subsequent contacts.",
+  "reason_zh": "箱子在第 343 步首次接触侧墙（参考为第 370 步）。末步 Bullet 有 7 个箱子中心越过墙外侧，MuJoCo 有 5 个，后续接触历程不同。"
+}

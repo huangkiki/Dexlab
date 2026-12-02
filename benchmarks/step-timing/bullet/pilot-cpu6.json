@@ -1,0 +1,35 @@
+{
+  "machine": "i9-14900k-rtx4090",
+  "backend": "cpu",
+  "description": "Diagnostic run before matching the shared physical-step core. Excluded from the primary series.",
+  "scenes": {
+    "boxpile": {
+      "steps": 2000,
+      "samples_us": [
+        256.3602835,
+        256.241656,
+        255.6930875,
+        255.91519699999998,
+        254.560695
+      ],
+      "cpu_affinity": [
+        6
+      ],
+      "event_step": 343
+    },
+    "stonehenge": {
+      "steps": 4250,
+      "samples_us": [
+        1113.9536623529411,
+        1112.0164920000002,
+        1131.5400327058824,
+        1116.403616470588,
+        1119.3864491764705
+      ],
+      "cpu_affinity": [
+        6
+      ],
+      "event_step": 52
+    }
+  }
+}
