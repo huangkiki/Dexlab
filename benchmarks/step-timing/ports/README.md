@@ -38,3 +38,8 @@ python3 pack_rigid.py newton gpu "$RUN/inputs/boxpile.json" "$RUN/native.json" \
 Set the interpreter and environment before a run. Genesis on GPU needs CUDA-enabled Torch. SuperDex uses `SUPERDEX_PRECISION=fp64`. SOFA needs the matching SofaPython3 bindings on its Python path and the Python, SOFA and plugin shared libraries on the loader path. RaiSim needs its usual activated SDK.
 
 The separate `contact_trace.py` replay on Drake, Genesis or Newton reads native contact counts at every step, including each engine's counting convention. The humanoid Drake port uses `humanoid.py commands` with MuJoCo to reproduce the frozen Halton control sequence, then `humanoid.py drake` with Drake to apply the named motor efforts before each timed advance. Its raw records identify unsupported joint stiffness.
+
+
+RaiSim also accepts `--contacts` before the input and output paths. The separate `contact_trace.py` runner accepts `sofa` and `superdex`. SOFA reports contact constraint groups, rows and iterations. SuperDex counts native contact samples and reads nonlinear iterations across awake islands. To include a successful diagnostic in a native record, add `--contacts "$RUN/contacts.json" --contact-receipt "$RUN/contacts.receipt.json"` to the `pack_rigid.py` command. A diagnostic includes every step used in the timing sample.
+
+For Newton ALOHA, generate the reference with `../drake/aloha_controls.py` in the MuJoCo interpreter. Run `newton_aloha.py` with the source descriptor, the resulting reference JSON and an output file, using the Newton interpreter. The replay initializes all 24 body poses, validates all 14 motor stiffnesses, converts the two finger relations to XPBD joint-owned mimics and checks the finger/object trajectories under the original target rows.

@@ -165,8 +165,99 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "ab51c26f28ed19ff24c1282eba34aa44b2aab5ec01be3d7f7bcee78a98854b84",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
-    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+    "contact_statistics": "SOFA active constraint groups in a contact-only rigid scene",
+    "next_check": "Reconcile the named model difference before coupling this time to a common physical result.",
+    "contact_readback": {
+      "mean_contact_count": 7.7345,
+      "mean_constraint_rows": 23.2035,
+      "mean_iterations": 52.8225,
+      "observations": 2000,
+      "contact_definition": "SOFA active constraint groups in a contact-only rigid scene",
+      "checkpoints": [
+        {
+          "step": 1,
+          "contact_groups": 3,
+          "rows": 9,
+          "iterations": 8
+        },
+        {
+          "step": 200,
+          "contact_groups": 6,
+          "rows": 18,
+          "iterations": 25
+        },
+        {
+          "step": 400,
+          "contact_groups": 2,
+          "rows": 6,
+          "iterations": 8
+        },
+        {
+          "step": 600,
+          "contact_groups": 3,
+          "rows": 9,
+          "iterations": 20
+        },
+        {
+          "step": 800,
+          "contact_groups": 8,
+          "rows": 24,
+          "iterations": 101
+        },
+        {
+          "step": 1000,
+          "contact_groups": 11,
+          "rows": 33,
+          "iterations": 80
+        },
+        {
+          "step": 1200,
+          "contact_groups": 10,
+          "rows": 30,
+          "iterations": 66
+        },
+        {
+          "step": 1400,
+          "contact_groups": 11,
+          "rows": 33,
+          "iterations": 95
+        },
+        {
+          "step": 1600,
+          "contact_groups": 11,
+          "rows": 33,
+          "iterations": 37
+        },
+        {
+          "step": 1800,
+          "contact_groups": 15,
+          "rows": 45,
+          "iterations": 101
+        },
+        {
+          "step": 2000,
+          "contact_groups": 14,
+          "rows": 42,
+          "iterations": 55
+        }
+      ],
+      "failure": null,
+      "resource": {
+        "receipt_sha256": "9b61fa9414ab7ad0a968f8a0e9fc203e4c1cb7baa230bc04e7245e0ff9568148",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 272105472,
+        "service_wall_s": 6.798225638020085,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    }
   },
   "native_backend": "FreeMotionAnimationLoop, BlockGaussSeidel, OBB collision",
   "samples_us": [
@@ -180,5 +271,8 @@
   "mad_us_per_step": 12.286281500000086,
   "wall_seconds_per_simulated_second": 0.6835713352499999,
   "reason_en": "The native material models lateral friction. The source gives its last two boxes different spin/roll contact dimensions.",
-  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。"
+  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。",
+  "ncon": 7.7345,
+  "nefc": 23.2035,
+  "iters": 52.8225
 }

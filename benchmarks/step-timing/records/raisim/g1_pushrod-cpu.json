@@ -27,9 +27,30 @@
     "initial_keyframe": "init",
     "reader": "RaiSim World XML",
     "exit_code": 0,
-    "native_output": "[2026:12:02:14:44:24 World.cpp:945] MJCF <option integrator=\"implicitfast\"> is not supported; RaiSim's own integrator is used instead.\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face0' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face1' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face2' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face3' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face0' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face1' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:14:44:24 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face2",
-    "next_check": "Rebuild g1_pushrod in the native SDK and verify 63 policy sensors driving 29 actuators."
+    "native_output": "[2026:12:02:15:08:56 World.cpp:945] MJCF <option integrator=\"implicitfast\"> is not supported; RaiSim's own integrator is used instead.\n[2026:12:02:15:08:56 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face0' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:15:08:56 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face1' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:15:08:56 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face2' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:15:08:56 WorldMjcfTendons.cpp:215] MJCF tendon 'left_ankle_face3' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:15:08:56 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face0' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:15:08:56 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face1' uses RaiSim constraint parameters; MuJoCo solref/solimp are not reproduced\n[2026:12:02:15:08:56 WorldMjcfTendons.cpp:215] MJCF tendon 'right_ankle_face2",
+    "readback": {
+      "world_objects": 3,
+      "nv": 39,
+      "actuators": 0,
+      "sensor_set_entries": 0
+    },
+    "next_check": "Rebuild g1_pushrod in this SDK and compare 63 policy sensors driving 29 actuators against the frozen inputs.",
+    "resource": {
+      "receipt_sha256": "4644026294b3b5737bcd4ed2869ab12d4eff8cf58e4f17a4d9963764c726aa3f",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 55967744,
+      "service_wall_s": 0.7886923590267543,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    }
   },
-  "reason_en": "RaiSim World XML did not return a runnable g1_pushrod scene from the source MJCF. A port must reconstruct 63 policy sensors driving 29 actuators.",
-  "reason_zh": "原生 World XML 读取器未从源 MJCF 返回可运行场景。移植须重建63 个策略传感器驱动 29 个执行器。"
+  "reason_en": "The native reader constructed 3 objects (39/39 velocity DOFs, 0/29 actuator entries). The native state or actuator dimension differs before the first step.",
+  "reason_zh": "原生读取器创建 3 个对象。速度自由度 39/39，执行器条目 0/29（导入值/源值）。仍需核准控制回放。"
 }

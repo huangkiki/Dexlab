@@ -165,8 +165,77 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "97b07b182f46b78f54b1ce54e89d47996699c5b120d3e31f152866466850caef",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
-    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+    "contact_statistics": "Unique RaiSim contact-problem indices with signed separation <= 0",
+    "next_check": "Reconcile the named model difference before coupling this time to a common physical result.",
+    "contact_readback": {
+      "checkpoints": [
+        {
+          "contact_count": 12,
+          "step": 1
+        },
+        {
+          "contact_count": 27,
+          "step": 200
+        },
+        {
+          "contact_count": 15,
+          "step": 400
+        },
+        {
+          "contact_count": 49,
+          "step": 600
+        },
+        {
+          "contact_count": 53,
+          "step": 800
+        },
+        {
+          "contact_count": 69,
+          "step": 1000
+        },
+        {
+          "contact_count": 65,
+          "step": 1200
+        },
+        {
+          "contact_count": 61,
+          "step": 1400
+        },
+        {
+          "contact_count": 62,
+          "step": 1600
+        },
+        {
+          "contact_count": 61,
+          "step": 1800
+        },
+        {
+          "contact_count": 61,
+          "step": 2000
+        }
+      ],
+      "contact_definition": "Unique RaiSim contact-problem indices with signed separation <= 0",
+      "event": "box / side wall",
+      "failure": null,
+      "first_event_step": 357,
+      "mean_contact_count": 52.808,
+      "observations": 2000,
+      "resource": {
+        "receipt_sha256": "ab0f37fde9c20abc161bad077393a44d4ab852d7b3cb3dd245f17ee9068b25fc",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 38641664,
+        "service_wall_s": 1.8165508930105716,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    }
   },
   "native_backend": "RaiSim World native CPU",
   "samples_us": [
@@ -180,5 +249,6 @@
   "mad_us_per_step": 0.35394850000000133,
   "wall_seconds_per_simulated_second": 0.16861259224999997,
   "reason_en": "The native material models lateral friction. The source gives its last two boxes different spin/roll contact dimensions.",
-  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。"
+  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。",
+  "ncon": 52.808
 }

@@ -7,9 +7,9 @@
   "protocol": "mjbench-99ba1d5-v1",
   "steps": 4250,
   "timestep_s": 0.002,
-  "status": "blocked",
+  "status": "measured",
   "evidence": {
-    "stage": "native model admission",
+    "stage": "native full-horizon replay and independent timing",
     "source_sha256": "4a53f150920d0ccabea97e7cc0d3cb750afca448a83fb56d528a5d7577f212e0",
     "required_counts": {
       "nbody": 77,
@@ -25,7 +25,7 @@
     },
     "control": "passive",
     "initial_keyframe": "test",
-    "readback": {
+    "import_readback": {
       "native_body_count": 76,
       "nv": 456,
       "nq": 532,
@@ -33,8 +33,157 @@
       "particle_count": 0,
       "joint_constraints": 76
     },
-    "next_check": "Recover the native reader discrepancy or align the first missing state/control channel before replay."
+    "checkpoints": [
+      {
+        "step": 0,
+        "first_dynamic_xyz_m": [
+          22.087514877319336,
+          3.0639354871093343e-16,
+          5.499632835388184
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 0,
+        "minimum_body_z_m": 1.999861240386963
+      },
+      {
+        "step": 425,
+        "first_dynamic_xyz_m": [
+          14.98525619506836,
+          -0.2402239739894867,
+          6.496156692504883
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 22,
+        "minimum_body_z_m": 0.9789746999740601
+      },
+      {
+        "step": 850,
+        "first_dynamic_xyz_m": [
+          10.326018333435059,
+          -0.8626397848129272,
+          6.607048511505127
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 26,
+        "minimum_body_z_m": 0.4989031255245209
+      },
+      {
+        "step": 1275,
+        "first_dynamic_xyz_m": [
+          7.719013214111328,
+          -1.8262360095977783,
+          6.8225555419921875
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 26,
+        "minimum_body_z_m": 0.39998912811279297
+      },
+      {
+        "step": 1700,
+        "first_dynamic_xyz_m": [
+          6.927675247192383,
+          -3.6424598693847656,
+          6.4232916831970215
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 25,
+        "minimum_body_z_m": 0.39998921751976013
+      },
+      {
+        "step": 2125,
+        "first_dynamic_xyz_m": [
+          6.410018444061279,
+          -4.766134738922119,
+          6.139589309692383
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 25,
+        "minimum_body_z_m": 0.39998918771743774
+      },
+      {
+        "step": 2550,
+        "first_dynamic_xyz_m": [
+          6.332340240478516,
+          -6.028629302978516,
+          5.683775424957275
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 27,
+        "minimum_body_z_m": 0.39998915791511536
+      },
+      {
+        "step": 2975,
+        "first_dynamic_xyz_m": [
+          6.665741443634033,
+          -6.590390682220459,
+          5.755300521850586
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 29,
+        "minimum_body_z_m": 0.39998918771743774
+      },
+      {
+        "step": 3400,
+        "first_dynamic_xyz_m": [
+          6.669566631317139,
+          -6.608800888061523,
+          5.719192981719971
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 28,
+        "minimum_body_z_m": 0.3999791741371155
+      },
+      {
+        "step": 3825,
+        "first_dynamic_xyz_m": [
+          6.424070358276367,
+          -6.123180389404297,
+          5.621836185455322
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 27,
+        "minimum_body_z_m": 0.3999788761138916
+      },
+      {
+        "step": 4250,
+        "first_dynamic_xyz_m": [
+          6.401946544647217,
+          -5.858182430267334,
+          5.585250377655029
+        ],
+        "body_count": 76,
+        "bodies_displaced_over_0_1m": 27,
+        "minimum_body_z_m": 0.3996639549732208
+      }
+    ],
+    "timing_scope": "whole native step loop, synchronous, one scene",
+    "resource": {
+      "receipt_sha256": "b5da5c5bd8fb089df467fd3bf1f165179827ab747b3a649e28aa52758a22d7ea",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 258924544,
+      "service_wall_s": 67.18195732898312,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "source_native_output_sha256": "0feae69700a54d7b6157894497aa66bfa7a5316845d8dea98a0d593dd6b69e9d",
+    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder."
   },
-  "reason_en": "Import completed; the native rigid runner must validate initial state and contact before timing.",
-  "reason_zh": "模型导入完成。原生刚体运行器仍需核对初态与接触，才能计时。"
+  "native_backend": "SolverXPBD, 10 iterations, synchronized Warp device",
+  "samples_us": [
+    1642.2443018823528,
+    1620.753798117647,
+    1636.3724174117647,
+    1634.315741882353,
+    1635.9200103529413
+  ],
+  "median_us_per_step": 1635.9200103529413,
+  "mad_us_per_step": 1.6042684705882948,
+  "wall_seconds_per_simulated_second": 0.8179600051764706
 }

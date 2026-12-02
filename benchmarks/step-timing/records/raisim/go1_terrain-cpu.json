@@ -27,8 +27,23 @@
     "initial_keyframe": "init",
     "reader": "RaiSim World XML",
     "exit_code": 1,
-    "native_output": "[2026:12:02:14:44:24 World.cpp:945] MJCF <option integrator=\"implicitfast\"> is not supported; RaiSim's own integrator is used instead.\n[2026:12:02:14:44:24 RaiSimTinyXmlWrapper.hpp:290] in 'go1_walk.xml' at row:219 col:7, the node 'geom': hfield geom is not supported.",
-    "next_check": "Rebuild go1_terrain in the native SDK and verify 27 policy sensors driving 12 actuators."
+    "native_output": "[2026:12:02:15:08:56 World.cpp:945] MJCF <option integrator=\"implicitfast\"> is not supported; RaiSim's own integrator is used instead.\n[2026:12:02:15:08:56 RaiSimTinyXmlWrapper.hpp:290] in 'go1_walk.xml' at row:219 col:7, the node 'geom': hfield geom is not supported.",
+    "next_check": "Rebuild go1_terrain in this SDK and compare 27 policy sensors driving 12 actuators against the frozen inputs.",
+    "resource": {
+      "receipt_sha256": "4644026294b3b5737bcd4ed2869ab12d4eff8cf58e4f17a4d9963764c726aa3f",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 55967744,
+      "service_wall_s": 0.7886923590267543,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    }
   },
   "reason_en": "RaiSim World XML did not return a runnable go1_terrain scene from the source MJCF. A port must reconstruct 27 policy sensors driving 12 actuators.",
   "reason_zh": "原生 World XML 读取器未从源 MJCF 返回可运行场景。移植须重建27 个策略传感器驱动 12 个执行器。"

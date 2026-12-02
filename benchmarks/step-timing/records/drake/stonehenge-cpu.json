@@ -165,8 +165,152 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "c6d4328119a4f832ef01f72ff144cb95b4bee043739c2560137523113e7cd9bc",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
-    "next_check": "Replay the last above-plane and first below-plane samples at every step, read the relevant contact pairs and penetration, then isolate geometry vs solver settings."
+    "contact_statistics": "discrete point-pair contacts",
+    "next_check": "Compare the two normal forces and contact compliance during ball loading, then replay the first crossing with a controlled stiffness change.",
+    "contact_readback": {
+      "mean_contact_count": 113.49270588235294,
+      "observations": 4250,
+      "contact_definition": "discrete point-pair contacts",
+      "checkpoints": [
+        {
+          "step": 1,
+          "contact_count": 111,
+          "minimum_z_m": 1.9998220651524177
+        },
+        {
+          "step": 425,
+          "contact_count": 105,
+          "minimum_z_m": 0.08299531184178881
+        },
+        {
+          "step": 850,
+          "contact_count": 112,
+          "minimum_z_m": -0.2365668925490009
+        },
+        {
+          "step": 1275,
+          "contact_count": 112,
+          "minimum_z_m": -0.4727137622471714
+        },
+        {
+          "step": 1700,
+          "contact_count": 115,
+          "minimum_z_m": -0.6320420779079794
+        },
+        {
+          "step": 2125,
+          "contact_count": 113,
+          "minimum_z_m": -0.788093619761033
+        },
+        {
+          "step": 2550,
+          "contact_count": 115,
+          "minimum_z_m": -0.7737529616759993
+        },
+        {
+          "step": 2975,
+          "contact_count": 119,
+          "minimum_z_m": -0.7592291477954148
+        },
+        {
+          "step": 3400,
+          "contact_count": 112,
+          "minimum_z_m": -0.7447213867940667
+        },
+        {
+          "step": 3825,
+          "contact_count": 112,
+          "minimum_z_m": -0.7306185932292648
+        },
+        {
+          "step": 4250,
+          "contact_count": 115,
+          "minimum_z_m": -0.7161735436856841
+        }
+      ],
+      "failure": {
+        "first_below_floor_step": 528,
+        "geom_id": 17,
+        "geom_kind": "box",
+        "native_body_or_link_id": 16,
+        "original_xyz_m": [
+          14.9178525,
+          -1.56793105,
+          1.99986126
+        ],
+        "history": [
+          {
+            "step": 525,
+            "xyz_m": [
+              12.648100382939324,
+              -1.6688096606611806,
+              0.002144478333463228
+            ],
+            "scene_contact_count": 108,
+            "touching_native_body_or_link_ids": [
+              0,
+              1
+            ]
+          },
+          {
+            "step": 526,
+            "xyz_m": [
+              12.64826099602743,
+              -1.6686948910638775,
+              0.0009520927513879795
+            ],
+            "scene_contact_count": 108,
+            "touching_native_body_or_link_ids": [
+              0,
+              1
+            ]
+          },
+          {
+            "step": 527,
+            "xyz_m": [
+              12.64815505252337,
+              -1.6687011184626153,
+              -0.00026069282892183707
+            ],
+            "scene_contact_count": 108,
+            "touching_native_body_or_link_ids": [
+              0,
+              1
+            ]
+          },
+          {
+            "step": 528,
+            "xyz_m": [
+              12.648314547142505,
+              -1.6685792670501893,
+              -0.001442571925549619
+            ],
+            "scene_contact_count": 108,
+            "touching_native_body_or_link_ids": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "interval_s": 0.002,
+      "resource": {
+        "receipt_sha256": "a7d8c2db153753e7a245c6dca598d248c9ec978fa7e979e3cd0a7e92bb08e346",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 83689472,
+        "service_wall_s": 23.586881708004512,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    },
+    "crossing_contacts": "The same stone contacted the world and moving ball on all four frames leading to the crossing. Collision detection still reported both interfaces while the body descended."
   },
   "native_backend": "MultibodyPlant discrete SAP, point contact",
   "samples_us": [
@@ -175,6 +319,7 @@
   "median_us_per_step": 5019.611635529412,
   "mad_us_per_step": null,
   "wall_seconds_per_simulated_second": 2.509805817764706,
-  "reason_en": "A body center was first observed below the horizontal support plane at sampled step 850 (z=-0.23657 m). Timing samples are retained outside matched-task comparisons.",
-  "reason_zh": "第 850 步采样首次发现物体中心低于水平地面，z=-0.23657 米。耗时保留在偏离记录中。"
+  "reason_en": "At step 528, source geometry 17's center crossed below z = −0.001 m (-0.00026 to -0.00144 m). Timings cover a divergent trajectory.",
+  "reason_zh": "第 528 步，源几何体 17 的中心高度由 -0.00026 降至 -0.00144 米，首次低于地面 1 毫米。该计时涵盖了偏离轨迹。",
+  "ncon": 113.49270588235294
 }

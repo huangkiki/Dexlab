@@ -1,4 +1,5 @@
 #include <raisim/World.hpp>
+#include <set>
 #include "rigid_runner.hpp"
 
 class Scene {
@@ -44,6 +45,38 @@ public:
     }
   }
   void step(double) { world.integrate(); }
+  Json observe(const Json& spec) {
+    const int steps = spec.at("steps");
+    const auto& bodies = spec.at("bodies");
+    const bool pile = spec.at("scene") == "boxpile";
+    if (world.getObjectCount() != bodies.size()) throw std::runtime_error("unmapped native object");
+    const auto target = [&](size_t a, size_t b) {
+      if (pile) return bodies[a]["type"] == "box" && bodies[a]["mass"] == 0 && bodies[b]["mass"] != 0;
+      return bodies[a]["type"] == "sphere" && bodies[b]["type"] == "box" && bodies[b]["mass"] != 0;
+    };
+    int first = 0;
+    size_t sum = 0;
+    Json checkpoints = Json::array();
+    for (int n = 1; n <= steps; ++n) {
+      world.integrate();
+      std::set<size_t> points;
+      for (size_t id = 0; id < bodies.size(); ++id) {
+        for (const auto& contact : world.getObject(id)->getContacts()) {
+          if (contact.getDepth() > 0) continue;
+          points.insert(contact.getIndexContactProblem());
+          const auto pair = contact.getPairObjectIndex();
+          if (!first && (target(id, pair) || target(pair, id))) first = n;
+        }
+      }
+      sum += points.size();
+      if (n == 1 || n % (steps / 10) == 0)
+        checkpoints.push_back({{"step", n}, {"contact_count", points.size()}});
+    }
+    return {{"mean_contact_count", double(sum) / steps}, {"observations", steps},
+            {"contact_definition", "Unique RaiSim contact-problem indices with signed separation <= 0"},
+            {"checkpoints", checkpoints}, {"failure", nullptr}, {"first_event_step", first},
+            {"event", pile ? "box / side wall" : "ball / stone"}};
+  }
   std::vector<Vec> positions() const {
     std::vector<Vec> out; for(const auto* body:dynamic) {
       auto p=body->getPosition(); out.push_back({p[0],p[1],p[2]});
@@ -51,6 +84,15 @@ public:
   }
 };
 int main(int argc,char** argv) {
-  try { return run<Scene>(argc, argv); }
+  try {
+    if (argc == 4 && std::string(argv[1]) == "--contacts") {
+      std::ifstream input(argv[2]);
+      const Json spec = Json::parse(input);
+      Scene scene(spec);
+      std::ofstream(argv[3]) << scene.observe(spec).dump(2) << '\n';
+      return 0;
+    }
+    return run<Scene>(argc, argv);
+  }
   catch(const std::exception& e) { std::cerr << e.what() << '\n';return 1; }
 }

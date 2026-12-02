@@ -165,8 +165,102 @@
       "swap_limit_bytes": 0
     },
     "source_native_output_sha256": "7361aaf393999d96434bd8ca63f44aeabadb3e2fd634cf0adb2a69057acd4d6c",
-    "contact_statistics": "No synchronized whole-window contact-row or iteration counter in this recorder.",
-    "next_check": "Reconcile the named model difference before coupling this time to a common physical result."
+    "contact_statistics": "SuperDex active contact quadrature samples counted once per native pair entry",
+    "next_check": "Record residuals against tolerance and repeat with only the nonlinear iteration limit changed.",
+    "contact_readback": {
+      "mean_contact_count": 104.6825,
+      "mean_iterations": 4.0,
+      "contact_definition": "SuperDex active contact quadrature samples counted once per native pair entry",
+      "iteration_definition": "Maximum nonlinear iterations over all awake islands and stages, averaged over steps",
+      "solver_status_counts": {
+        "STOPPED": 2000
+      },
+      "observations": 2000,
+      "checkpoints": [
+        {
+          "step": 1,
+          "contact_count": 52,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 200,
+          "contact_count": 17,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 400,
+          "contact_count": 6,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 600,
+          "contact_count": 74,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 800,
+          "contact_count": 120,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 1000,
+          "contact_count": 135,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 1200,
+          "contact_count": 136,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 1400,
+          "contact_count": 140,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 1600,
+          "contact_count": 137,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 1800,
+          "contact_count": 135,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        },
+        {
+          "step": 2000,
+          "contact_count": 138,
+          "nonlinear_iters": 4,
+          "solver_status": "STOPPED"
+        }
+      ],
+      "failure": null,
+      "resource": {
+        "receipt_sha256": "38f8e8b4ae7a1c44ee0aee09ffc4a0459960b41b55de0d40c92c7877a8de7182",
+        "limits": {
+          "memory.max": "17179869184",
+          "memory.high": "16106127360",
+          "memory.swap.max": "0",
+          "cpu.max": "400000 100000",
+          "pids.max": "128",
+          "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+        },
+        "peak_memory_bytes": 93540352,
+        "service_wall_s": 4.720855213992763,
+        "workload_exit_code": 0,
+        "swap_limit_bytes": 0
+      }
+    }
   },
   "native_backend": "SuperDex FP64 native rigid solver",
   "samples_us": [
@@ -179,6 +273,8 @@
   "median_us_per_step": 378.487005,
   "mad_us_per_step": 1.0879249999999843,
   "wall_seconds_per_simulated_second": 0.18924350250000002,
-  "reason_en": "The native material models lateral friction. The source gives its last two boxes different spin/roll contact dimensions.",
-  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。"
+  "reason_en": "The native material models lateral friction. The source gives its last two boxes different spin/roll contact dimensions. SuperDex reported STOPPED on 2000 of 2000 steps before its requested residual tolerance.",
+  "reason_zh": "原生材质实现侧向摩擦。源场景末两个箱体还指定不同的扭转与滚动接触维度。SuperDex 在 2000 步中的 2000 步报告 STOPPED，停止时尚未达到其设定的残差容差。",
+  "ncon": 104.6825,
+  "iters": 4.0
 }

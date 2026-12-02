@@ -27,9 +27,30 @@
     "initial_keyframe": null,
     "reader": "RaiSim World XML",
     "exit_code": 0,
-    "native_output": "[2026:12:02:14:44:24 World.cpp:945] MJCF <option integrator=\"discrete\"> is not supported; RaiSim's own integrator is used instead.\nnative_objects=2",
-    "next_check": "Rebuild flex_bunny_shell in the native SDK and verify 1 flexible objects, 2503 vertices and 54 coupled constraints."
+    "native_output": "[2026:12:02:15:08:56 World.cpp:945] MJCF <option integrator=\"discrete\"> is not supported; RaiSim's own integrator is used instead.\nnative_objects=2,nv=1,actuators=0,sensors=0",
+    "readback": {
+      "world_objects": 2,
+      "nv": 1,
+      "actuators": 0,
+      "sensor_set_entries": 0
+    },
+    "next_check": "Rebuild flex_bunny_shell in this SDK and compare 1 flexible objects, 2503 vertices and 54 coupled constraints against the frozen inputs.",
+    "resource": {
+      "receipt_sha256": "4644026294b3b5737bcd4ed2869ab12d4eff8cf58e4f17a4d9963764c726aa3f",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 55967744,
+      "service_wall_s": 0.7886923590267543,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    }
   },
-  "reason_en": "RaiSim's MJCF reader returned 2 world objects. The required 169 velocity DOFs, 1 control channels and 2503 flex vertices and the source control sequence have not been matched by that admission.",
-  "reason_zh": "RaiSim 原生 MJCF 读取器返回 2 个世界对象。此次导入未核准源模型的 169 个速度自由度、1 路控制、2503 个柔性顶点及控制回放。"
+  "reason_en": "The native reader constructed 2 objects (1/169 velocity DOFs, 0/1 actuator entries). The native state or actuator dimension differs before the first step.",
+  "reason_zh": "原生读取器创建 2 个对象。速度自由度 1/169，执行器条目 0/1（导入值/源值）。仍需核准控制回放。"
 }

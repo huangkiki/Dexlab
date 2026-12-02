@@ -27,8 +27,23 @@
     "initial_keyframe": null,
     "reader": "RaiSim World XML",
     "exit_code": 1,
-    "native_output": "[2026:12:02:14:44:24 World.cpp:945] MJCF <option integrator=\"discrete\"> is not supported; RaiSim's own integrator is used instead.\n[2026:12:02:14:44:24 World.cpp:1135] MJCF joint equality requires both joints in one articulated system: pullB, pullA",
-    "next_check": "Rebuild flex_bag in the native SDK and verify 3 flexible objects, 1055 vertices and 3 coupled constraints."
+    "native_output": "[2026:12:02:15:08:56 World.cpp:945] MJCF <option integrator=\"discrete\"> is not supported; RaiSim's own integrator is used instead.\n[2026:12:02:15:08:56 World.cpp:1135] MJCF joint equality requires both joints in one articulated system: pullB, pullA",
+    "next_check": "Rebuild flex_bag in this SDK and compare 3 flexible objects, 1055 vertices and 3 coupled constraints against the frozen inputs.",
+    "resource": {
+      "receipt_sha256": "4644026294b3b5737bcd4ed2869ab12d4eff8cf58e4f17a4d9963764c726aa3f",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 55967744,
+      "service_wall_s": 0.7886923590267543,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    }
   },
   "reason_en": "RaiSim World XML did not return a runnable flex_bag scene from the source MJCF. A port must reconstruct 3 flexible objects, 1055 vertices and 3 coupled constraints.",
   "reason_zh": "原生 World XML 读取器未从源 MJCF 返回可运行场景。移植须重建3 个柔性体、1055 个顶点和 3 条耦合约束。"

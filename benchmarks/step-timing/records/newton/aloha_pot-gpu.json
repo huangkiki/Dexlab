@@ -1,0 +1,188 @@
+{
+  "engine": "newton",
+  "version": "1.8.0",
+  "backend": "gpu",
+  "scene": "aloha_pot",
+  "machine": "i9-14900k-rtx4090",
+  "protocol": "mjbench-99ba1d5-v1",
+  "steps": 2800,
+  "timestep_s": 0.002,
+  "status": "diverged",
+  "evidence": {
+    "stage": "target replay, excluding untimed diagnostic data from the timing series",
+    "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",
+    "required_counts": {
+      "nbody": 25,
+      "ngeom": 127,
+      "nv": 34,
+      "nu": 14,
+      "nq": 37,
+      "nsensor": 0,
+      "nflex": 0,
+      "nflexvert": 0,
+      "ntendon": 0,
+      "neq": 2
+    },
+    "control": "targets",
+    "initial_keyframe": "test",
+    "native_diagnostic": {
+      "initial_position_errors_m": {
+        "table": 0.0,
+        "left\\base_link": 1.170701270406882e-08,
+        "left\\shoulder_link": 1.3588952185723635e-08,
+        "left\\upper_arm_link": 1.4273402535291137e-08,
+        "left\\upper_forearm_link": 8.533379577726231e-08,
+        "left\\lower_forearm_link": 6.234248557927842e-08,
+        "left\\wrist_link": 8.231321913911573e-08,
+        "left\\gripper_link": 8.080371465453379e-08,
+        "left\\gripper_base": 8.293810368711675e-08,
+        "left\\left_finger_link": 7.109389837710164e-08,
+        "left\\right_finger_link": 4.1122145768823655e-08,
+        "right\\base_link": 1.170701270406882e-08,
+        "right\\shoulder_link": 1.3588952185723635e-08,
+        "right\\upper_arm_link": 1.4273402535291137e-08,
+        "right\\upper_forearm_link": 4.5204017494246293e-08,
+        "right\\lower_forearm_link": 2.7842735314934968e-08,
+        "right\\wrist_link": 2.5425398550289796e-08,
+        "right\\gripper_link": 2.850898882455977e-08,
+        "right\\gripper_base": 2.542733814295103e-08,
+        "right\\left_finger_link": 2.2487468728337534e-08,
+        "right\\right_finger_link": 5.5751094083317454e-08,
+        "pot": 2.98023217215615e-10,
+        "carrot": 8.843660352642058e-10,
+        "lid": 3.719329844109609e-09
+      },
+      "max_error_m": 8.533379577726231e-08,
+      "converted_finger_couplers": [
+        {
+          "joint0": "left\\left_finger",
+          "joint1": "left\\right_finger",
+          "offset": 0.0,
+          "ratio": 1.0
+        },
+        {
+          "joint0": "right\\left_finger",
+          "joint1": "right\\right_finger",
+          "offset": 0.0,
+          "ratio": 1.0
+        }
+      ],
+      "kp": [
+        43.0,
+        265.0,
+        227.0,
+        78.0,
+        37.0,
+        10.4,
+        2000.0,
+        43.0,
+        265.0,
+        227.0,
+        78.0,
+        37.0,
+        10.4,
+        2000.0
+      ],
+      "steps_attempted": 49,
+      "nonfinite_frame": 50,
+      "trace": [
+        {
+          "step": 1,
+          "count": 2058,
+          "object_height_m": {
+            "pot": 0.06996075809001923,
+            "lid": 0.12606076896190643,
+            "carrot": 0.026939060539007187
+          },
+          "reference_height_m": {
+            "pot": 0.06996076000000001,
+            "lid": 0.12606076,
+            "carrot": 0.02693906
+          },
+          "max_finger_position_error_m": 0.01169535219236785
+        }
+      ],
+      "first_contact_step": {
+        "left\\left_finger_link / lid": 1,
+        "left\\right_finger_link / lid": 1,
+        "lid / right\\left_finger_link": 1,
+        "lid / right\\right_finger_link": 1,
+        "pot / right\\right_finger_link": 5,
+        "left\\right_finger_link / pot": 6,
+        "left\\left_finger_link / pot": 6,
+        "pot / right\\left_finger_link": 6,
+        "carrot / right\\right_finger_link": 8,
+        "carrot / left\\right_finger_link": 10
+      },
+      "native_contact_samples": {
+        "left\\left_finger_link / lid": 182,
+        "left\\right_finger_link / lid": 330,
+        "lid / right\\left_finger_link": 276,
+        "lid / right\\right_finger_link": 376,
+        "pot / right\\right_finger_link": 703,
+        "left\\right_finger_link / pot": 505,
+        "left\\left_finger_link / pot": 228,
+        "pot / right\\left_finger_link": 407,
+        "carrot / right\\right_finger_link": 130,
+        "carrot / left\\right_finger_link": 60
+      }
+    },
+    "resource": {
+      "receipt_sha256": "adfe4752ab9b020cd86d3b2dea8b32a3432876d4794736c5bfb00a9bd9376cfd",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 2625339392,
+      "service_wall_s": 130.88723645798746,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    },
+    "control_sha256": "c63aa7e6ab0f05b0fe8f3a4f5e73d2883f4d7756ba944685d275969a35fe85d2",
+    "contact_definition": "Candidate manifold points delivered to SolverXPBD before its solve; force threshold was not sampled.",
+    "first_finger_position_gap_over_1cm": {
+      "step": 1,
+      "count": 2058,
+      "object_height_m": {
+        "pot": 0.06996075809001923,
+        "lid": 0.12606076896190643,
+        "carrot": 0.026939060539007187
+      },
+      "reference_height_m": {
+        "pot": 0.06996076000000001,
+        "lid": 0.12606076,
+        "carrot": 0.02693906
+      },
+      "max_finger_position_error_m": 0.01169535219236785
+    },
+    "final_object_height_check": {
+      "step": 1,
+      "count": 2058,
+      "object_height_m": {
+        "pot": 0.06996075809001923,
+        "lid": 0.12606076896190643,
+        "carrot": 0.026939060539007187
+      },
+      "reference_height_m": {
+        "pot": 0.06996076000000001,
+        "lid": 0.12606076,
+        "carrot": 0.02693906
+      },
+      "max_finger_position_error_m": 0.01169535219236785
+    },
+    "next_check": "At the first step compare candidate signed separations, solver impulses and commanded finger torque. Only source force-onset is available; native candidates alone cannot identify a physical load. Check every state between steps 1 and 50 to locate the first nonfinite value.",
+    "source_first_force_step": {
+      "left\\left_finger_link -> lid": 939,
+      "left\\right_finger_link -> lid": 951,
+      "right\\left_finger_link -> carrot": 2320,
+      "right\\right_finger_link -> carrot": 2324
+    }
+  },
+  "native_backend": "Warp CUDA, SolverXPBD 10 sweeps, native collision pipeline",
+  "reason_en": "Frame-zero body origins agreed within 8.5e-08 m. At step 1 a fingertip differs by 11.7 mm, with 2,058 native contact candidates. At sampled step 50 a body pose becomes nonfinite and the replay stops before the lift.",
+  "reason_zh": "第零帧各物体原点的最大误差为 8.5e-08 米。第 1 步指尖出现 11.7 毫米偏差，Newton 返回 2,058 个候选接触。第 50 步采样已出现非有限姿态，未到揭盖即中止。"
+}

@@ -27,8 +27,23 @@
     "initial_keyframe": "test",
     "reader": "RaiSim World XML",
     "exit_code": 1,
-    "native_output": "[2026:12:02:14:44:24 RaiSimTinyXmlWrapper.hpp:270] in 'pot.xml' at row:72 col:5, the node 'mesh' does not contain an attribute called 'file'",
-    "next_check": "Rebuild aloha_pot in the native SDK and verify 14 synchronized position targets and 2 equalities."
+    "native_output": "[2026:12:02:15:08:56 RaiSimTinyXmlWrapper.hpp:270] in 'pot.xml' at row:72 col:5, the node 'mesh' does not contain an attribute called 'file'",
+    "next_check": "Rebuild aloha_pot in this SDK and compare 14 synchronized position targets and 2 equalities against the frozen inputs.",
+    "resource": {
+      "receipt_sha256": "4644026294b3b5737bcd4ed2869ab12d4eff8cf58e4f17a4d9963764c726aa3f",
+      "limits": {
+        "memory.max": "17179869184",
+        "memory.high": "16106127360",
+        "memory.swap.max": "0",
+        "cpu.max": "400000 100000",
+        "pids.max": "128",
+        "io.max": "8:0 rbps=33554432 wbps=16777216 riops=max wiops=max"
+      },
+      "peak_memory_bytes": 55967744,
+      "service_wall_s": 0.7886923590267543,
+      "workload_exit_code": 0,
+      "swap_limit_bytes": 0
+    }
   },
   "reason_en": "RaiSim World XML did not return a runnable aloha_pot scene from the source MJCF. A port must reconstruct 14 synchronized position targets and 2 equalities.",
   "reason_zh": "原生 World XML 读取器未从源 MJCF 返回可运行场景。移植须重建14 路同步位置目标和 2 条等式约束。"
