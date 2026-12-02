@@ -9,6 +9,9 @@ from publish import VERSIONS
 
 PROTOCOL = "mjbench-99ba1d5-v1"
 MACHINE = "i9-14900k-rtx4090-host02"
+READER_STAGE = (
+    "Unmodified source XML in the native reader, before the first physics step"
+)
 
 
 def dump(path, obj):
@@ -56,14 +59,40 @@ def publish_readbacks(attempts, receipts, records, audit, covered, receipt_names
                 for k in ("readback", "error_kind", "reason_en", "reason_zh")
                 if k in raw
             }
+            readback = result.get("readback", {})
+            if readback.get("xml_root_rejected"):
+                tags = ", ".join(readback["failed_node_types"])
+                result["reason_en"] += (
+                    f" The SOFA parser rejected the root element. Failed child-node types: {tags}."
+                )
+                result["reason_zh"] += (
+                    f" SOFA 解析器拒绝根元素，未能创建的子节点包括 {tags}。"
+                )
+            elif readback.get("repx_rejected_input"):
+                result["reason_en"] += (
+                    f" RepX explicitly rejected the document and returned {readback['native_objects']} objects."
+                )
+                result["reason_zh"] += (
+                    f" RepX 拒绝该文档，返回 {readback['native_objects']} 个对象。"
+                )
+            elif readback.get("supported_native_formats"):
+                names = ", ".join(
+                    name
+                    for name in readback["supported_native_formats"]
+                    if name != "COUNT"
+                )
+                result["reason_en"] += (
+                    f" The shape reader advertised {names} and returned no handle for this file."
+                )
+                result["reason_zh"] += (
+                    f" 形状读取器列出的文件格式为 {names}，此次未返回形状句柄。"
+                )
             results[scene] = result
             target = records / engine / "jf-4090" / f"{scene}-cpu.json"
+            prior = json.loads(target.read_text()) if target.is_file() else {}
+            prior_evidence = prior.get("evidence", {})
             if (
-                (
-                    target.exists()
-                    and json.loads(target.read_text()).get("evidence", {}).get("stage")
-                    != "Unmodified source XML in the native reader, before the first physics step"
-                )
+                (prior and prior_evidence.get("stage") != READER_STAGE)
                 or scene in established
                 or f"{engine}/{scene}" in covered
             ):
@@ -89,10 +118,11 @@ def publish_readbacks(attempts, receipts, records, audit, covered, receipt_names
                 "nefc": None,
                 "iters": None,
                 "samples_us": [],
-                "reason_en": raw["reason_en"],
-                "reason_zh": raw["reason_zh"],
+                "reason_en": result["reason_en"],
+                "reason_zh": result["reason_zh"],
                 "evidence": {
-                    "stage": "Unmodified source XML in the native reader, before the first physics step",
+                    **prior_evidence,
+                    "stage": READER_STAGE,
                     "source_sha256": raw["source_sha256"],
                     "required_counts": raw["required_counts"],
                     "readback": result.get("readback"),

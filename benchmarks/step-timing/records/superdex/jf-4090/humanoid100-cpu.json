@@ -12,8 +12,8 @@
   "nefc": null,
   "iters": null,
   "samples_us": [],
-  "reason_en": "The superdex native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels).",
-  "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。",
+  "reason_en": "The superdex native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels). The shape reader advertised H5, JSON and returned no handle for this file.",
+  "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。",
   "evidence": {
     "stage": "Unmodified source XML in the native reader, before the first physics step",
     "source_sha256": "d882bfa612177ccacf809259df85adc1b324747341d12883d5f3efcbb1a95b4b",

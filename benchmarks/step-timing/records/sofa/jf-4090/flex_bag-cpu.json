@@ -12,8 +12,8 @@
   "nefc": null,
   "iters": null,
   "samples_us": [],
-  "reason_en": "The sofa native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints).",
-  "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。",
+  "reason_en": "The sofa native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints). The SOFA parser rejected the root element. Failed child-node types: flexcomp, geom, joint, light, texture.",
+  "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。 SOFA 解析器拒绝根元素，未能创建的子节点包括 flexcomp, geom, joint, light, texture。",
   "evidence": {
     "stage": "Unmodified source XML in the native reader, before the first physics step",
     "source_sha256": "8b6eb5ade48c6f12cbe51559b0e7d18b3d2a523dccc63dd524e218c9cebf0755",
@@ -33,11 +33,19 @@
       "blocked_stage": "native model reader",
       "reader": "SOFA scene loader",
       "exit_code": 1,
-      "returned_none": false
+      "returned_none": false,
+      "xml_root_rejected": true,
+      "failed_node_types": [
+        "flexcomp",
+        "geom",
+        "joint",
+        "light",
+        "texture"
+      ]
     },
     "error_kind": null,
     "audit": "benchmarks/step-timing/remote-ports/admission-readback.json",
-    "reader_batch_receipt_sha256": "eebf3feb19bfbe44aa629bf1af654f1b554d01904d33844eecc53aa5b607411b",
+    "reader_batch_receipt_sha256": "4b2516e8001b6eb1ce719d0e4697c8286ca076b82995c4a73e03c2efa331756b",
     "next_check": "Construct the task in the native SDK, then verify every source state and control before timing."
   }
 }

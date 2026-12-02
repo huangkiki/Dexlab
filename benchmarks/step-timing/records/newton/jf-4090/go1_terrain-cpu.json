@@ -9,42 +9,149 @@
   "steps": 20000,
   "timestep_s": 0.005,
   "evidence": {
-    "native_backend": "SolverXPBD, CPU, 10 sweeps",
+    "native_backend": "SolverFeatherstone, CPU, mass matrix updated every step",
     "source_sha256": "30fd7cf6e49c8250bbd2968d9d21ff8dacd5d9c8d25b00c09aaa90ba9fd9e614",
     "policy_sha256": "8dd1ae6c1e6c8980b2f2f4532e9191fbd0a020c775a358217f1e127b3e5b0902",
     "trace": [
       {
         "step": 1,
         "xyz": [
-          1.8045306205749512e-05,
-          -1.1999975442886353,
-          0.27598121762275696
+          6.632506847381592e-05,
+          -1.1999989748001099,
+          0.27588891983032227
         ],
         "reference_xyz": [
           5.240814200854118e-05,
           -1.1999994197203239,
           0.2758492904139258
         ],
-        "up_z": 0.999999639414227,
+        "up_z": 0.9999999342001844,
         "reference_up_z": 0.9999999369014058,
-        "gap_m": 0.0001363418870281849
+        "gap_m": 4.200439786689693e-05
       },
       {
         "step": 4,
         "xyz": [
-          -0.0009810775518417358,
-          -1.199204921722412,
-          0.2751346826553345
+          0.0008013062179088593,
+          -1.1999232769012451,
+          0.2751065790653229
         ],
         "reference_xyz": [
           0.00045647403553978797,
           -1.1998761619613671,
           0.27441855290788286
         ],
-        "up_z": 0.9999553983483146,
+        "up_z": 0.9998902904761164,
         "reference_up_z": 0.9999660101866514,
-        "gap_m": 0.0017406779828448068
+        "gap_m": 0.0007710441264148191
+      },
+      {
+        "step": 20,
+        "xyz": [
+          0.02577277645468712,
+          -1.1981841325759888,
+          0.2722185552120209
+        ],
+        "reference_xyz": [
+          0.013836256036890622,
+          -1.1977196799836027,
+          0.2766338405047914
+        ],
+        "up_z": 0.992866002698986,
+        "reference_up_z": 0.9999191336309896,
+        "gap_m": 0.012735422258865328
       }
+    ],
+    "requested_horizon": 20000,
+    "control_case": "original",
+    "opening_steps": [
+      {
+        "step": 1,
+        "native_contact_candidates": 0,
+        "max_input_torque_Nm": 9.814557075500488,
+        "max_body_linear_speed_component_m_s": 0.4271489977836609,
+        "max_body_angular_speed_component_rad_s": 3.2403764724731445
+      },
+      {
+        "step": 2,
+        "native_contact_candidates": 2,
+        "max_input_torque_Nm": 2.6247811317443848,
+        "max_body_linear_speed_component_m_s": 2.719428539276123,
+        "max_body_angular_speed_component_rad_s": 20.27072525024414
+      },
+      {
+        "step": 3,
+        "native_contact_candidates": 0,
+        "max_input_torque_Nm": 35.54999923706055,
+        "max_body_linear_speed_component_m_s": 1.7770144939422607,
+        "max_body_angular_speed_component_rad_s": 7.924158573150635
+      },
+      {
+        "step": 4,
+        "native_contact_candidates": 2,
+        "max_input_torque_Nm": 12.178772926330566,
+        "max_body_linear_speed_component_m_s": 4.812112808227539,
+        "max_body_angular_speed_component_rad_s": 34.8383674621582
+      },
+      {
+        "step": 5,
+        "native_contact_candidates": 0,
+        "max_input_torque_Nm": 35.54999923706055,
+        "max_body_linear_speed_component_m_s": 3.69893741607666,
+        "max_body_angular_speed_component_rad_s": 22.101810455322266
+      },
+      {
+        "step": 6,
+        "native_contact_candidates": 4,
+        "max_input_torque_Nm": 35.54999923706055,
+        "max_body_linear_speed_component_m_s": 2.741225481033325,
+        "max_body_angular_speed_component_rad_s": 16.4152889251709
+      },
+      {
+        "step": 7,
+        "native_contact_candidates": 2,
+        "max_input_torque_Nm": 31.11338233947754,
+        "max_body_linear_speed_component_m_s": 4.061547756195068,
+        "max_body_angular_speed_component_rad_s": 34.188079833984375
+      },
+      {
+        "step": 8,
+        "native_contact_candidates": 0,
+        "max_input_torque_Nm": 35.54999923706055,
+        "max_body_linear_speed_component_m_s": 2.8986363410949707,
+        "max_body_angular_speed_component_rad_s": 20.37369728088379
+      },
+      {
+        "step": 9,
+        "native_contact_candidates": 0,
+        "max_input_torque_Nm": 35.54999923706055,
+        "max_body_linear_speed_component_m_s": 1.7516008615493774,
+        "max_body_angular_speed_component_rad_s": 7.015349388122559
+      },
+      {
+        "step": 10,
+        "native_contact_candidates": 0,
+        "max_input_torque_Nm": 20.162675857543945,
+        "max_body_linear_speed_component_m_s": 1.7886581420898438,
+        "max_body_angular_speed_component_rad_s": 5.1462507247924805
+      },
+      {
+        "step": 11,
+        "native_contact_candidates": 0,
+        "max_input_torque_Nm": 15.415513038635254,
+        "max_body_linear_speed_component_m_s": 2.0576343536376953,
+        "max_body_angular_speed_component_rad_s": 9.739633560180664
+      },
+      {
+        "step": 12,
+        "native_contact_candidates": 1,
+        "max_input_torque_Nm": 10.886317253112793,
+        "max_body_linear_speed_component_m_s": 3.9937500953674316,
+        "max_body_angular_speed_component_rad_s": 35.426307678222656
+      }
+    ],
+    "native_shape_gaps_m": [
+      0.0
     ],
     "native_nv": 18,
     "terrain_shape_readback": [
@@ -53,13 +160,33 @@
         "Heightfield"
       ]
     ],
-    "initial_obs_error": 8.344650270775134e-08,
-    "first_action_error": 4.068503212106833e-08,
-    "first_nonfinite_step": 8,
+    "native_actuated_armature_kg_m2": [
+      0.0040263100527226925,
+      0.0040263100527226925,
+      0.009059200063347816,
+      0.0040263100527226925,
+      0.0040263100527226925,
+      0.009059200063347816,
+      0.0040263100527226925,
+      0.0040263100527226925,
+      0.009059200063347816,
+      0.0040263100527226925,
+      0.0040263100527226925,
+      0.009059200063347816
+    ],
+    "initial_obs_error": 4.768371586472142e-08,
+    "first_action_error": 2.185777736585237e-08,
+    "first_nonfinite_step": 39,
+    "nonfinite_observation_groups": [
+      "imu_velocity",
+      "imu_gyro",
+      "joint_angles",
+      "joint_velocities"
+    ],
     "resource": {
-      "receipt_sha256": "102accd001dc939d75246480a326ed39e4e66d20d74e04b9d912d3f7ab1c3d6f",
+      "receipt_sha256": "300b28f3118cd5e91270cb2e6d2737d962341d3738b8a1b702c0845803f2fecc",
       "limits": {
-        "memory.max": "5368709120",
+        "memory.max": "7516192768",
         "memory.swap.max": "0",
         "cpu.max": "400000 100000",
         "pids.max": "256",
@@ -68,8 +195,8 @@
       },
       "returncode": 0,
       "state": "completed",
-      "wall_seconds": 1.752569977659732,
-      "peak_memory_bytes": 291192832,
+      "wall_seconds": 12.012455755844712,
+      "peak_memory_bytes": 379691008,
       "cpu_affinity": [
         8,
         10,
@@ -78,14 +205,327 @@
       ]
     },
     "iteration_definition": "No realized iteration count collected",
-    "completed_physics_steps": 8,
-    "next_check": "Check generalized velocities and body transforms on each opening step, then isolate actuator forcing and collision response.",
-    "contact_count_definition": "No whole-horizon native contact counter was returned."
+    "completed_physics_steps": 39,
+    "next_check": "Measure isolated joint angular acceleration under the same first motor torque while varying only reflected actuator inertia. Check torque saturation and step-size sensitivity before attributing the divergence to a single mechanism.",
+    "contact_count_definition": "No whole-horizon native contact counter was returned.",
+    "xpbd_opening_controls": {
+      "default_gap": {
+        "native_gap_m": 0.1,
+        "receipt_sha256": "4eea671e473a6d4fb0c24bc231327ce29e264f1ee9d4ec424391cab1c3c5d819",
+        "first_nonfinite_step": 8,
+        "nonfinite_observation_groups": [
+          "imu_velocity",
+          "imu_gyro",
+          "joint_velocities"
+        ],
+        "opening_steps": [
+          {
+            "step": 1,
+            "native_contact_candidates": 257,
+            "max_input_torque_Nm": 9.814558029174805,
+            "max_body_linear_speed_component_m_s": 1.345661997795105,
+            "max_body_angular_speed_component_rad_s": 8.453784942626953
+          },
+          {
+            "step": 2,
+            "native_contact_candidates": 257,
+            "max_input_torque_Nm": 23.710403442382812,
+            "max_body_linear_speed_component_m_s": 2.908306360244751,
+            "max_body_angular_speed_component_rad_s": 39.34546661376953
+          },
+          {
+            "step": 3,
+            "native_contact_candidates": 258,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 8.77818775177002,
+            "max_body_angular_speed_component_rad_s": 314.5388488769531
+          },
+          {
+            "step": 4,
+            "native_contact_candidates": 272,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 15.91689682006836,
+            "max_body_angular_speed_component_rad_s": 91441.453125
+          },
+          {
+            "step": 5,
+            "native_contact_candidates": 282,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 21.941516876220703,
+            "max_body_angular_speed_component_rad_s": 725557952.0
+          },
+          {
+            "step": 6,
+            "native_contact_candidates": 286,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 13.813274383544922,
+            "max_body_angular_speed_component_rad_s": 4.681021290394419e+16
+          },
+          {
+            "step": 7,
+            "native_contact_candidates": 263,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 25.538402557373047,
+            "max_body_angular_speed_component_rad_s": 1.6271824309877842e+33
+          },
+          {
+            "step": 8,
+            "native_contact_candidates": 218,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": null,
+            "max_body_angular_speed_component_rad_s": null
+          }
+        ]
+      },
+      "zero_motor": {
+        "native_gap_m": 0.1,
+        "receipt_sha256": "4eea671e473a6d4fb0c24bc231327ce29e264f1ee9d4ec424391cab1c3c5d819",
+        "first_nonfinite_step": null,
+        "nonfinite_observation_groups": [],
+        "opening_steps": [
+          {
+            "step": 1,
+            "native_contact_candidates": 257,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.04905276745557785,
+            "max_body_angular_speed_component_rad_s": 0.0
+          },
+          {
+            "step": 2,
+            "native_contact_candidates": 257,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.09820493310689926,
+            "max_body_angular_speed_component_rad_s": 0.09964440762996674
+          },
+          {
+            "step": 3,
+            "native_contact_candidates": 260,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.14716699719429016,
+            "max_body_angular_speed_component_rad_s": 0.44073039293289185
+          },
+          {
+            "step": 4,
+            "native_contact_candidates": 261,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.1962658315896988,
+            "max_body_angular_speed_component_rad_s": 0.6004066467285156
+          },
+          {
+            "step": 5,
+            "native_contact_candidates": 261,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.24541418254375458,
+            "max_body_angular_speed_component_rad_s": 0.7518470287322998
+          },
+          {
+            "step": 6,
+            "native_contact_candidates": 261,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.2946859896183014,
+            "max_body_angular_speed_component_rad_s": 0.9046995043754578
+          },
+          {
+            "step": 7,
+            "native_contact_candidates": 261,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.3434601128101349,
+            "max_body_angular_speed_component_rad_s": 1.061609148979187
+          },
+          {
+            "step": 8,
+            "native_contact_candidates": 262,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.39242610335350037,
+            "max_body_angular_speed_component_rad_s": 1.240523338317871
+          },
+          {
+            "step": 9,
+            "native_contact_candidates": 267,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.44044139981269836,
+            "max_body_angular_speed_component_rad_s": 1.3806862831115723
+          },
+          {
+            "step": 10,
+            "native_contact_candidates": 269,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.48881039023399353,
+            "max_body_angular_speed_component_rad_s": 1.5647236108779907
+          },
+          {
+            "step": 11,
+            "native_contact_candidates": 270,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.5377170443534851,
+            "max_body_angular_speed_component_rad_s": 1.680168867111206
+          },
+          {
+            "step": 12,
+            "native_contact_candidates": 273,
+            "max_input_torque_Nm": 0.0,
+            "max_body_linear_speed_component_m_s": 0.5868375301361084,
+            "max_body_angular_speed_component_rad_s": 1.8288333415985107
+          }
+        ]
+      },
+      "no_collision": {
+        "native_gap_m": 0.1,
+        "receipt_sha256": "4eea671e473a6d4fb0c24bc231327ce29e264f1ee9d4ec424391cab1c3c5d819",
+        "first_nonfinite_step": 8,
+        "nonfinite_observation_groups": [
+          "imu_velocity",
+          "imu_gyro",
+          "joint_velocities"
+        ],
+        "opening_steps": [
+          {
+            "step": 1,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 9.814558029174805,
+            "max_body_linear_speed_component_m_s": 1.8426645994186401,
+            "max_body_angular_speed_component_rad_s": 13.355447769165039
+          },
+          {
+            "step": 2,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 35.35639953613281,
+            "max_body_linear_speed_component_m_s": 7.3232197761535645,
+            "max_body_angular_speed_component_rad_s": 80.30640411376953
+          },
+          {
+            "step": 3,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 14.89277458190918,
+            "max_body_angular_speed_component_rad_s": 9379.9296875
+          },
+          {
+            "step": 4,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 10.969419479370117,
+            "max_body_angular_speed_component_rad_s": 1326210.625
+          },
+          {
+            "step": 5,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 17.03915023803711,
+            "max_body_angular_speed_component_rad_s": 1709567744.0
+          },
+          {
+            "step": 6,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 18.53843879699707,
+            "max_body_angular_speed_component_rad_s": 4.203733600698368e+17
+          },
+          {
+            "step": 7,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 22.092594146728516,
+            "max_body_angular_speed_component_rad_s": 3.34024596184896e+34
+          },
+          {
+            "step": 8,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": null,
+            "max_body_angular_speed_component_rad_s": null
+          }
+        ]
+      },
+      "source_zero_gap": {
+        "native_gap_m": 0,
+        "receipt_sha256": "fb8ab8cfda6237038a018824cccced6912b115092241239c3828b1e4d2c2ebea",
+        "first_nonfinite_step": 8,
+        "nonfinite_observation_groups": [
+          "imu_velocity",
+          "imu_gyro",
+          "joint_velocities"
+        ],
+        "opening_steps": [
+          {
+            "step": 1,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 9.814558029174805,
+            "max_body_linear_speed_component_m_s": 1.8426645994186401,
+            "max_body_angular_speed_component_rad_s": 13.355447769165039
+          },
+          {
+            "step": 2,
+            "native_contact_candidates": 6,
+            "max_input_torque_Nm": 35.35639953613281,
+            "max_body_linear_speed_component_m_s": 7.32321834564209,
+            "max_body_angular_speed_component_rad_s": 80.30635833740234
+          },
+          {
+            "step": 3,
+            "native_contact_candidates": 0,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 13.233899116516113,
+            "max_body_angular_speed_component_rad_s": 2150.20068359375
+          },
+          {
+            "step": 4,
+            "native_contact_candidates": 6,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 15.234336853027344,
+            "max_body_angular_speed_component_rad_s": 426113.1875
+          },
+          {
+            "step": 5,
+            "native_contact_candidates": 3,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 9.140897750854492,
+            "max_body_angular_speed_component_rad_s": 4103772416.0
+          },
+          {
+            "step": 6,
+            "native_contact_candidates": 8,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 17.011301040649414,
+            "max_body_angular_speed_component_rad_s": 1.5676192543735808e+17
+          },
+          {
+            "step": 7,
+            "native_contact_candidates": 3,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": 22.14879608154297,
+            "max_body_angular_speed_component_rad_s": 1.800353849449695e+31
+          },
+          {
+            "step": 8,
+            "native_contact_candidates": 16,
+            "max_input_torque_Nm": 35.54999923706055,
+            "max_body_linear_speed_component_m_s": null,
+            "max_body_angular_speed_component_rad_s": null
+          }
+        ]
+      }
+    },
+    "compiled_model": {
+      "geom_count": 31,
+      "geom_gap_m": [
+        0
+      ],
+      "geom_margin_m": [
+        0
+      ],
+      "explicit_geom_pair_count": 0,
+      "actuated_armature_kg_m2_range": [
+        0.00402631,
+        0.0090592
+      ]
+    },
+    "solver_support_boundary": "Newton 1.8 SolverXPBD documents joint_armature as unsupported; SolverFeatherstone consumes the generalized joint armature."
   },
-  "native_backend": "SolverXPBD, CPU, 10 sweeps",
+  "native_backend": "SolverFeatherstone, CPU, mass matrix updated every step",
   "ncon": null,
   "nefc": null,
   "iters": null,
-  "reason_en": "The 33 initial sensor values matched within 8.3e-08. The original policy's first action matched within 4.1e-08. After 8 native physics steps at least one observation became nonfinite.",
-  "reason_zh": "初始 33 项传感读数最大误差为 8.3e-08，原策略首个动作误差为 4.1e-08。完成 8 个物理步后，原生观测中出现非有限值，策略无法继续闭环。"
+  "reason_en": "The 33 initial sensor values matched within 4.8e-08. The original policy's first action matched within 2.2e-08. After 39 native physics steps at least one observation became nonfinite. XPBD's default 0.1 m contact gap registered 257 opening candidates, the source's zero gap registered zero. Both became nonfinite after eight steps, as did the collision-disabled control. Removing the motor torque kept all twelve diagnostic steps finite. Newton Featherstone consumed the twelve source armatures and reached step 39 before native velocities became nonfinite; changing solver also changes contact integration.",
+  "reason_zh": "初始 33 项传感读数最大误差为 4.8e-08，原策略首个动作误差为 2.2e-08。完成 39 个物理步后，原生观测中出现非有限值，策略无法继续闭环。 XPBD 默认 0.1 米接触间距首步报告 257 个候选，改用源模型的零间距时为零；两者与关闭碰撞的对照都在第 8 步产生非有限值。单独清零电机力矩后，12 个诊断步均保持有限。 Newton Featherstone 导入 12 路源转子惯量，到第 39 步原生速度才出现非有限值。切换求解器也改变了接触积分，尚不能单独归因于转子惯量。"
 }

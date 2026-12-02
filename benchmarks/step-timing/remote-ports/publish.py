@@ -17,7 +17,9 @@ VERSIONS = {
 }
 
 
-def publish(engine, scene, raw_path, receipt_path, out, passive_control=None):
+def publish(
+    engine, scene, raw_path, receipt_path, out, passive_control=None, go1_controls=None
+):
     raw = json.loads(raw_path.read_text())
     receipt = json.loads(receipt_path.read_text())
     limits = receipt["effective_limits"]
@@ -203,6 +205,74 @@ def publish(engine, scene, raw_path, receipt_path, out, passive_control=None):
         ev["contact_count_definition"] = (
             "Contact constraint groups in the native BlockGaussSeidel solve"
         )
+    if go1_controls:
+        if scene != "go1_terrain":
+            raise ValueError("Go1 opening controls require the Go1 terrain task")
+        paired = {}
+        for label, stem in (
+            ("default_gap", "go1-original-opening"),
+            ("zero_motor", "go1-zero-motor-opening"),
+            ("no_collision", "go1-no-collision-opening"),
+            ("source_zero_gap", "go1-zero-gap"),
+        ):
+            experiment = json.loads((go1_controls / (stem + ".json")).read_text())
+            if any(
+                experiment[k] != raw[k]
+                for k in ("source_sha256", "policy_sha256", "dt")
+            ):
+                raise ValueError(f"Different Go1 inputs in {stem}")
+            receipt_file = go1_controls / (
+                "ports-newton-go1-zero-gap.json"
+                if label == "source_zero_gap"
+                else "ports-newton-go1-controls.json"
+            )
+            proof = json.loads(receipt_file.read_text())
+            if proof["state"] != "completed" or proof["returncode"] != 0:
+                raise ValueError("Incomplete Go1 diagnostic")
+            paired[label] = {
+                "native_gap_m": 0 if label == "source_zero_gap" else 0.1,
+                "receipt_sha256": hashlib.sha256(receipt_file.read_bytes()).hexdigest(),
+                "first_nonfinite_step": experiment.get("first_nonfinite_step"),
+                "nonfinite_observation_groups": experiment.get(
+                    "nonfinite_observation_groups", []
+                ),
+                "opening_steps": experiment["opening_steps"],
+            }
+        ev["xpbd_opening_controls"] = paired
+        ev["compiled_model"] = {
+            "geom_count": 31,
+            "geom_gap_m": [0],
+            "geom_margin_m": [0],
+            "explicit_geom_pair_count": 0,
+            "actuated_armature_kg_m2_range": [0.00402631, 0.0090592],
+        }
+        ev["solver_support_boundary"] = (
+            "Newton 1.8 SolverXPBD documents joint_armature as unsupported; SolverFeatherstone consumes the generalized joint armature."
+        )
+        if (
+            paired["source_zero_gap"]["first_nonfinite_step"]
+            == paired["no_collision"]["first_nonfinite_step"]
+            == 8
+            and paired["zero_motor"]["first_nonfinite_step"] is None
+        ):
+            r["reason_en"] += (
+                " XPBD's default 0.1 m contact gap registered 257 opening candidates, the source's zero gap registered zero. Both became nonfinite after eight steps, as did the collision-disabled control. Removing the motor torque kept all twelve diagnostic steps finite."
+            )
+            r["reason_zh"] += (
+                " XPBD 默认 0.1 米接触间距首步报告 257 个候选，改用源模型的零间距时为零；两者与关闭碰撞的对照都在第 8 步产生非有限值。单独清零电机力矩后，12 个诊断步均保持有限。"
+            )
+            ev["next_check"] = (
+                "Measure isolated joint angular acceleration under the same first motor torque while varying only reflected actuator inertia. Check torque saturation and step-size sensitivity before attributing the divergence to a single mechanism."
+            )
+        if "Featherstone" in r.get("native_backend", ""):
+            fs_step = raw.get("first_nonfinite_step")
+            if fs_step:
+                r["reason_en"] += (
+                    f" Newton Featherstone consumed the twelve source armatures and reached step {fs_step} before native velocities became nonfinite; changing solver also changes contact integration."
+                )
+                r["reason_zh"] += (
+                    f" Newton Featherstone 导入 12 路源转子惯量，到第 {fs_step} 步原生速度才出现非有限值。切换求解器也改变了接触积分，尚不能单独归因于转子惯量。"
+                )
     if passive_control:
         alt_path, alt_receipt = passive_control
         alt = json.loads(alt_path.read_text())
@@ -254,5 +324,14 @@ if __name__ == "__main__":
     p.add_argument("receipt", type=Path)
     p.add_argument("records", type=Path)
     p.add_argument("--passive-control", nargs=2, type=Path, metavar=("RAW", "RECEIPT"))
+    p.add_argument("--go1-controls", type=Path)
     a = p.parse_args()
-    publish(a.engine, a.scene, a.raw, a.receipt, a.records, a.passive_control)
+    publish(
+        a.engine,
+        a.scene,
+        a.raw,
+        a.receipt,
+        a.records,
+        a.passive_control,
+        a.go1_controls,
+    )

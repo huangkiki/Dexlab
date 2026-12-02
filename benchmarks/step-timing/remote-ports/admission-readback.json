@@ -551,8 +551,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。"
+          "reason_en": "The physx native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "boxpile": {
           "readback": {
@@ -562,8 +562,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。"
+          "reason_en": "The physx native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "flex_bag": {
           "readback": {
@@ -573,8 +573,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。"
+          "reason_en": "The physx native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "flex_bunny_shell": {
           "readback": {
@@ -584,8 +584,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。"
+          "reason_en": "The physx native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "flex_gripper": {
           "readback": {
@@ -595,8 +595,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。"
+          "reason_en": "The physx native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "g1_pushrod": {
           "readback": {
@@ -606,8 +606,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。"
+          "reason_en": "The physx native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "go1_terrain": {
           "readback": {
@@ -617,8 +617,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。"
+          "reason_en": "The physx native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "humanoid": {
           "readback": {
@@ -628,8 +628,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。"
+          "reason_en": "The physx native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "humanoid100": {
           "readback": {
@@ -639,8 +639,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。"
+          "reason_en": "The physx native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "ms_human_walk": {
           "readback": {
@@ -650,8 +650,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。"
+          "reason_en": "The physx native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "sharpa_baoding": {
           "readback": {
@@ -661,8 +661,8 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。"
+          "reason_en": "The physx native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。 RepX 拒绝该文档，返回 0 个对象。"
         },
         "stonehenge": {
           "readback": {
@@ -672,15 +672,15 @@
             "native_objects": 0,
             "repx_rejected_input": true
           },
-          "reason_en": "The physx native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels).",
-          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。"
+          "reason_en": "The physx native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels). RepX explicitly rejected the document and returned 0 objects.",
+          "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。 RepX 拒绝该文档，返回 0 个对象。"
         }
       }
     },
     "sofa": {
       "version": "26.06.00",
       "resource": {
-        "receipt_sha256": "eebf3feb19bfbe44aa629bf1af654f1b554d01904d33844eecc53aa5b607411b",
+        "receipt_sha256": "4b2516e8001b6eb1ce719d0e4697c8286ca076b82995c4a73e03c2efa331756b",
         "cpu_affinity": [
           8,
           10,
@@ -695,7 +695,7 @@
           "io.max": "259:0 rbps=67108864 wbps=33554432 riops=max wiops=max",
           "cpuset.cpus.effective": "8,10,12,14"
         },
-        "wall_seconds": 1.0016743559390306
+        "wall_seconds": 1.001479129306972
       },
       "tasks": {
         "aloha_pot": {
@@ -703,120 +703,189 @@
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom",
+              "joint",
+              "texture"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。"
+          "reason_en": "The sofa native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities). The SOFA parser rejected the root element. Failed child-node types: geom, joint, texture.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, joint, texture。"
         },
         "boxpile": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom",
+              "joint"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。"
+          "reason_en": "The sofa native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels). The SOFA parser rejected the root element. Failed child-node types: geom, joint.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, joint。"
         },
         "flex_bag": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "flexcomp",
+              "geom",
+              "joint",
+              "light",
+              "texture"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。"
+          "reason_en": "The sofa native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints). The SOFA parser rejected the root element. Failed child-node types: flexcomp, geom, joint, light, texture.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。 SOFA 解析器拒绝根元素，未能创建的子节点包括 flexcomp, geom, joint, light, texture。"
         },
         "flex_bunny_shell": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "flexcomp",
+              "geom",
+              "joint"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。"
+          "reason_en": "The sofa native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints). The SOFA parser rejected the root element. Failed child-node types: flexcomp, geom, joint.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。 SOFA 解析器拒绝根元素，未能创建的子节点包括 flexcomp, geom, joint。"
         },
         "flex_gripper": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "flexcomp",
+              "geom",
+              "joint"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。"
+          "reason_en": "The sofa native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints). The SOFA parser rejected the root element. Failed child-node types: flexcomp, geom, joint.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。 SOFA 解析器拒绝根元素，未能创建的子节点包括 flexcomp, geom, joint。"
         },
         "g1_pushrod": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom",
+              "joint",
+              "light"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。"
+          "reason_en": "The sofa native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators). The SOFA parser rejected the root element. Failed child-node types: geom, joint, light.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, joint, light。"
         },
         "go1_terrain": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom",
+              "joint",
+              "light",
+              "texture"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。"
+          "reason_en": "The sofa native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators). The SOFA parser rejected the root element. Failed child-node types: geom, joint, light, texture.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, joint, light, texture。"
         },
         "humanoid": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom",
+              "joint",
+              "texture"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。"
+          "reason_en": "The sofa native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels). The SOFA parser rejected the root element. Failed child-node types: geom, joint, texture.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, joint, texture。"
         },
         "humanoid100": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom",
+              "texture"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。"
+          "reason_en": "The sofa native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels). The SOFA parser rejected the root element. Failed child-node types: geom, texture.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, texture。"
         },
         "ms_human_walk": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom",
+              "joint"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。"
+          "reason_en": "The sofa native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators). The SOFA parser rejected the root element. Failed child-node types: geom, joint.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, joint。"
         },
         "sharpa_baoding": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom",
+              "joint"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。"
+          "reason_en": "The sofa native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators). The SOFA parser rejected the root element. Failed child-node types: geom, joint.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, joint。"
         },
         "stonehenge": {
           "readback": {
             "blocked_stage": "native model reader",
             "reader": "SOFA scene loader",
             "exit_code": 1,
-            "returned_none": false
+            "returned_none": false,
+            "xml_root_rejected": true,
+            "failed_node_types": [
+              "geom"
+            ]
           },
-          "reason_en": "The sofa native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels).",
-          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。"
+          "reason_en": "The sofa native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels). The SOFA parser rejected the root element. Failed child-node types: geom.",
+          "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom。"
         }
       }
     },
@@ -853,8 +922,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。"
+          "reason_en": "The superdex native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "boxpile": {
           "readback": {
@@ -868,8 +937,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。"
+          "reason_en": "The superdex native model reader did not return a native boxpile model (exit 1, 174 velocities and 0 actuation channels). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要174 个速度自由度和 0 路执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "flex_bag": {
           "readback": {
@@ -883,8 +952,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。"
+          "reason_en": "The superdex native model reader did not return a native flex_bag model (exit 1, 3 flexible objects, 1055 vertices and 3 coupled constraints). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要3 个柔性体、1055 个顶点和 3 条耦合约束。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "flex_bunny_shell": {
           "readback": {
@@ -898,8 +967,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。"
+          "reason_en": "The superdex native model reader did not return a native flex_bunny_shell model (exit 1, 1 flexible objects, 2503 vertices and 54 coupled constraints). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要1 个柔性体、2503 个顶点和 54 条耦合约束。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "flex_gripper": {
           "readback": {
@@ -913,8 +982,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。"
+          "reason_en": "The superdex native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "g1_pushrod": {
           "readback": {
@@ -928,8 +997,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。"
+          "reason_en": "The superdex native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "go1_terrain": {
           "readback": {
@@ -943,8 +1012,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。"
+          "reason_en": "The superdex native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "humanoid": {
           "readback": {
@@ -958,8 +1027,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。"
+          "reason_en": "The superdex native model reader did not return a native humanoid model (exit 1, 27 velocities and 21 actuation channels). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个速度自由度和 21 路执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "humanoid100": {
           "readback": {
@@ -973,8 +1042,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。"
+          "reason_en": "The superdex native model reader did not return a native humanoid100 model (exit 1, 627 velocities and 21 actuation channels). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要627 个速度自由度和 21 路执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "ms_human_walk": {
           "readback": {
@@ -988,8 +1057,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。"
+          "reason_en": "The superdex native model reader did not return a native ms_human_walk model (exit 1, 163 policy sensors driving 700 actuators). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要163 个策略传感器驱动 700 个执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "sharpa_baoding": {
           "readback": {
@@ -1003,8 +1072,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。"
+          "reason_en": "The superdex native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         },
         "stonehenge": {
           "readback": {
@@ -1018,8 +1087,8 @@
             ],
             "returned_shape_handle": false
           },
-          "reason_en": "The superdex native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels).",
-          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。"
+          "reason_en": "The superdex native model reader did not return a native stonehenge model (exit 1, 456 velocities and 0 actuation channels). The shape reader advertised H5, JSON and returned no handle for this file.",
+          "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要456 个速度自由度和 0 路执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。"
         }
       }
     },

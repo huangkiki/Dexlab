@@ -12,8 +12,8 @@
   "nefc": null,
   "iters": null,
   "samples_us": [],
-  "reason_en": "The sofa native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
-  "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。",
+  "reason_en": "The sofa native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators). The SOFA parser rejected the root element. Failed child-node types: geom, joint.",
+  "reason_zh": "sofa 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。 SOFA 解析器拒绝根元素，未能创建的子节点包括 geom, joint。",
   "evidence": {
     "stage": "Unmodified source XML in the native reader, before the first physics step",
     "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
@@ -33,11 +33,16 @@
       "blocked_stage": "native model reader",
       "reader": "SOFA scene loader",
       "exit_code": 1,
-      "returned_none": false
+      "returned_none": false,
+      "xml_root_rejected": true,
+      "failed_node_types": [
+        "geom",
+        "joint"
+      ]
     },
     "error_kind": null,
     "audit": "benchmarks/step-timing/remote-ports/admission-readback.json",
-    "reader_batch_receipt_sha256": "eebf3feb19bfbe44aa629bf1af654f1b554d01904d33844eecc53aa5b607411b",
+    "reader_batch_receipt_sha256": "4b2516e8001b6eb1ce719d0e4697c8286ca076b82995c4a73e03c2efa331756b",
     "next_check": "Construct the task in the native SDK, then verify every source state and control before timing."
   }
 }

@@ -12,8 +12,8 @@
   "nefc": null,
   "iters": null,
   "samples_us": [],
-  "reason_en": "The physx native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities).",
-  "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。",
+  "reason_en": "The physx native model reader did not return a native aloha_pot model (exit 1, 14 synchronized position targets and 2 equalities). RepX explicitly rejected the document and returned 0 objects.",
+  "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要14 路同步位置目标和 2 条等式约束。 RepX 拒绝该文档，返回 0 个对象。",
   "evidence": {
     "stage": "Unmodified source XML in the native reader, before the first physics step",
     "source_sha256": "7d6bfc10168d0ed381b8981b73784291b833004d0b5f2149af4e92a132d421aa",

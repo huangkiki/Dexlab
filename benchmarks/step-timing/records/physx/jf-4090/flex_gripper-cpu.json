@@ -12,8 +12,8 @@
   "nefc": null,
   "iters": null,
   "samples_us": [],
-  "reason_en": "The physx native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints).",
-  "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。",
+  "reason_en": "The physx native model reader did not return a native flex_gripper model (exit 1, 2 flexible objects, 436 vertices and 3 coupled constraints). RepX explicitly rejected the document and returned 0 objects.",
+  "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要2 个柔性体、436 个顶点和 3 条耦合约束。 RepX 拒绝该文档，返回 0 个对象。",
   "evidence": {
     "stage": "Unmodified source XML in the native reader, before the first physics step",
     "source_sha256": "14dbe3ab9b392e6ac6140bf0ebe430ead29077225ce6e7bb6a0f61634afc2d97",

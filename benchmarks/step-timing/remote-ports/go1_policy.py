@@ -23,6 +23,8 @@ def run(
     dest,
     diagnostic_steps=None,
     control_case="original",
+    shape_gap=0.0,
+    solver_name="xpbd",
 ):
     import newton
     import warp as wp
@@ -38,7 +40,9 @@ def run(
         "status": "blocked",
         "scene": "go1_terrain",
         "engine": "newton",
-        "native_backend": "SolverXPBD, CPU, 10 sweeps",
+        "native_backend": "SolverXPBD, CPU, 10 sweeps"
+        if solver_name == "xpbd"
+        else "SolverFeatherstone, CPU, mass matrix updated every step",
         "source_sha256": spec["source_sha256"],
         "steps": spec["steps"],
         "dt": spec["dt"],
@@ -59,7 +63,9 @@ def run(
         for repeat in range(1 if diagnostic_steps else 4):
             policy = Policy(policy_library, path)
             b = newton.ModelBuilder()
+            b.rigid_gap = shape_gap
             b.add_mjcf(str(path))
+            out["native_shape_gaps_m"] = sorted(set(map(float, b.shape_gap)))
             seen = {lab.split("/")[-1]: idx for idx, lab in enumerate(b.joint_label)}
 
             def index(label, names=seen):
@@ -97,7 +103,15 @@ def run(
             state = model.state()
             nxt = model.state()
             newton.eval_fk(model, model.joint_q, model.joint_qd, state)
-            solver = newton.solvers.SolverXPBD(model, iterations=10)
+            out["native_actuated_armature_kg_m2"] = model.joint_armature.numpy()[
+                vidx
+            ].tolist()
+            solver = (
+                newton.solvers.SolverXPBD(model, iterations=10)
+                if solver_name == "xpbd"
+                else newton.solvers.SolverFeatherstone(model, angular_damping=0.0)
+            )
+
             pipeline = newton.CollisionPipeline(model)
             contacts = pipeline.contacts()
             control = model.control()
@@ -109,7 +123,8 @@ def run(
             elapsed = 0
             count = 0
             for i in range(horizon):
-                newton.eval_ik(model, state, state.joint_q, state.joint_qd)
+                if solver_name == "xpbd":
+                    newton.eval_ik(model, state, state.joint_q, state.joint_qd)
                 q = state.joint_q.numpy()
                 v = state.joint_qd.numpy()
                 pose = state.body_q.numpy()[body]
@@ -248,6 +263,8 @@ if __name__ == "__main__":
     p.add_argument("policy_library", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--diagnostic-steps", type=int)
+    p.add_argument("--shape-gap", type=float, default=0.0)
+    p.add_argument("--solver", choices=("xpbd", "featherstone"), default="xpbd")
     p.add_argument(
         "--control-case",
         choices=("original", "zero-motor", "no-collision"),
@@ -263,4 +280,6 @@ if __name__ == "__main__":
         a.output,
         a.diagnostic_steps,
         a.control_case,
+        a.shape_gap,
+        a.solver,
     )

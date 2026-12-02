@@ -12,8 +12,8 @@
   "nefc": null,
   "iters": null,
   "samples_us": [],
-  "reason_en": "The physx native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators).",
-  "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。",
+  "reason_en": "The physx native model reader did not return a native g1_pushrod model (exit 1, 63 policy sensors driving 29 actuators). RepX explicitly rejected the document and returned 0 objects.",
+  "reason_zh": "physx 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要63 个策略传感器驱动 29 个执行器。 RepX 拒绝该文档，返回 0 个对象。",
   "evidence": {
     "stage": "Unmodified source XML in the native reader, before the first physics step",
     "source_sha256": "f73bec260c694bfc3bf609d7cd081bb10c1c2d861181fd3ff1c7c61d18c0b7d3",

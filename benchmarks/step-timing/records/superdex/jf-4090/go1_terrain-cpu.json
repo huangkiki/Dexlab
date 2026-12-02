@@ -12,8 +12,8 @@
   "nefc": null,
   "iters": null,
   "samples_us": [],
-  "reason_en": "The superdex native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators).",
-  "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。",
+  "reason_en": "The superdex native model reader did not return a native go1_terrain model (exit 1, 27 policy sensors driving 12 actuators). The shape reader advertised H5, JSON and returned no handle for this file.",
+  "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要27 个策略传感器驱动 12 个执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。",
   "evidence": {
     "stage": "Unmodified source XML in the native reader, before the first physics step",
     "source_sha256": "30fd7cf6e49c8250bbd2968d9d21ff8dacd5d9c8d25b00c09aaa90ba9fd9e614",

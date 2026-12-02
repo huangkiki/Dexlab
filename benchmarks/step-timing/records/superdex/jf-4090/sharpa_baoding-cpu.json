@@ -12,8 +12,8 @@
   "nefc": null,
   "iters": null,
   "samples_us": [],
-  "reason_en": "The superdex native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators).",
-  "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。",
+  "reason_en": "The superdex native model reader did not return a native sharpa_baoding model (exit 1, 50 policy sensors driving 23 actuators). The shape reader advertised H5, JSON and returned no handle for this file.",
+  "reason_zh": "superdex 的原生读取在 native model reader 阶段停止（退出码 1）。源任务需要50 个策略传感器驱动 23 个执行器。 形状读取器列出的文件格式为 H5, JSON，此次未返回形状句柄。",
   "evidence": {
     "stage": "Unmodified source XML in the native reader, before the first physics step",
     "source_sha256": "5c6b5fbcf652c6d2004812b6a84f404f517037affd42b74755d6cf5dcc785edf",
