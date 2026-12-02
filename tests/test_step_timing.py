@@ -84,6 +84,19 @@ class TestStepTiming(unittest.TestCase):
             observed.add((item["engine"], item["scene"]))
         self.assertEqual(observed, expected)
 
+    def test_releases_keep_the_initial_series_and_require_compatible_new_records(self):
+        path = "records/mujoco/boxpile.json"
+        original = board.read(board.SOURCE / path)
+        initial = board.summarize(path, original)
+        self.assertTrue(initial["series_id"])
+        later = dict(original, version="4.0.2")
+        later_path = "records/mujoco/4.0.2/boxpile.json"
+        self.assertIsNone(board.summarize(later_path, later)["series_id"])
+        later["series_id"] = initial["series_id"]
+        self.assertEqual(
+            board.summarize(later_path, later)["series_id"], initial["series_id"]
+        )
+
     def test_reject_empty_or_nonfinite_measurements(self):
         for samples in [[], [float("nan")], [-1]]:
             with self.subTest(samples=samples), self.assertRaises(ValueError):

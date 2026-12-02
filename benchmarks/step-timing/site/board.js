@@ -160,8 +160,8 @@
     for (const selectedRecord of selected) {
       if (!selectedRecord || !Number.isFinite(selectedRecord.us)) continue;
       const family = ["engine","backend","native_backend","machine","protocol","series_id","steps","timestep_s"];
-      const group = index.records.filter(r=>r.scene===selectedRecord.scene && r.status===selectedRecord.status
-        && Number.isFinite(r.us) && family.every(k=>r[k]===selectedRecord[k]));
+      const group = selectedRecord.series_id ? index.records.filter(r=>r.scene===selectedRecord.scene && r.status===selectedRecord.status
+        && Number.isFinite(r.us) && family.every(k=>r[k]===selectedRecord[k])) : [selectedRecord];
       const key = group.map(r=>r.path).sort().join("|");
       if (added.has(key)) continue;
       added.add(key);
@@ -191,7 +191,8 @@
   }
   function local(state, scene) {
     const device = state.get("device")==="gpu" ? "gpu" : "cpu";
-    const available = index.records.filter(r=>r.scene===scene && r.backend===device);
+    const latestFirst=(a,b)=>String(b.version).localeCompare(String(a.version),"en",{numeric:true});
+    const available = index.records.filter(r=>r.scene===scene && r.backend===device).sort(latestFirst);
     const choose = (key, preferred, fallback) => available.find(r=>r.path===state.get(key))
       || available.find(r=>r.engine===preferred) || fallback;
     const a = choose("la", "mujoco", available[0]);
@@ -285,7 +286,8 @@
       const row=[names[engine]];
       for (const s of workloads) {
         const group=index.records.filter(r=>r.engine===engine && r.scene===s.name && r.backend===device);
-        const r=group.find(r=>r.status==="measured") || group[0];
+        const selected = [b,a].find(p=>p && p.engine===engine && p.scene===s.name);
+        const r=selected || group.sort(latestFirst)[0];
         if (!r) { row.push("—"); continue; }
         const peer=index.records.find(candidate=>candidate.engine===a?.engine && candidate.version===a?.version
           && candidate.backend===device && candidate.scene===s.name);

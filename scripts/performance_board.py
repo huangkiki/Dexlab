@@ -26,7 +26,8 @@ def read(path):
 
 def write(path, obj):
     path.write_text(
-        json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n"
+        json.dumps(obj, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        + "\n"
     )
 
 
@@ -93,13 +94,17 @@ def summarize(path, record):
     status = record["status"]
     if status not in STATUSES:
         raise ValueError(f"Unknown status {status} in {path}")
-    if not all(record.get(k) for k in ("engine", "version", "machine", "scene", "protocol")):
+    if not all(
+        record.get(k) for k in ("engine", "version", "machine", "scene", "protocol")
+    ):
         raise ValueError(f"Missing measurement identity in {path}")
     if record.get("backend") not in {"cpu", "gpu"}:
         raise ValueError(f"Invalid device in {path}")
     samples = record.get("samples_us") or []
     if samples and (
-        not all(isinstance(x, (int, float)) and math.isfinite(x) and x > 0 for x in samples)
+        not all(
+            isinstance(x, (int, float)) and math.isfinite(x) and x > 0 for x in samples
+        )
     ):
         raise ValueError(f"Invalid timings in {path}")
     if status == "measured" and (
@@ -129,6 +134,17 @@ def summarize(path, record):
         "series_id",
     )
     item = {key: record.get(key) for key in fields}
+    # The initial release uses unversioned paths; its identity survives later stable releases.
+    # Subsequent records live in version directories and certify compatibility explicitly.
+    if (
+        not item["series_id"]
+        and status == "measured"
+        and Path(path).parent == Path("records") / record["engine"]
+    ):
+        item["series_id"] = "/".join(
+            str(record[k])
+            for k in ("protocol", "machine", "engine", "backend", "scene")
+        )
     item["path"] = path
     item["sample_count"] = len(samples)
     if samples:
@@ -151,7 +167,8 @@ def summarize(path, record):
         evidence = record.get("evidence", {})
         if record["engine"] == "drake" and evidence.get("native_trace"):
             item["height_trace"] = [
-                [f["step"], f["lid"][2], f["carrot"][2]] for f in evidence["native_trace"]
+                [f["step"], f["lid"][2], f["carrot"][2]]
+                for f in evidence["native_trace"]
             ]
         elif record["engine"] == "genesis" and evidence.get("replay", {}).get("frames"):
             item["height_trace"] = [
@@ -184,30 +201,27 @@ def prepare_performance_board(output, *, require_reviewed=False):
         shutil.copytree(raw, staging)
         for path in sorted(raw.rglob("*.json")):
             doc = read(path)
-            if not isinstance(doc, dict) or not {"engine", "scene", "status"} <= doc.keys():
+            if (
+                not isinstance(doc, dict)
+                or not {"engine", "scene", "status"} <= doc.keys()
+            ):
                 continue  # Supplementary receipts and diagnostic traces retain their original formats
             if doc["engine"] not in protocol["engines"] or doc["scene"] not in {
                 s["name"] for s in scenes
             }:
                 raise ValueError(f"Unregistered engine or scene in {path}")
             summary = summarize(path.relative_to(SOURCE).as_posix(), doc)
-            if (
-                not summary["series_id"]
-                and doc["status"] == "measured"
-                and doc["version"] == protocol["engines"][doc["engine"]]
-                and doc["machine"] == protocol["machine"]
-                and doc["protocol"] == protocol["id"]
-            ):
-                summary["series_id"] = "/".join(
-                    str(doc[k]) for k in ("protocol", "machine", "engine", "backend", "scene")
-                )
             records.append(summary)
     workloads = [s["name"] for s in scenes if s["kind"] == "workload"]
     expected = {(e, s) for e in protocol["engines"] for s in workloads}
     observed = {(r["engine"], r["scene"]) for r in records}
     totals = {kind: 0 for kind in ("measured", "approximate", "diverged", "blocked")}
     for engine, scene in expected & observed:
-        states = {r["status"] for r in records if r["engine"] == engine and r["scene"] == scene}
+        states = {
+            r["status"]
+            for r in records
+            if r["engine"] == engine and r["scene"] == scene
+        }
         best = next(kind for kind in totals if kind in states)
         totals[best] += 1
     if require_reviewed:
@@ -222,7 +236,9 @@ def prepare_performance_board(output, *, require_reviewed=False):
         missing = (expected | probes) - frozen
         if missing:
             raise ValueError(f"Missing frozen cell evidence: {sorted(missing)}")
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
+    ).strip()
     write(
         dest / "index.json",
         {
@@ -245,4 +261,6 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path, help="Public documentation output root")
     parser.add_argument("--require-reviewed", action="store_true")
     args = parser.parse_args()
-    prepare_performance_board(args.output.resolve(), require_reviewed=args.require_reviewed)
+    prepare_performance_board(
+        args.output.resolve(), require_reviewed=args.require_reviewed
+    )
