@@ -69,6 +69,13 @@ body[data-reader-page="visual-comparisons"] .lesson-article {
   margin-top: 0;
 }
 
+.reader-updated {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
 .lesson-article h2 {
   padding-top: 0;
   border-top: 0;

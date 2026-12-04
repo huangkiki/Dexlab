@@ -14,6 +14,7 @@ from scripts.concept_atlas import (
     prepare_concept_pages,
     render_dialog,
     render_field,
+    synthesis_updated_map,
 )
 
 
@@ -188,7 +189,21 @@ class ConceptAtlasTests(unittest.TestCase):
                 article = items[0]
                 target = article["href"].removesuffix(".html") + ".md"
                 self.assertIn(f"[{article['name'][language]}]({target})", document)
+                self.assertIn(article["updated"], document)
             self.assertNotIn("cloth-comparison.md", document)
+
+    def test_blog_and_synthesis_pages_expose_latest_update_date(self):
+        updated_map = synthesis_updated_map(self.atlas)
+        distillation_dates = [
+            item["updated"]
+            for item in self.atlas["concepts"]
+            if item.get("distillation") and item.get("updated")
+        ]
+        latest = max(distillation_dates)
+        self.assertEqual(updated_map["distillation"], latest)
+        self.assertEqual(updated_map["pd-soft-materials"], "2026-12-04")
+        self.assertIn(latest, render_field(self.atlas, "zh"))
+        self.assertIn(latest, render_field(self.atlas, "en"))
 
     def test_generated_pages_keep_the_source_of_truth_and_fix_local_links(self):
         with tempfile.TemporaryDirectory() as directory:

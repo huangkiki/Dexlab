@@ -83,6 +83,78 @@
   },
   "concepts": [
     {
+      "id": "pd-soft-materials",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "pd-soft-materials.html",
+      "distillation": true,
+      "updated": "2026-12-04",
+      "topic": "physics-contact",
+      "name": {
+        "zh": "Projective Dynamics（PD）柔性材料仿真：文献调研与对照实验",
+        "en": "Projective Dynamics for soft materials: survey and controlled experiments"
+      },
+      "tags": {
+        "zh": [
+          "Projective Dynamics",
+          "柔性材料",
+          "超弹性",
+          "干摩擦"
+        ],
+        "en": [
+          "Projective Dynamics",
+          "soft materials",
+          "hyperelasticity",
+          "dry friction"
+        ]
+      },
+      "aliases": {
+        "zh": [
+          "PD",
+          "投影动力学",
+          "ADMM-PD",
+          "PD-LBFGS",
+          "DiffPD",
+          "DiffPhD"
+        ],
+        "en": [
+          "PD",
+          "Projective Dynamics",
+          "ADMM-PD",
+          "PD-LBFGS",
+          "DiffPD",
+          "DiffPhD"
+        ]
+      },
+      "summary": {
+        "zh": "系统调研 2013–2026 年 Projective Dynamics 柔性材料仿真谱系，并在同网格五组对照实验中量化 PD、Chebyshev-PD、ADMM-PD、PD-LBFGS、VBD、干摩擦接触与 DiffPD 反传的精度和边界。",
+        "en": "Survey 2013–2026 Projective Dynamics soft-material methods and run five matched-mesh experiments quantifying PD, Chebyshev-PD, ADMM-PD, PD-LBFGS, VBD, dry frictional contact and DiffPD adjoint accuracy."
+      },
+      "relations": [
+        {
+          "type": "related",
+          "target": "contact"
+        },
+        {
+          "type": "related",
+          "target": "friction"
+        },
+        {
+          "type": "related",
+          "target": "stiffness"
+        },
+        {
+          "type": "related",
+          "target": "solver-iteration"
+        },
+        {
+          "type": "related",
+          "target": "convergence"
+        }
+      ]
+    },
+    {
       "id": "robot-world-models",
       "group": "synthesis",
       "level": "core",

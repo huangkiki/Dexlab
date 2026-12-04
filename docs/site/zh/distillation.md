@@ -5,6 +5,7 @@
 ```{toctree}
 :hidden:
 
+pd-soft-materials
 robot-world-models
 robot-world-model-catalogue
 neural-actuator

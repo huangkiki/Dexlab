@@ -15,6 +15,7 @@ from concept_atlas import (
     distillation_markdown,
     home_context,
     load_atlas,
+    synthesis_updated_map,
 )
 
 project = 'DexLab'
@@ -24,7 +25,9 @@ release = tomllib.loads((ROOT / 'pyproject.toml').read_text())['project']['versi
 language = os.environ.get('DEXLAB_DOCS_LANGUAGE', 'zh_CN')
 assert language in ('zh_CN', 'en')
 content_language = 'zh' if language == 'zh_CN' else 'en'
-distillations = distillation_groups(load_atlas(), content_language)
+atlas = load_atlas()
+distillations = distillation_groups(atlas, content_language)
+page_updated_by_route = synthesis_updated_map(atlas)
 extensions = ['myst_parser', 'sphinx_design', 'sphinx.ext.mathjax']
 source_suffix = {'.md': 'markdown'}
 root_doc = 'index'
@@ -106,6 +109,7 @@ def setup(app):
                 )
                 return 'simulation-learning.html'
         context['reader_is_chinese'] = app.config.language == 'zh_CN'
+        context['page_updated'] = page_updated_by_route.get(pagename)
         return 'reader-page.html'
 
     def read_distillation_index(app, docname, source):

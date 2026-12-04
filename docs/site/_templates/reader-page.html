@@ -42,6 +42,9 @@
       </form>
       <div id="search-results"></div>
       {% else %}
+      {% if page_updated %}
+      <p class="reader-updated">{{ '最新更新 ' if zh else 'Last updated ' }}<time datetime="{{ page_updated }}">{{ page_updated }}</time></p>
+      {% endif %}
       {{ body }}
       {% endif %}
       {% if show_article_navigation %}
