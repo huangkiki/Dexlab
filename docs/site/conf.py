@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from concept_atlas import (
     ATLAS_PATH,
     TOPIC_TAXONOMY_PATH,
+    chinese_search_terms,
     distillation_groups,
     distillation_markdown,
     home_context,
@@ -122,10 +123,22 @@ def setup(app):
     app.connect('source-read', read_distillation_index)
 
     # Sphinx 9.1 selects the JS constructor from language_name, but Chinese
-    # indexing deliberately uses english-stemmer.js. Retain Chinese tokenization.
+    # indexing deliberately uses english-stemmer.js. Retain Chinese tokenization
+    # and register multi-character domain terms from the concept atlas.
     from sphinx.search.zh import SearchChinese
 
     class ChineseSearch(SearchChinese):
         language_name = 'English'
+
+        def __init__(self, options):
+            super().__init__(options)
+            try:
+                import jieba
+            except ImportError:
+                return
+            # jieba.cut_for_search reads the default tokenizer, so registering
+            # atlas phrases here also affects the index built by this process.
+            for term in chinese_search_terms(atlas):
+                jieba.add_word(term)
 
     app.add_search_language(ChineseSearch)

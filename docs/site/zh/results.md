@@ -32,6 +32,21 @@ Solver 失败复盘 <solver-failure-audit>
 - [布料：同一场景，不同引擎](cloth-comparison.md)：比较布条自由下垂与布片覆盖球体，分别观察弯曲与接触。
 - [LIBERO：从原生任务到可验证的改进](libero-workflow.md)：步长减半后十次示范都完成，但通过接触诊断的次数变少了。
 - [RoboDojo 烤面包：面包脱落与入槽接触逃逸](robodojo-bread-slip.md)：用同步动作与接触记录解释相似失败为什么需要不同的修复。
+- [投影动力学（PD）柔性材料：五组同网格对照](pd-soft-materials.md)：刚度缩放、大应变超弹性、软硬复合、干摩擦接触与可微反演，全部在 2D CPU FP64 上完成并保留失败负例。
+
+## 投影动力学柔性材料：五组 2D 平面应变对照
+
+[投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验](pd-soft-materials.md) 用同一套确定性 Python + SciPy 稀疏实现完成五组同网格对照，参考是 Stable Neo-Hookean 闭式解或合成真值，**不是真机材料标定**；全部为 2D 平面应变，不含 3D 四面体或 GPU 引擎吞吐。
+
+- **刚度缩放（$E=5$–$500\text{ kPa}$）：** 标准 PD 在 5–20 kPa 极软弯曲下比精确 Newton-Raphson 快 24×–31×，末端挠度误差 ≤1.14%；500 kPa、$K=10$ 时误差达 175.9%。PD-LBFGS 复用同一预分解矩阵，把 500 kPa 误差压到 2.95%，单步 2.45 ms（比 Newton 快 43×）。
+- **大应变与近不可压缩性：** 完全收敛的标准 PD 在 50% 单轴拉伸下仍比 Stable Neo-Hookean 硬 8.13%，ADMM-PD 与 PD-LBFGS 降至 0.00%；$\nu \to 0.49$ 时局部 VBD 残差退化到 `7.04e-3 N`，PD-LBFGS 保持 `3.03e-10 N`。
+- **软硬复合（$1\times$–$1000\times$）：** 标准 PD 位置误差从 0.019 mm 增至 3.976 mm，PD-LBFGS 在 $100\times$ 下降至 0.0102 mm。
+- **干摩擦接触：** Signorini-Coulomb PD 在零全局矩阵重建下峰值穿模 0.38–0.74 µm，滑移段 $|F_t|/F_n = 0.5000$；固定矩阵罚力法穿模或法向力超调，负例（无地板、零摩擦）按预期通过。
+- **可微反演：** DiffPD 以前向 $\mathbf{A}_{\text{PD}}^{-1}$ 作伴随 PCG 预条件子，梯度相对误差 `1.09e-8`；单步代理偏差 73.4%。$E^*=15\text{ kPa}$ 从 $4\times$ 偏软初值 5 轮恢复至 14,998.52 Pa（0.0099%）。
+
+![悬臂梁 PD、Chebyshev-PD、PD-LBFGS 与精确 Newton 参考的 2×2 对比](../../../docs/evidence/pd-soft-materials/cantilever_comparison.gif)
+
+{ref}`五组协议、图表、原始 JSON 与复现命令 <pd-experiments>` · {ref}`实验目录中的软体条目 <tasks-deformables>`
 
 ## 双引擎斜面对照
 

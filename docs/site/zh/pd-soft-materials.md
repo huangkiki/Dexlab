@@ -1,14 +1,14 @@
-# Projective Dynamics（PD）柔性材料仿真：文献调研与对照实验
+# 投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验
 
-**一句话结论：Projective Dynamics（PD）将隐式 Euler 弹性动力学拆解为可并行的局部投影与可预分解的常量全局线性求解，在均质柔性体 CPU 求解中可比精确 Newton-Raphson 提速 20×–43×。在 DexLab 的五组同网格对照实验中，标准 PD 在极软弯曲场景表现优异（$E=5\text{ kPa}, K=5$ 时挠度误差仅 $0.71\%$），但在 $50\%$ 大应变单轴拉伸下相对 Stable Neo-Hookean 产生 $+8.13\%$ 的本构偏差，在高刚度（$E=500\text{ kPa}, K=10$ 误差达 $176\%$）与 $1000\times$ 软硬复合刚度比下误差显著放大（$3.98\text{ mm}$）。将同一份预分解 PD 矩阵复用于 L-BFGS（`PD-LBFGS`）、Signorini-Coulomb Delassus 干摩擦分裂与 DiffPD 伴随 PCG 预条件子，可在零全局矩阵重建的前提下消除上述大部分失效模式。**
+**一句话结论：投影动力学（Projective Dynamics，PD）将隐式 Euler 弹性动力学拆解为可并行的局部投影与可预分解的常量全局线性求解，在均质柔性体 CPU 求解中可比精确 Newton-Raphson 提速 20×–43×。在 DexLab 的五组同网格对照实验中，标准 PD 在极软弯曲场景表现优异（$E=5\text{ kPa}, K=5$ 时挠度误差仅 $0.71\%$），但在 $50\%$ 大应变单轴拉伸下相对 Stable Neo-Hookean 产生 $+8.13\%$ 的本构偏差，在高刚度（$E=500\text{ kPa}, K=10$ 误差达 $176\%$）与 $1000\times$ 软硬复合刚度比下误差显著放大（$3.98\text{ mm}$）。将同一份预分解 PD 矩阵复用于 L-BFGS（`PD-LBFGS`）、Signorini-Coulomb Delassus 干摩擦分裂与 DiffPD 伴随 PCG 预条件子，可在零全局矩阵重建的前提下消除上述大部分失效模式。**
 
-文献核查日期：**2026-12-04**。本文前半部分系统梳理 2013–2026 年 PD 柔性材料仿真文献谱系与数学边界；后半部分给出 DexLab 可复现 2D 平面应变 P1 有限元基准套件（`demos/pd-soft-materials/`）的五组实测结果，不代表 GPU 引擎吞吐排名或真实硅胶硬件标定。
+文献核查日期：**2026-12-04**。本文前半部分系统梳理 2013–2026 年投影动力学（PD）柔性材料仿真文献谱系与数学边界；后半部分给出 DexLab 可复现 2D 平面应变 P1 有限元基准套件（`demos/pd-soft-materials/`）的五组实测结果，不代表 GPU 引擎吞吐排名或真实硅胶硬件标定。
 
-## 为什么柔性操作仿真关注 Projective Dynamics
+## 为什么柔性操作仿真关注投影动力学（Projective Dynamics）
 
 灵巧手对硅胶指垫、水凝胶、柔性食材与织物的操作同时向隐式求解器提出六项冲突要求：大时间步长（$5\text{--}10\text{ ms}$）下的无条件稳定、$30\%\text{--}50\%$ 大变形超弹性、近不可压缩性（$\nu \to 0.49$）、软硬复合界面的高刚度比（$100\times\text{--}1000\times$）、单边干摩擦接触，以及面向 Real2Sim 参数辨识的可微反传。
 
-精确隐式 Euler Newton-Raphson 数值最准，但每次非线性迭代都要重新组装并分解依赖当前形变的全局 Hessian；XPBD 与 VBD 等局部 Gauss-Seidel 求解器去掉了全局矩阵求解，适合 GPU 并行，但在细长或较硬结构上传播低频弯曲波非常慢。**Projective Dynamics（PD）** 恰好处于两者之间：保留**全局耦合求解**以快速传播低频变形，同时把全局矩阵冻结为常量，让一次稀疏 Cholesky/LU 分解（或固定 PCG 结构）在全部迭代与时间步中复用。
+精确隐式 Euler Newton-Raphson 数值最准，但每次非线性迭代都要重新组装并分解依赖当前形变的全局 Hessian；XPBD 与 VBD 等局部 Gauss-Seidel 求解器去掉了全局矩阵求解，适合 GPU 并行，但在细长或较硬结构上传播低频弯曲波非常慢。**投影动力学（Projective Dynamics，PD）** 恰好处于两者之间：保留**全局耦合求解**以快速传播低频变形，同时把全局矩阵冻结为常量，让一次稀疏 Cholesky/LU 分解（或固定 PCG 结构）在全部迭代与时间步中复用。
 
 ## 数学原理与本构边界
 
@@ -74,6 +74,7 @@ $$
 | **Newton Physics `Style3D`** | `newton-physics/newton` | GPU PD 布料求解器（固定 PD 矩阵 + PCG） | 基于 NVIDIA Warp 的实时服装/布料仿真 | 面向布料网格，与体网格超弹性四面体求解路径分离 |
 | **Lai et al. (2026)** | `arXiv:2605.14526`（**DiffPhD**） | 刚度感知投影权重 + 信赖域特征值滤波 + 单次稀疏 Cholesky 复用于前向、接触、Rayleigh 阻尼与反传 | 针对接触密集、$100\times$ 非均匀刚度比的 GPU 可微柔性机器人仿真 | 较新预印本；DexLab 尚未完成独立 GPU 复现 |
 
+(pd-experiments)=
 ## DexLab 五组对照实验
 
 全部五组实验由同一套确定性 Python + SciPy 稀疏求解实现（`demos/pd-soft-materials/src/`）生成，完整结构化证据见 [`demos/pd-soft-materials/evidence/pd_soft_materials_results.json`](https://github.com/huangkiki/Dexlab/blob/main/demos/pd-soft-materials/evidence/pd_soft_materials_results.json)（Python 3.12.12、NumPy 2.5.2、SciPy 1.18.1、CPU FP64），物理不变量与梯度回归测试见 [`tests/test_pd_soft_materials.py`](https://github.com/huangkiki/Dexlab/blob/main/tests/test_pd_soft_materials.py)。

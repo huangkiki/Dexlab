@@ -8,6 +8,7 @@ from pathlib import Path
 
 from scripts.concept_atlas import (
     _normalize_relations,
+    chinese_search_terms,
     distillation_groups,
     distillation_markdown,
     load_atlas,
@@ -257,6 +258,26 @@ class ConceptAtlasTests(unittest.TestCase):
         self.assertIn("能力交换", energy["aliases"]["zh"])
         inertia = next(item for item in data["concepts"] if item["id"] == "inertia")
         self.assertNotIn("质量矩阵", inertia["aliases"]["zh"])
+
+    def test_soft_material_concepts_are_on_the_wall_and_in_the_search_dictionary(self):
+        by_id = {item["id"]: item for item in self.atlas["concepts"]}
+        expected = {
+            "projective-dynamics": ("投影动力学", "Projective Dynamics"),
+            "hyperelasticity": ("超弹性", "Hyperelasticity"),
+            "near-incompressibility": ("近不可压缩性", "Near-incompressibility"),
+            "differentiable-simulation": ("可微仿真", "Differentiable simulation"),
+        }
+        for concept_id, (zh, en) in expected.items():
+            item = by_id[concept_id]
+            self.assertEqual(item["name"], {"zh": zh, "en": en})
+            self.assertNotEqual(item["kind"], "synthesis")
+            self.assertIn("pd-soft-materials", {r["target"] for r in item["relations"]})
+        rendered = render_field(self.atlas, "zh")
+        self.assertIn('data-concept-target="projective-dynamics"', rendered)
+        terms = chinese_search_terms(self.atlas)
+        for phrase in ("投影动力学", "超弹性", "近不可压缩性", "可微仿真", "世界模型"):
+            self.assertIn(phrase, terms)
+        self.assertTrue(all(2 <= len(term) <= 8 for term in terms))
 
 
 if __name__ == "__main__":

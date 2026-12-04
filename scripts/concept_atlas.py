@@ -462,6 +462,29 @@ def distillation_markdown(groups, language):
     return "\n".join(lines)
 
 
+def chinese_search_terms(atlas):
+    """Extract Chinese domain phrases from the concept atlas for jieba.
+
+    Sphinx indexes Chinese with ``jieba.cut_for_search``. Without a domain
+    dictionary, a compound such as 投影动力学 is stored as 投影 + 动力学 and a
+    query for the compound finds nothing. Register the names, aliases and
+    research tags here so the build index keeps those phrases.
+    """
+    cjk_run = re.compile(r"[\u4e00-\u9fff]+")
+    terms = set()
+    for item in atlas["concepts"]:
+        sources = [
+            item["name"].get("zh", ""),
+            *item.get("aliases", {}).get("zh", []),
+            *item.get("tags", {}).get("zh", []),
+        ]
+        for text in sources:
+            for run in cjk_run.findall(text):
+                if 2 <= len(run) <= 8:
+                    terms.add(run)
+    return sorted(terms)
+
+
 def synthesis_updated_map(atlas):
     """Map reader pagename (without .html) to its ISO update date, including distillation."""
     updated = {}

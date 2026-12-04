@@ -398,6 +398,13 @@ AMP recorder parity failure <amp-lift>
 <p>One point per pass using the same scene, routine, 90% coverage and return criteria. Compiled mass and inertia differences on the new stack are confined to two fixed bases. The detail includes the no-latch control.</p>
 </div>
 </article>
+<article class="task-register-entry">
+<div><h3><a href="pd-soft-materials.html">Projective Dynamics soft materials: five matched-mesh experiments</a></h3>
+<p class="task-register-engines">DexLab CPU FP64 · Python 3.12 / NumPy / SciPy</p></div>
+<div class="task-register-result"><p><strong>New experiment</strong> · Five 2D plane-strain experiments cover stiffness scaling, 50% stretch at nu=0.49, 1x-1000x stiffness contrast, dry frictional contact and DiffPD inversion, with negative controls and analytic references. They are not real-material calibration and include no 3D or GPU engine run.</p>
+<p><a href="pd-soft-materials.html#pd-experiments">Protocols, five results and evidence limits</a></p>
+</div>
+</article>
 </div>
 ```
 

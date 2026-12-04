@@ -144,7 +144,9 @@ def catalogue(index, language, latest_incline, retests):
                 default_label = {"zh": "近期复测", "en": "Recent retest"}
                 status = current.get("label", default_label)[language]
             else:
-                status = "历史证据" if zh else "Historical evidence"
+                status = row.get(
+                    "status", {"zh": "历史证据", "en": "Historical evidence"}
+                )[language]
             finding = (current["outcome"] if current else row["finding"])[language]
             lines.extend([
                 f'<article class="task-register-entry"{anchor}>',
@@ -154,10 +156,16 @@ def catalogue(index, language, latest_incline, retests):
                 '<div class="task-register-result"><p><strong>' + html.escape(status) + "</strong> · "
                 + html.escape(finding) + "</p>",
             ])
-            if current:
-                detail = html.escape(current["detail"], quote=True)
-                detail_label = "复测记录与判据" if zh else "Retest evidence and criteria"
-                lines.append(f'<p><a href="{detail}">{detail_label}</a></p>')
+            detail = current["detail"] if current else row.get("detail")
+            if detail:
+                detail = html.escape(detail, quote=True)
+                detail_label = (
+                    current.get("detail_label") if current else row.get("detail_label")
+                ) or ({"zh": "复测记录与判据", "en": "Retest evidence and criteria"})
+                lines.append(
+                    f'<p><a href="{detail}">'
+                    f'{html.escape(detail_label[language])}</a></p>'
+                )
             lines.append("</div>")
             if current:
                 lines.extend(task_rankings(current.get("comparisons", []), language))

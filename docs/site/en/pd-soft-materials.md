@@ -74,6 +74,7 @@ Moreover, as $\nu \to 0.5$, $w_{\text{vol}} = d\lambda_L \gg w_{\text{rot}}$ inf
 | **Newton Physics `Style3D`** | `newton-physics/newton` | GPU Projective Dynamics cloth solver (fixed PD matrix + PCG) | Real-time garment/cloth simulation on NVIDIA Warp | Specialized for cloth meshes; separate from volumetric hyperelastic tet solvers |
 | **Lai et al. (2026)** | `arXiv:2605.14526` (**DiffPhD**) | Stiffness-aware projective weights + trust-region eigenvalue filtering + single sparse Cholesky reused for forward, contact, Rayleigh damping & backward | Targets $100\times$ heterogeneous stiffness contrasts in contact-rich differentiable soft robotics on GPU | Recent preprint; independent DexLab GPU reproduction not yet run |
 
+(pd-experiments)=
 ## Controlled DexLab experiments
 
 All five experiments share a single deterministic Python + SciPy sparse implementation (`demos/pd-soft-materials/src/`), with full structured records in [`demos/pd-soft-materials/evidence/pd_soft_materials_results.json`](https://github.com/huangkiki/Dexlab/blob/main/demos/pd-soft-materials/evidence/pd_soft_materials_results.json) (Python 3.12.12, NumPy 2.5.2, SciPy 1.18.1, CPU FP64) and regression verification in [`tests/test_pd_soft_materials.py`](https://github.com/huangkiki/Dexlab/blob/main/tests/test_pd_soft_materials.py).

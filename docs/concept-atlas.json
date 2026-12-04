@@ -79,6 +79,16 @@
       "zh": "DexLab 六引擎斜面",
       "en": "DexLab six-engine incline",
       "url": "https://huangkiki.github.io/Dexlab/zh-cn/latest/visual-comparisons.html#incline"
+    },
+    "pd_soft_materials": {
+      "zh": "DexLab 投影动力学柔性材料调研与五组对照实验",
+      "en": "DexLab Projective Dynamics soft-material survey and five experiments",
+      "url": "pd-soft-materials.html"
+    },
+    "bouaziz_pd_2014": {
+      "zh": "Bouaziz et al., Projective Dynamics（SIGGRAPH 2014）",
+      "en": "Bouaziz et al., Projective Dynamics (SIGGRAPH 2014)",
+      "url": "https://doi.org/10.1145/2601097.2601116"
     }
   },
   "concepts": [
@@ -92,7 +102,7 @@
       "updated": "2026-12-04",
       "topic": "physics-contact",
       "name": {
-        "zh": "Projective Dynamics（PD）柔性材料仿真：文献调研与对照实验",
+        "zh": "投影动力学（Projective Dynamics / PD）柔性材料仿真：文献调研与对照实验",
         "en": "Projective Dynamics for soft materials: survey and controlled experiments"
       },
       "tags": {
@@ -111,16 +121,12 @@
       },
       "aliases": {
         "zh": [
-          "PD",
-          "投影动力学",
           "ADMM-PD",
           "PD-LBFGS",
           "DiffPD",
           "DiffPhD"
         ],
         "en": [
-          "PD",
-          "Projective Dynamics",
           "ADMM-PD",
           "PD-LBFGS",
           "DiffPD",
@@ -1453,6 +1459,58 @@
       "confusions": {"zh": ["API 正常返回不等于数值收敛或任务有效。"], "en": ["A normal API return does not imply numerical convergence or a valid task result."]},
       "relations": [{"type": "related", "target": "residual"}, {"type": "related", "target": "solver-iteration"}, {"type": "related", "target": "convergence"}],
       "sources": ["dexlab_results", "dexlab_solver"]
+    },
+    {
+      "id": "projective-dynamics",
+      "group": "numerics",
+      "level": "core",
+      "name": {"zh": "投影动力学", "en": "Projective Dynamics"},
+      "aliases": {"zh": ["PD", "Projective Dynamics"], "en": ["PD", "Projective Dynamics"]},
+      "summary": {"zh": "投影动力学把隐式弹性动力学拆成局部投影与全局常量线性求解，并复用一次预分解。", "en": "Projective Dynamics splits implicit elastic dynamics into local projections and a constant global linear solve with one reusable prefactorization."},
+      "body": {"zh": "每个时间步先对单元或约束做局部投影，再解一个刚度矩阵不变的全局线性系统；交替求解的截断误差取决于投影算子、迭代次数和材料模型，而不只看单步耗时。", "en": "Each step projects elements or constraints locally, then solves a global linear system whose matrix stays constant; alternating-solve truncation depends on the projection operator, iteration count and material model, not only per-step time."},
+      "example": {"zh": "同一预分解 PD 矩阵可复用于 L-BFGS、Signorini-Coulomb 干摩擦投影和 DiffPD 伴随 PCG 预条件子；而固定矩阵罚力法会在接触中穿模并把法向力推到约 4.8 倍自重。", "en": "One prefactored PD matrix can serve L-BFGS, Signorini-Coulomb friction projection and a DiffPD adjoint PCG preconditioner; a fixed-matrix penalty instead penetrates and pushes normal force to about 4.8x weight."},
+      "confusions": {"zh": ["PD 不是无迭代的闭式解：常量矩阵只固定线性部分，非线性与接触仍靠外层迭代。", "这里的“投影”是局部约束求解，不是把整步动力学投影到某个流形。"], "en": ["PD is not an iteration-free closed form: the constant matrix fixes only the linear part while nonlinearity and contact still need outer iterations.", "The 'projection' is a local constraint solve, not a projection of the whole step onto a manifold."]},
+      "relations": [{"type": "related", "target": "solver-pbd"}, {"type": "related", "target": "solver-xpbd"}, {"type": "related", "target": "solver-vbd"}, {"type": "related", "target": "stiffness"}, {"type": "related", "target": "solver-iteration"}, {"type": "related", "target": "convergence"}, {"type": "related", "target": "hyperelasticity"}, {"type": "related", "target": "contact"}, {"type": "related", "target": "pd-soft-materials"}],
+      "sources": ["bouaziz_pd_2014", "pd_soft_materials"]
+    },
+    {
+      "id": "hyperelasticity",
+      "group": "dynamics",
+      "level": "core",
+      "name": {"zh": "超弹性", "en": "Hyperelasticity"},
+      "aliases": {"zh": ["超弹性材料", "Neo-Hookean", "Stable Neo-Hookean"], "en": ["hyperelastic material", "Neo-Hookean", "Stable Neo-Hookean"]},
+      "summary": {"zh": "超弹性用有限应变下的应变能函数描述大变形材料的可恢复响应。", "en": "Hyperelasticity describes the recoverable large-deformation response of a material through a finite-strain strain-energy function."},
+      "body": {"zh": "应力由应变能对应变的导数给出；Stable Neo-Hookean 是常用的一种，但同一条应力曲线可以由不同的求解器和材料参数组合得到，必须区分本构误差与迭代截断。", "en": "Stress follows from the derivative of strain energy with respect to strain. Stable Neo-Hookean is one common form, but the same stress curve can come from different solver and parameter combinations, so constitutive error must be separated from iterative truncation."},
+      "example": {"zh": "在 50% 单轴拉伸下，标准 PD 的共旋保面积模型相对 Stable Neo-Hookean 闭式解偏硬 8.13%；改用 ADMM-PD 或 PD-LBFGS 后该偏差归零。", "en": "At 50% uniaxial stretch, standard PD's co-rotational area-preserving model was 8.13% stiffer than the Stable Neo-Hookean closed form; ADMM-PD or PD-LBFGS removed that bias."},
+      "confusions": {"zh": ["超弹性不等于线性弹簧；小应变标定的刚度不能直接外推到 30%–50% 应变。", "本构模型一致不代表求解器已收敛，反之亦然。"], "en": ["Hyperelasticity is not a linear spring; stiffness calibrated at small strain does not extrapolate to 30%-50% strain.", "A matching constitutive model does not prove solver convergence, and vice versa."]},
+      "relations": [{"type": "related", "target": "stiffness"}, {"type": "related", "target": "potential-energy"}, {"type": "related", "target": "near-incompressibility"}, {"type": "related", "target": "projective-dynamics"}, {"type": "related", "target": "pd-soft-materials"}],
+      "sources": ["pd_soft_materials", "bouaziz_pd_2014"]
+    },
+    {
+      "id": "near-incompressibility",
+      "group": "dynamics",
+      "level": "advanced",
+      "name": {"zh": "近不可压缩性", "en": "Near-incompressibility"},
+      "aliases": {"zh": ["近不可压"], "en": ["near-incompressible"]},
+      "summary": {"zh": "近不可压缩性指材料体积几乎不变，体积模量远大于剪切模量。", "en": "Near-incompressibility means the material barely changes volume, with a bulk modulus far above its shear modulus."},
+      "body": {"zh": "当泊松比趋近 0.5 时，位移约束变强、线性系统条件数恶化；体积锁定和局部求解退化会先于任务失败出现。", "en": "As Poisson's ratio approaches 0.5, the displacement constraint stiffens and the linear system becomes ill-conditioned; volumetric locking and local-solve degradation can appear before task failure."},
+      "example": {"zh": "泊松比从 0.30 升到 0.49、λ/μ 放大 32.7 倍后，局部 VBD 残差退化到 7.04e-3 N，而带全局预分解的 PD-LBFGS 仍保持 3.03e-10 N。", "en": "When Poisson's ratio rose from 0.30 to 0.49 and lambda/mu grew 32.7x, local VBD residual degraded to 7.04e-3 N while PD-LBFGS with a global prefactorization stayed at 3.03e-10 N."},
+      "confusions": {"zh": ["不可压缩性不是把体积模量设得越大越好；病态条件会放大求解误差。", "泊松比接近 0.5 也不等于材料完全不可压。"], "en": ["Incompressibility is not a case of making the bulk modulus as large as possible; ill-conditioning amplifies solver error.", "A Poisson ratio near 0.5 is not full incompressibility."]},
+      "relations": [{"type": "related", "target": "hyperelasticity"}, {"type": "related", "target": "stiffness"}, {"type": "related", "target": "mass-matrix"}, {"type": "related", "target": "projective-dynamics"}, {"type": "related", "target": "pd-soft-materials"}],
+      "sources": ["pd_soft_materials"]
+    },
+    {
+      "id": "differentiable-simulation",
+      "group": "numerics",
+      "level": "advanced",
+      "name": {"zh": "可微仿真", "en": "Differentiable simulation"},
+      "aliases": {"zh": ["可微物理仿真", "可微仿真器"], "en": ["differentiable physics", "differentiable simulator"]},
+      "summary": {"zh": "可微仿真对物理求解过程求导，把梯度回传到材料、控制或场景参数。", "en": "Differentiable simulation differentiates through the physics solve to pass gradients back to material, control or scene parameters."},
+      "body": {"zh": "梯度精度取决于伴随方程、预条件子和停止准则；把近似逆矩阵直接当作单步切线会引入大偏差，即使前向轨迹看起来正确。", "en": "Gradient accuracy depends on the adjoint equations, preconditioner and stopping criterion; treating an approximate inverse as the one-step tangent introduces large bias even when the forward trajectory looks right."},
+      "example": {"zh": "DiffPD 复用前向 A_PD^{-1} 作为伴随 PCG 预条件子，梯度相对误差约 1.09e-8；改用单步代理后偏差达 73.4%。", "en": "DiffPD reused the forward A_PD^{-1} as an adjoint PCG preconditioner for about 1.09e-8 relative gradient error; a one-step surrogate instead produced 73.4% bias."},
+      "confusions": {"zh": ["可微仿真不等于可微渲染；梯度有效性必须用有限差分或解析解核对。", "前向损失下降不证明梯度方向正确。"], "en": ["Differentiable simulation is not differentiable rendering; gradient validity must be checked against finite differences or an analytical solution.", "A falling forward loss does not prove the gradient direction is correct."]},
+      "relations": [{"type": "related", "target": "sensitivity"}, {"type": "related", "target": "solver-iteration"}, {"type": "related", "target": "convergence"}, {"type": "related", "target": "projective-dynamics"}, {"type": "related", "target": "pd-soft-materials"}],
+      "sources": ["pd_soft_materials"]
     }
   ]
 }

@@ -4,11 +4,75 @@
 
   const searchResultsPage = document.currentScript.hasAttribute("data-search-page");
 
+  function hasIndexedTerm(term, body, titles) {
+    return Object.hasOwn(body, term) || Object.hasOwn(titles, term);
+  }
+
+  function hasPartialTerm(fragment, body, titles) {
+    return (
+      Object.keys(titles).some((key) => key.includes(fragment))
+      || Object.keys(body).some((key) => key.includes(fragment))
+    );
+  }
+
+  const HAN_RUN = /\p{Script=Han}{2,}/gu;
+
+  // jieba may store a Chinese compound only as its parts. Walk the run with
+  // the longest indexed match so a query such as 投影动力学 can still require
+  // 投影 + 动力学 when the exact phrase is absent from older indexes.
+  function segmentCjkRun(run, body, titles) {
+    if (hasIndexedTerm(run, body, titles)) return [run];
+    const parts = [];
+    let covered = 0;
+    let index = 0;
+    while (index < run.length) {
+      let matched = "";
+      const maxLen = Math.min(8, run.length - index);
+      for (let len = maxLen; len >= 2; len -= 1) {
+        const candidate = run.slice(index, index + len);
+        if (hasIndexedTerm(candidate, body, titles)) {
+          matched = candidate;
+          break;
+        }
+      }
+      if (matched) {
+        parts.push(matched);
+        covered += matched.length;
+        index += matched.length;
+      } else {
+        // Single characters are filtered out of the index, so an unmatched
+        // character can only act as a separator.
+        index += 1;
+      }
+    }
+    const enoughCoverage = covered * 2 >= run.length;
+    if (parts.length >= 2 && enoughCoverage) return parts;
+    if (
+      parts.length === 1
+      && parts[0].length >= 2
+      && enoughCoverage
+      && !hasPartialTerm(run, body, titles)
+    ) {
+      return parts;
+    }
+    return [run];
+  }
+
+  function expandCjkQuery(query, body, titles) {
+    return query.replace(HAN_RUN, (run) =>
+      ` ${segmentCjkRun(run, body, titles).join(" ")} `,
+    ).replace(/\s+/g, " ").trim();
+  }
+
   // Sphinx looks for partial title matches even when the keyword is indexed in full text.
   function queryMatches(query) {
-    const parsed = Search._parseQuery(query);
-    const [, terms, , words] = parsed;
     const { terms: body, titleterms: titles, docnames } = Search._index;
+    // Keep the original query for title matching and highlighting, but search
+    // the terms the index actually stores. Parsing the expanded query first
+    // leaves the user's compound as the last stored highlight phrase.
+    const expanded = Search._parseQuery(expandCjkQuery(query, body, titles));
+    const [, , excludedTerms, highlightTerms, objectTerms] = Search._parseQuery(query);
+    const terms = expanded[1];
     const exact = new Map();
     for (const term of terms) {
       const files = [body, titles].flatMap((table) => Object.hasOwn(table, term) ? table[term] : []);
@@ -16,12 +80,18 @@
     }
 
     const required = [...exact.values()];
-    const results = Search._performSearch(...parsed).reverse().filter(([docName, , , , , , kind]) =>
+    const results = Search._performSearch(
+      query, terms, excludedTerms, highlightTerms, objectTerms,
+    ).reverse().filter(([docName, , , , , , kind]) =>
       kind !== SearchResultKind.text || required.every((docs) => docs.has(docName)),
     );
     const partial = [...terms].filter((term) => term.length > 2 && !exact.has(term));
     const latinWord = /^[\p{Script=Latin}\p{Number}]+$/u;
-    const literal = [...words].filter((word) => !latinWord.test(word));
+    const highlightWords = new Set([...highlightTerms, ...expanded[3]]);
+    for (const [run] of query.matchAll(HAN_RUN)) {
+      highlightWords.add(run.toLowerCase());
+    }
+    const literal = [...highlightWords].filter((word) => !latinWord.test(word));
     literal.sort((left, right) => right.length - left.length);
     const tokens = new RegExp([...literal.map(_escapeRegExp), "[\\p{Script=Latin}\\p{Number}]+"].join("|"), "giu");
     const stemmer = new Stemmer();
@@ -29,7 +99,7 @@
     function findMatches(text) {
       return [...text.matchAll(tokens)].filter(([token]) => {
         const word = token.toLowerCase();
-        if (words.has(word)) return true;
+        if (highlightWords.has(word)) return true;
         if (!latinWord.test(word)) return false;
         const stem = stemmer.stemWord(word);
         return terms.has(stem) || partial.some((term) => stem.includes(term));

@@ -398,6 +398,13 @@ AMP 记录器一致性失败 <amp-lift>
 <p>同一场景、动作和判据。完成擦拭、清洁至少 90% 并归还海绵等条件得 1 分。新版的编译质量与惯量变化仅见于两处固定基座。无锁定对照见详情。</p>
 </div>
 </article>
+<article class="task-register-entry">
+<div><h3><a href="pd-soft-materials.html">投影动力学柔性材料：五组同网格对照</a></h3>
+<p class="task-register-engines">DexLab CPU FP64 · Python 3.12 / NumPy / SciPy</p></div>
+<div class="task-register-result"><p><strong>新增实验</strong> · 刚度缩放、50% 大应变与 ν=0.49、1×–1000× 软硬复合、干摩擦接触、DiffPD 反演五组 2D 平面应变对照完成，含失败负例与解析参考。不是真机材料标定，也不含 3D 或 GPU 引擎。</p>
+<p><a href="pd-soft-materials.html#pd-experiments">实验协议、五组结果与证据边界</a></p>
+</div>
+</article>
 </div>
 ```
 

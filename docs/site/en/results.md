@@ -32,6 +32,21 @@ Ledger <research-ledger>
 - [Cloth: one scene, different engines](cloth-comparison.md): compare a freely sagging strip and a sheet draped over a sphere to study bending and contact separately.
 - [LIBERO: from a native task to a verifiable change](libero-workflow.md): all ten demonstrations completed at half the step size, but fewer passed the contact checks.
 - [RoboDojo toast: bread loss and contact escape during insertion](robodojo-bread-slip.md): synchronized motion and contact records show why similar-looking failures need different fixes.
+- [Projective Dynamics soft materials: five matched-mesh experiments](pd-soft-materials.md): stiffness scaling, large-strain hyperelasticity, stiffness contrast, dry frictional contact and differentiable inversion, all on 2D CPU FP64 with retained negative controls.
+
+## Projective Dynamics soft materials: five 2D plane-strain experiments
+
+[Projective Dynamics for soft materials: survey and controlled experiments](pd-soft-materials.md) runs five matched-mesh comparisons on one deterministic Python + SciPy sparse implementation. References are Stable Neo-Hookean closed forms or synthetic ground truth, **not real-material calibration**; every case is 2D plane strain, with no 3D tetrahedral or GPU-engine throughput measurement.
+
+- **Stiffness scaling ($E=5$-$500\text{ kPa}$):** standard PD is 24x-31x faster than exact Newton-Raphson on 5-20 kPa bending with at most 1.14% tip error; at 500 kPa and $K=10$ the error reaches 175.9%. PD-LBFGS reuses the same prefactorization to cut that to 2.95% at 2.45 ms per step (43x faster than Newton).
+- **Large strain and near-incompressibility:** fully converged standard PD remains 8.13% stiffer than Stable Neo-Hookean at 50% uniaxial stretch; ADMM-PD and PD-LBFGS remove that bias. At $\nu \to 0.49$ local VBD residual degrades to `7.04e-3 N` while PD-LBFGS stays at `3.03e-10 N`.
+- **Soft-rigid contrast ($1\times$-$1000\times$):** standard PD position error grows from 0.019 mm to 3.976 mm; PD-LBFGS reaches 0.0102 mm at $100\times$.
+- **Dry frictional contact:** Signorini-Coulomb PD keeps peak penetration at 0.38-0.74 um with zero global matrix rebuilds and locks to $|F_t|/F_n = 0.5000$ while sliding. Fixed-matrix penalty contact either penetrates or overshoots normal force; the no-floor and zero-friction controls pass as expected.
+- **Differentiable inversion:** DiffPD uses the forward $\mathbf{A}_{\text{PD}}^{-1}$ as an adjoint PCG preconditioner for `1.09e-8` relative gradient error; a one-step surrogate instead produced 73.4% bias. From a $4\times$ soft initial guess, $E^*=15\text{ kPa}$ is recovered in five rounds as 14,998.52 Pa (0.0099%).
+
+![Cantilever comparison of PD, Chebyshev-PD, PD-LBFGS and exact Newton reference](../../../docs/evidence/pd-soft-materials/cantilever_comparison.gif)
+
+{ref}`Five protocols, figures, raw JSON and reproduction commands <pd-experiments>` · {ref}`Soft-material entry in the experiment catalogue <tasks-deformables>`
 
 ## Paired engine incline comparison
 
