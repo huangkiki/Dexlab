@@ -314,6 +314,21 @@
       "relations": [{"type": "related", "target": "donic-bimanual-tracking"}, {"type": "related", "target": "task-success"}, {"type": "related", "target": "positive-negative-control"}]
     },
     {
+      "id": "embodiverse-evaluation",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "embodiverse-evaluation.html",
+      "distillation": true,
+      "updated": "2026-12-04",
+      "topic": "skills-evaluation",
+      "tags": {"zh": ["跨本体", "任务成功率", "仿真计时"], "en": ["cross-embodiment", "task success", "simulation time"]},
+      "name": {"zh": "EmbodiVerse 的机器人换了身体，还能把活干完吗？", "en": "Can an EmbodiVerse agent finish the job in a new body?"},
+      "aliases": {"zh": ["EmbodiVerse", "开放世界本体评测"], "en": ["EmbodiVerse", "open-world embodiments"]},
+      "summary": {"zh": "拧灯泡和推箱子的完工时间方向相反。逐项核对计时、扰动成功率，以及能下载的任务和资产。", "en": "Light-bulb and box timings reverse across agents. Compare both clocks, disruption success rates and the tasks actually available for download."},
+      "relations": [{"type": "related", "target": "task-success"}, {"type": "related", "target": "positive-negative-control"}, {"type": "related", "target": "mjbench-step-timing"}]
+    },
+    {
       "id": "mjbench-step-timing",
       "group": "synthesis",
       "level": "core",

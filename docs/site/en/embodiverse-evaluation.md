@@ -1,0 +1,54 @@
+# Can an EmbodiVerse agent finish the job in a new body?
+
+Give an agent a machine it has never operated, a job description, a set of controls and whatever its sensors can tell it. Can it finish the job? MirroS and its collaborators built 1,000 simulated tasks across 143 embodiments and 355 application scenes to ask this question. In the authors’ gallery, search for “Forklift” and “DVRK” and rotate the two models. A lift truck and a surgical manipulator can share an evaluation protocol even though a useful action for one has little meaning for the other. The published timing comparisons concern the agents operating these machines. [Embodiment gallery](https://embodiverse.github.io/embodiments.html) · [Technical report v1](https://arxiv.org/abs/2612.04362v1)
+
+## A 4.50× difference on a light bulb reverses on a box
+
+[![The authors’ four successful runs show the tools used to turn a light bulb or push a box and the minutes each agent took to finish](../_static/research/embodiverse-tool-calls.svg)](https://arxiv.org/html/2612.04362v1#A3.F18)
+
+Original figure by the EmbodiVerse Team. Each colored block is one tool call of equal plotted width. Read the minutes at the right edge for elapsed time. The upper pair is the bulb and the lower pair is the box. [Original figure and discussion, HTML Fig. 18 / PDF Fig. 19](https://arxiv.org/html/2612.04362v1#A3.SS3) · [Figure license](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+| One successful episode | GPT-6 Astra | Claude Opus 5.5 | Longer time divided by shorter time |
+| --- | ---: | ---: | --- |
+| Screw in a light bulb | 22.7 min, 145 calls | 102.2 min, 279 calls | 102.2 ÷ 22.7 ≈ **4.50**, Astra finishes first |
+| Push a box aside | 151.9 min, 269 calls | 46.6 min, 97 calls | 151.9 ÷ 46.6 ≈ **3.26**, Opus finishes first |
+
+Fingertip contacts change as the bulb turns. In the recorded Astra episode, short bursts of motion alternate with observations and occasional computations. Astra issues 52 action calls. Opus executes longer action sequences between checks and returns to planning several times, making 165 action calls. With the box, Astra repeatedly checks its progress and corrects its course, making 126 action calls. Opus computes how to align the platform and where to push in advance. It finishes in 37 action calls. The minutes include inference, tools and waiting. Each table cell contains one successful run. Different models also ran in different software harnesses. The records show who finished first in each example. Isolating the effect of the control strategy would require additional matched runs. [Appendix C.3 and the agent configurations in Table 5](https://arxiv.org/html/2612.04362v1#A3.SS3)
+
+## Which clock does the leaderboard display?
+
+[![The authors’ evaluation diagram connects the model and its tools to the host that advances the simulation and checks the physical result](../_static/research/embodiverse-protocol.png)](https://arxiv.org/html/2612.04362v1#S3.F4)
+
+Original figure by the EmbodiVerse Team. Follow the upper arrow to see where the command goes. The return arrow carries fresh observations and the elapsed time inside the task. [Original protocol figure](https://arxiv.org/html/2612.04362v1#S3.F4) · [Figure license](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+Each episode starts from a specified state. The agent receives a goal, the functions, units and limits of its control channels, and the camera, joint or force observations available for that task. It can send targets directly, write a controller in a sandbox, or use a learned policy. The task host advances the simulation and returns the observations. A separate evaluator inspects internal physical state after each control step. For a placement task it can require the object to stay supported by the intended surface after release. A command acknowledged by the interface records only that a valid request arrived. [Task interface and scoring, Appendix B](https://arxiv.org/html/2612.04362v1#A2)
+
+If command batch $i$ executes $n_i$ control steps of duration $\Delta t$, simulated time in the episode is $T_{\rm sim}=\sum_i n_i\Delta t$. Simulation pauses during model inference. A 50-step action with a hypothetical control period of 0.02 seconds advances that clock by one second, however long the model spent thinking before sending it. The leaderboard averages simulated time across successful and failed episodes. Early abandonment can shorten that average. An engine speedup would require steps per wall-clock second on matched hardware, scenes and workloads. A training speedup would need elapsed times to reach the same success criterion. The paper supplies neither comparison. [Resource accounting](https://arxiv.org/html/2612.04362v1#A2.SS6) · [Synchronous execution](https://arxiv.org/html/2612.04362v1#S6)
+
+## Which of the 1,000 tasks were scored?
+
+The authors start with official physical models when available. For machines represented by CAD or visual meshes, they add the missing joints, collision shapes, inertial properties and drives. Newton handles physics and Isaac Sim renders observations. An engineered controller or planner must complete a task from its intended initial state within the actuator limits. Reviewers check instructions, camera coverage, scoring criteria and any required holding time. This establishes feasibility inside the simulated task. Buoyancy, drag and liquid transfer can involve task-specific approximations. The reported success rates come exclusively from simulation. [Construction and feasibility checks](https://arxiv.org/html/2612.04362v1#A1.SS4) · [Physical fidelity and validation limits](https://arxiv.org/html/2612.04362v1#S6)
+
+| Authors’ v1 evaluation | Denominator and conditions | Result |
+| --- | --- | --- |
+| EmbodiVerse-100 | One nominal task per embodiment, 100 embodiments, ten models | GPT-6.2 Astra leads at 47/100. GPT-6.2 Sol completes 40/100. |
+| EmbodiVerse-500 | Includes the 100 tasks, four models under nominal conditions | GPT-6 Astra completes 146/500 (29.2%) and Opus 5.5 completes 143/500 (28.6%). GPT-6.2 Astra was absent from this comparison. |
+| EmbodiVerse-Disruptions | The same 12 tasks, seven single-dimension and three combined conditions per task | GPT-6 Astra completes 7/12 nominal, 29/84 single-dimension and 9/36 combined. Opus completes 6/12, 30/84 and 9/36. |
+
+The website and paper have distinct snapshots. On 4 December 2026 the public 100-task leaderboard listed nine models, with Sol first at 40%. The v1 report lists ten. The 500-task comparison also uses a different set of models. Subtracting 29.2% from 47% changes both the test set and the identity of the model. [Paper results](https://arxiv.org/html/2612.04362v1#S4.SS1) · [100-task leaderboard](https://embodiverse.github.io/leaderboard-100.html) · [500-task leaderboard](https://embodiverse.github.io/leaderboard.html) · [Disruptions leaderboard](https://embodiverse.github.io/leaderboard-disruptions.html)
+
+Disruptions change access to robot model files, the reliability of observations, or the execution of commands. The goal and evaluator stay fixed. On one suitcase-transfer task, GPT-6 Astra succeeded both with and without the model files. With the files withheld, it probed shoulder and wrist joints, tested the conveyor direction, and checked whether the suitcase was supported or caught on an edge. Simulated time rose from 206.5 to 1,009.5 seconds and API cost from \$13.93 to \$52.56. The 4.89× ratio describes the simulated time spent on this particular transfer. Across all 12 tasks, withholding model files increased Astra’s mean simulated time by 11.2%. [Appendix C.4](https://arxiv.org/html/2612.04362v1#A3.SS4)
+
+## What can a reader actually download?
+
+| Artifact | Checked on 4 December 2026 |
+| --- | --- |
+| Client | GitHub publishes the Python SDK, examples and documentation. The repository license lists academic research, benchmarking and model evaluation with EmbodiVerse. [Pinned repository](https://github.com/MirroS-Lab/EmbodiVerse/tree/0eff261ccf58940190c3095da67f7d80d0ef7323) · [License](https://github.com/MirroS-Lab/EmbodiVerse/blob/0eff261ccf58940190c3095da67f7d80d0ef7323/LICENSE) |
+| Local tasks | Hugging Face v1.0.0 contains 100 L1 task packages, totaling 114.1 GiB with the shared runtime. The checked main revision has 98 after two temporary withdrawals for tuning. An anonymous download of the Array Bot rod-alignment package contained 27,909,887 bytes and matched its published SHA-256. [Release manifest](https://huggingface.co/datasets/MirroS-Lab/EmbodiVerse/blob/70ae53bf7383ac8cca4e10d8fe40fd353cc5487e/manifest.json) · [Checked main manifest](https://huggingface.co/datasets/MirroS-Lab/EmbodiVerse/blob/26f5ecc5ec499dcbe188c11df22d9025b9121d10/manifest.json) · [Withdrawal record](https://huggingface.co/datasets/MirroS-Lab/EmbodiVerse/blob/26f5ecc5ec499dcbe188c11df22d9025b9121d10/CHANGELOG.md) |
+| Official evaluation and assets | Full EmbodiVerse-500 L1–L3 evaluation and leaderboard inclusion require an application. The public inventory covers a subset of the 1,000 tasks and supplies no leaderboard-model weights. Task packages, assets and verifier logic have separate terms. The repository license grants no rights to extract, redistribute or commercially repurpose underlying assets. [Evaluation portal](https://embodiverse.github.io/eval.html) · [Distribution terms](https://github.com/MirroS-Lab/EmbodiVerse/blob/0eff261ccf58940190c3095da67f7d80d0ef7323/docs/distribution.md) |
+
+## What carries over to DexLab?
+
+The transferable idea is to align **observations, commands, physical outcomes and elapsed time**. Consider two policies turning the same object in a dexterous hand. A short episode could mean fewer camera checks, or it could mean contact was lost early. DexLab’s existing scorer audit already poses the prerequisite question. Given the same initial configuration, command sequence and physical window, can the scorer identify signed rotation after a qualified grasp and reject hidden supports? Answering that first gives the eventual time comparison an interpretable outcome. [DexLab scorer audit](https://github.com/huangkiki/Dexlab/discussions/302)
+
+The current decision is **watch**. A minimal check would use an existing positive trajectory and a negative control from the same protocol. Freeze the scorer and window, locate the qualified grasp, read back signed rotation and contact, and identify which simulated and wall-clock timestamps the records actually contain. A passing positive, a rejected negative and comparable timing coverage would justify designing a speed comparison. Missing timestamps should remain explicit. An accepted negative would send the analysis back to the scorer. This review checked the report, project website, client and release inventory, and verified a downloaded task package. All model results above are the authors’ measurements.

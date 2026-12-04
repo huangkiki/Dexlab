@@ -19,4 +19,5 @@ real2worlds2real-collision-geometry
 robosimstudio-real2sim
 cfc-character-fluid-coupling
 mjbench-step-timing
+embodiverse-evaluation
 ```
