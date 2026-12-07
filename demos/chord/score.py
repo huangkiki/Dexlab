@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline CHORD recorder parity and reference-tracking diagnostics.
+"""Offline CHORD record consistency, repeatability and reference diagnostics.
 
 Native rewards never enter these metrics. A short training run and its tracking
 errors are not a manipulation qualification or a physical slip measurement.
@@ -109,13 +109,74 @@ def repeatability(baseline, repeated):
     return {"comparison": "recorder_off_repeat", **comparison}
 
 
+def record_consistency(directory):
+    """Compare native recorder rows with the same process's returned trajectory."""
+    invocation = json.loads((directory / "invocation.json").read_text())
+    if invocation["status"] != "completed" or invocation["recorder"] is not True:
+        raise ValueError("Record consistency requires a completed recorder-on process")
+    traces = rows(directory / "trajectory.jsonl")
+    events = rows(directory / "native.jsonl")
+    before = {row["control_step"]: row for row in events if row["epoch"] == "pre_step"}
+    after = {row["control_step"]: row for row in events if row["epoch"] == "post_step_before_reset"}
+    applied = [row for row in events if row["epoch"] == "applied_virtual_control_after_physics"]
+    count = invocation["steps_completed"]
+    decimation = round(invocation["timing"]["control_dt_s"] / invocation["timing"]["physics_dt_s"])
+    if len(traces) != count or len(before) != count or len(after) != count:
+        raise ValueError("Record consistency requires complete control-boundary data")
+    if len(applied) != count * decimation:
+        raise ValueError("Record consistency requires complete physics-substep data")
+
+    checks = {
+        name: {"max_absolute_error": 0.0, "first_divergence": None}
+        for name in ("action", "previous_policy_observation", "reward",
+                     "object_position", "object_wxyz")
+    }
+    reset_steps = []
+
+    def compare(name, left, right, step, path):
+        error = compare_values(left, right)
+        checks[name]["max_absolute_error"] = max(checks[name]["max_absolute_error"], error)
+        if checks[name]["first_divergence"] is None:
+            difference = first_difference(left, right, path)
+            if difference is not None:
+                checks[name]["first_divergence"] = {"control_step": step, **difference}
+
+    for step, returned in enumerate(traces):
+        reference = before[step]
+        measured = after[step]
+        compare("action", reference["action"], returned["action"], step, "action")
+        if step:
+            compare("previous_policy_observation", reference["policy_observation"],
+                    traces[step - 1]["observations"]["policy"], step,
+                    "previous_policy_observation")
+        compare("reward", measured["reward"], returned["reward"], step, "reward")
+        if any(returned["done"]):
+            reset_steps.append(step)
+        else:
+            compare("object_position", measured["object_position_e"],
+                    returned["object_position_e_after_reset"], step, "object_position")
+            compare("object_wxyz", measured["object_wxyz_e"],
+                    returned["object_wxyz_e_after_reset"], step, "object_wxyz")
+
+    passed = all(row["max_absolute_error"] <= 1e-6 for row in checks.values())
+    return {"comparison": "recorder_in_process", "passed": passed,
+            "absolute_tolerance": 1e-6, "control_steps": count,
+            "physics_substeps": count * decimation,
+            "automatic_reset_steps": reset_steps,
+            "fields": checks,
+            "invocation_sha256": sha256(directory / "invocation.json"),
+            "trajectory_sha256": sha256(directory / "trajectory.jsonl"),
+            "native_sha256": sha256(directory / "native.jsonl")}
+
+
 def tracking(directory, baseline):
-    qualification = parity(baseline, directory)
+    qualification = record_consistency(directory)
+    cross_process = parity(baseline, directory)
     invocation = json.loads((directory / "invocation.json").read_text())
     if (invocation["status"] != "completed" or qualification["passed"] is not True
-            or qualification["recorded_invocation_sha256"] != sha256(directory / "invocation.json")
+            or qualification["invocation_sha256"] != sha256(directory / "invocation.json")
             or qualification["native_sha256"] != sha256(directory / "native.jsonl")):
-        raise ValueError("Tracking requires completed records with matching successful parity")
+        raise ValueError("Tracking requires completed records with passing in-process consistency")
     events = rows(directory / "native.jsonl")
     before = [r for r in events if r["epoch"] == "pre_step"]
     after = [r for r in events if r["epoch"] == "post_step_before_reset"]
@@ -162,7 +223,8 @@ def tracking(directory, baseline):
             "max_applied_voc_component": wrench,
             "reward_used_for_score": False,
             "task_qualification": "not_established_by_bounded_training",
-            "physical_slip": "not_inferred_from_reference_tracking", "parity": qualification}
+            "physical_slip": "not_inferred_from_reference_tracking",
+            "record_consistency": qualification, "cross_process_parity": cross_process}
 
 
 if __name__ == "__main__":
@@ -174,6 +236,8 @@ if __name__ == "__main__":
     repeated = sub.add_parser("repeat")
     repeated.add_argument("baseline", type=Path)
     repeated.add_argument("repeated", type=Path)
+    consistent = sub.add_parser("consistency")
+    consistent.add_argument("recorded", type=Path)
     score = sub.add_parser("tracking")
     score.add_argument("recorded", type=Path)
     score.add_argument("baseline", type=Path)
@@ -182,8 +246,10 @@ if __name__ == "__main__":
         result = parity(args.baseline, args.recorded)
     elif args.operation == "repeat":
         result = repeatability(args.baseline, args.repeated)
+    elif args.operation == "consistency":
+        result = record_consistency(args.recorded)
     else:
         result = tracking(args.recorded, args.baseline)
     print(json.dumps(result, indent=2, allow_nan=False))
-    if args.operation in ("parity", "repeat") and not result["passed"]:
+    if args.operation in ("parity", "repeat", "consistency") and not result["passed"]:
         sys.exit(2)

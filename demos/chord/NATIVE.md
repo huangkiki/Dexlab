@@ -4,7 +4,7 @@
 
 The first tissue-box policy has completed **32 environments × 50 iterations × 24 rollout steps = 38,400 samples**, followed by a separate 600-step native checkpoint reload. All 21 Adam parameter states reached 1,000 updates and contain finite, nonzero moments. This establishes execution of the training and reload path, not successful manipulation.
 
-**Training and native reload: 1/3 demonstration tasks. Qualified recording and independent scoring: 0/3. Fully migrated: 0/3.** The procedural synthbox smoke is separate: one environment, one iteration, eight samples and 20 optimizer updates; it also completed a 600-step reload. ARCTIC box-grab and mixer-use still require authorized data and matching assets.
+**Training and native reload: 1/3 demonstration tasks. In-process record consistency on that tissue run passes; cross-process repeatability still fails. Fully migrated: 0/3.** The procedural synthbox smoke is separate: one environment, one iteration, eight samples and 20 optimizer updates; it also completed a 600-step reload. ARCTIC box-grab and mixer-use still require authorized data and matching assets.
 
 The [measured result manifest](https://github.com/huangkiki/Dexlab/blob/main/demos/chord/results/native-20261102.json) contains checkpoint identities, native settings, artifact hashes and unsuccessful attempts. Raw attempts are preserved locally; this compact manifest is not a public raw-data archive. No native task video was captured.
 
@@ -24,7 +24,7 @@ The prospectively fixed recorder-parity tolerance is `1e-6` across all 600 retur
 
 The compared fields have different units; these maxima are **not position errors**. GPU off/on and off/off first exceeded tolerance at control step 28. A separate CPU enhanced-determinism/one-thread diagnostic stalled during initialization and was stopped with its native stack preserved; it is not a supported evaluation profile. The CPU path also warned about contact collision-group support, so its filtered contact matrices are not qualified.
 
-`score.py tracking` rejects these attempts. No reward-derived success, reference-tracking score, holding/slip result or full-reference completion is claimed. The original tolerance and all failures remain intact in [#285](https://github.com/huangkiki/Dexlab/issues/285).
+`score.py parity` and `score.py repeat` retain these cross-process failures. They test trajectory repeatability, not whether one recorder captured its own returned trajectory faithfully. The in-process check below separates those questions. No reward-derived success, holding/slip result or full-reference completion is claimed. The original tolerance and all failures remain intact in [#285](https://github.com/huangkiki/Dexlab/issues/285).
 
 ### Enhanced-determinism repeatability check
 
@@ -36,9 +36,31 @@ A 2026-12-07 follow-up ran two recorder-off processes and one recorder-on proces
 | recorder off / on | step 51, `1.49e-6` | 4.4853 at step 575 |
 | recorder off-repeat / same on | step 50, `0.07417` | 4.4941 at step 575 |
 
-The two recorder-off invocation files are byte-identical, yet their returned trajectories diverge after 49 identical control steps. The first divergence in the second off/on pairing is therefore already present in the off/off control. This excludes recorder instrumentation as the sole cause at the observed first divergence; it does not prove zero scheduling effect and does not qualify tracking or physical hold/slip.
+The two recorder-off invocation files are byte-identical, yet their returned trajectories diverge after 49 identical control steps. The first divergence in the second off/on pairing is therefore already present in the off/off control. This excludes recorder instrumentation as the sole cause at the observed first divergence; it does not prove zero scheduling effect, closed-loop repeatability or physical hold/slip.
 
 The successful runs used an 8 GiB / 4-core / 2048-task envelope. A 256-task attempt reached `pids.events max 1` before the first policy action, so the larger runtime-specific limit is recorded rather than reported as a physics failure. Kernel and sampled memory peaks are unavailable for these three runs and remain null. [Structured result](https://github.com/huangkiki/Dexlab/blob/main/demos/chord/results/recorder-determinism-20261207.json).
+
+### In-process record consistency and tracking diagnostic
+
+`score.py consistency` compares the recorder-on native hook rows with the same process's lightweight trajectory. All aligned values match the frozen `1e-6` tolerance:
+
+| Field | Compared values | Maximum absolute error |
+| --- | ---: | ---: |
+| action | 600 | 0 |
+| previous policy observation | 599 | 0 |
+| reward | 600 | 0 |
+| object position outside reset | 599 | 0 |
+| object quaternion outside reset | 599 | 0 |
+
+Control step 517 triggers the automatic episode reset, so its pre-reset native object pose is correctly excluded from the returned post-reset trajectory comparison. `score.py tracking` now qualifies the recorder through this in-process test and emits non-success reference diagnostics even when cross-process parity fails:
+
+- position RMSE **73.475 mm**, maximum **163.575 mm**;
+- orientation RMSE **43.968 mrad**;
+- all **518/518** reference frames observed;
+- zero native terminations, one timeout, and zero applied VOC assistance;
+- reward is not used for task success, and no physical slip is inferred.
+
+This qualifies capture integrity for this run. It does not make the closed-loop trajectory repeatable or establish learned task success.
 
 ## Runtime used for these runs
 
@@ -78,8 +100,9 @@ The following commands are **children of that qualified envelope**, in a namespa
 # Offline NumPy scoring; inspect hashes before comparing preserved artifacts.
 "$DEXLAB_PYTHON" demos/chord/score.py parity \
   "$CHORD_RUNS/eval-off" "$CHORD_RUNS/eval-on"
+"$DEXLAB_PYTHON" demos/chord/score.py consistency "$CHORD_RUNS/eval-on"
 "$DEXLAB_PYTHON" demos/chord/score.py tracking \
   "$CHORD_RUNS/eval-on" "$CHORD_RUNS/eval-off"
 ```
 
-Each evaluator attempt copies and hashes the checkpoint, verifies source identity, saves environment/agent configuration and records runtime identity plus invocation status. Existing attempts cannot be reused. `parity` returns exit code 2 on a measured mismatch; `tracking` recomputes parity and refuses unqualified records. A simulator process can exit zero after an initialization error, so require complete invocation records and actual optimizer/checkpoint evidence rather than an exit status alone.
+Each evaluator attempt copies and hashes the checkpoint, verifies source identity, saves environment/agent configuration and records runtime identity plus invocation status. Existing attempts cannot be reused. `parity` and `repeat` return exit code 2 on cross-process mismatch. `consistency` checks recorder fidelity within one process. `tracking` requires the latter, includes the failed cross-process comparison as a separate diagnostic, and never promotes reward to task success. A simulator process can exit zero after an initialization error, so require complete invocation records and actual optimizer/checkpoint evidence rather than an exit status alone.

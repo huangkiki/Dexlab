@@ -102,11 +102,47 @@
       "maximum_absolute_error_path": "observations.policy[0][97]"
     }
   },
+  "in_process_record_consistency": {
+    "passed": true,
+    "absolute_tolerance": 1e-6,
+    "control_steps": 600,
+    "physics_substeps": 3000,
+    "automatic_reset_steps": [
+      517
+    ],
+    "maximum_absolute_errors": {
+      "action": 0.0,
+      "previous_policy_observation": 0.0,
+      "reward": 0.0,
+      "object_position": 0.0,
+      "object_wxyz": 0.0
+    },
+    "scope": "Native recorder rows versus the same recorder-on process's returned trajectory. Object pose is not compared at automatic reset."
+  },
+  "independent_tracking_diagnostic": {
+    "status": "computed_from_record_consistent_run",
+    "control_steps": 600,
+    "position_rmse_m": 0.07347499229329577,
+    "position_max_m": 0.16357486828284454,
+    "orientation_rmse_rad": 0.04396844977842106,
+    "vertical_error_min_m": -0.16152489185333252,
+    "distinct_reference_frames_observed": 518,
+    "reference_frames_total": 518,
+    "native_terminations": 0,
+    "native_timeouts": 1,
+    "max_applied_voc_component": 0.0,
+    "reward_used_for_score": false,
+    "task_qualification": "not_established_by_bounded_training",
+    "physical_slip": "not_inferred_from_reference_tracking"
+  },
   "interpretation": {
     "recorder_parity_qualified": false,
     "closed_loop_repeatability_qualified": false,
+    "in_process_record_consistency_qualified": true,
+    "independent_tracking_metrics_available": true,
+    "task_success_established": false,
     "first_failing_layer": "PhysX closed-loop cross-process repeatability precedes recorder-on comparison",
-    "evidence": "The invocation definitions for off-1 and off-2 are byte-identical and enhanced determinism is active, but their trajectories differ after 49 identical steps. Off/on does not introduce the first divergence. At step 50, the same arm-velocity sample separates off-2 from both off-1 and on-1.",
-    "claim_limit": "This excludes recorder instrumentation as the sole cause at the observed first divergence; it does not prove the recorder has zero scheduling effect, qualify independent tracking, establish task success or measure physical hold/slip."
+    "evidence": "The invocation definitions for off-1 and off-2 are byte-identical and enhanced determinism is active, but their trajectories differ after 49 identical steps. Off/on does not introduce the first divergence. At step 50, the same arm-velocity sample separates off-2 from both off-1 and on-1. Within one recorder-on process, every aligned action, previous policy observation, reward and non-reset object pose matches its native record exactly.",
+    "claim_limit": "This qualifies the recorder's in-process capture and permits reference-tracking diagnostics from this run. It does not make closed-loop execution repeatable, prove zero scheduling effect, establish task success, validate physical hold/slip or change the parent three-task scope."
   }
 }

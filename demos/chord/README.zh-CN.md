@@ -2,7 +2,7 @@
 
 [English](README.md) | [批次 Issue](https://github.com/huangkiki/Dexlab/issues/282)
 
-为固定的 Sharpa/Isaac Lab 任务核对本地输入，生成隔离的上游训练或 checkpoint 评估命令。此准备入口**不启动训练**；独立的[原生执行路径](NATIVE.zh-CN.md)已完成纸巾盒训练和重载：**训练/重载 1/3，合格记录/评分及完整迁移 0/3**。记录器一致性未通过，不宣称学会了操作任务。
+为固定的 Sharpa/Isaac Lab 任务核对本地输入，生成隔离的上游训练或 checkpoint 评估命令。此准备入口**不启动训练**；独立的[原生执行路径](NATIVE.zh-CN.md)已完成纸巾盒训练和重载：**训练/重载 1/3，并有一项同进程记录一致性通过；跨进程重复性及完整迁移仍为 0/3**。不宣称学会了操作任务。
 
 ## 任务卡
 

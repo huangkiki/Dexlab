@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) | [Tracking issue](https://github.com/huangkiki/Dexlab/issues/282)
 
-Prepare one fixed Sharpa/Isaac Lab task for training or checkpoint evaluation. The tool inventories local inputs and writes an isolated upstream command; it does **not** launch training. The separate [native execution path](NATIVE.md) has trained and reloaded tissue-box: **1/3 training/reload, 0/3 qualified recording/scoring and full migration**. Recorder parity failed; no learned-skill result is claimed.
+Prepare one fixed Sharpa/Isaac Lab task for training or checkpoint evaluation. The tool inventories local inputs and writes an isolated upstream command; it does **not** launch training. The separate [native execution path](NATIVE.md) has trained and reloaded tissue-box: **1/3 training/reload and one passing in-process record-consistency check; cross-process repeatability and full migration remain 0/3**. No learned-skill result is claimed.
 
 ## Task cards
 
