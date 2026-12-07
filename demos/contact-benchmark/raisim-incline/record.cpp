@@ -51,7 +51,8 @@ void state_row(std::ostream& stream, const raisim::Box& box, int step,
     stream << '\n';
 }
 
-void record_case(const Json& protocol, const Json& condition, const fs::path& output) {
+void record_case(const Json& protocol, const Json& condition, const fs::path& output,
+                 const std::string& solver_order, bool mirror_x) {
     const std::string case_id = condition.at("id");
     if (case_id.empty() || case_id == "." || case_id == ".." || fs::path(case_id).filename() != case_id) {
         throw std::runtime_error("Invalid case id");
@@ -67,7 +68,9 @@ void record_case(const Json& protocol, const Json& condition, const fs::path& ou
     const double gravity = protocol.at("gravity_m_s2");
     const double duration = protocol.at("duration_s");
     const double friction = condition.at("friction");
-    const double angle = condition.at("angle_deg").get<double>() * std::numbers::pi / 180;
+    const double angle_sign = mirror_x ? -1.0 : 1.0;
+    const double angle = angle_sign * condition.at("angle_deg").get<double>() *
+                         std::numbers::pi / 180;
     const Eigen::Quaterniond orientation(Eigen::AngleAxisd(angle, Eigen::Vector3d::UnitY()));
     const Eigen::Vector3d normal = orientation * Eigen::Vector3d::UnitZ();
 
@@ -90,10 +93,15 @@ void record_case(const Json& protocol, const Json& condition, const fs::path& ou
     box->setAngularDamping({0, 0, 0});
 
     auto& solver = world.getContactSolver();
+    if (solver_order != "default" && solver_order != "forward" && solver_order != "backward") {
+        throw std::runtime_error("Invalid solver order");
+    }
     const auto& settings = solver.getConfig();
     const auto& pair = world.getMaterialPairProperties("cube", "slab");
     Json readback = {
+        {"case_id", case_id},
         {"version", DEXLAB_RAISIM_VERSION},
+        {"angle_deg", angle_sign * condition.at("angle_deg").get<double>()},
         {"mass_kg", box->getMass()},
         {"inertia_kg_m2", array(box->getInertiaMatrix_B().diagonal())},
         {"gravity_m_s2", array(world.getGravity().e())},
@@ -109,9 +117,11 @@ void record_case(const Json& protocol, const Json& condition, const fs::path& ou
         {"solver", {
             {"max_iterations", settings.maxIteration}, {"row_tolerance", settings.error_to_terminate},
             {"erp", settings.erp}, {"erp2", settings.erp2},
+            {"iteration_order_mode", solver_order},
         }},
         {"timestep_s", world.getTimeStep()},
         {"sleeping_enabled", world.getSleepingParameters().enabled},
+        {"mirror_about_world_yz", mirror_x},
         {"force_epoch", "Last completed native step, impulse in contact frame acting on object A"},
     };
 
@@ -119,22 +129,30 @@ void record_case(const Json& protocol, const Json& condition, const fs::path& ou
     auto contacts = open_output(directory / "contacts.csv");
     auto solver_steps = open_output(directory / "solver.csv");
     states << "step,start_s,dt_s,x_m,y_m,z_m,qw,qx,qy,qz,vx_m_s,vy_m_s,vz_m_s,wx_rad_s,wy_rad_s,wz_rad_s\n";
-    contacts << "step,distance_m,box_is_a,local_jx_ns,local_jy_ns,local_jz_ns,"
+    contacts << "step,problem_index,distance_m,box_is_a,local_jx_ns,local_jy_ns,local_jz_ns,"
                 "f00,f01,f02,f10,f11,f12,f20,f21,f22,px_m,py_m,pz_m\n";
-    solver_steps << "step,iterations,stalled\n";
+    solver_steps << "step,iterations,stalled,iteration_order,problem_rows\n";
     state_row(states, *box, 0, 0, 0);
     const int steps = std::lround(duration / step_size);
     for (int step = 1; step <= steps; ++step) {
         const double start = world.getWorldTime();
+        if (solver_order == "forward") {
+            world.setContactSolverIterationOrder(true);
+        } else if (solver_order == "backward") {
+            world.setContactSolverIterationOrder(false);
+        }
+        const bool iteration_order = solver.getOrder();
         world.integrate();
         state_row(states, *box, step, start, world.getWorldTime() - start);
-        solver_steps << step << ',' << solver.getLoopCounter() << ',' << solver.isStalled() << '\n';
+        solver_steps << step << ',' << solver.getLoopCounter() << ',' << solver.isStalled() << ','
+                     << iteration_order << ',' << world.getContactProblem()->size() << '\n';
         for (const auto& contact : box->getContacts()) {
             if (!floor || contact.skip() || !contact.getImpulsePtr() ||
                 contact.getPairObjectIndex() != floor->getIndexInWorld()) {
                 throw std::runtime_error("Unexpected cube contact in " + case_id);
             }
-            contacts << step << ',' << contact.getDepth() << ',' << contact.isObjectA();
+            contacts << step << ',' << contact.getIndexContactProblem() << ','
+                     << contact.getDepth() << ',' << contact.isObjectA();
             csv_vector(contacts, contact.getImpulse().e());
             const auto frame = contact.getContactFrame().e();
             for (int row = 0; row < 3; ++row) {
@@ -155,8 +173,10 @@ void record_case(const Json& protocol, const Json& condition, const fs::path& ou
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 3 && argc != 4) {
-            throw std::runtime_error("Usage: record_raisim_incline MANIFEST OUTPUT [TIMESTEP_SECONDS]");
+        if (argc < 3) {
+            throw std::runtime_error(
+                "Usage: record_raisim_incline MANIFEST OUTPUT [TIMESTEP_SECONDS] "
+                "[--case ID] [--solver-order default|forward|backward] [--mirror-x]");
         }
         std::ifstream manifest(argv[1]);
         const Json protocol = Json::parse(manifest);
@@ -167,14 +187,34 @@ int main(int argc, char** argv) {
         if (!fs::create_directory(output)) {
             throw std::runtime_error("Output already exists");
         }
-        const double selected_step = argc == 4 ? std::stod(argv[3]) : 0.0;
+        double selected_step = 0.0;
+        std::string selected_case;
+        std::string solver_order = "default";
+        bool mirror_x = false;
+        int argument = 3;
+        if (argument < argc && argv[argument][0] != '-') {
+            selected_step = std::stod(argv[argument++]);
+        }
+        while (argument < argc) {
+            const std::string option = argv[argument++];
+            if (option == "--mirror-x") {
+                mirror_x = true;
+            } else if (option == "--case" && argument < argc) {
+                selected_case = argv[argument++];
+            } else if (option == "--solver-order" && argument < argc) {
+                solver_order = argv[argument++];
+            } else {
+                throw std::runtime_error("Unknown or incomplete option: " + option);
+            }
+        }
         if (const char* activation_path = std::getenv("RAISIM_ACTIVATION_FILE")) {
             raisim::World::setActivationKey(activation_path);
         }
         int recorded = 0;
         for (const auto& condition : protocol.at("cases")) {
-            if (selected_step == 0 || condition.at("timestep").get<double>() == selected_step) {
-                record_case(protocol, condition, output);
+            if ((selected_step == 0 || condition.at("timestep").get<double>() == selected_step) &&
+                (selected_case.empty() || condition.at("id") == selected_case)) {
+                record_case(protocol, condition, output, solver_order, mirror_x);
                 ++recorded;
             }
         }

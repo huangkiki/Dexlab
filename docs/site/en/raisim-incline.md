@@ -26,7 +26,23 @@ The cube starts at rest and the first step has no contact impulse. The second st
 
 At the first contact step the angular impulse about the incline normal was −0.2190, −0.1299 and −0.0650 μN·m·s, respectively. For each step, take the cross product of each contact's offset from the pre-step center of mass and its world-frame impulse. Summed angular impulse matches the cube's angular momentum change to within 3.5×10⁻²⁰ N·m·s in all three runs. The first measured mechanism is in-plane rotation driven by tangential impulses. The cube remained supported and the force-balance check passed. Rotation, position RMSE and speed RMSE exceeded their respective limits of 0.01 rad, 10 mm and 10 mm/s. Reducing the timestep fourfold left the rotation in place.
 
-The records locate the asymmetry in the tangential contact impulses. Its origin within the solver remains unresolved. To distinguish geometry-dependent and solver-order effects, hold the 35° incline, initial state and timestep fixed, mirror the contact geometry or vary contact order independently, and compare the signed angular impulse at first contact. These results apply to this profile and protocol. [Attribution and controls in #431](https://github.com/huangkiki/Dexlab/issues/431)
+The records first locate the deviation in the tangential impulse allocation. The follow-up holds the 1 ms first-contact window fixed, repeats the baseline, mirrors the geometry and changes the contact-row sweep order. It then checks whether the signed angular impulse follows. [Attribution record and acceptance in #431](https://github.com/huangkiki/Dexlab/issues/431)
+
+## First-contact bias follows contact-row sweep order
+
+Two baseline repeats, fixed-forward and fixed-backward runs retain the same initial state, four contact positions and contact-problem indices. The maximum contact-position difference across them is **0 m**.
+
+| Run | Actual sweep order | First-contact iterations | Signed angular impulse about the slope normal |
+| --- | --- | ---: | ---: |
+| Baseline repeat A / B | forward | 5 | **−129.8859 nN·m·s** |
+| Fixed forward | forward | 5 | **−129.8859 nN·m·s** |
+| Fixed backward | backward | 7 | **+129.5437 nN·m·s** |
+
+Reversing only the contact-row sweep direction changes the sign of the angular impulse. Its absolute value is 99.74% of the forward result. Linear and angular-momentum residuals stay below 2.7×10⁻¹² nN·m·s. The first evidence-backed mechanism is therefore that **the tangential allocation changes with the Gauss-Seidel contact-row sweep and leaves a different residual turn when the solver stops early.**
+
+The mirrored scene reproduces the reflected contact-point set exactly, but collision detection also changes its contact-row enumeration. With a fixed sweep direction, the mirrored run keeps the same sign as the forward baseline. Reversing the sweep flips it. The mirror is therefore not a pure geometry-only control; it shows that contact-row enumeration belongs to the same causal chain.
+
+This result is scoped to RaiSim 2.16.0, this protocol, the 5/7-iteration first contact and the two fixed sweep directions. It rules out a fixed material or geometric bias as the explanation for this step. It does not turn one-step bias into a universal RaiSim error. <a href="_static/raisim-first-contact/analysis.json">Analysis JSON</a> · <a href="_static/raisim-first-contact/manifest.json">Run manifest</a>
 
 ## Download and reproduce
 

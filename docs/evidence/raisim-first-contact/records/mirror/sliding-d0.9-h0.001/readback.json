@@ -1,0 +1,57 @@
+{
+  "angle_deg": -35.0,
+  "box_side_m": [
+    0.04,
+    0.04,
+    0.04
+  ],
+  "case_id": "sliding-d0.9-h0.001",
+  "completed_steps": 2000,
+  "floor_center_m": [
+    0.05735764363510461,
+    -0.0,
+    -0.08191520442889919
+  ],
+  "floor_quaternion_wxyz": [
+    0.9537169507482269,
+    -0.0,
+    -0.3007057995042731,
+    -0.0
+  ],
+  "floor_size_m": [
+    40.0,
+    40.0,
+    0.2
+  ],
+  "force_epoch": "Last completed native step, impulse in contact frame acting on object A",
+  "gravity_m_s2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "inertia_kg_m2": [
+    1.7066666666666667e-05,
+    1.7066666666666667e-05,
+    1.7066666666666667e-05
+  ],
+  "mass_kg": 0.064,
+  "material_pair": {
+    "dynamic_friction": 0.5,
+    "restitution": 0.0,
+    "rolling_friction": 0.0,
+    "spinning_friction": 0.0,
+    "static_friction": 0.5,
+    "static_transition_speed_m_s": 0.001
+  },
+  "mirror_about_world_yz": true,
+  "sleeping_enabled": false,
+  "solver": {
+    "erp": 1.5,
+    "erp2": 0.002,
+    "iteration_order_mode": "default",
+    "max_iterations": 150,
+    "row_tolerance": 1e-08
+  },
+  "timestep_s": 0.001,
+  "version": "2.16.0"
+}

@@ -74,4 +74,32 @@ cmake --build "$OUT/raisim-build" --parallel 2
   docs/evidence/incline-extension/manifest.json "$OUT/raisim"
 ```
 
+For the first-contact diagnosis, select the frozen case and choose a solver
+direction:
+
+```bash
+"$OUT/raisim-build/record_raisim_incline" \
+  docs/evidence/incline-extension/manifest.json "$OUT/forward" 0.001 \
+  --case sliding-d0.9-h0.001 --solver-order forward
+"$OUT/raisim-build/record_raisim_incline" \
+  docs/evidence/incline-extension/manifest.json "$OUT/backward" 0.001 \
+  --case sliding-d0.9-h0.001 --solver-order backward
+"$OUT/raisim-build/record_raisim_incline" \
+  docs/evidence/incline-extension/manifest.json "$OUT/mirror" 0.001 \
+  --case sliding-d0.9-h0.001 --solver-order forward --mirror-x
+```
+
+Run the two equal baseline repeats as well as the matching mirrored
+forward/backward controls, then regenerate the checked-in analysis:
+
+```bash
+python3 demos/contact-benchmark/analyze_raisim_first_contact.py "$OUT" \
+  --output "$OUT/analysis.json"
+```
+
+`--solver-order` sets the Gauss-Seidel row sweep before every completed step.
+`--mirror-x` reflects the slope about the world YZ plane and is recorded in
+`readback.json`. The checked-in evidence retains the first eight 1 ms steps;
+the full 2 s runs use the same command without truncation.
+
 [Results and first-failure measurements](https://huangkiki.github.io/Dexlab/en/latest/raisim-incline.html) · [RaiSim installation](https://raisim.com/sections/Installation.html)

@@ -1,0 +1,27 @@
+{
+  "case": "sliding-d0.9-h0.001",
+  "engine": "RaiSim",
+  "recorded_steps": 8,
+  "scenario_file_sha256": {
+    "baseline-a": "146e72abd58d1bae79904789f31d0ae231bc6700b258d919e1e51eceb262fd6f",
+    "baseline-b": "146e72abd58d1bae79904789f31d0ae231bc6700b258d919e1e51eceb262fd6f",
+    "mirror": "bac8b69cc2ed4e1ed488c66a3b7edbbd327b0065d2f69fe750e764d2d9c1b56f",
+    "mirror-backward": "73773785670a2eae7c5283ea1f8eb8506d057609f79d50781e8966786afaba1b",
+    "mirror-forward": "696978fe99ebc2776bd368fcdc065faf52b0be64139770188f07bc45a0ef75b2",
+    "order-backward": "d622da52d3dc4a3f4c0af696986aa9fc34d17445a803d235f3ed5a43051784ac",
+    "order-forward": "bac3b6251e91124a95870d12e443d921e6f519a0db936848137ec9c06221f1c4"
+  },
+  "scenarios": {
+    "baseline-a": "default order, unmirrored repeat A",
+    "baseline-b": "default order, unmirrored repeat B",
+    "mirror": "default order, world-YZ mirrored geometry",
+    "mirror-backward": "fixed backward row sweep, world-YZ mirrored geometry",
+    "mirror-forward": "fixed forward row sweep, world-YZ mirrored geometry",
+    "order-backward": "fixed backward row sweep, unmirrored",
+    "order-forward": "fixed forward row sweep, unmirrored"
+  },
+  "schema_version": 1,
+  "source_manifest": "docs/evidence/incline-extension/manifest.json",
+  "source_manifest_sha256": "8d15b321107aca8780a161c3c550412ba4fb3361b7a3e9d0223fefc77e6af7a4",
+  "version": "2.16.0"
+}

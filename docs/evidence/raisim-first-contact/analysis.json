@@ -1,0 +1,1063 @@
+{
+  "case": "sliding-d0.9-h0.001",
+  "comparisons": {
+    "backward_about_normal_n_nms": 129.54365206331607,
+    "backward_contact_position_max_error_m": 0.0,
+    "backward_contact_problem_order_unchanged": true,
+    "baseline_contact_problem_order": [
+      2,
+      3,
+      1,
+      0
+    ],
+    "baseline_repeat_files_exact": true,
+    "forward_about_normal_n_nms": -129.88586982911417,
+    "forward_contact_position_max_error_m": 0.0,
+    "forward_contact_problem_order_unchanged": true,
+    "mirrored_forward_about_normal_n_nms": -129.54365206331582,
+    "mirrored_forward_contact_position_max_error_m": 0.0,
+    "mirrored_forward_contact_problem_order": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "sweep_reversal_changes_sign": true,
+    "sweep_reversal_relative_magnitude_difference": 0.00263475747014159
+  },
+  "engine": "RaiSim",
+  "interpretation_boundary": "The sweep-direction control holds geometry and contact-row order fixed. Mirroring the scene changes the collision detector's contact enumeration, so it is not a pure geometry-only control.",
+  "scenarios": {
+    "baseline-a": {
+      "angle_deg": 35.0,
+      "angular_impulse_about_normal_n_nms": -129.88586982911417,
+      "angular_momentum_change_n_nms": [
+        -79.09324404543898,
+        15.316088288071823,
+        -103.1796836244829
+      ],
+      "angular_momentum_residual_n_nms": [
+        -1.8661194619196304e-12,
+        1.5451733842490557e-12,
+        -3.970466940254533e-14
+      ],
+      "case": "sliding-d0.9-h0.001",
+      "contacts": [
+        {
+          "angular_impulse_n_nms": [
+            8353.00890817974,
+            -4432.408035651128,
+            -1709.1856631847647
+          ],
+          "local_impulse_ns": [
+            4.3305987435456304e-05,
+            -0.00021285629505020837,
+            0.00043443393463338595
+          ],
+          "position_m": [
+            0.016385345481932313,
+            0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 0,
+          "world_impulse_on_box_ns": [
+            7.481939882682186e-05,
+            -4.3305987435456304e-05,
+            0.00047795680083323374
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -6150.849572986012,
+            -3405.123625535667,
+            1360.0210519102789
+          ],
+          "local_impulse_ns": [
+            -3.9803936562792236e-05,
+            -0.00016049985424560723,
+            0.0003307237915769348
+          ],
+          "position_m": [
+            0.016385345481932313,
+            -0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 1,
+          "world_impulse_on_box_ns": [
+            5.8221590075830006e-05,
+            3.9803936562792236e-05,
+            0.0003629720043983104
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -3985.260702336142,
+            5484.691451115744,
+            265.821008935839
+          ],
+          "local_impulse_ns": [
+            -1.2564077752208242e-05,
+            -9.084111268234556e-05,
+            0.00018341170958398635
+          ],
+          "position_m": [
+            -0.016380736289627364,
+            -0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 2,
+          "world_impulse_on_box_ns": [
+            3.0787951609005884e-05,
+            1.2564077752208242e-05,
+            0.0002023463985387649
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            1704.0081230969736,
+            2368.156298359124,
+            -19.836081285836265
+          ],
+          "local_impulse_ns": [
+            9.321926100509693e-06,
+            -3.8734580910651375e-05,
+            7.968101566991128e-05
+          ],
+          "position_m": [
+            -0.016380736289627364,
+            0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 3,
+          "world_impulse_on_box_ns": [
+            1.3973641875142146e-05,
+            -9.321926100509693e-06,
+            8.74881097593137e-05
+          ]
+        }
+      ],
+      "files": {
+        "contacts.csv": "47d2f1efd8f25da297ef314bf907ca657e9a5d8ace789e5e2d6eba229c1a6255",
+        "readback.json": "146e72abd58d1bae79904789f31d0ae231bc6700b258d919e1e51eceb262fd6f",
+        "solver.csv": "6768767af0eaf6f6eb29bac081bba2c507f6d427ae6bed3e61cd4121a9d42001",
+        "states.csv": "e7c93134bffc02c54422e6f83f7e2eb1eb073ea87ff7f4595f22d2918d5040e9"
+      },
+      "first_contact_problem_rows": 4,
+      "first_contact_solver_iterations": 5,
+      "first_contact_solver_order": 1,
+      "first_contact_step": 2,
+      "first_contact_time_s": 0.002,
+      "linear_momentum_change_ns": [
+        0.00017780258238679983,
+        -2.598992209655068e-07,
+        0.0005029233135296227
+      ],
+      "linear_momentum_residual_ns": [
+        5.421010862427522e-20,
+        -1.164670302474663e-20,
+        0.0
+      ],
+      "mirror_about_world_yz": false,
+      "slope_normal": [
+        0.573576436351046,
+        0.0,
+        0.8191520442889918
+      ],
+      "solver_order_mode": "default",
+      "total_angular_impulse_n_nms": [
+        -79.09324404544084,
+        15.316088288073368,
+        -103.17968362448295
+      ],
+      "total_linear_impulse_ns": [
+        0.00017780258238679988,
+        -2.598992209655184e-07,
+        0.0011307633135296227
+      ]
+    },
+    "baseline-b": {
+      "angle_deg": 35.0,
+      "angular_impulse_about_normal_n_nms": -129.88586982911417,
+      "angular_momentum_change_n_nms": [
+        -79.09324404543898,
+        15.316088288071823,
+        -103.1796836244829
+      ],
+      "angular_momentum_residual_n_nms": [
+        -1.8661194619196304e-12,
+        1.5451733842490557e-12,
+        -3.970466940254533e-14
+      ],
+      "case": "sliding-d0.9-h0.001",
+      "contacts": [
+        {
+          "angular_impulse_n_nms": [
+            8353.00890817974,
+            -4432.408035651128,
+            -1709.1856631847647
+          ],
+          "local_impulse_ns": [
+            4.3305987435456304e-05,
+            -0.00021285629505020837,
+            0.00043443393463338595
+          ],
+          "position_m": [
+            0.016385345481932313,
+            0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 0,
+          "world_impulse_on_box_ns": [
+            7.481939882682186e-05,
+            -4.3305987435456304e-05,
+            0.00047795680083323374
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -6150.849572986012,
+            -3405.123625535667,
+            1360.0210519102789
+          ],
+          "local_impulse_ns": [
+            -3.9803936562792236e-05,
+            -0.00016049985424560723,
+            0.0003307237915769348
+          ],
+          "position_m": [
+            0.016385345481932313,
+            -0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 1,
+          "world_impulse_on_box_ns": [
+            5.8221590075830006e-05,
+            3.9803936562792236e-05,
+            0.0003629720043983104
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -3985.260702336142,
+            5484.691451115744,
+            265.821008935839
+          ],
+          "local_impulse_ns": [
+            -1.2564077752208242e-05,
+            -9.084111268234556e-05,
+            0.00018341170958398635
+          ],
+          "position_m": [
+            -0.016380736289627364,
+            -0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 2,
+          "world_impulse_on_box_ns": [
+            3.0787951609005884e-05,
+            1.2564077752208242e-05,
+            0.0002023463985387649
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            1704.0081230969736,
+            2368.156298359124,
+            -19.836081285836265
+          ],
+          "local_impulse_ns": [
+            9.321926100509693e-06,
+            -3.8734580910651375e-05,
+            7.968101566991128e-05
+          ],
+          "position_m": [
+            -0.016380736289627364,
+            0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 3,
+          "world_impulse_on_box_ns": [
+            1.3973641875142146e-05,
+            -9.321926100509693e-06,
+            8.74881097593137e-05
+          ]
+        }
+      ],
+      "files": {
+        "contacts.csv": "47d2f1efd8f25da297ef314bf907ca657e9a5d8ace789e5e2d6eba229c1a6255",
+        "readback.json": "146e72abd58d1bae79904789f31d0ae231bc6700b258d919e1e51eceb262fd6f",
+        "solver.csv": "6768767af0eaf6f6eb29bac081bba2c507f6d427ae6bed3e61cd4121a9d42001",
+        "states.csv": "e7c93134bffc02c54422e6f83f7e2eb1eb073ea87ff7f4595f22d2918d5040e9"
+      },
+      "first_contact_problem_rows": 4,
+      "first_contact_solver_iterations": 5,
+      "first_contact_solver_order": 1,
+      "first_contact_step": 2,
+      "first_contact_time_s": 0.002,
+      "linear_momentum_change_ns": [
+        0.00017780258238679983,
+        -2.598992209655068e-07,
+        0.0005029233135296227
+      ],
+      "linear_momentum_residual_ns": [
+        5.421010862427522e-20,
+        -1.164670302474663e-20,
+        0.0
+      ],
+      "mirror_about_world_yz": false,
+      "slope_normal": [
+        0.573576436351046,
+        0.0,
+        0.8191520442889918
+      ],
+      "solver_order_mode": "default",
+      "total_angular_impulse_n_nms": [
+        -79.09324404544084,
+        15.316088288073368,
+        -103.17968362448295
+      ],
+      "total_linear_impulse_ns": [
+        0.00017780258238679988,
+        -2.598992209655184e-07,
+        0.0011307633135296227
+      ]
+    },
+    "mirror": {
+      "angle_deg": -35.0,
+      "angular_impulse_about_normal_n_nms": -129.54365206331582,
+      "angular_momentum_change_n_nms": [
+        92.16032342138575,
+        -24.564930955458447,
+        -93.61224539075292
+      ],
+      "angular_momentum_residual_n_nms": [
+        -5.161607022330893e-13,
+        -1.6973746169588128e-12,
+        2.1175823681357508e-13
+      ],
+      "case": "sliding-d0.9-h0.001",
+      "contacts": [
+        {
+          "angular_impulse_n_nms": [
+            3986.2395479254874,
+            -5485.877485387527,
+            266.5427330461208
+          ],
+          "local_impulse_ns": [
+            -1.2540534625462878e-05,
+            -9.086316785831716e-05,
+            0.00018344896055242342
+          ],
+          "position_m": [
+            0.016380736289627364,
+            0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 0,
+          "world_impulse_on_box_ns": [
+            -3.079125134424835e-05,
+            -1.2540534625462878e-05,
+            0.00020238956307494876
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -1703.3568955803294,
+            -2367.2241524195606,
+            -19.938920466575876
+          ],
+          "local_impulse_ns": [
+            9.313533696797981e-06,
+            -3.872008483019376e-05,
+            7.96489015411711e-05
+          ],
+          "position_m": [
+            0.016380736289627364,
+            -0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 1,
+          "world_impulse_on_box_ns": [
+            -1.3967096461563865e-05,
+            9.313533696797981e-06,
+            8.745348879493568e-05
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -8420.914435424776,
+            4420.274858444348,
+            -1688.4922194124003
+          ],
+          "local_impulse_ns": [
+            4.086413410511348e-05,
+            -0.00021320944607462845,
+            0.00043418035585047197
+          ],
+          "position_m": [
+            -0.016385345481932313,
+            -0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 2,
+          "world_impulse_on_box_ns": [
+            -7.438466762858738e-05,
+            4.086413410511348e-05,
+            0.00047795164036090206
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            6230.192106501004,
+            3408.2618484072786,
+            1348.2761614421026
+          ],
+          "local_impulse_ns": [
+            -3.807469500424863e-05,
+            -0.00016152710562014112,
+            0.00033190774772328996
+          ],
+          "position_m": [
+            -0.016385345481932313,
+            0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 3,
+          "world_impulse_on_box_ns": [
+            -5.8059204359604225e-05,
+            -3.807469500424863e-05,
+            0.00036453105167858754
+          ]
+        }
+      ],
+      "files": {
+        "contacts.csv": "fb0223ab9cc5b495454a350f01381934763b82fbd3d3800773720a416782eaf0",
+        "readback.json": "bac8b69cc2ed4e1ed488c66a3b7edbbd327b0065d2f69fe750e764d2d9c1b56f",
+        "solver.csv": "d5eeed6f00e74c1a75f9296ac07022d3f6a9bbe08573e9a6c6d6f6900f916a47",
+        "states.csv": "3c0a9602f0c57925546011540b052bc4e00b4eccf886f156c6a440e7b998cb57"
+      },
+      "first_contact_problem_rows": 4,
+      "first_contact_solver_iterations": 7,
+      "first_contact_solver_order": 1,
+      "first_contact_step": 2,
+      "first_contact_time_s": 0.002,
+      "linear_momentum_change_ns": [
+        -0.00017720221979400375,
+        -4.375618278000785e-07,
+        0.0005044857439093736
+      ],
+      "linear_momentum_residual_ns": [
+        -8.131516293641283e-20,
+        3.3457801416544863e-20,
+        3.2526065174565133e-19
+      ],
+      "mirror_about_world_yz": true,
+      "slope_normal": [
+        -0.573576436351046,
+        0.0,
+        0.8191520442889918
+      ],
+      "solver_order_mode": "default",
+      "total_angular_impulse_n_nms": [
+        92.16032342138524,
+        -24.564930955460145,
+        -93.6122453907527
+      ],
+      "total_linear_impulse_ns": [
+        -0.00017720221979400383,
+        -4.3756182780004503e-07,
+        0.001132325743909374
+      ]
+    },
+    "mirror-backward": {
+      "angle_deg": -35.0,
+      "angular_impulse_about_normal_n_nms": 129.88586982911383,
+      "angular_momentum_change_n_nms": [
+        -79.09324404543872,
+        -15.316088288069812,
+        103.17968362448342
+      ],
+      "angular_momentum_residual_n_nms": [
+        2.1175823681357508e-13,
+        -1.4392942658422682e-12,
+        7.411538288475128e-13
+      ],
+      "case": "sliding-d0.9-h0.001",
+      "contacts": [
+        {
+          "angular_impulse_n_nms": [
+            1704.0081230969722,
+            -2368.156298359121,
+            19.836081285836215
+          ],
+          "local_impulse_ns": [
+            -9.321926100509684e-06,
+            -3.8734580910651334e-05,
+            7.96810156699112e-05
+          ],
+          "position_m": [
+            0.016380736289627364,
+            0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 0,
+          "world_impulse_on_box_ns": [
+            -1.3973641875142132e-05,
+            -9.321926100509684e-06,
+            8.748810975931362e-05
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -3985.260702336144,
+            -5484.691451115746,
+            -265.82100893583896
+          ],
+          "local_impulse_ns": [
+            1.2564077752208245e-05,
+            -9.084111268234558e-05,
+            0.0001834117095839864
+          ],
+          "position_m": [
+            0.016380736289627364,
+            -0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 1,
+          "world_impulse_on_box_ns": [
+            -3.0787951609005884e-05,
+            1.2564077752208245e-05,
+            0.00020234639853876498
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -6150.8495729860115,
+            3405.1236255356666,
+            -1360.0210519102786
+          ],
+          "local_impulse_ns": [
+            3.9803936562792196e-05,
+            -0.0001604998542456072,
+            0.00033072379157693475
+          ],
+          "position_m": [
+            -0.016385345481932313,
+            -0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 2,
+          "world_impulse_on_box_ns": [
+            -5.8221590075830006e-05,
+            3.9803936562792196e-05,
+            0.0003629720043983103
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            8353.008908179745,
+            4432.40803565113,
+            1709.1856631847656
+          ],
+          "local_impulse_ns": [
+            -4.3305987435456324e-05,
+            -0.00021285629505020845,
+            0.0004344339346333861
+          ],
+          "position_m": [
+            -0.016385345481932313,
+            0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 3,
+          "world_impulse_on_box_ns": [
+            -7.481939882682191e-05,
+            -4.3305987435456324e-05,
+            0.00047795680083323396
+          ]
+        }
+      ],
+      "files": {
+        "contacts.csv": "2d950126b7bd9a212dc32cc393943ae0054eeee0bfcd77d2517940aa1ee77c90",
+        "readback.json": "73773785670a2eae7c5283ea1f8eb8506d057609f79d50781e8966786afaba1b",
+        "solver.csv": "67659123346ae66646625f2301b80cff1a139ac19a5efa657f0337a96294e135",
+        "states.csv": "ef5dca16d060d414f0632b0b1daed840d030a85a11d92e92ccbd598be1809004"
+      },
+      "first_contact_problem_rows": 4,
+      "first_contact_solver_iterations": 5,
+      "first_contact_solver_order": 0,
+      "first_contact_step": 2,
+      "first_contact_time_s": 0.002,
+      "linear_momentum_change_ns": [
+        -0.00017780258238679983,
+        -2.598992209655527e-07,
+        0.0005029233135296228
+      ],
+      "linear_momentum_residual_ns": [
+        -1.0842021724855044e-19,
+        -1.1487884347136448e-20,
+        1.0842021724855044e-19
+      ],
+      "mirror_about_world_yz": true,
+      "slope_normal": [
+        -0.573576436351046,
+        0.0,
+        0.8191520442889918
+      ],
+      "solver_order_mode": "backward",
+      "total_angular_impulse_n_nms": [
+        -79.09324404543851,
+        -15.316088288071251,
+        103.17968362448416
+      ],
+      "total_linear_impulse_ns": [
+        -0.00017780258238679993,
+        -2.5989922096556416e-07,
+        0.001130763313529623
+      ]
+    },
+    "mirror-forward": {
+      "angle_deg": -35.0,
+      "angular_impulse_about_normal_n_nms": -129.54365206331582,
+      "angular_momentum_change_n_nms": [
+        92.16032342138575,
+        -24.564930955458447,
+        -93.61224539075292
+      ],
+      "angular_momentum_residual_n_nms": [
+        -5.161607022330893e-13,
+        -1.6973746169588128e-12,
+        2.1175823681357508e-13
+      ],
+      "case": "sliding-d0.9-h0.001",
+      "contacts": [
+        {
+          "angular_impulse_n_nms": [
+            3986.2395479254874,
+            -5485.877485387527,
+            266.5427330461208
+          ],
+          "local_impulse_ns": [
+            -1.2540534625462878e-05,
+            -9.086316785831716e-05,
+            0.00018344896055242342
+          ],
+          "position_m": [
+            0.016380736289627364,
+            0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 0,
+          "world_impulse_on_box_ns": [
+            -3.079125134424835e-05,
+            -1.2540534625462878e-05,
+            0.00020238956307494876
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -1703.3568955803294,
+            -2367.2241524195606,
+            -19.938920466575876
+          ],
+          "local_impulse_ns": [
+            9.313533696797981e-06,
+            -3.872008483019376e-05,
+            7.96489015411711e-05
+          ],
+          "position_m": [
+            0.016380736289627364,
+            -0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 1,
+          "world_impulse_on_box_ns": [
+            -1.3967096461563865e-05,
+            9.313533696797981e-06,
+            8.745348879493568e-05
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -8420.914435424776,
+            4420.274858444348,
+            -1688.4922194124003
+          ],
+          "local_impulse_ns": [
+            4.086413410511348e-05,
+            -0.00021320944607462845,
+            0.00043418035585047197
+          ],
+          "position_m": [
+            -0.016385345481932313,
+            -0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 2,
+          "world_impulse_on_box_ns": [
+            -7.438466762858738e-05,
+            4.086413410511348e-05,
+            0.00047795164036090206
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            6230.192106501004,
+            3408.2618484072786,
+            1348.2761614421026
+          ],
+          "local_impulse_ns": [
+            -3.807469500424863e-05,
+            -0.00016152710562014112,
+            0.00033190774772328996
+          ],
+          "position_m": [
+            -0.016385345481932313,
+            0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 3,
+          "world_impulse_on_box_ns": [
+            -5.8059204359604225e-05,
+            -3.807469500424863e-05,
+            0.00036453105167858754
+          ]
+        }
+      ],
+      "files": {
+        "contacts.csv": "387c4d88b0b311b8408b4d0eb661efed35022c78cbbc7504225bab041fffa7ac",
+        "readback.json": "696978fe99ebc2776bd368fcdc065faf52b0be64139770188f07bc45a0ef75b2",
+        "solver.csv": "5f56d8a5e3936ee2b8f3878f11bac8f294d93643539a8e5e2032f4be810caff0",
+        "states.csv": "7d9abb440d3fe7725fc456cbb88616ec5cebeadc4d01eb3d21ee40aa845b362e"
+      },
+      "first_contact_problem_rows": 4,
+      "first_contact_solver_iterations": 7,
+      "first_contact_solver_order": 1,
+      "first_contact_step": 2,
+      "first_contact_time_s": 0.002,
+      "linear_momentum_change_ns": [
+        -0.00017720221979400375,
+        -4.375618278000785e-07,
+        0.0005044857439093736
+      ],
+      "linear_momentum_residual_ns": [
+        -8.131516293641283e-20,
+        3.3457801416544863e-20,
+        3.2526065174565133e-19
+      ],
+      "mirror_about_world_yz": true,
+      "slope_normal": [
+        -0.573576436351046,
+        0.0,
+        0.8191520442889918
+      ],
+      "solver_order_mode": "forward",
+      "total_angular_impulse_n_nms": [
+        92.16032342138524,
+        -24.564930955460145,
+        -93.6122453907527
+      ],
+      "total_linear_impulse_ns": [
+        -0.00017720221979400383,
+        -4.3756182780004503e-07,
+        0.001132325743909374
+      ]
+    },
+    "order-backward": {
+      "angle_deg": 35.0,
+      "angular_impulse_about_normal_n_nms": 129.54365206331607,
+      "angular_momentum_change_n_nms": [
+        92.1603234213862,
+        24.564930955458333,
+        93.61224539075229
+      ],
+      "angular_momentum_residual_n_nms": [
+        -1.0587911840678754e-13,
+        2.660212849970537e-12,
+        1.4558378780933287e-13
+      ],
+      "case": "sliding-d0.9-h0.001",
+      "contacts": [
+        {
+          "angular_impulse_n_nms": [
+            6230.192106501007,
+            -3408.261848407278,
+            -1348.2761614421013
+          ],
+          "local_impulse_ns": [
+            3.8074695004248524e-05,
+            -0.00016152710562014115,
+            0.00033190774772328996
+          ],
+          "position_m": [
+            0.016385345481932313,
+            0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 0,
+          "world_impulse_on_box_ns": [
+            5.80592043596042e-05,
+            -3.8074695004248524e-05,
+            0.0003645310516785876
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -8420.914435424778,
+            -4420.274858444347,
+            1688.4922194123985
+          ],
+          "local_impulse_ns": [
+            -4.086413410511334e-05,
+            -0.00021320944607462845,
+            0.0004341803558504719
+          ],
+          "position_m": [
+            0.016385345481932313,
+            -0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 1,
+          "world_impulse_on_box_ns": [
+            7.438466762858733e-05,
+            4.086413410511334e-05,
+            0.000477951640360902
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -1703.3568955803294,
+            2367.22415241956,
+            19.93892046657651
+          ],
+          "local_impulse_ns": [
+            -9.31353369679796e-06,
+            -3.8720084830193754e-05,
+            7.964890154117108e-05
+          ],
+          "position_m": [
+            -0.016380736289627364,
+            -0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 2,
+          "world_impulse_on_box_ns": [
+            1.3967096461563865e-05,
+            9.31353369679796e-06,
+            8.745348879493567e-05
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            3986.2395479254865,
+            5485.877485387526,
+            -266.5427330461213
+          ],
+          "local_impulse_ns": [
+            1.254053462546286e-05,
+            -9.086316785831714e-05,
+            0.0001834489605524234
+          ],
+          "position_m": [
+            -0.016380736289627364,
+            0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 3,
+          "world_impulse_on_box_ns": [
+            3.079125134424835e-05,
+            -1.254053462546286e-05,
+            0.00020238956307494873
+          ]
+        }
+      ],
+      "files": {
+        "contacts.csv": "98049b9a5e73bfeb2997070797bbf8743e644e8ef0e220dd03d59d19d2bc00d0",
+        "readback.json": "d622da52d3dc4a3f4c0af696986aa9fc34d17445a803d235f3ed5a43051784ac",
+        "solver.csv": "e3e8f48d0a744d78f4f8fa7346c3b164e417117386744deafbcd0692c87d7a9a",
+        "states.csv": "583ddef032f8639997b79cf734968299565952167f75bd61f2f73127cd5a8c9b"
+      },
+      "first_contact_problem_rows": 4,
+      "first_contact_solver_iterations": 7,
+      "first_contact_solver_order": 0,
+      "first_contact_step": 2,
+      "first_contact_time_s": 0.002,
+      "linear_momentum_change_ns": [
+        0.00017720221979400372,
+        -4.375618278001015e-07,
+        0.0005044857439093738
+      ],
+      "linear_momentum_residual_ns": [
+        2.710505431213761e-20,
+        1.7522994096323338e-20,
+        1.0842021724855044e-19
+      ],
+      "mirror_about_world_yz": false,
+      "slope_normal": [
+        0.573576436351046,
+        0.0,
+        0.8191520442889918
+      ],
+      "solver_order_mode": "backward",
+      "total_angular_impulse_n_nms": [
+        92.16032342138608,
+        24.56493095546099,
+        93.61224539075243
+      ],
+      "total_linear_impulse_ns": [
+        0.00017720221979400375,
+        -4.37561827800084e-07,
+        0.001132325743909374
+      ]
+    },
+    "order-forward": {
+      "angle_deg": 35.0,
+      "angular_impulse_about_normal_n_nms": -129.88586982911417,
+      "angular_momentum_change_n_nms": [
+        -79.09324404543898,
+        15.316088288071823,
+        -103.1796836244829
+      ],
+      "angular_momentum_residual_n_nms": [
+        -1.8661194619196304e-12,
+        1.5451733842490557e-12,
+        -3.970466940254533e-14
+      ],
+      "case": "sliding-d0.9-h0.001",
+      "contacts": [
+        {
+          "angular_impulse_n_nms": [
+            8353.00890817974,
+            -4432.408035651128,
+            -1709.1856631847647
+          ],
+          "local_impulse_ns": [
+            4.3305987435456304e-05,
+            -0.00021285629505020837,
+            0.00043443393463338595
+          ],
+          "position_m": [
+            0.016385345481932313,
+            0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 0,
+          "world_impulse_on_box_ns": [
+            7.481939882682186e-05,
+            -4.3305987435456304e-05,
+            0.00047795680083323374
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -6150.849572986012,
+            -3405.123625535667,
+            1360.0210519102789
+          ],
+          "local_impulse_ns": [
+            -3.9803936562792236e-05,
+            -0.00016049985424560723,
+            0.0003307237915769348
+          ],
+          "position_m": [
+            0.016385345481932313,
+            -0.02,
+            -0.01147314242261942
+          ],
+          "problem_index": 1,
+          "world_impulse_on_box_ns": [
+            5.8221590075830006e-05,
+            3.9803936562792236e-05,
+            0.0003629720043983104
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            -3985.260702336142,
+            5484.691451115744,
+            265.821008935839
+          ],
+          "local_impulse_ns": [
+            -1.2564077752208242e-05,
+            -9.084111268234556e-05,
+            0.00018341170958398635
+          ],
+          "position_m": [
+            -0.016380736289627364,
+            -0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 2,
+          "world_impulse_on_box_ns": [
+            3.0787951609005884e-05,
+            1.2564077752208242e-05,
+            0.0002023463985387649
+          ]
+        },
+        {
+          "angular_impulse_n_nms": [
+            1704.0081230969736,
+            2368.156298359124,
+            -19.836081285836265
+          ],
+          "local_impulse_ns": [
+            9.321926100509693e-06,
+            -3.8734580910651375e-05,
+            7.968101566991128e-05
+          ],
+          "position_m": [
+            -0.016380736289627364,
+            0.02,
+            0.011469915031422426
+          ],
+          "problem_index": 3,
+          "world_impulse_on_box_ns": [
+            1.3973641875142146e-05,
+            -9.321926100509693e-06,
+            8.74881097593137e-05
+          ]
+        }
+      ],
+      "files": {
+        "contacts.csv": "2508bf657f2c450a1bf59eef0993612c8888c7f89ea7fbec3e4d62ff26a05038",
+        "readback.json": "bac3b6251e91124a95870d12e443d921e6f519a0db936848137ec9c06221f1c4",
+        "solver.csv": "c0149f345ae47ffe1d359a00b83454c74bcd70548e3ca38ea2d5787b97eb8570",
+        "states.csv": "8546c2fdea03cfe8b90dc2f2eeaee4a66dfe3f1be979f9fafcad1f930b73559f"
+      },
+      "first_contact_problem_rows": 4,
+      "first_contact_solver_iterations": 5,
+      "first_contact_solver_order": 1,
+      "first_contact_step": 2,
+      "first_contact_time_s": 0.002,
+      "linear_momentum_change_ns": [
+        0.00017780258238679983,
+        -2.598992209655068e-07,
+        0.0005029233135296227
+      ],
+      "linear_momentum_residual_ns": [
+        5.421010862427522e-20,
+        -1.164670302474663e-20,
+        0.0
+      ],
+      "mirror_about_world_yz": false,
+      "slope_normal": [
+        0.573576436351046,
+        0.0,
+        0.8191520442889918
+      ],
+      "solver_order_mode": "forward",
+      "total_angular_impulse_n_nms": [
+        -79.09324404544084,
+        15.316088288073368,
+        -103.17968362448295
+      ],
+      "total_linear_impulse_ns": [
+        0.00017780258238679988,
+        -2.598992209655184e-07,
+        0.0011307633135296227
+      ]
+    }
+  },
+  "schema_version": 1,
+  "version": "2.16.0"
+}
