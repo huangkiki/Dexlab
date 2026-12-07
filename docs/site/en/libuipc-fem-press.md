@@ -16,7 +16,7 @@ The FEM state then receives a 1 mm vertex perturbation and `recover()` runs. The
 | --- | ---: | ---: | --- |
 | coarse mesh · 1 ms | 5.156 mm | 64.30 N | all steps valid |
 | coarse mesh · 0.5 ms | 5.658 mm | 64.65 N | all steps valid |
-| fine mesh · 1 ms | 5.603 mm | 29.10 N | all steps valid |
+| fine mesh · 1 ms | 5.603 mm | 29.10 N (original invalid object-range sum) | all steps valid |
 
 All three complete approach, compression, hold, unloading and separation. The settled window has **zero** contact rows, the final soft top returns within **1 mm** of its initial height, and the maximum soft/plate contact-gradient sum residual is `2.84×10⁻¹⁴ N`.
 
@@ -24,7 +24,9 @@ The batch contains four native scenarios (one support control and three compress
 
 ## Where it stops
 
-Halving the timestep changes peak displacement by **9.73%** and peak load by **0.54%**, inside the frozen 10%/20% bounds. The finer mesh changes displacement by **8.66%** but changes peak load by **54.74%**, above the frozen 20% bound.
+Halving the timestep changes peak displacement by **9.73%** and peak load by **0.54%**, inside the frozen 10%/20% bounds.
+
+**Object-range correction:** The original page assumed FEM gradient rows `0–N` and placed the plate after them without reading native object offsets. The actual `global_vertex_offset` is plate `0–7` and FEM starting at `8`. The table's `29.10 N` and the original `54.74%` comparison therefore mixed invalid vertex ranges. They remain as historical records, not object-load evidence. A rerun with the correct ranges gives a `mesh-2` peak normal load of **63.14 N**, and the adjacent `mesh-1 → mesh-2` change is **1.79%**, not `54.74%`. The old assets and failure records are unchanged. The overall "load is not mesh-converged" conclusion still holds because `mesh-2 → mesh-3` and `mesh-3 → mesh-4` change load by **175.54%** and **276.76%**. The full four-level series is in the [#439 convergence check](libuipc-fem-convergence.md).
 
 Therefore:
 
@@ -36,7 +38,7 @@ The built-in tetrahedralizer also produced near-zero-volume elements at a 4 cm t
 
 ## Interface boundary
 
-The follow-up [#439 convergence check](libuipc-fem-convergence.md) now verifies object ownership through native `global_vertex_offset`: plate 0–7 and FEM starting at 8. The earlier page's creation-order inference has been superseded; load magnitudes and the unresolved mesh-convergence conclusion are unchanged, while the new page is authoritative for object identity and sign.
+The follow-up [#439 convergence check](libuipc-fem-convergence.md) now verifies object ownership through native `global_vertex_offset`: plate 0–7 and FEM starting at 8. The correction above supersedes this page's earlier object-load assignment and adjacent comparison; the new page is authoritative for object identity, sign and the four-level convergence criterion.
 
 | Layer | Current state |
 | --- | --- |
