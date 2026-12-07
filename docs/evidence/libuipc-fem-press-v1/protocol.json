@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "status": "frozen-before-run",
+  "engine": "libuipc / pyuipc",
+  "package_version": "0.0.30",
+  "device": "cuda",
+  "precision": "float64",
+  "dt_s": 0.001,
+  "contact_resistance_pa": 10000000000.0,
+  "support": {
+    "steps": 500,
+    "cube_size_m": [0.1, 0.1, 0.1],
+    "initial_center_y_m": 0.0505,
+    "density_kg_m3": 1000.0,
+    "gravity_m_s2": [0.0, -9.81, 0.0],
+    "acceptance": {
+      "final_abs_velocity_y_m_s_max": 0.0001,
+      "contact_force_abs_error_n_max": 0.1,
+      "all_steps_valid": true
+    }
+  },
+  "press": {
+    "gravity_m_s2": [0.0, 0.0, 0.0],
+    "soft_size_m": [0.1, 0.1, 0.1],
+    "soft_center_y_m": 0.05,
+    "soft_density_kg_m3": 1000.0,
+    "soft_young_pa": 50000.0,
+    "soft_poisson_ratio": 0.45,
+    "fixed_bottom_y_m": 0.0,
+    "plate_size_m": [0.12, 0.02, 0.12],
+    "plate_density_kg_m3": 1000.0,
+    "plate_kappa_pa": 100000000.0,
+    "contact_friction": 0.5,
+    "contact_activation_distance_m": 0.001,
+    "reset_perturbation_m": 0.001,
+    "phases": {
+      "plate_start_y_m": 0.12,
+      "plate_touch_y_m": 0.11,
+      "plate_peak_y_m": 0.105,
+      "plate_separate_y_m": 0.115,
+      "approach_end_s": 0.5,
+      "compress_end_s": 0.75,
+      "hold_end_s": 0.85,
+      "unload_end_s": 1.1,
+      "separate_end_s": 1.2,
+      "settle_end_s": 1.4
+    },
+    "acceptance": {
+      "all_steps_valid": true,
+      "reset_max_abs_error_m_max": 1e-09,
+      "minimum_peak_soft_top_displacement_m": 0.004,
+      "peak_soft_contact_force_y_n_max": 0.0,
+      "peak_plate_contact_force_y_n_min": 0.0,
+      "peak_contact_action_reaction_abs_error_n_max": 1e-06,
+      "separation_contact_rows_max": 0,
+      "separation_soft_top_error_m_max": 0.001
+    }
+  },
+  "sensitivity": {
+    "fine_segments_per_edge": 2,
+    "acceptance": {
+      "peak_top_displacement_relative_difference_max": 0.1,
+      "peak_contact_force_relative_difference_max": 0.2
+    }
+  },
+  "non_goals": [
+    "real material calibration",
+    "finite actuator or torque-control qualification",
+    "contact-point impulse API",
+    "UniSim backend support",
+    "cross-engine ranking"
+  ]
+}

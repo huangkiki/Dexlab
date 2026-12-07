@@ -2,7 +2,7 @@
 
 [English](current-work.md) | [简体中文](current-work.zh-CN.md)
 
-**Updated 2026-11-11. Development follows question → scoring semantics → comparison → attribution → finding; scheduled development remains PAUSED.** This is the sole current entry for research selection and recovery. This update adopts design ordering; it launches no training or physics run and changes no queue labels, existing protocols, scientific thresholds or execution permissions. [Full workflow](autoresearch.md#research-loop)
+**Updated 2026-12-07. Development follows question → scoring semantics → comparison → attribution → finding; scheduled development remains PAUSED.** This is the sole current entry for research selection and recovery. This update adopts design ordering; it launches no training or physics run and changes no queue labels, existing protocols, scientific thresholds or execution permissions. [Full workflow](autoresearch.md#research-loop)
 
 ## Start from the findings
 
@@ -25,6 +25,7 @@ This is recovery priority and design ordering, not a serial dependency chain. Sc
 - **CHORD #282:** tissue-box first, then the two ARCTIC tasks with lawful data/licenses and runtime prerequisites. Finite training is not independent task success; unmerged candidates are not mainline results.
 - **Existing failures and evidence gaps:** retain AMP #259 recorder parity, RSS #247 provenance/raw gaps, LIBERO #181's full scope and #198's public interpretation, cutting #200's matched inputs and hardware #6's missing measurements. Missing hardware does not block independently justified numerical analysis.
 - **Delivered infrastructure:** attempt isolation #243, installation protection #245, author/pause admission #244, offline bundle #250, Wuji qualification #251 and SDF engineering #211 are delivered, not new backlog. Parent obligations for native SDF research, cloth, applicable engine coverage and UniSim migration remain open where unmet.
+- **libuipc candidate:** [#218](https://github.com/huangkiki/Dexlab/issues/218) now has a native `pyuipc 0.0.30` rigid-plate/FEM compression reference with a calibrated contact-gradient readback, initial checkpoint recovery, and coarse/fine mesh plus 1/0.5 ms runs. Displacement and timestep sensitivity are bounded, while the fine mesh still changes peak load by 54.7%. Route B therefore remains: keep the native reference and defer a UniSim backend. [#439](https://github.com/huangkiki/Dexlab/issues/439) owns mesh convergence, contact-time reset and point-level contact observability.
 - **Deferred expansion:** generative assets/worlds, the seven-task factory, a universal differentiable engine interface and larger task libraries. The browser claw machine remains a toy demonstration, not a mainline research result or automatic README milestone.
 
 Detailed acceptance, historical priorities and cumulative scope remain in the [November 3 main snapshot](https://github.com/huangkiki/Dexlab/blob/4c3dafc1cd96b90c09a36f0c178c6eeab9bd015b/docs/current-work.md) and each Issue. The snapshot is provenance, not a current dispatch order. This update closes no task and changes none of their scope or state.

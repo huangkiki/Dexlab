@@ -1,0 +1,144 @@
+{
+  "conclusion": "The kinematic compression, unloading, separation and initial checkpoint recovery all execute with native state and contact-gradient readback. Timestep sensitivity passes the frozen 10% displacement and 20% force checks. The two-segment-per-edge mesh changes peak contact force by more than 20%, so force convergence is not established.",
+  "engine": "libuipc",
+  "execution": {
+    "contact_resistance_pa": 10000000000.0,
+    "scenarios": 4,
+    "wall_time_s": 9.04330137099987
+  },
+  "overall_passed": false,
+  "package": "pyuipc 0.0.30",
+  "precision": "float64",
+  "press": {
+    "press": {
+      "all_steps_valid": true,
+      "checks": {
+        "action_reaction_closed": true,
+        "all_steps_valid": true,
+        "peak_displacement_reached": true,
+        "plate_force_points_up": true,
+        "recovered": true,
+        "reset_restored": true,
+        "separated": true,
+        "soft_force_points_down": true
+      },
+      "completed_steps": 1400,
+      "dt_s": 0.001,
+      "final_soft_top_error_m": 4.4036028504917946e-06,
+      "initial_soft_top_y_m": 0.1,
+      "maximum_action_reaction_residual_n": 2.842170943040401e-14,
+      "maximum_contact_energy_j": 3.711080009987108e-09,
+      "maximum_contact_rows": 54,
+      "maximum_plate_contact_force_y_n": 64.29672105687415,
+      "minimum_soft_contact_force_y_n": -64.29672105687416,
+      "passed": true,
+      "peak_soft_top_displacement_m": 0.005156227552357548,
+      "peak_soft_top_y_m": 0.09484377244764246,
+      "reset_max_abs_error_m": 0.0,
+      "separate_phase_contact_rows_max": 52,
+      "settle_contact_rows_max": 0,
+      "soft_segments_per_edge": 1,
+      "soft_tetrahedra": 6,
+      "soft_vertices": 8
+    },
+    "press-dt0005": {
+      "all_steps_valid": true,
+      "checks": {
+        "action_reaction_closed": true,
+        "all_steps_valid": true,
+        "peak_displacement_reached": true,
+        "plate_force_points_up": true,
+        "recovered": true,
+        "reset_restored": true,
+        "separated": true,
+        "soft_force_points_down": true
+      },
+      "completed_steps": 2800,
+      "dt_s": 0.0005,
+      "final_soft_top_error_m": 2.8330213380167724e-05,
+      "initial_soft_top_y_m": 0.1,
+      "maximum_action_reaction_residual_n": 2.842170943040401e-14,
+      "maximum_contact_energy_j": 6.786682112346062e-10,
+      "maximum_contact_rows": 54,
+      "maximum_plate_contact_force_y_n": 64.64635820438421,
+      "minimum_soft_contact_force_y_n": -64.64635820438421,
+      "passed": true,
+      "peak_soft_top_displacement_m": 0.00565790366279105,
+      "peak_soft_top_y_m": 0.09434209633720896,
+      "reset_max_abs_error_m": 0.0,
+      "separate_phase_contact_rows_max": 52,
+      "settle_contact_rows_max": 0,
+      "soft_segments_per_edge": 1,
+      "soft_tetrahedra": 6,
+      "soft_vertices": 8
+    },
+    "press-mesh2": {
+      "all_steps_valid": true,
+      "checks": {
+        "action_reaction_closed": true,
+        "all_steps_valid": true,
+        "peak_displacement_reached": true,
+        "plate_force_points_up": true,
+        "recovered": true,
+        "reset_restored": true,
+        "separated": true,
+        "soft_force_points_down": true
+      },
+      "completed_steps": 1400,
+      "dt_s": 0.001,
+      "final_soft_top_error_m": 3.6467981484600287e-07,
+      "initial_soft_top_y_m": 0.1,
+      "maximum_action_reaction_residual_n": 1.0658141036401503e-14,
+      "maximum_contact_energy_j": 1.968458006718214e-09,
+      "maximum_contact_rows": 97,
+      "maximum_plate_contact_force_y_n": 29.10390935547227,
+      "minimum_soft_contact_force_y_n": -29.10390935547226,
+      "passed": true,
+      "peak_soft_top_displacement_m": 0.005602662515846679,
+      "peak_soft_top_y_m": 0.09439733748415333,
+      "reset_max_abs_error_m": 0.0,
+      "separate_phase_contact_rows_max": 94,
+      "settle_contact_rows_max": 0,
+      "soft_segments_per_edge": 2,
+      "soft_tetrahedra": 48,
+      "soft_vertices": 27
+    }
+  },
+  "schema_version": 1,
+  "sensitivity": {
+    "press-dt0005": {
+      "checks": {
+        "peak_displacement_agrees": true,
+        "peak_force_agrees": true
+      },
+      "passed": true,
+      "peak_displacement_relative_difference": 0.09729518438419656,
+      "peak_force_relative_difference": 0.005437869019802386
+    },
+    "press-mesh2": {
+      "checks": {
+        "peak_displacement_agrees": true,
+        "peak_force_agrees": false
+      },
+      "passed": false,
+      "peak_displacement_relative_difference": 0.08658170318433886,
+      "peak_force_relative_difference": 0.5473500222549735
+    }
+  },
+  "support": {
+    "all_steps_valid": true,
+    "checks": {
+      "all_steps_valid": true,
+      "contact_force_matches_weight": true,
+      "settled": true
+    },
+    "contact_force_y_n": 9.809999999999599,
+    "contact_gradient_rows": 4,
+    "expected_weight_n": 9.81,
+    "final_center_y_m": 0.050843899362674846,
+    "final_velocity_y_m_s": 5.421010862427522e-17,
+    "gravity_m_s2": 9.81,
+    "mass_kg": 1.0,
+    "passed": true
+  }
+}

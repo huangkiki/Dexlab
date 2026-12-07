@@ -1,0 +1,87 @@
+{
+  "device": "cuda",
+  "engine": "libuipc",
+  "files": {
+    "failed-builtin-tetrahedralization.log": {
+      "bytes": 4345,
+      "sha256": "c16e2862fdf791edcaad8d461d1545160e9a45cf82ca63846d9d3add5aa21c5e"
+    },
+    "native-run.log": {
+      "bytes": 688,
+      "sha256": "15457972599078dff52de633f540dc26a22d35b5f9c110e6da3840bfe6b0bfc3"
+    },
+    "protocol.json": {
+      "bytes": 2122,
+      "sha256": "4debb4fb20a22344303102964325d6d1971400a3b0f487549b7c670c8f297add"
+    },
+    "run/analysis.json": {
+      "bytes": 5016,
+      "sha256": "a328f30bc70414e3bc39750b216a94ca798965283e34d708097d2c176a291cab"
+    },
+    "run/comparison.svg": {
+      "bytes": 72515,
+      "sha256": "020137d8b450eb8acb4c54ee412ee5d79c82e7e5904dab4253a6d360a246ebcb"
+    },
+    "run/press-dt0005/receipt.json": {
+      "bytes": 2973,
+      "sha256": "a4898885cbfa2635fe6dff333eb4a368641f33d64c67a8c341451d7a49306c33"
+    },
+    "run/press-dt0005/record.npz": {
+      "bytes": 286168,
+      "sha256": "48f34f0a95cd00fbee813f0ca7b06f810606d17d918f4f790832413f19283075"
+    },
+    "run/press-mesh2/receipt.json": {
+      "bytes": 2970,
+      "sha256": "6290a59bb35987e81b01daae71200cbffaf700cf70b8c6176d79cb26ddbf0d3d"
+    },
+    "run/press-mesh2/record.npz": {
+      "bytes": 486128,
+      "sha256": "f1361722acc9058f0b7d06962c915659a679b7b5202219c92783ce1e14f71e77"
+    },
+    "run/press/receipt.json": {
+      "bytes": 2964,
+      "sha256": "b8068011b6c6a79f8281e099e1f22c57726c863b1871477d251acecb62d23d78"
+    },
+    "run/press/record.npz": {
+      "bytes": 147711,
+      "sha256": "744ec2df8091379ff847973d792ab3d60319174f14c3904be91e8044f2a90ad9"
+    },
+    "run/receipt.json": {
+      "bytes": 13607,
+      "sha256": "d5f74a44654614bec222f4c7553356286abe6471a256de6b9c3e6a770027c277"
+    },
+    "run/support/receipt.json": {
+      "bytes": 2647,
+      "sha256": "674ed2af167739c01b10f93cbe057ec5cc142c4f0668c7608558c3df4e544434"
+    },
+    "run/support/record.npz": {
+      "bytes": 6928,
+      "sha256": "25f42d63a7ab9304955fe7692a883eb0d59dab31623b370b5ce92fb6f55bbf56"
+    },
+    "runtime.json": {
+      "bytes": 1329,
+      "sha256": "32d2ac5b5003e4e09a40c11991f345b0753aafbd799ee605f56517ee0efb55d9"
+    }
+  },
+  "package": "pyuipc 0.0.30",
+  "precision": "float64",
+  "result": {
+    "all_three_press_runs_completed": true,
+    "execution_wall_time_s": 9.04330137099987,
+    "follow_up_issue": 439,
+    "interpretation": "The displacement, recovery and momentum-like contact-gradient checks pass. Peak contact force does not agree between the coarse and two-segment meshes, so the measured force is not mesh-converged and cannot be promoted to a calibrated material or engine ranking result.",
+    "mesh_force_sensitivity_passed": false,
+    "overall_passed": false,
+    "support_control_passed": true,
+    "timestep_sensitivity_passed": true
+  },
+  "schema_version": 1,
+  "source": {
+    "analyzer": "demos/libuipc-fem-press/analyze.py",
+    "analyzer_sha256": "73e40cc9bbf714765d0c286f28c8809dad97df3d893e7169cec9677ec73ddc71",
+    "protocol": "docs/evidence/libuipc-fem-press-v1/protocol.json",
+    "protocol_sha256": "4debb4fb20a22344303102964325d6d1971400a3b0f487549b7c670c8f297add",
+    "runner": "demos/libuipc-fem-press/run.py",
+    "runner_sha256": "ea4d95448197a8c00e1cf90f08920c1ac212cae954f353086cc8701c09f8f579"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "all_steps_valid": true,
+  "completed_steps": 500,
+  "config": {
+    "cfl": {
+      "enable": 0
+    },
+    "collision_detection": {
+      "method": "info_stackless_bvh"
+    },
+    "contact": {
+      "adaptive": {
+        "init_kappa": 1000000000.0,
+        "kappa_eval_scale": 1e-16,
+        "max_kappa": 100000000000.0,
+        "min_kappa": 100000000.0
+      },
+      "al-ipc": {
+        "alpha_lower_bound": 1e-06,
+        "decay_factor": 0.3,
+        "mu_scale_abd": 100000.0,
+        "mu_scale_diag_norm": 0.1,
+        "mu_scale_fem": 50000000.0,
+        "mu_scale_mode": "per_vertex",
+        "toi_threshold": 0.1
+      },
+      "constitution": "ipc",
+      "d_hat": 0.001,
+      "d_hat_relative": 0.0,
+      "enable": 1,
+      "eps_velocity": 0.01,
+      "eps_velocity_relative": 0.0,
+      "friction": {
+        "enable": 1
+      }
+    },
+    "diff_sim": {
+      "enable": 0
+    },
+    "dt": 0.001,
+    "extras": {
+      "debug": {
+        "dump_linear_pcg": 0,
+        "dump_linear_system": 0,
+        "dump_mas_matrices": 0,
+        "dump_surface": 0
+      },
+      "strict_mode": {
+        "enable": 0
+      }
+    },
+    "gravity": [
+      [
+        0.0
+      ],
+      [
+        -9.81
+      ],
+      [
+        0.0
+      ]
+    ],
+    "integrator": {
+      "type": "bdf1"
+    },
+    "line_search": {
+      "cubic_refinement": 0,
+      "max_iter": 8,
+      "report_energy": 0
+    },
+    "linear_system": {
+      "check_interval": 5,
+      "fem_preconditioner": "diag",
+      "keep_preconditioner": 0,
+      "solver": "fused_pcg",
+      "tol_rate": 0.001,
+      "use_cuda_graph": 2
+    },
+    "newton": {
+      "ccd_tol": 1.0,
+      "max_iter": 1024,
+      "min_iter": 0,
+      "semi_implicit": {
+        "K_min": 6,
+        "beta_tol": 0.001,
+        "enable": 1
+      },
+      "transrate_tol": 0.1,
+      "use_adaptive_tol": 0,
+      "velocity_tol": 0.05,
+      "velocity_tol_relative": 0.0
+    },
+    "sanity_check": {
+      "enable": true,
+      "mode": "normal"
+    }
+  },
+  "contact_force_y_n": 9.809999999999599,
+  "contact_gradient_rows": 4,
+  "contact_gradient_scaled_y_n": -9.809999999999599,
+  "contact_resistance_pa": 10000000000.0,
+  "final_center_y_m": 0.050843899362674846,
+  "final_velocity_y_m_s": 5.421010862427522e-17,
+  "gravity_m_s2": 9.81,
+  "mass_kg": 1.0,
+  "mesh": {
+    "maximum_signed_volume_m3": 0.00016666666666666672,
+    "minimum_signed_volume_m3": 0.00016666666666666672,
+    "segments_per_edge": 1,
+    "tetrahedra": 6,
+    "vertices": 8,
+    "volume_m3": 0.0010000000000000002
+  },
+  "record_sha256": "25f42d63a7ab9304955fe7692a883eb0d59dab31623b370b5ce92fb6f55bbf56",
+  "scenario": "support-control"
+}
