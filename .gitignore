@@ -5,6 +5,7 @@ vendor/
 build/
 **/runs/
 *.log
+!docs/evidence/**/*.log
 MUJOCO_LOG.TXT
 dist/
 /web/node_modules

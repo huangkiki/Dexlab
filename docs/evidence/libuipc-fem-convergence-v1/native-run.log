@@ -1,0 +1,25 @@
+CUDA Backend Kernel Console Init Success!
+mesh-1 frame 500/1400
+mesh-1 frame 1000/1400
+CUDA Backend Kernel Console Init Success!
+mesh-2 frame 500/1400
+mesh-2 frame 1000/1400
+CUDA Backend Kernel Console Init Success!
+mesh-3 frame 500/1400
+mesh-3 frame 1000/1400
+CUDA Backend Kernel Console Init Success!
+mesh-4 frame 500/1400
+mesh-4 frame 1000/1400
+CUDA Backend Kernel Console Init Success!
+contact-reset-mesh-2 frame 500/800
+{
+  "output": "/home/robdog/Documents/Codex/2026-12-07/new-chat/work/libuipc-fem-convergence.U6ggRF/run",
+  "cases": {
+    "mesh-1": 1400,
+    "mesh-2": 1400,
+    "mesh-3": 1400,
+    "mesh-4": 1400,
+    "contact-reset-mesh-2": 800
+  },
+  "wall_time_s": 10.202500440000222
+}

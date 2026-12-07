@@ -1,0 +1,42 @@
+CUDA Backend Kernel Console Init Success!
+CUDA Backend Kernel Console Init Success!
+press frame 500/1400
+press frame 1000/1400
+CUDA Backend Kernel Console Init Success!
+press frame 500/2800
+press frame 1000/2800
+press frame 1500/2800
+press frame 2000/2800
+press frame 2500/2800
+CUDA Backend Kernel Console Init Success!
+Traceback (most recent call last):
+  File "/home/robdog/Dexlab/.autoresearch/worktrees/issue-218-libuipc-pilot/demos/libuipc-fem-press/run.py", line 516, in <module>
+    main()
+  File "/home/robdog/Dexlab/.autoresearch/worktrees/issue-218-libuipc-pilot/demos/libuipc-fem-press/run.py", line 490, in main
+    press[name] = run_press(
+                  ^^^^^^^^^^
+  File "/home/robdog/Dexlab/.autoresearch/worktrees/issue-218-libuipc-pilot/demos/libuipc-fem-press/run.py", line 285, in run_press
+    StableNeoHookean().apply_to(
+uipc._native.pyuipc.Exception: Assertion D > 0.0 failed. The determinant of the tetrahedron is non-positive (0), which means the tetrahedron is inverted. /project/src/geometry/compute_vertex_volume.cpp(29):
+Stack trace (most recent call first):
+#0  0x000078afa3f0537d in uipc::Exception::Exception(std::basic_string_view<char, std::char_traits<char> >) at /home/robdog/Documents/Codex/2026-11-26/new-chat-3/work/uipc-env/lib/python3.12/site-packages/uipc/_native/libuipc_core.so
+#1  0x000078afa44589ab at /home/robdog/Documents/Codex/2026-11-26/new-chat-3/work/uipc-env/lib/python3.12/site-packages/uipc/_native/libuipc_geometry.so
+#2  0x000078afa50237d4 in uipc::constitution::FiniteElementConstitution::apply_to(uipc::geometry::SimplicialComplex&, double, double) const at /home/robdog/Documents/Codex/2026-11-26/new-chat-3/work/uipc-env/lib/python3.12/site-packages/uipc/_native/libuipc_constitution.so
+#3  0x000078afa503b9df in uipc::constitution::StableNeoHookean::apply_to(uipc::geometry::SimplicialComplex&, uipc::constitution::ElasticModuli const&, double) const at /home/robdog/Documents/Codex/2026-11-26/new-chat-3/work/uipc-env/lib/python3.12/site-packages/uipc/_native/libuipc_constitution.so
+#4  0x000078afa4da504a at /home/robdog/Documents/Codex/2026-11-26/new-chat-3/work/uipc-env/lib/python3.12/site-packages/uipc/_native/pyuipc.cpython-312-x86_64-linux-gnu.so
+#5  0x000078afa4ca69c9 at /home/robdog/Documents/Codex/2026-11-26/new-chat-3/work/uipc-env/lib/python3.12/site-packages/uipc/_native/pyuipc.cpython-312-x86_64-linux-gnu.so
+#6  0x0000000001604926 in cfunction_vectorcall_FASTCALL_KEYWORDS.llvm.15270037755719012624 at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#7  0x0000000001613a42 in _PyEval_EvalFrameDefault at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#8  0x0000000001689161 in PyEval_EvalCode at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#9  0x00000000016b1281 in run_mod.llvm.14747683420097506429 at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#10 0x00000000017bd752 in pyrun_file at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#11 0x00000000017bd4d7 in _PyRun_SimpleFileObject at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#12 0x00000000017bd38f in _PyRun_AnyFileObject at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#13 0x00000000017bd2c9 in pymain_run_file_obj at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#14 0x00000000017bd1dd in pymain_run_file at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#15 0x0000000001721cba in Py_RunMain at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#16 0x000000000174d6b9 in pymain_main.llvm.16570872395403237464 at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#17 0x000000000174d4ac in main at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12
+#18 0x000078aff8829d8f in __libc_start_call_main at ./csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+#19 0x000078aff8829e3f in __libc_start_main_impl at ./csu/../csu/libc-start.c:392:3
+#20 0x00000000017a186c in _start at /home/robdog/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/bin/python3.12

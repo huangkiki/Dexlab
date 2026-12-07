@@ -4,11 +4,9 @@
 
 ```{raw} html
 <figure>
-  <video width="960" height="600" style="display:block;width:100%;height:auto" controls playsinline preload="none"
-         poster="_static/garment-fold/ovrtx/poster.webp" aria-label="MuJoCo 记录的 T 恤下摆抬起、翻过折线，最后松手停稳。">
-    <source src="_static/garment-fold/ovrtx/replay.mp4" type="video/mp4">
-    <a href="_static/garment-fold/ovrtx/poster.webp">查看静帧</a>
-  </video>
+  <a href="_static/garment-fold/ovrtx/replay.mp4" aria-label="MuJoCo 记录的 T 恤下摆抬起、翻过折线，最后松手停稳。">
+    <img src="_static/garment-fold/ovrtx/replay.gif" width="960" height="600" loading="lazy" alt="MuJoCo 记录的 T 恤下摆抬起、翻过折线，最后松手停稳。">
+  </a>
   <figcaption>MuJoCo 4.0.1 的 4.5 秒原始动作。圆领、接缝和褶皱是跟随原始三角网格的展示层。各引擎的评分按 217 个原始顶点计算。 OVRTX · <a href="_static/garment-fold/ovrtx/provenance.json">渲染与逐帧记录</a></figcaption>
 </figure>
 ```

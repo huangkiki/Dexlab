@@ -4,11 +4,9 @@ Bring the hem over the chest, then release it and let both layers settle in alig
 
 ```{raw} html
 <figure>
-  <video width="960" height="600" style="display:block;width:100%;height:auto" controls playsinline preload="none"
-         poster="_static/garment-fold/ovrtx/poster.webp" aria-label="The MuJoCo replay shows the T-shirt hem lifting, crossing the fold line, and settling after release.">
-    <source src="_static/garment-fold/ovrtx/replay.mp4" type="video/mp4">
-    <a href="_static/garment-fold/ovrtx/poster.webp">Open the still</a>
-  </video>
+  <a href="_static/garment-fold/ovrtx/replay.mp4" aria-label="The MuJoCo replay shows the T-shirt hem lifting, crossing the fold line, and settling after release.">
+    <img src="_static/garment-fold/ovrtx/replay.gif" width="960" height="600" loading="lazy" alt="The MuJoCo replay shows the T-shirt hem lifting, crossing the fold line, and settling after release.">
+  </a>
   <figcaption>The 4.5-second MuJoCo 4.0.1 run. The collar, seams, and fine creases appear on a display mesh bound to the recorded triangles. All engines are scored using the 217 original vertices. OVRTX · <a href="_static/garment-fold/ovrtx/provenance.json">Renderer and frame map</a></figcaption>
 </figure>
 ```
