@@ -12,7 +12,8 @@ from run_cloth import configure_phase
 
 class PhaseConfigurationTests(unittest.TestCase):
     def model(self, timestep):
-        integrator = 'discrete' if hasattr(mujoco.MjModel, 'efm0_L') else 'implicitfast'
+        integrator = ('discrete' if hasattr(mujoco.mjtIntegrator, 'mjINT_DISCRETE')
+                      else 'implicitfast')
         return mujoco.MjModel.from_xml_string(f'''
           <mujoco><option timestep="{timestep}" integrator="{integrator}"
             solver="CG" iterations="100" jacobian="sparse"/>
