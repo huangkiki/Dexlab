@@ -1,5 +1,6 @@
 """Concept atlas source and generated-page regression tests."""
 
+import html
 import re
 import tempfile
 import unittest
@@ -15,6 +16,7 @@ from scripts.concept_atlas import (
     prepare_concept_pages,
     render_dialog,
     render_field,
+    render_homepage_distillations,
     synthesis_updated_map,
 )
 
@@ -192,6 +194,29 @@ class ConceptAtlasTests(unittest.TestCase):
                 self.assertIn(f"[{article['name'][language]}]({target})", document)
                 self.assertIn(article["updated"], document)
             self.assertNotIn("cloth-comparison.md", document)
+
+    def test_homepage_distillation_index_groups_every_article_by_taxonomy(self):
+        for language in ("zh", "en"):
+            groups = distillation_groups(self.atlas, language)
+            rendered = render_homepage_distillations(groups, language)
+            self.assertEqual(
+                rendered.count('class="concept-distillation-topic"'),
+                len(groups),
+            )
+            self.assertEqual(
+                rendered.count('class="concept-distillation-link"'),
+                sum(len(articles) for _, _, articles in groups),
+            )
+            for anchor, title, articles in groups:
+                self.assertIn(
+                    f'href="distillation.html#{anchor}"',
+                    rendered,
+                )
+                self.assertIn(html.escape(title), rendered)
+                for article in articles:
+                    self.assertIn(html.escape(article["name"][language]), rendered)
+                    self.assertIn(f'href="{article["href"]}"', rendered)
+            self.assertIn('href="distillation.html"', rendered)
 
     def test_blog_and_synthesis_pages_expose_latest_update_date(self):
         updated_map = synthesis_updated_map(self.atlas)

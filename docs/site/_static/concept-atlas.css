@@ -265,6 +265,82 @@ body[data-reader-page^="concepts/"] {
   transform: translateX(3px);
 }
 
+.concept-distillations {
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ink, #282b26);
+}
+
+.concept-distillations-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 18px;
+}
+
+.concept-distillations-head h2 {
+  margin: 0;
+  color: var(--ink, #282b26);
+  font: 400 clamp(1.8rem, 3vw, 2.35rem)/1.2 var(--serif, Georgia, serif);
+  letter-spacing: -.025em;
+}
+
+.concept-distillations-head a {
+  color: var(--accent, #4f664c);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+.concept-distillation-topics {
+  columns: 2;
+  column-gap: 44px;
+}
+
+.concept-distillation-topic {
+  break-inside: avoid;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--rule, #dcded4);
+}
+
+.concept-distillation-topic h3 {
+  margin: 0 0 8px;
+  font: 600 14px/1.45 var(--sans, Arial, sans-serif);
+}
+
+.concept-distillation-topic h3 a {
+  color: var(--accent, #4f664c);
+  text-decoration: none;
+}
+
+.concept-distillation-topic ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.concept-distillation-link {
+  display: block;
+  padding: 7px 0;
+  color: var(--ink, #282b26);
+  font: 400 17px/1.5 var(--serif, Georgia, serif);
+  text-decoration: none;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.concept-distillation-topic h3 a:hover,
+.concept-distillation-topic h3 a:focus-visible,
+.concept-distillation-link:hover,
+.concept-distillation-link:focus-visible {
+  color: var(--accent, #4f664c);
+  text-decoration: underline;
+  text-decoration-color: var(--accent, #4f664c);
+  text-underline-offset: .18em;
+}
+
 .concept-dialog {
   width: 100vw;
   max-width: none;
@@ -609,6 +685,10 @@ body[data-reader-page^="concepts/"] .lesson-article code {
 
   .concept-topics-head a {
     justify-self: start;
+  }
+
+  .concept-distillation-topics {
+    columns: 1;
   }
 
   .concept-dialog-shell {

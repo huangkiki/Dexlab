@@ -462,6 +462,43 @@ def distillation_markdown(groups, language):
     return "\n".join(lines)
 
 
+def render_homepage_distillations(groups, language):
+    """Render the taxonomy-grouped distillation titles shown on the homepage."""
+    article_count = sum(len(articles) for _, _, articles in groups)
+    topic_sections = []
+    for anchor, title, articles in groups:
+        article_links = "".join(
+            '<li><a class="concept-distillation-link" '
+            f'href="{html.escape(article["href"], quote=True)}">'
+            f'{html.escape(article["name"][language])}</a></li>'
+            for article in articles
+        )
+        topic_sections.append(
+            '<section class="concept-distillation-topic">'
+            '<h3>'
+            f'<a href="distillation.html#{html.escape(anchor, quote=True)}">'
+            f"{html.escape(title)}</a></h3>"
+            f"<ul>{article_links}</ul>"
+            "</section>"
+        )
+    heading = "蒸馏文章" if language == "zh" else "Research distillations"
+    index_label = (
+        f"全部 {article_count} 篇 →"
+        if language == "zh"
+        else f"All {article_count} articles →"
+    )
+    return (
+        '<section class="concept-distillations" '
+        'aria-labelledby="home-distillations-title">'
+        '<header class="concept-distillations-head">'
+        f'<h2 id="home-distillations-title">{heading}</h2>'
+        f'<a href="distillation.html">{index_label}</a>'
+        "</header>"
+        f'<div class="concept-distillation-topics">{"".join(topic_sections)}</div>'
+        "</section>"
+    )
+
+
 def chinese_search_terms(atlas):
     """Extract Chinese domain phrases from the concept atlas for jieba.
 
@@ -626,7 +663,9 @@ def render_field(atlas, language):
         f'<a href="distillation.html">{html.escape(distillation_cta)}</a>'
         '</header>'
         f'<div class="concept-topics-grid">{"".join(topic_links)}</div>'
-        "</section></div>"
+        "</section>"
+        f'{render_homepage_distillations(distillation_groups(atlas, language), language)}'
+        "</div>"
     )
 
 
