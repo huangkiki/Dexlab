@@ -1,0 +1,225 @@
+{
+  "adjacent_refinement": {
+    "mesh-1->mesh-2": {
+      "checks": {
+        "peak_displacement_agrees": true,
+        "peak_normal_load_agrees": true
+      },
+      "passed": true,
+      "peak_displacement_relative_difference": 0.08658170286454646,
+      "peak_normal_load_relative_difference": 0.01793528087447535
+    },
+    "mesh-2->mesh-3": {
+      "checks": {
+        "peak_displacement_agrees": true,
+        "peak_normal_load_agrees": false
+      },
+      "passed": false,
+      "peak_displacement_relative_difference": 0.015498867727557082,
+      "peak_normal_load_relative_difference": 1.7553750530140644
+    },
+    "mesh-3->mesh-4": {
+      "checks": {
+        "peak_displacement_agrees": true,
+        "peak_normal_load_agrees": false
+      },
+      "passed": false,
+      "peak_displacement_relative_difference": 0.008043726522082491,
+      "peak_normal_load_relative_difference": 2.767638314028086
+    }
+  },
+  "conclusion": "Documented global vertex offsets map plate and FEM gradient rows without creation-order assumptions. The initial 1\u21922 refinement changes load by less than 20%, but 2\u21923 changes it by more than 100%; the load is not mesh-qualified. Contact-time dump/recover restores transform, velocity and FEM state within the frozen tolerance. Point impulses remain unavailable.",
+  "contact_identity": {
+    "field": "uipc.builtin.global_vertex_offset",
+    "normal_and_friction_gradients_separated": true,
+    "observed_partitions": {
+      "mesh-1": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          16
+        ]
+      },
+      "mesh-2": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          35
+        ]
+      },
+      "mesh-3": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          72
+        ]
+      },
+      "mesh-4": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          133
+        ]
+      }
+    },
+    "point_impulse_available": false
+  },
+  "contact_reset": {
+    "checkpoint_frame": 800,
+    "checks": {
+      "plate_transform_restored": true,
+      "plate_velocity_restored": true,
+      "soft_position_restored": true,
+      "soft_velocity_restored": true
+    },
+    "contact_rows_at_checkpoint": {
+      "friction": {
+        "EE+F": 0,
+        "PE+F": 0,
+        "PH+F": 0,
+        "PP+F": 0,
+        "PT+F": 0
+      },
+      "normal": {
+        "EE+N": 24,
+        "PE+N": 33,
+        "PH+N": 0,
+        "PP+N": 0,
+        "PT+N": 36
+      }
+    },
+    "passed": true,
+    "plate_transform_max_abs_error": 0.0,
+    "plate_velocity_max_abs_error": 0.0,
+    "soft_position_max_abs_error_m": 0.0,
+    "soft_velocity_max_abs_error_m_s": 0.0,
+    "solver_history_restored": null
+  },
+  "engine": "libuipc",
+  "evaluation_complete": true,
+  "execution": {
+    "scenarios": 5,
+    "wall_time_budget_s": 180.0,
+    "wall_time_s": 10.202500440000222
+  },
+  "first_divergence": "mesh-2->mesh-3",
+  "mesh_load_qualified": false,
+  "meshes": {
+    "mesh-1": {
+      "all_steps_valid": true,
+      "completed_steps": 1400,
+      "maximum_action_reaction_residual_n": 2.1316282072803006e-14,
+      "maximum_friction_contact_rows": 0,
+      "maximum_friction_load_n": 0.0,
+      "maximum_normal_contact_energy_j": 3.711080006634345e-09,
+      "maximum_normal_contact_rows": 54,
+      "peak_normal_load_n": 64.29672088773464,
+      "peak_soft_top_displacement_m": 0.005156227554661552,
+      "segments_per_edge": 1,
+      "settle_contact_rows_max": 0,
+      "soft_tetrahedra": 6,
+      "soft_vertices": 8,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          16
+        ]
+      }
+    },
+    "mesh-2": {
+      "all_steps_valid": true,
+      "completed_steps": 1400,
+      "maximum_action_reaction_residual_n": 2.842170943040401e-14,
+      "maximum_friction_contact_rows": 0,
+      "maximum_friction_load_n": 0.0,
+      "maximum_normal_contact_energy_j": 1.9684580063439424e-09,
+      "maximum_normal_contact_rows": 97,
+      "peak_normal_load_n": 63.14354113930537,
+      "peak_soft_top_displacement_m": 0.005602662516701246,
+      "segments_per_edge": 2,
+      "settle_contact_rows_max": 0,
+      "soft_tetrahedra": 48,
+      "soft_vertices": 27,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          35
+        ]
+      }
+    },
+    "mesh-3": {
+      "all_steps_valid": true,
+      "completed_steps": 1400,
+      "maximum_action_reaction_residual_n": 5.684341886080802e-14,
+      "maximum_friction_contact_rows": 0,
+      "maximum_friction_load_n": 0.0,
+      "maximum_normal_contact_energy_j": 2.6740736258466363e-09,
+      "maximum_normal_contact_rows": 148,
+      "peak_normal_load_n": 173.9841380142093,
+      "peak_soft_top_displacement_m": 0.00568949744196974,
+      "segments_per_edge": 3,
+      "settle_contact_rows_max": 0,
+      "soft_tetrahedra": 162,
+      "soft_vertices": 64,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          72
+        ]
+      }
+    },
+    "mesh-4": {
+      "all_steps_valid": true,
+      "completed_steps": 1400,
+      "maximum_action_reaction_residual_n": 1.7053025658242404e-13,
+      "maximum_friction_contact_rows": 0,
+      "maximum_friction_load_n": 0.0,
+      "maximum_normal_contact_energy_j": 9.928742416972623e-09,
+      "maximum_normal_contact_rows": 207,
+      "peak_normal_load_n": 655.5093044154853,
+      "peak_soft_top_displacement_m": 0.005735262203441033,
+      "segments_per_edge": 4,
+      "settle_contact_rows_max": 0,
+      "soft_tetrahedra": 384,
+      "soft_vertices": 125,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          133
+        ]
+      }
+    }
+  },
+  "overall_passed": false,
+  "package": "pyuipc 0.0.30",
+  "precision": "float64",
+  "schema_version": 1
+}

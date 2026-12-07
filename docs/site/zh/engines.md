@@ -24,7 +24,7 @@ Uranus 生成式环境后端 <uranus-backend>
 | [Bullet Physics](bullet-learning/index.md) | Bullet C++ SDK，课程走 PyBullet CPU `DIRECT` | 显式步进，读回法向力、位姿和关节状态。 | [斜面原生实跑](incline-extension.md)与课程落地对照。 |
 | SOFA | 26.06.00 | 刚体有向盒与约束接触。 | [斜面原生实跑](incline-extension.md) |
 | RaiSim | 2.16.0 · CPU FP64 | 显式步进，读接触坐标系、冲量和作用对象。 | [斜面九例](raisim-incline.md) · [Bumi 动作模仿](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.zh-CN.md) |
-| libuipc | 0.0.30 · CUDA FP64 · ABD/FEM | IPC 接触能量、接触梯度、FEM 节点和 ABD 状态。 | [刚体–FEM 压缩 pilot](libuipc-fem-press.md) · [折衣实测](garment-fold.md) |
+| libuipc | 0.0.30 · CUDA FP64 · ABD/FEM | IPC 接触能量、接触梯度、FEM 节点和 ABD 状态。 | [刚体–FEM 压缩 pilot](libuipc-fem-press.md) · [1–4 级网格收敛检查](libuipc-fem-convergence.md) · [折衣实测](garment-fold.md) |
 
 引擎准入和正式任务覆盖见[评测矩阵](coverage.md)。比较时先对齐单位、碰撞形状和观测时间。Chaos 的碰撞事件冲量与 Bullet 的逐步法向力各有自己的时间归属。
 

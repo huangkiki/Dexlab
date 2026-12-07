@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "frozen-before-run",
+  "engine": "libuipc / pyuipc",
+  "package_version": "0.0.30",
+  "device": "cuda",
+  "precision": "float64",
+  "dt_s": 0.001,
+  "contact_resistance_pa": 10000000000.0,
+  "segments": [1, 2, 3, 4],
+  "press": {
+    "gravity_m_s2": [0.0, 0.0, 0.0],
+    "soft_size_m": [0.1, 0.1, 0.1],
+    "soft_center_y_m": 0.05,
+    "soft_density_kg_m3": 1000.0,
+    "soft_young_pa": 50000.0,
+    "soft_poisson_ratio": 0.45,
+    "fixed_bottom_y_m": 0.0,
+    "plate_size_m": [0.12, 0.02, 0.12],
+    "plate_density_kg_m3": 1000.0,
+    "plate_kappa_pa": 100000000.0,
+    "contact_friction": 0.5,
+    "contact_activation_distance_m": 0.001,
+    "phases": {
+      "plate_start_y_m": 0.12,
+      "plate_touch_y_m": 0.11,
+      "plate_peak_y_m": 0.105,
+      "plate_separate_y_m": 0.115,
+      "approach_end_s": 0.5,
+      "compress_end_s": 0.75,
+      "hold_end_s": 0.85,
+      "unload_end_s": 1.1,
+      "separate_end_s": 1.2,
+      "settle_end_s": 1.4
+    }
+  },
+  "convergence": {
+    "adjacent_peak_displacement_relative_difference_max": 0.1,
+    "adjacent_peak_normal_force_relative_difference_max": 0.2,
+    "rule": "Every adjacent mesh pair must satisfy both bounds. A single failure makes the load unresolved over the tested range."
+  },
+  "contact_reset": {
+    "segments": 2,
+    "checkpoint_frame": 800,
+    "soft_perturbation_m": 0.001,
+    "plate_perturbation_m": 0.001,
+    "acceptance": {
+      "plate_transform_max_abs_error_max": 1e-09,
+      "plate_velocity_max_abs_error_max": 1e-09,
+      "soft_position_max_abs_error_m_max": 1e-09,
+      "soft_velocity_max_abs_error_m_s_max": 1e-09
+    }
+  },
+  "resource_budget": {
+    "scenarios": 5,
+    "simulation_steps": 6400,
+    "wall_time_s_max": 180.0,
+    "no_training": true,
+    "no_rendering": true
+  },
+  "non_goals": [
+    "real material calibration",
+    "finite actuator or torque-control qualification",
+    "contact-point impulse API",
+    "UniSim backend support",
+    "cross-engine ranking"
+  ]
+}

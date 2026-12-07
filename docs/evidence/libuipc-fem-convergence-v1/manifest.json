@@ -1,0 +1,89 @@
+{
+  "device": "cuda",
+  "engine": "libuipc",
+  "files": {
+    "native-run.log": {
+      "bytes": 699,
+      "sha256": "3ab015fb35771978e2796f4af1afa5f314993766780b5ea60c75e4a5d4a93b40"
+    },
+    "protocol.json": {
+      "bytes": 2008,
+      "sha256": "b2819972bd9491927621eb95a528fbaaebc3bf214c1e4fc7fc394b6bd1a7bf2b"
+    },
+    "run/analysis.json": {
+      "bytes": 6029,
+      "sha256": "96e6fc1c16dce70f545aef85253740d79ed80d6ecc8bdc1b4db2908c1a5be1cc"
+    },
+    "run/comparison.svg": {
+      "bytes": 76918,
+      "sha256": "a80b47a107dd859e5d65a862f4dfa3274c1d64958c1d72dd8b7bddb156d69c1b"
+    },
+    "run/contact-reset-mesh-2/receipt.json": {
+      "bytes": 3418,
+      "sha256": "eff8b086881ac3224c62849f9d479f998df23842e164351bea1a29509f808362"
+    },
+    "run/contact-reset-mesh-2/record.npz": {
+      "bytes": 221595,
+      "sha256": "977b395b9b71ab1fa6e712dd616ce96e68e85d4df3b398f648861487bd80f517"
+    },
+    "run/mesh-1/receipt.json": {
+      "bytes": 2880,
+      "sha256": "fae5e43ca5ee72c285090fbe8982f3ae9f377c74da379be841838e264aa06f96"
+    },
+    "run/mesh-1/record.npz": {
+      "bytes": 148767,
+      "sha256": "540438f23e0d544ce1d559a136856c4eadfa6cb3ed72bb3c539fe11be0bcb3d1"
+    },
+    "run/mesh-2/receipt.json": {
+      "bytes": 2881,
+      "sha256": "2e298fa73446295d8ca677f2b99315d9ede63a11a925b8a61e4da3b8e3987cf6"
+    },
+    "run/mesh-2/record.npz": {
+      "bytes": 487238,
+      "sha256": "a42c6f976797b7d6fec32864017efe21dd0b2569c7023c61694321d329c3c353"
+    },
+    "run/mesh-3/receipt.json": {
+      "bytes": 2867,
+      "sha256": "c4b9063335bf0128a5cd9061fd6150ae34a7578b851cddea106d74f77f634405"
+    },
+    "run/mesh-3/record.npz": {
+      "bytes": 1038504,
+      "sha256": "75890813fad4931e7205bf8e31225a2eefcd32444a83a837c4b6c00fb8c35e5c"
+    },
+    "run/mesh-4/receipt.json": {
+      "bytes": 2869,
+      "sha256": "9a4d494df1edfa32a049dee5188c772af549ffc3a63489ea41f1c9d42616b589"
+    },
+    "run/mesh-4/record.npz": {
+      "bytes": 2292582,
+      "sha256": "c980491c8f504d1d62aee84433700da5c0ab73825101cc2a23e5e31e4d7639d9"
+    },
+    "run/receipt.json": {
+      "bytes": 17984,
+      "sha256": "4985a8a1e013a0696023960ffaa3540152ddb3c54228e2f7df63cde431171505"
+    },
+    "runtime.json": {
+      "bytes": 1329,
+      "sha256": "32d2ac5b5003e4e09a40c11991f345b0753aafbd799ee605f56517ee0efb55d9"
+    }
+  },
+  "package": "pyuipc 0.0.30",
+  "precision": "float64",
+  "result": {
+    "contact_reset_passed": true,
+    "evaluation_complete": true,
+    "first_divergence": "mesh-2->mesh-3",
+    "mesh_load_qualified": false,
+    "overall_passed": false,
+    "point_impulse_available": false
+  },
+  "schema_version": 1,
+  "source": {
+    "analyzer": "demos/libuipc-fem-press/analyze_convergence.py",
+    "analyzer_sha256": "5f4004a466b0d0769a2853016c4270977f6b9032772440fa3ae383b4aec1edd9",
+    "protocol": "docs/evidence/libuipc-fem-convergence-v1/protocol.json",
+    "protocol_sha256": "b2819972bd9491927621eb95a528fbaaebc3bf214c1e4fc7fc394b6bd1a7bf2b",
+    "runner": "demos/libuipc-fem-press/convergence.py",
+    "runner_sha256": "1f01df0daeb4530afa17c79f870f52ed9a09f6174ab0607273bf85fde8942ada"
+  }
+}

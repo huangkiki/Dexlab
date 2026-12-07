@@ -1,0 +1,694 @@
+{
+  "cases": {
+    "contact-reset-mesh-2": {
+      "all_steps_valid": true,
+      "completed_steps": 800,
+      "config": {
+        "cfl": {
+          "enable": 0
+        },
+        "collision_detection": {
+          "method": "info_stackless_bvh"
+        },
+        "contact": {
+          "adaptive": {
+            "init_kappa": 1000000000.0,
+            "kappa_eval_scale": 1e-16,
+            "max_kappa": 100000000000.0,
+            "min_kappa": 100000000.0
+          },
+          "al-ipc": {
+            "alpha_lower_bound": 1e-06,
+            "decay_factor": 0.3,
+            "mu_scale_abd": 100000.0,
+            "mu_scale_diag_norm": 0.1,
+            "mu_scale_fem": 50000000.0,
+            "mu_scale_mode": "per_vertex",
+            "toi_threshold": 0.1
+          },
+          "constitution": "ipc",
+          "d_hat": 0.001,
+          "d_hat_relative": 0.0,
+          "enable": 1,
+          "eps_velocity": 0.01,
+          "eps_velocity_relative": 0.0,
+          "friction": {
+            "enable": 1
+          }
+        },
+        "diff_sim": {
+          "enable": 0
+        },
+        "dt": 0.001,
+        "extras": {
+          "debug": {
+            "dump_linear_pcg": 0,
+            "dump_linear_system": 0,
+            "dump_mas_matrices": 0,
+            "dump_surface": 0
+          },
+          "strict_mode": {
+            "enable": 0
+          }
+        },
+        "gravity": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "integrator": {
+          "type": "bdf1"
+        },
+        "line_search": {
+          "cubic_refinement": 0,
+          "max_iter": 8,
+          "report_energy": 0
+        },
+        "linear_system": {
+          "check_interval": 5,
+          "fem_preconditioner": "diag",
+          "keep_preconditioner": 0,
+          "solver": "fused_pcg",
+          "tol_rate": 0.001,
+          "use_cuda_graph": 2
+        },
+        "newton": {
+          "ccd_tol": 1.0,
+          "max_iter": 1024,
+          "min_iter": 0,
+          "semi_implicit": {
+            "K_min": 6,
+            "beta_tol": 0.001,
+            "enable": 1
+          },
+          "transrate_tol": 0.1,
+          "use_adaptive_tol": 0,
+          "velocity_tol": 0.05,
+          "velocity_tol_relative": 0.0
+        },
+        "sanity_check": {
+          "enable": true,
+          "mode": "normal"
+        }
+      },
+      "contact_identity_field": "uipc.builtin.global_vertex_offset",
+      "contact_reset": {
+        "checkpoint_frame": 800,
+        "contact_rows_at_checkpoint": {
+          "friction": {
+            "EE+F": 0,
+            "PE+F": 0,
+            "PH+F": 0,
+            "PP+F": 0,
+            "PT+F": 0
+          },
+          "normal": {
+            "EE+N": 24,
+            "PE+N": 33,
+            "PH+N": 0,
+            "PP+N": 0,
+            "PT+N": 36
+          }
+        },
+        "plate_transform_max_abs_error": 0.0,
+        "plate_velocity_max_abs_error": 0.0,
+        "soft_position_max_abs_error_m": 0.0,
+        "soft_velocity_max_abs_error_m_s": 0.0,
+        "solver_history_restored": null
+      },
+      "plate_mesh": {
+        "maximum_signed_volume_m3": 4.8e-05,
+        "minimum_signed_volume_m3": 4.7999999999999994e-05,
+        "segments_per_edge": 1,
+        "tetrahedra": 6,
+        "vertices": 8,
+        "volume_m3": 0.00028799999999999995
+      },
+      "plate_vertex_count": 8,
+      "point_impulse_available": false,
+      "record_sha256": "977b395b9b71ab1fa6e712dd616ce96e68e85d4df3b398f648861487bd80f517",
+      "scenario": "contact-reset-mesh-2",
+      "segments_per_edge": 2,
+      "soft_mesh": {
+        "maximum_signed_volume_m3": 2.083333333333334e-05,
+        "minimum_signed_volume_m3": 2.083333333333334e-05,
+        "segments_per_edge": 2,
+        "tetrahedra": 48,
+        "vertices": 27,
+        "volume_m3": 0.0010000000000000002
+      },
+      "soft_vertex_count": 27,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          35
+        ]
+      }
+    },
+    "mesh-1": {
+      "all_steps_valid": true,
+      "completed_steps": 1400,
+      "config": {
+        "cfl": {
+          "enable": 0
+        },
+        "collision_detection": {
+          "method": "info_stackless_bvh"
+        },
+        "contact": {
+          "adaptive": {
+            "init_kappa": 1000000000.0,
+            "kappa_eval_scale": 1e-16,
+            "max_kappa": 100000000000.0,
+            "min_kappa": 100000000.0
+          },
+          "al-ipc": {
+            "alpha_lower_bound": 1e-06,
+            "decay_factor": 0.3,
+            "mu_scale_abd": 100000.0,
+            "mu_scale_diag_norm": 0.1,
+            "mu_scale_fem": 50000000.0,
+            "mu_scale_mode": "per_vertex",
+            "toi_threshold": 0.1
+          },
+          "constitution": "ipc",
+          "d_hat": 0.001,
+          "d_hat_relative": 0.0,
+          "enable": 1,
+          "eps_velocity": 0.01,
+          "eps_velocity_relative": 0.0,
+          "friction": {
+            "enable": 1
+          }
+        },
+        "diff_sim": {
+          "enable": 0
+        },
+        "dt": 0.001,
+        "extras": {
+          "debug": {
+            "dump_linear_pcg": 0,
+            "dump_linear_system": 0,
+            "dump_mas_matrices": 0,
+            "dump_surface": 0
+          },
+          "strict_mode": {
+            "enable": 0
+          }
+        },
+        "gravity": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "integrator": {
+          "type": "bdf1"
+        },
+        "line_search": {
+          "cubic_refinement": 0,
+          "max_iter": 8,
+          "report_energy": 0
+        },
+        "linear_system": {
+          "check_interval": 5,
+          "fem_preconditioner": "diag",
+          "keep_preconditioner": 0,
+          "solver": "fused_pcg",
+          "tol_rate": 0.001,
+          "use_cuda_graph": 2
+        },
+        "newton": {
+          "ccd_tol": 1.0,
+          "max_iter": 1024,
+          "min_iter": 0,
+          "semi_implicit": {
+            "K_min": 6,
+            "beta_tol": 0.001,
+            "enable": 1
+          },
+          "transrate_tol": 0.1,
+          "use_adaptive_tol": 0,
+          "velocity_tol": 0.05,
+          "velocity_tol_relative": 0.0
+        },
+        "sanity_check": {
+          "enable": true,
+          "mode": "normal"
+        }
+      },
+      "contact_identity_field": "uipc.builtin.global_vertex_offset",
+      "contact_reset": null,
+      "plate_mesh": {
+        "maximum_signed_volume_m3": 4.8e-05,
+        "minimum_signed_volume_m3": 4.7999999999999994e-05,
+        "segments_per_edge": 1,
+        "tetrahedra": 6,
+        "vertices": 8,
+        "volume_m3": 0.00028799999999999995
+      },
+      "plate_vertex_count": 8,
+      "point_impulse_available": false,
+      "record_sha256": "540438f23e0d544ce1d559a136856c4eadfa6cb3ed72bb3c539fe11be0bcb3d1",
+      "scenario": "mesh-1",
+      "segments_per_edge": 1,
+      "soft_mesh": {
+        "maximum_signed_volume_m3": 0.00016666666666666672,
+        "minimum_signed_volume_m3": 0.00016666666666666672,
+        "segments_per_edge": 1,
+        "tetrahedra": 6,
+        "vertices": 8,
+        "volume_m3": 0.0010000000000000002
+      },
+      "soft_vertex_count": 8,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          16
+        ]
+      }
+    },
+    "mesh-2": {
+      "all_steps_valid": true,
+      "completed_steps": 1400,
+      "config": {
+        "cfl": {
+          "enable": 0
+        },
+        "collision_detection": {
+          "method": "info_stackless_bvh"
+        },
+        "contact": {
+          "adaptive": {
+            "init_kappa": 1000000000.0,
+            "kappa_eval_scale": 1e-16,
+            "max_kappa": 100000000000.0,
+            "min_kappa": 100000000.0
+          },
+          "al-ipc": {
+            "alpha_lower_bound": 1e-06,
+            "decay_factor": 0.3,
+            "mu_scale_abd": 100000.0,
+            "mu_scale_diag_norm": 0.1,
+            "mu_scale_fem": 50000000.0,
+            "mu_scale_mode": "per_vertex",
+            "toi_threshold": 0.1
+          },
+          "constitution": "ipc",
+          "d_hat": 0.001,
+          "d_hat_relative": 0.0,
+          "enable": 1,
+          "eps_velocity": 0.01,
+          "eps_velocity_relative": 0.0,
+          "friction": {
+            "enable": 1
+          }
+        },
+        "diff_sim": {
+          "enable": 0
+        },
+        "dt": 0.001,
+        "extras": {
+          "debug": {
+            "dump_linear_pcg": 0,
+            "dump_linear_system": 0,
+            "dump_mas_matrices": 0,
+            "dump_surface": 0
+          },
+          "strict_mode": {
+            "enable": 0
+          }
+        },
+        "gravity": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "integrator": {
+          "type": "bdf1"
+        },
+        "line_search": {
+          "cubic_refinement": 0,
+          "max_iter": 8,
+          "report_energy": 0
+        },
+        "linear_system": {
+          "check_interval": 5,
+          "fem_preconditioner": "diag",
+          "keep_preconditioner": 0,
+          "solver": "fused_pcg",
+          "tol_rate": 0.001,
+          "use_cuda_graph": 2
+        },
+        "newton": {
+          "ccd_tol": 1.0,
+          "max_iter": 1024,
+          "min_iter": 0,
+          "semi_implicit": {
+            "K_min": 6,
+            "beta_tol": 0.001,
+            "enable": 1
+          },
+          "transrate_tol": 0.1,
+          "use_adaptive_tol": 0,
+          "velocity_tol": 0.05,
+          "velocity_tol_relative": 0.0
+        },
+        "sanity_check": {
+          "enable": true,
+          "mode": "normal"
+        }
+      },
+      "contact_identity_field": "uipc.builtin.global_vertex_offset",
+      "contact_reset": null,
+      "plate_mesh": {
+        "maximum_signed_volume_m3": 4.8e-05,
+        "minimum_signed_volume_m3": 4.7999999999999994e-05,
+        "segments_per_edge": 1,
+        "tetrahedra": 6,
+        "vertices": 8,
+        "volume_m3": 0.00028799999999999995
+      },
+      "plate_vertex_count": 8,
+      "point_impulse_available": false,
+      "record_sha256": "a42c6f976797b7d6fec32864017efe21dd0b2569c7023c61694321d329c3c353",
+      "scenario": "mesh-2",
+      "segments_per_edge": 2,
+      "soft_mesh": {
+        "maximum_signed_volume_m3": 2.083333333333334e-05,
+        "minimum_signed_volume_m3": 2.083333333333334e-05,
+        "segments_per_edge": 2,
+        "tetrahedra": 48,
+        "vertices": 27,
+        "volume_m3": 0.0010000000000000002
+      },
+      "soft_vertex_count": 27,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          35
+        ]
+      }
+    },
+    "mesh-3": {
+      "all_steps_valid": true,
+      "completed_steps": 1400,
+      "config": {
+        "cfl": {
+          "enable": 0
+        },
+        "collision_detection": {
+          "method": "info_stackless_bvh"
+        },
+        "contact": {
+          "adaptive": {
+            "init_kappa": 1000000000.0,
+            "kappa_eval_scale": 1e-16,
+            "max_kappa": 100000000000.0,
+            "min_kappa": 100000000.0
+          },
+          "al-ipc": {
+            "alpha_lower_bound": 1e-06,
+            "decay_factor": 0.3,
+            "mu_scale_abd": 100000.0,
+            "mu_scale_diag_norm": 0.1,
+            "mu_scale_fem": 50000000.0,
+            "mu_scale_mode": "per_vertex",
+            "toi_threshold": 0.1
+          },
+          "constitution": "ipc",
+          "d_hat": 0.001,
+          "d_hat_relative": 0.0,
+          "enable": 1,
+          "eps_velocity": 0.01,
+          "eps_velocity_relative": 0.0,
+          "friction": {
+            "enable": 1
+          }
+        },
+        "diff_sim": {
+          "enable": 0
+        },
+        "dt": 0.001,
+        "extras": {
+          "debug": {
+            "dump_linear_pcg": 0,
+            "dump_linear_system": 0,
+            "dump_mas_matrices": 0,
+            "dump_surface": 0
+          },
+          "strict_mode": {
+            "enable": 0
+          }
+        },
+        "gravity": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "integrator": {
+          "type": "bdf1"
+        },
+        "line_search": {
+          "cubic_refinement": 0,
+          "max_iter": 8,
+          "report_energy": 0
+        },
+        "linear_system": {
+          "check_interval": 5,
+          "fem_preconditioner": "diag",
+          "keep_preconditioner": 0,
+          "solver": "fused_pcg",
+          "tol_rate": 0.001,
+          "use_cuda_graph": 2
+        },
+        "newton": {
+          "ccd_tol": 1.0,
+          "max_iter": 1024,
+          "min_iter": 0,
+          "semi_implicit": {
+            "K_min": 6,
+            "beta_tol": 0.001,
+            "enable": 1
+          },
+          "transrate_tol": 0.1,
+          "use_adaptive_tol": 0,
+          "velocity_tol": 0.05,
+          "velocity_tol_relative": 0.0
+        },
+        "sanity_check": {
+          "enable": true,
+          "mode": "normal"
+        }
+      },
+      "contact_identity_field": "uipc.builtin.global_vertex_offset",
+      "contact_reset": null,
+      "plate_mesh": {
+        "maximum_signed_volume_m3": 4.8e-05,
+        "minimum_signed_volume_m3": 4.7999999999999994e-05,
+        "segments_per_edge": 1,
+        "tetrahedra": 6,
+        "vertices": 8,
+        "volume_m3": 0.00028799999999999995
+      },
+      "plate_vertex_count": 8,
+      "point_impulse_available": false,
+      "record_sha256": "75890813fad4931e7205bf8e31225a2eefcd32444a83a837c4b6c00fb8c35e5c",
+      "scenario": "mesh-3",
+      "segments_per_edge": 3,
+      "soft_mesh": {
+        "maximum_signed_volume_m3": 6.1728395061728425e-06,
+        "minimum_signed_volume_m3": 6.172839506172839e-06,
+        "segments_per_edge": 3,
+        "tetrahedra": 162,
+        "vertices": 64,
+        "volume_m3": 0.001
+      },
+      "soft_vertex_count": 64,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          72
+        ]
+      }
+    },
+    "mesh-4": {
+      "all_steps_valid": true,
+      "completed_steps": 1400,
+      "config": {
+        "cfl": {
+          "enable": 0
+        },
+        "collision_detection": {
+          "method": "info_stackless_bvh"
+        },
+        "contact": {
+          "adaptive": {
+            "init_kappa": 1000000000.0,
+            "kappa_eval_scale": 1e-16,
+            "max_kappa": 100000000000.0,
+            "min_kappa": 100000000.0
+          },
+          "al-ipc": {
+            "alpha_lower_bound": 1e-06,
+            "decay_factor": 0.3,
+            "mu_scale_abd": 100000.0,
+            "mu_scale_diag_norm": 0.1,
+            "mu_scale_fem": 50000000.0,
+            "mu_scale_mode": "per_vertex",
+            "toi_threshold": 0.1
+          },
+          "constitution": "ipc",
+          "d_hat": 0.001,
+          "d_hat_relative": 0.0,
+          "enable": 1,
+          "eps_velocity": 0.01,
+          "eps_velocity_relative": 0.0,
+          "friction": {
+            "enable": 1
+          }
+        },
+        "diff_sim": {
+          "enable": 0
+        },
+        "dt": 0.001,
+        "extras": {
+          "debug": {
+            "dump_linear_pcg": 0,
+            "dump_linear_system": 0,
+            "dump_mas_matrices": 0,
+            "dump_surface": 0
+          },
+          "strict_mode": {
+            "enable": 0
+          }
+        },
+        "gravity": [
+          [
+            0.0
+          ],
+          [
+            0.0
+          ],
+          [
+            0.0
+          ]
+        ],
+        "integrator": {
+          "type": "bdf1"
+        },
+        "line_search": {
+          "cubic_refinement": 0,
+          "max_iter": 8,
+          "report_energy": 0
+        },
+        "linear_system": {
+          "check_interval": 5,
+          "fem_preconditioner": "diag",
+          "keep_preconditioner": 0,
+          "solver": "fused_pcg",
+          "tol_rate": 0.001,
+          "use_cuda_graph": 2
+        },
+        "newton": {
+          "ccd_tol": 1.0,
+          "max_iter": 1024,
+          "min_iter": 0,
+          "semi_implicit": {
+            "K_min": 6,
+            "beta_tol": 0.001,
+            "enable": 1
+          },
+          "transrate_tol": 0.1,
+          "use_adaptive_tol": 0,
+          "velocity_tol": 0.05,
+          "velocity_tol_relative": 0.0
+        },
+        "sanity_check": {
+          "enable": true,
+          "mode": "normal"
+        }
+      },
+      "contact_identity_field": "uipc.builtin.global_vertex_offset",
+      "contact_reset": null,
+      "plate_mesh": {
+        "maximum_signed_volume_m3": 4.8e-05,
+        "minimum_signed_volume_m3": 4.7999999999999994e-05,
+        "segments_per_edge": 1,
+        "tetrahedra": 6,
+        "vertices": 8,
+        "volume_m3": 0.00028799999999999995
+      },
+      "plate_vertex_count": 8,
+      "point_impulse_available": false,
+      "record_sha256": "c980491c8f504d1d62aee84433700da5c0ab73825101cc2a23e5e31e4d7639d9",
+      "scenario": "mesh-4",
+      "segments_per_edge": 4,
+      "soft_mesh": {
+        "maximum_signed_volume_m3": 2.604166666666668e-06,
+        "minimum_signed_volume_m3": 2.604166666666666e-06,
+        "segments_per_edge": 4,
+        "tetrahedra": 384,
+        "vertices": 125,
+        "volume_m3": 0.001
+      },
+      "soft_vertex_count": 125,
+      "vertex_partitions": {
+        "plate": [
+          0,
+          8
+        ],
+        "soft": [
+          8,
+          133
+        ]
+      }
+    }
+  },
+  "device": "cuda",
+  "engine": "libuipc",
+  "package": "pyuipc 0.0.30",
+  "precision": "float64",
+  "protocol_sha256": "b2819972bd9491927621eb95a528fbaaebc3bf214c1e4fc7fc394b6bd1a7bf2b",
+  "schema_version": 1,
+  "wall_time_s": 10.202500440000222
+}

@@ -15,6 +15,7 @@ Latest stable incline retest <incline-latest>
 Chaos, Bullet and SOFA incline records <incline-extension>
 RaiSim’s nine incline cases <raisim-incline>
 libuipc rigid-FEM compression pilot <libuipc-fem-press>
+libuipc FEM mesh convergence check <libuipc-fem-convergence>
 Diagnosis <diagnosis>
 Sim-to-Real Gap <failure-root-cause-atlas>
 Solver failure audit <solver-failure-audit>
@@ -35,6 +36,7 @@ Ledger <research-ledger>
 - [RoboDojo toast: bread loss and contact escape during insertion](robodojo-bread-slip.md): synchronized motion and contact records show why similar-looking failures need different fixes.
 - [Projective Dynamics soft materials: five matched-mesh experiments](pd-soft-materials.md): stiffness scaling, large-strain hyperelasticity, stiffness contrast, dry frictional contact and differentiable inversion, all on 2D CPU FP64 with retained negative controls.
 - [libuipc rigid-FEM compression pilot](libuipc-fem-press.md): native contact gradients, checkpoint recovery and three compression/unloading runs completed; the fine mesh still changes peak load by 54.7%, so the force response is not promoted to a convergence result.
+- [libuipc FEM mesh convergence check](libuipc-fem-convergence.md): one-to-four-segment meshes completed. Adjacent displacement changes stay below 10%, while load first misses the bound at 2→3 segments with a 175.5% change; exposed contact-time state recovers, but point impulses remain unavailable.
 
 ## Projective Dynamics soft materials: five 2D plane-strain experiments
 

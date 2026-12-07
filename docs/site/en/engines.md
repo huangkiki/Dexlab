@@ -24,7 +24,7 @@ Matching visual meshes, parameter names or joint targets does not establish matc
 | [Bullet Physics](bullet-learning/index.md) | Bullet C++ SDK, taught through PyBullet CPU `DIRECT` | Step explicitly and read normal force, poses and joint state. | [Native incline runs](incline-extension.md) and paired course drop controls. |
 | SOFA | 26.06.00 | Rigid oriented boxes and constraint contact. | [Native incline runs](incline-extension.md) |
 | RaiSim | 2.16.0 · CPU FP64 | Step explicitly and read contact frames, impulses and their objects. | [Nine incline cases](raisim-incline.md) · [Bumi motion imitation](https://github.com/huangkiki/Dexlab/blob/main/demos/raisim-bumi-mimic/README.md) |
-| libuipc | 0.0.30 · CUDA FP64 · ABD/FEM | IPC contact energy and gradients, FEM vertex state and ABD transforms. | [Rigid-FEM compression pilot](libuipc-fem-press.md) · [Garment-fold run](garment-fold.md) |
+| libuipc | 0.0.30 · CUDA FP64 · ABD/FEM | IPC contact energy and gradients, FEM vertex state and ABD transforms. | [Rigid-FEM compression pilot](libuipc-fem-press.md) · [One-to-four-segment convergence check](libuipc-fem-convergence.md) · [Garment-fold run](garment-fold.md) |
 
 See the [benchmark matrix](coverage.md) for qualification and task coverage. For a comparison, align units, collision shapes and observation times first. Chaos hit-event impulses and Bullet’s per-step normal forces have different timing semantics.
 

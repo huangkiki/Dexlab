@@ -36,6 +36,8 @@ The built-in tetrahedralizer also produced near-zero-volume elements at a 4 cm t
 
 ## Interface boundary
 
+The follow-up [#439 convergence check](libuipc-fem-convergence.md) now verifies object ownership through native `global_vertex_offset`: plate 0–7 and FEM starting at 8. The earlier page's creation-order inference has been superseded; load magnitudes and the unresolved mesh-convergence conclusion are unchanged, while the new page is authoritative for object identity and sign.
+
 | Layer | Current state |
 | --- | --- |
 | FEM vertex position / velocity | `FiniteElementStateAccessorFeature`; runtime readback works |
@@ -49,4 +51,4 @@ The built-in tetrahedralizer also produced near-zero-volume elements at a 4 cm t
 
 Use route B: retain the native reference and extend its measurement boundaries; defer the UniSim UIPC backend as the current goal. Further backend work should require mesh-refined load behavior, reset during contact, point-level impulses and a same-version native-UniSim comparison. This page does not claim those checks are complete. [Mesh convergence and point-contact follow-up #439](https://github.com/huangkiki/Dexlab/issues/439)
 
-<a href="_static/libuipc-fem-press-v1/run/analysis.json">Analysis JSON</a> · <a href="_static/libuipc-fem-press-v1/protocol.json">Frozen protocol</a> · <a href="_static/libuipc-fem-press-v1/runtime.json">Runtime identity</a> · <a href="_static/libuipc-fem-press-v1/manifest.json">Evidence manifest and hashes</a> · [Issue #218](https://github.com/huangkiki/Dexlab/issues/218)
+<a href="_static/libuipc-fem-press-v1/run/analysis.json">Analysis JSON</a> · <a href="_static/libuipc-fem-press-v1/protocol.json">Frozen protocol</a> · <a href="_static/libuipc-fem-press-v1/runtime.json">Runtime identity</a> · <a href="_static/libuipc-fem-press-v1/manifest.json">Evidence manifest and hashes</a> · [Issue #218](https://github.com/huangkiki/Dexlab/issues/218) · [#439 follow-up](libuipc-fem-convergence.md)

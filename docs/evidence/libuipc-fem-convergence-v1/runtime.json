@@ -1,0 +1,36 @@
+{
+  "distribution": "pyuipc",
+  "engine": "libuipc",
+  "files": {
+    "pyuipc-0.0.30.dist-info/METADATA": {
+      "bytes": 29624,
+      "sha256": "7f3404518b98329894cb492e80380eaaf114360ad073a22220e98a4ecc584774"
+    },
+    "pyuipc-0.0.30.dist-info/RECORD": {
+      "bytes": 5600,
+      "sha256": "8ceeaa5e18b5f464fe463ef4f22ecab35c2f580a838806236dffbfab3cfe1457"
+    },
+    "uipc/_native/libuipc_constitution.so": {
+      "bytes": 1202168,
+      "sha256": "387c02d01610b8bd50b521a7bdade18379eb5f1e0fb75dbeee7ce8bb42fd977d"
+    },
+    "uipc/_native/libuipc_core.so": {
+      "bytes": 4515600,
+      "sha256": "9a9b7c276ac75339893d16893e96a0895df77b2bb193d298351029c4b3c6c046"
+    },
+    "uipc/_native/libuipc_geometry.so": {
+      "bytes": 2095848,
+      "sha256": "370795624de9ec47e58bf14715fb2a3543de325ca958048024257a5e6eb5eb9f"
+    },
+    "uipc/_native/pyuipc.cpython-312-x86_64-linux-gnu.so": {
+      "bytes": 3581728,
+      "sha256": "41ddd67752f2b4df3f2f9b27df68427b95c1ade72ae2389c756af27418cfd47b"
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 4090, 23028 MiB, 580.178.04",
+  "note": "Installed-wheel identity; this is not a source checkout build.",
+  "numpy": "2.5.2",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "python": "3.12.12 (main, Jan 13 2026, 17:38:09) [Clang 21.1.4 ]",
+  "version": "0.0.30"
+}

@@ -36,6 +36,8 @@
 
 ## 接口边界
 
+后续 [#439 网格收敛检查](libuipc-fem-convergence.md)已经用原生 `global_vertex_offset` 复核对象归属：板为 0–7，FEM 从 8 开始。本页早期以创建顺序推测对象标签的字段已被新证据取代；接触载荷大小和“未网格收敛”的结论不变，新页面承担对象身份与符号的权威记录。
+
 | 层 | 当前状态 |
 | --- | --- |
 | FEM 节点位置／速度 | `FiniteElementStateAccessorFeature`，可运行读回 |
@@ -49,4 +51,4 @@
 
 采用路线 B：保留原生参考、补齐测量边界，暂不把 UniSim UIPC 后端作为当前目标。继续投入后端前，至少需要在同一协议下看到载荷随网格细化、接触中 reset、点级冲量和同版本 native–UniSim 对照；这些不属于本页声称已完成的覆盖。[网格收敛与点级接触后续 #439](https://github.com/huangkiki/Dexlab/issues/439)
 
-<a href="_static/libuipc-fem-press-v1/run/analysis.json">分析 JSON</a> · <a href="_static/libuipc-fem-press-v1/protocol.json">冻结协议</a> · <a href="_static/libuipc-fem-press-v1/runtime.json">运行时身份</a> · <a href="_static/libuipc-fem-press-v1/manifest.json">证据清单与哈希</a> · [Issue #218](https://github.com/huangkiki/Dexlab/issues/218)
+<a href="_static/libuipc-fem-press-v1/run/analysis.json">分析 JSON</a> · <a href="_static/libuipc-fem-press-v1/protocol.json">冻结协议</a> · <a href="_static/libuipc-fem-press-v1/runtime.json">运行时身份</a> · <a href="_static/libuipc-fem-press-v1/manifest.json">证据清单与哈希</a> · [Issue #218](https://github.com/huangkiki/Dexlab/issues/218) · [#439 后续检查](libuipc-fem-convergence.md)
