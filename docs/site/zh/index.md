@@ -456,6 +456,7 @@
 安装与复现 <quickstart>
 实验目录 <experiments>
 结果与诊断 <results>
+CHORD 有限训练与记录器一致性 <chord-native>
 引擎与模型 <engines>
 蒸馏 <distillation>
 研究资料 <references>

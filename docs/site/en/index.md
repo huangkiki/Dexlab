@@ -462,6 +462,7 @@ Project & documentation <about>
 Getting started <quickstart>
 Experiments <experiments>
 Results & diagnosis <results>
+CHORD finite training and recorder parity <chord-native>
 Engines & models <engines>
 Research guides <references>
 Research distillation <distillation>

@@ -29,6 +29,7 @@ PROFILES['experiment-24g'] = {**PROFILES['experiment'], 'memory': 24576, 'high':
 
 # Additive profiles preserve every historical experiment envelope.
 MEMORY_TIERS_GIB = (8, 16, 24, 32, 40)
+TASK_TIERS = (128, 256, 2048)
 for gib in MEMORY_TIERS_GIB:
     for cores in (4, 8):
         name = f'adaptive-{gib}g-{cores}c'
@@ -36,22 +37,23 @@ for gib in MEMORY_TIERS_GIB:
             **PROFILES['experiment'], 'memory': gib * 1024,
             'high': (gib - 1) * 1024, 'cpu': cores * 100,
         }
-        # Isaac Sim initialization reaches the legacy 128-task ceiling even
-        # with a four-core quota. Keep that ceiling for all existing profiles.
-        PROFILES[name + '-256t'] = {**PROFILES[name], 'tasks': 256}
+        # Isaac Sim can reach the legacy ceilings during native initialization.
+        for task_limit in TASK_TIERS[1:]:
+            PROFILES[f'{name}-{task_limit}t'] = {**PROFILES[name], 'tasks': task_limit}
 
 
 def select_profile(peak_mib=None, complex_model=False, cores=4, task_limit=128):
     if cores not in (4, 8):
         raise ValueError('CPU quota must be 4 or 8 core equivalents')
-    if task_limit not in (128, 256):
-        raise ValueError('Task limit must be 128 or 256')
+    if task_limit not in TASK_TIERS:
+        raise ValueError('Task limit must be 128, 256 or 2048')
     if peak_mib is not None and (not math.isfinite(peak_mib) or peak_mib <= 0):
         raise ValueError('Measured peak must be finite and positive')
     required = peak_mib * 1.5 if peak_mib is not None else (24 if complex_model else 16) * 1024
     for gib in MEMORY_TIERS_GIB:
         if gib * 1024 >= required:
-            return f'adaptive-{gib}g-{cores}c' + ('-256t' if task_limit == 256 else '')
+            suffix = f'-{task_limit}t' if task_limit != 128 else ''
+            return f'adaptive-{gib}g-{cores}c' + suffix
     raise ValueError('Measured peak needs more than the 40 GiB maximum; split the workload')
 
 
@@ -135,8 +137,9 @@ def stop_workload_group(child):
 
 
 def read_values(root, names):
-    # Older kernels omit pids.peak; required enforcement files stay fail-closed.
-    return {name: (None if name == 'pids.peak' and not (root / name).exists()
+    # Older kernels omit optional high-water files; enforcement stays fail-closed.
+    optional_peaks = ('memory.peak', 'pids.peak')
+    return {name: (None if name in optional_peaks and not (root / name).exists()
                    else (root / name).read_text().strip()) for name in names}
 
 
@@ -216,6 +219,31 @@ def verify_service(unit, timeout, tasks):
     return values
 
 
+def delegate_containers(root):
+    """Keep Docker descendants inside the measured service envelope.
+
+    A cgroup with resident processes cannot host domain-controller children.
+    Move this sole supervisor into a child before enabling those controllers;
+    limits and telemetry remain on the original service ancestor.
+    """
+    delegation = subprocess.check_output(
+        ['systemctl', '--system', 'show', root.name, '-p', 'Delegate', '--value'], text=True).strip()
+    if delegation != 'yes':
+        raise RuntimeError('Container execution requires effective systemd delegation')
+    if set((root / 'cgroup.procs').read_text().split()) != {str(os.getpid())}:
+        raise RuntimeError('Container delegation requires a sole supervisor before launch')
+    controllers = {'cpu', 'io', 'memory', 'pids'}
+    if not controllers <= set((root / 'cgroup.controllers').read_text().split()):
+        raise RuntimeError('Required container resource controllers are unavailable')
+    supervisor = root / 'supervisor'
+    supervisor.mkdir()
+    (supervisor / 'cgroup.procs').write_text(str(os.getpid()))
+    (root / 'cgroup.subtree_control').write_text(' '.join('+' + c for c in sorted(controllers)))
+    if not controllers <= set((root / 'cgroup.subtree_control').read_text().split()):
+        raise RuntimeError('Container resource controllers were not enabled')
+    return {'parent': str(root.relative_to('/sys/fs/cgroup')), 'controllers': sorted(controllers)}
+
+
 def inside(args):
     if os.getuid() == 0:
         raise RuntimeError('Workload must run as an unprivileged user')
@@ -224,6 +252,7 @@ def inside(args):
     admission = (experiment_admission(args.data_dir, args.device_number, args.memory_bytes)
                  if args.profile != 'archive' else None)
     service = verify_service(root.name, args.timeout, PROFILES[args.profile]['tasks'])
+    delegation = delegate_containers(root) if getattr(args, 'delegate_containers', False) else None
     # Include initialization/GPU-query time in the first counter interval.
     # Taking its timestamp afterwards inflates the first sampled CPU/I/O rate.
     start = time.monotonic()
@@ -233,6 +262,8 @@ def inside(args):
              'effective_limits': limits,
              'started_at_unix_s': time.time(), 'initial': read_values(root, METRICS),
              'initial_pressure': pressure(root), 'initial_gpu_memory_mib': gpu_memory()}
+    if delegation:
+        state['container_delegation'] = delegation
     gpu_limit = None
     if getattr(args, 'gpu_uuid', None):
         gpu_limit = {'uuid': args.gpu_uuid, 'limit_mib': args.gpu_memory_limit_mib,
@@ -244,9 +275,14 @@ def inside(args):
     previous_time = start
     previous = counters(state['initial'], args.device_number)
     peaks = [0.0, 0.0, 0.0]
+    peak_memory = 0
+    peak_tasks = 0
     next_gpu_sample = start
     gpu_samples = []
-    child = subprocess.Popen(args.command, **({'start_new_session': True} if gpu_limit else {}))
+    child_options = {'start_new_session': True} if gpu_limit else {}
+    if delegation:
+        child_options['env'] = {**os.environ, 'DEXLAB_BOUNDED_CGROUP': '/' + delegation['parent']}
+    child = subprocess.Popen(args.command, **child_options)
     stop_reason = None
     while child.poll() is None:
         now = time.monotonic()
@@ -259,6 +295,12 @@ def inside(args):
                      pressure=pressure(root),
                      sampled_peak_cpu_cores=peaks[0], sampled_peak_read_bytes_s=peaks[1],
                      sampled_peak_write_bytes_s=peaks[2], sampling_interval_s=0.25)
+        if latest.get('memory.current') is not None:
+            peak_memory = max(peak_memory, int(latest['memory.current']))
+        if latest.get('pids.current') is not None:
+            peak_tasks = max(peak_tasks, int(latest['pids.current']))
+        state.update(sampled_peak_memory_bytes=peak_memory or None,
+                     sampled_peak_tasks=peak_tasks or None)
         if now >= next_gpu_sample:
             gpu_samples.append({'wall_s': now - start, 'devices': gpu_memory()})
             state['gpu_memory_samples_mib'] = gpu_samples
@@ -319,6 +361,8 @@ def launch(args):
                   'IOSchedulingClass=idle', f'WorkingDirectory={Path.cwd()}',
                   f"IOReadBandwidthMax={device} {policy['read']}",
                   f"IOWriteBandwidthMax={device} {policy['write']}"]
+    if args.delegate_containers:
+        properties.append('Delegate=yes')
     command = ['sudo', '-n', 'systemd-run', '--wait', '--pipe', '--unit=' + unit,
                '--uid=' + str(os.getuid()), '--gid=' + str(os.getgid())]
     for prop in properties:
@@ -337,6 +381,8 @@ def launch(args):
         command += ['--data-dir', str(args.data_dir.resolve())]
     if args.gpu_uuid:
         command += ['--gpu-uuid', args.gpu_uuid, '--gpu-memory-limit-mib', str(args.gpu_memory_limit_mib)]
+    if args.delegate_containers:
+        command += ['--delegate-containers']
     command += ['--', *args.command]
     start = time.monotonic()
     result = subprocess.run(command, check=False)
@@ -366,6 +412,8 @@ def launch(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inside', action='store_true', help=argparse.SUPPRESS)
+    parser.add_argument('--delegate-containers', action='store_true',
+                        help='Expose DEXLAB_BOUNDED_CGROUP for Docker children inside this measured envelope')
     parser.add_argument('--io-device', type=Path)
     parser.add_argument('--receipt', type=Path)
     parser.add_argument('--profile', choices=[*PROFILES, 'adaptive'], default='archive')
@@ -373,8 +421,8 @@ def main():
     parser.add_argument('--peak-receipt', type=Path, help='Previous measured bounded-run receipt')
     parser.add_argument('--complex-model', action='store_true')
     parser.add_argument('--cpu-cores', type=int, choices=(4, 8), default=4)
-    parser.add_argument('--task-limit', type=int, choices=(128, 256), default=128,
-                        help='Threads/processes allowed; 256 requires a new frozen adaptive plan')
+    parser.add_argument('--task-limit', type=int, choices=TASK_TIERS, default=128,
+                        help='Threads/processes allowed; a non-default limit requires a new frozen adaptive plan')
     parser.add_argument('--data-dir', type=Path, help='Required existing data volume directory for experiments')
     parser.add_argument('--gpu-uuid', help='Opt in to sampled whole-device memory admission and stopping')
     parser.add_argument('--gpu-memory-limit-mib', type=int,

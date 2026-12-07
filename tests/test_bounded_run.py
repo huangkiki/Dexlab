@@ -13,12 +13,30 @@ SCRIPTS = Path(__file__).parents[1] / 'scripts'
 sys.path.insert(0, str(SCRIPTS))
 from bounded_run import (verify_limits, verify_headroom, verify_service, main,
                          select_profile, freeze_resources, pressure, PROFILES, inside, read_values,
-                         verify_gpu_budget, stop_workload_group)
+                         verify_gpu_budget, stop_workload_group, delegate_containers)
 from archive_run import record_stage
 sys.path.pop(0)
 
 
 class AdaptiveResourceTests(unittest.TestCase):
+    def test_container_delegation_fails_before_mutation_without_service_permission(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch('bounded_run.subprocess.check_output', return_value='no\n'):
+                with self.assertRaisesRegex(RuntimeError, 'effective systemd delegation'):
+                    delegate_containers(root)
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_container_delegation_refuses_to_move_unrelated_processes(self):
+        import os
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'cgroup.procs').write_text(f'{os.getpid()}\n999999999\n')
+            with patch('bounded_run.subprocess.check_output', return_value='yes\n'):
+                with self.assertRaisesRegex(RuntimeError, 'sole supervisor'):
+                    delegate_containers(root)
+            self.assertFalse((root / 'supervisor').exists())
+
     def test_gpu_budget_rejects_unknown_usage_and_preserves_headroom(self):
         rows = ['GPU-selected, 2000, 23028', 'GPU-other, 22000, 24000']
         self.assertEqual(verify_gpu_budget(rows, 'GPU-selected', 20480)['used_mib'], 2000)
@@ -36,7 +54,8 @@ class AdaptiveResourceTests(unittest.TestCase):
             return [f'GPU-selected, {next(usage)}, 1000']
 
         def values(*args):
-            return {'cpu.stat': f'usage_usec {int(clock[0] * 1e6)}', 'io.stat': ''}
+            return {'cpu.stat': f'usage_usec {int(clock[0] * 1e6)}', 'io.stat': '',
+                    'memory.current': str(int(clock[0] * 1024**2)), 'pids.current': '7'}
 
         args = SimpleNamespace(device_number='8:0', memory_bytes=1, high_bytes=1,
             profile='archive', timeout=10, telemetry=Path('unused'), command=['unused'],
@@ -89,6 +108,9 @@ class AdaptiveResourceTests(unittest.TestCase):
         self.assertEqual(name, 'adaptive-24g-4c-256t')
         expected = {**PROFILES['adaptive-24g-4c'], 'tasks': 256}
         self.assertEqual(PROFILES[name], expected)
+        native = select_profile(complex_model=True, task_limit=2048)
+        self.assertEqual(native, 'adaptive-24g-4c-2048t')
+        self.assertEqual(PROFILES[native]['tasks'], 2048)
         self.assertEqual(PROFILES['adaptive-24g-4c']['tasks'], 128)
         self.assertEqual(PROFILES['experiment']['tasks'], 128)
         for value in (0, 127, 257, 1024):
@@ -110,6 +132,8 @@ class AdaptiveResourceTests(unittest.TestCase):
             self.assertEqual(freeze_resources(larger, task_limit=256), plan)
             with self.assertRaisesRegex(ValueError, 'frozen'):
                 freeze_resources(larger)
+            native = Path(directory) / 'native-plan.json'
+            self.assertEqual(freeze_resources(native, task_limit=2048)['task_limit'], 2048)
 
     def test_cli_passes_frozen_task_limit_to_launch(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -129,7 +153,8 @@ class AdaptiveResourceTests(unittest.TestCase):
             return []
 
         def values(*args):
-            return {'cpu.stat': f'usage_usec {int(clock[0] * 1e6)}', 'io.stat': ''}
+            return {'cpu.stat': f'usage_usec {int(clock[0] * 1e6)}', 'io.stat': '',
+                    'memory.current': str(int(clock[0] * 1024**2)), 'pids.current': '7'}
 
         args = SimpleNamespace(device_number='8:0', memory_bytes=1, high_bytes=1,
                                profile='archive', timeout=10, telemetry=Path('unused'), command=['unused'])
@@ -147,6 +172,8 @@ class AdaptiveResourceTests(unittest.TestCase):
             child.returncode = 0
             self.assertEqual(inside(args), 0)
         self.assertAlmostEqual(receipts[-1]['sampled_peak_cpu_cores'], 1.)
+        self.assertGreater(receipts[-1]['sampled_peak_memory_bytes'], 0)
+        self.assertEqual(receipts[-1]['sampled_peak_tasks'], 7)
 
     def test_smallest_tier_reserves_fifty_percent_above_peak(self):
         self.assertEqual(select_profile(), 'adaptive-16g-4c')
@@ -186,7 +213,9 @@ class EffectiveLimitTests(unittest.TestCase):
     def test_missing_task_peak_is_null_but_missing_enforcement_is_an_error(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.assertIsNone(read_values(root, ['pids.peak'])['pids.peak'])
+            optional = read_values(root, ['memory.peak', 'pids.peak'])
+            self.assertIsNone(optional['memory.peak'])
+            self.assertIsNone(optional['pids.peak'])
             with self.assertRaises(FileNotFoundError):
                 read_values(root, ['pids.max'])
             (root / 'pids.peak').write_text('138')

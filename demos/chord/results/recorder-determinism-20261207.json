@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-07",
+  "scope": "Three complete tissue-box evaluator processes under PhysX enhanced determinism; recorder parity and off/off repeatability remain separate from task success.",
+  "upstream_commit": "0530204f3a085fb9ba9cc41b771fc4c853edeab8",
+  "checkpoint_sha256": "06c31571af0db96d26bfaf3568038a7ee57080e8c8f997633d14c0221eb25322",
+  "simulation_profile": {
+    "enhanced_determinism": true,
+    "device": "cuda:2",
+    "environment_seed": 2026,
+    "physics_dt_s": 0.01,
+    "control_dt_s": 0.05,
+    "steps_per_run": 600
+  },
+  "resource_envelope": {
+    "profile": "adaptive-8g-4c-2048t",
+    "memory_max_bytes": 8589934592,
+    "memory_high_bytes": 7516192768,
+    "cpu_quota_millicores": 4000,
+    "pids_max": 2048,
+    "memory_swap_max_bytes": 0,
+    "successful_run_sampled_peak_cpu_cores": [
+      4.066748962675927,
+      3.6413562905643575,
+      4.075527683291398
+    ],
+    "successful_run_pids_events": "max 0",
+    "sampled_peak_memory_bytes": null,
+    "sampled_peak_memory_status": "not captured by the pre-diagnostic wrapper; do not infer a value"
+  },
+  "runs": {
+    "off-1": {
+      "recorder": false,
+      "invocation_sha256": "08889c6ead6d20a30becc1dff73e9291e890ffa2458ff227a5c0e969fa1f3135",
+      "trajectory_sha256": "35041ec6ac507b68eaf1485bdb55314d3fb3ea922ca3c563c78ed9a848216844",
+      "wall_s": 62.233189477585256
+    },
+    "off-2": {
+      "recorder": false,
+      "invocation_sha256": "08889c6ead6d20a30becc1dff73e9291e890ffa2458ff227a5c0e969fa1f3135",
+      "trajectory_sha256": "67d8791c4ad8c101cc6bf941161b77afa9650d328c0fb36ba96ea80872761257",
+      "wall_s": 54.5951958373189
+    },
+    "on-1": {
+      "recorder": true,
+      "invocation_sha256": "0590f94c8d691fa5e09a14341f64f95a3d34be89199458cccc4a4b83a886ce7f",
+      "trajectory_sha256": "87c884f452127bac16e878964727de0868dc6818f05c429abde733a4d14ba22e",
+      "native_sha256": "694a07f0ef379cdc2ceed0ad2942e3bc47bc36d969e58fe6a90aa0d3b421f4b1",
+      "native_epoch_counts": {
+        "post_reset": 2,
+        "pre_step": 600,
+        "applied_virtual_control_after_physics": 3000,
+        "post_step_before_reset": 600
+      },
+      "wall_s": 55.13856771495193
+    }
+  },
+  "comparisons": {
+    "off-1_vs_off-2": {
+      "kind": "recorder_off_repeat",
+      "passed_at_1e-6": false,
+      "first_exact_difference_control_step": 49,
+      "first_over_tolerance": {
+        "control_step": 50,
+        "path": "observations.policy[0][3]",
+        "left": -0.1794649362564087,
+        "right": -0.17945687472820282,
+        "absolute_difference": 8.061528205871582e-06
+      },
+      "maximum_absolute_error": 3.7584924399852753,
+      "maximum_absolute_error_control_step": 127,
+      "maximum_absolute_error_path": "observations.policy[0][81]"
+    },
+    "off-1_vs_on-1": {
+      "kind": "recorder_off_on",
+      "passed_at_1e-6": false,
+      "first_exact_difference_control_step": 50,
+      "first_over_tolerance": {
+        "control_step": 51,
+        "path": "observations.policy[0][17]",
+        "left": -0.41458985209465027,
+        "right": -0.4145883619785309,
+        "absolute_difference": 1.4901161193847656e-06
+      },
+      "maximum_absolute_error": 4.485294699668884,
+      "maximum_absolute_error_control_step": 575,
+      "maximum_absolute_error_path": "observations.policy[0][97]"
+    },
+    "off-2_vs_on-1": {
+      "kind": "recorder_off_on",
+      "passed_at_1e-6": false,
+      "first_exact_difference_control_step": 49,
+      "first_over_tolerance": {
+        "control_step": 50,
+        "path": "observations.policy[0][23]",
+        "left": -0.3897036612033844,
+        "right": -0.4638740122318268,
+        "absolute_difference": 0.07417035102844238
+      },
+      "maximum_absolute_error": 4.494044184684753,
+      "maximum_absolute_error_control_step": 575,
+      "maximum_absolute_error_path": "observations.policy[0][97]"
+    }
+  },
+  "interpretation": {
+    "recorder_parity_qualified": false,
+    "closed_loop_repeatability_qualified": false,
+    "first_failing_layer": "PhysX closed-loop cross-process repeatability precedes recorder-on comparison",
+    "evidence": "The invocation definitions for off-1 and off-2 are byte-identical and enhanced determinism is active, but their trajectories differ after 49 identical steps. Off/on does not introduce the first divergence. At step 50, the same arm-velocity sample separates off-2 from both off-1 and on-1.",
+    "claim_limit": "This excludes recorder instrumentation as the sole cause at the observed first divergence; it does not prove the recorder has zero scheduling effect, qualify independent tracking, establish task success or measure physical hold/slip."
+  }
+}

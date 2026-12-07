@@ -28,7 +28,9 @@
 
 旧 `experiment`（16 GiB／2 核）和 `experiment-24g` 保留供复现。新批次用 `bounded_run.py --profile adaptive --resource-plan BATCH.json`：未知负载从 16 GiB 开始，复杂模型加 `--complex-model` 从 24 GiB 开始；提供 `--peak-receipt PREVIOUS.json` 后，选 8／16／24／32／40 GiB 中至少为实测峰值 1.5 倍的最小档。每次启动另检查整档内存外还有 8 GiB 可用余量，保持零 swap 和现有磁盘／I/O 准入。CPU 从 4 核等效配额起，确认 CPU 瓶颈后可用 `--cpu-cores 8`。批次中复用相同计划参数，调资源要新建批次计划；不覆盖回执或冻结计划。
 
-线程与进程共用 cgroup 的任务数上限，既有配置保留 128。若回执的 `pids.events` 证明该上限阻止框架初始化，可用 `--task-limit 256` 选择单独的自适应配置，并在新计划中冻结上限；CPU 配额和内存额度不随之增加。原生框架调查由 [#152](https://github.com/huangkiki/Dexlab/issues/152) 跟踪。内核提供 `pids.peak` 时回执记录实测峰值，缺失时保留 null。导入或转换成功不等于物理任务准入。
+线程与进程共用 cgroup 的任务数上限，既有配置保留 128。若回执的 `pids.events` 证明该上限阻止框架初始化，可用 `--task-limit 256` 选择单独的自适应配置，并在新计划中冻结上限；若初始化仍触达 256，可用 `--task-limit 2048` 记录 CHORD 成功进程包实际使用的运行时上限。CPU 配额和内存额度不随之增加。原生框架调查由 [#152](https://github.com/huangkiki/Dexlab/issues/152) 跟踪。内核提供 `pids.peak` 时回执记录实测峰值，缺失时保留 null。导入或转换成功不等于物理任务准入。
+
+Docker 工作负载可使用 `--delegate-containers`：监督进程移入子 cgroup，并通过 `DEXLAB_BOUNDED_CGROUP` 提供服务祖先路径。将此值传给 Docker 的 `--cgroup-parent`，再核实容器的实际宿主 PID 位于该祖先下，限额、最终遥测和服务清理才会覆盖容器。只限制 Docker 客户端不能约束仿真进程。该选项保留所选内存、CPU、任务数和时间预算；Docker daemon 须支持所用的 cgroup 父路径语法。
 
 回执记录内存峰值／事件、CPU 限流、内存／CPU／I/O 压力及抽样显存。无法获取的 GPU／PSI 记为 null，不伪造为零。显存约每 10 秒抽样整卡占用，不是进程独占值或精确峰值。服务成本含监测开销，不等于纯 solver 吞吐。暂时保留原读写限速，先检查 I/O 等待再调整。隔离验证通过后，正确性实验最多两个独立进程；性能测量独占，并暂停传输和大规模哈希。
 
