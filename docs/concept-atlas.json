@@ -407,6 +407,21 @@
       "relations": [{"type": "related", "target": "task-success"}, {"type": "related", "target": "positive-negative-control"}, {"type": "related", "target": "mjbench-step-timing"}]
     },
     {
+      "id": "dexretargetbench",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "dexretargetbench.html",
+      "distillation": true,
+      "updated": "2026-12-07",
+      "topic": "skills-evaluation",
+      "tags": {"zh": ["物理重定向", "闭环评测", "物体跟踪"], "en": ["physical retargeting", "closed-loop evaluation", "object tracking"]},
+      "name": {"zh": "DexRetargetBench：机器人手跟上时，物体真的跟着走了吗？", "en": "DexRetargetBench: when the robot hand tracks, does the object follow?"},
+      "aliases": {"zh": ["DexRetargetBench", "H2R Bench"], "en": ["DexRetargetBench", "H2R Bench"]},
+      "summary": {"zh": "固定示范、机器人、物理和逐帧物体跟踪指标，同时保留没有排行榜结果与单机器人设置的证据边界。", "en": "Fix demonstrations, robot, physics and per-frame object tracking while retaining the evidence limits of an empty leaderboard and one-robot suite."},
+      "relations": [{"type": "related", "target": "task-success"}, {"type": "related", "target": "positive-negative-control"}, {"type": "related", "target": "evidence-boundary"}]
+    },
+    {
       "id": "mjbench-step-timing",
       "group": "synthesis",
       "level": "core",
