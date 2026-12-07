@@ -22,4 +22,6 @@ cfc-character-fluid-coupling
 mjbench-step-timing
 embodiverse-evaluation
 dexretargetbench
+dat-geometric-safety
+nedo-learned-cloth-solver
 ```

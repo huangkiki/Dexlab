@@ -55,6 +55,26 @@
       "en": "DAT paper",
       "url": "https://arxiv.org/abs/2604.15513v1"
     },
+    "dat_project": {
+      "zh": "Divide and Truncate 作者项目页",
+      "en": "Divide and Truncate authors' project page",
+      "url": "https://ankachan.github.io/Projects/DAT/"
+    },
+    "dat_code": {
+      "zh": "Newton VBD 中的 DAT 实现",
+      "en": "DAT implementation in Newton VBD",
+      "url": "https://github.com/newton-physics/newton/tree/45916101008ed9c39637c09f84c911bcfd506465/newton/_src/solvers/vbd"
+    },
+    "nedo": {
+      "zh": "Neural Deformable Optimizer 论文与项目页",
+      "en": "Neural Deformable Optimizer paper and project page",
+      "url": "https://zhoujingyu.com/nedo/"
+    },
+    "nedo_code": {
+      "zh": "NeDO 官方代码",
+      "en": "Official NeDO code",
+      "url": "https://github.com/zhojyu/nedo/tree/df8f8945dabcc45cb35e5b664cddb71f00b40c61"
+    },
     "dexlab_contact": {
       "zh": "DexLab 接触响应",
       "en": "DexLab contact response",
@@ -159,6 +179,70 @@
           "target": "convergence"
         }
       ]
+    },
+    {
+      "id": "dat-geometric-safety",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "dat-geometric-safety.html",
+      "distillation": true,
+      "updated": "2026-12-07",
+      "topic": "physics-contact",
+      "tags": {
+        "zh": ["几何安全", "穿透截断", "人工阻尼"],
+        "en": ["geometric safety", "penetration truncation", "artificial damping"]
+      },
+      "name": {
+        "zh": "DAT：没有穿透，为什么布料还会被卡住？",
+        "en": "DAT: if nothing penetrates, why is the cloth still stuck?"
+      },
+      "aliases": {
+        "zh": ["DAT", "Divide and Truncate", "Planar-DAT", "Isotropic-DAT"],
+        "en": ["DAT", "Divide and Truncate", "Planar-DAT", "Isotropic-DAT"]
+      },
+      "summary": {
+        "zh": "区分几何无穿透、切向位移保留和物理正确性，并给出 DexLab 的接触安全审计切片。",
+        "en": "Separate geometric non-penetration, tangential displacement preservation and physical correctness, with a bounded contact-safety audit for DexLab."
+      },
+      "relations": [
+        {"type": "related", "target": "penetration"},
+        {"type": "related", "target": "contact"},
+        {"type": "related", "target": "solver-iteration"}
+      ],
+      "sources": ["dat", "dat_project", "dat_code"]
+    },
+    {
+      "id": "nedo-learned-cloth-solver",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "nedo-learned-cloth-solver.html",
+      "distillation": true,
+      "updated": "2026-12-07",
+      "topic": "solvers-runtime",
+      "tags": {
+        "zh": ["学习型求解器", "布料仿真", "残差收敛"],
+        "en": ["learned solver", "cloth simulation", "residual convergence"]
+      },
+      "name": {
+        "zh": "NeDO：11 万参数的网络，为什么还能越算越准？",
+        "en": "NeDO: how can a 110K-parameter network get more accurate with more iterations?"
+      },
+      "aliases": {
+        "zh": ["NeDO", "Neural Deformable Optimizer"],
+        "en": ["NeDO", "Neural Deformable Optimizer"]
+      },
+      "summary": {
+        "zh": "解释学习模块为何只替换优化更新，以及 DAT、残差、墙钟时间和穿透如何在同一条求解链里验收。",
+        "en": "Explain why the learned module replaces only an optimization update, and how DAT, residual, wall time and intersections belong on one evidence chain."
+      },
+      "relations": [
+        {"type": "related", "target": "solver-iteration"},
+        {"type": "related", "target": "convergence"},
+        {"type": "related", "target": "penetration"}
+      ],
+      "sources": ["nedo", "nedo_code", "dat"]
     },
     {
       "id": "robot-world-models",
