@@ -12,7 +12,7 @@ Wuji 合成抗扭接触使两秒保持最大位移由 2.734 mm 降到 1.025 mm�
 
 | 方向 | 已有入口与当前证据 | 下一步及出口 |
 | --- | --- | --- |
-| **先恢复在手候选** | CHORD 准备切片 [#283 / PR #284](https://github.com/huangkiki/Dexlab/pull/284) 已合并。[PR #292](https://github.com/huangkiki/Dexlab/pull/292) 于本次核查仍为草稿，公开记录报告有限训练／checkpoint 重载，但 off/on 和 off/off 一致性失败；完整迁移仍为 0/3。 | 在 [#285](https://github.com/huangkiki/Dexlab/issues/285) 恢复原句柄、记录和累计预算，先定位重复性与记录问题；不能从 off/on 差异单独断言记录器有因果影响。取得合格记录后再独立评分，沿用原交付门禁。 |
+| **先恢复在手候选** | CHORD 准备切片 [#283 / PR #284](https://github.com/huangkiki/Dexlab/pull/284) 与恢复后的执行／证据路径已在 `d9a48ee` 合并。纸巾盒已有有限训练、checkpoint 重载和完整记录，但开启增强确定性后 recorder off/off 仍在第 50 个控制步分歧；完整迁移仍为 0/3。 | [#285](https://github.com/huangkiki/Dexlab/issues/285) 继续作为科学恢复入口：把记录器资格与不可重复的闭环轨迹分开定义，保留失败的 1e-6 对照，并取得可独立评分的记录。 |
 | **首选的新设计：评分语义审计** | [Discussion #302](https://github.com/huangkiki/Dexlab/discussions/302) 建议先用已有 Wuji 证据；该审计尚未实现或执行。 | 先列出必要事件与任务意图，再设计区域／容差、事件顺序、idle、隐藏支撑与状态注入反例，说明各项应由哪一层识别。先修语义误判或缺失观测，再解释实验收益。 |
 | **条件性后续：短连续接触序列** | 现有单回合通过不证明跨 job 状态继承可靠；reset／不 reset 对照仍是提案。 | 评分语义明确后，围绕保持、卸载／重建、释放设计最短序列；冻结 job 边界、carry state 与 run 级统计。正例不稳、负例误通过或没有可解释差异时停止扩展；不改变 [#48](https://github.com/huangkiki/Dexlab/issues/48) 的原验收。 |
 | **有兼容输入才推进：学习与动作响应** | [#261](https://github.com/huangkiki/Dexlab/issues/261) 的离线基线已交付，原生动作干预与兼容模型仍缺；CHORD 父项 [#282](https://github.com/huangkiki/Dexlab/issues/282) 保留三个原生任务。 | 依 [#281](https://github.com/huangkiki/Dexlab/discussions/281)、[#293](https://github.com/huangkiki/Dexlab/discussions/293)，先固定策略比较动作／物理变化。物理调整有独立依据后才考虑重训及交叉评估，分别报告任务与物理收益。 |
@@ -22,7 +22,7 @@ Wuji 合成抗扭接触使两秒保持最大位移由 2.734 mm 降到 1.025 mm�
 ## 保留的范围与阻塞
 
 - **Wuji #48：** 接收指／滚动路线与新切换协议仍待决定；合格抓持之后的有符号旋转、无隐藏支撑与十个新条件等原义务保留。连续序列不代替手内操作验收。
-- **CHORD #282：** 先纸巾盒、后两项 ARCTIC；合法数据／许可与运行条件继续约束后两项。有限训练成功不等于独立任务成功，未合并候选不计入主线成果。
+- **CHORD #282：** 先纸巾盒、后两项 ARCTIC；合法数据／许可与运行条件继续约束后两项。有限训练成功不等于独立任务成功；执行路径合入主线也不把失败的记录器重复性变成合格评分。
 - **已有失败与证据缺口：** AMP #259 的记录一致性、RSS #247 的来源／raw 缺口、LIBERO #181 的完整范围及 #198 的公开解释、切割 #200 的同条件输入、硬件 #6 的实测缺失继续保留。缺真机不阻塞有独立依据的数值分析。
 - **已交付工程基础：** 输出隔离 #243、安装保护 #245、作者准入／暂停 #244、离线包 #250、Wuji 抓持 #251、SDF 工程 #211 已交付；不重新排作待办。SDF 原生研究、布料、适用引擎矩阵及 UniSim 迁移的父项义务不因此关闭。
 - **libuipc 候选：** [#218](https://github.com/huangkiki/Dexlab/issues/218) 已有 `pyuipc 0.0.30` 的刚体平板／FEM 压缩原生参考，[#439](https://github.com/huangkiki/Dexlab/issues/439) 又扩展到 1–4 段网格。位移相邻变化均低于 10%，但法向载荷从 2→3 段的 175.5% 变化起越过 20% 门槛。官方 `global_vertex_offset` 取代创建顺序归属，接触中的公开状态可恢复，点级冲量仍缺接口。因此继续路线 B：保留原生参考、暂缓 UniSim 后端。
