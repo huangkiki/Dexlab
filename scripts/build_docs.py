@@ -21,6 +21,10 @@ def main():
     subprocess.run([sys.executable, str(ROOT / 'scripts/task_coverage.py'), '--check'], check=True)
     subprocess.run([sys.executable, str(ROOT / 'scripts/research_experience.py'), '--check'], check=True)
     subprocess.run([sys.executable, str(ROOT / 'scripts/build_visual_research.py'), '--check'], check=True)
+    subprocess.run(
+        [sys.executable, str(ROOT / 'scripts/render_garment_fold_evidence.py'), '--check'],
+        check=True,
+    )
     output = args.output.resolve()
     source = ROOT / 'docs/site'
     papers = prepare_paper_readers(source)

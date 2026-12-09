@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="834" viewBox="0 0 420 834" role="img" aria-labelledby="title desc">
+<style>
+text{font-family:'Noto Sans CJK SC','Source Han Sans SC','PingFang SC',ui-sans-serif,sans-serif;fill:#242925}
+.title{font-size:24px;font-weight:700}.subtitle{font-size:12px;fill:#6a746c}
+.row-bg{fill:transparent}.row-bg.alternate{fill:#f5f2eb}
+.engine-name{font-size:16px;font-weight:650}
+.status{font-size:10px;font-weight:700;letter-spacing:.08em}
+.status.pass{fill:#2f6f52}.status.fail,.status.invalid{fill:#b64c37}
+.timeline{stroke:#d8d6cf;stroke-width:2}
+.drive-band{fill:#dfeae2}
+.release-line{stroke:#242925;stroke-width:1;stroke-dasharray:3 3}
+.release-label,.tick{font-size:10px;fill:#6a746c}
+.stage-marker{fill:#fbf9f4;stroke:#2f6f52;stroke-width:2}
+.table-marker{fill:#b64c37}.surface-marker{fill:#b77a2a}
+.abort-marker{stroke:#b64c37;stroke-width:2.5}
+.outcome-box{fill:#eef4ef;stroke:#c8dbce}.outcome-box.fail,.outcome-box.invalid{fill:#f8ece8;stroke:#e5c5bc}
+.outcome-status{font-size:11px;font-weight:750;letter-spacing:.08em}
+.outcome-status.pass{fill:#2f6f52}.outcome-status.fail,.outcome-status.invalid{fill:#b64c37}
+.outcome-value{font-size:13px;font-weight:650}
+.outcome-mobile{font-size:11px;font-weight:650;fill:#6a746c}
+.legend{font-size:11px;fill:#6a746c}.source{font-size:11px;fill:#6a746c}
+</style>
+<title id="title">Seven engines on one timeline</title>
+<desc id="desc">Seven rows, 0–4.5 s. Circles: lift/carry. Triangles: table. Diamonds: self-intersection. Crosses: abort.</desc>
+<rect width="420" height="100%" fill="#fbf9f4"/>
+<text x="16.0" y="28.0" class="title" text-anchor="start">Seven engines on one timeline</text>
+<text x="16.0" y="48.0" class="subtitle" text-anchor="start">Circles: lift/carry · Triangles: table</text>
+<text x="16.0" y="64.0" class="subtitle" text-anchor="start">Diamonds: intersection · Crosses: abort</text>
+<g class="engine-row" role="group" aria-label="MuJoCo 4.0.1">
+<rect x="8" y="88.0" width="404" height="92" rx="9" class="row-bg "/>
+<text x="18.0" y="112.0" class="engine-name" text-anchor="start">MuJoCo 4.0.1</text>
+<text x="402.0" y="112.0" class="status pass" text-anchor="end">PASS</text>
+<line x1="22.0" y1="138.0" x2="398.0" y2="138.0" class="timeline"/>
+<rect x="63.8" y="134.0" width="208.9" height="8" rx="4" class="drive-band"/>
+<line x1="272.7" y1="118.0" x2="272.7" y2="151.0" class="release-line"/>
+<text x="272.7" y="118.0" class="tick" text-anchor="middle">3.0 s</text>
+<text x="22.0" y="154.0" class="tick" text-anchor="middle">0</text>
+<text x="189.1" y="154.0" class="tick" text-anchor="middle">2.0</text>
+<text x="398.0" y="154.0" class="tick" text-anchor="end">4.5 s</text>
+<text x="18.0" y="172.0" class="outcome-mobile" text-anchor="start">5.34 mm</text>
+<circle cx="94.3" cy="138.0" r="4.5" class="stage-marker"/><title>lift · 0.865 s</title>
+<circle cx="193.5" cy="138.0" r="4.5" class="stage-marker"/><title>carry · 2.052 s</title>
+</g>
+<g class="engine-row" role="group" aria-label="Newton Physics 1.8.0">
+<rect x="8" y="190.0" width="404" height="92" rx="9" class="row-bg alternate"/>
+<text x="18.0" y="214.0" class="engine-name" text-anchor="start">Newton Physics 1.8.0</text>
+<text x="402.0" y="214.0" class="status fail" text-anchor="end">FAIL</text>
+<line x1="22.0" y1="240.0" x2="398.0" y2="240.0" class="timeline"/>
+<rect x="63.8" y="236.0" width="208.9" height="8" rx="4" class="drive-band"/>
+<line x1="272.7" y1="220.0" x2="272.7" y2="253.0" class="release-line"/>
+<text x="272.7" y="220.0" class="tick" text-anchor="middle">3.0 s</text>
+<text x="22.0" y="256.0" class="tick" text-anchor="middle">0</text>
+<text x="189.1" y="256.0" class="tick" text-anchor="middle">2.0</text>
+<text x="398.0" y="256.0" class="tick" text-anchor="end">4.5 s</text>
+<text x="18.0" y="274.0" class="outcome-mobile" text-anchor="start">295.34 mm</text>
+<circle cx="94.4" cy="240.0" r="4.5" class="stage-marker"/><title>lift · 0.866 s</title>
+<circle cx="193.5" cy="240.0" r="4.5" class="stage-marker"/><title>carry · 2.053 s</title>
+<path d="M213.5 234.0 L219.5 245.0 L207.5 245.0 Z" class="table-marker"/><title>table · 2.292 s</title>
+<path d="M228.4 233.0 L235.4 240.0 L228.4 247.0 L221.4 240.0 Z" class="surface-marker"/><title>surface · 2.470 s</title>
+</g>
+<g class="engine-row" role="group" aria-label="SuperDex 1.0.1">
+<rect x="8" y="292.0" width="404" height="92" rx="9" class="row-bg "/>
+<text x="18.0" y="316.0" class="engine-name" text-anchor="start">SuperDex 1.0.1</text>
+<text x="402.0" y="316.0" class="status invalid" text-anchor="end">INVALID</text>
+<line x1="22.0" y1="342.0" x2="398.0" y2="342.0" class="timeline"/>
+<rect x="63.8" y="338.0" width="208.9" height="8" rx="4" class="drive-band"/>
+<line x1="272.7" y1="322.0" x2="272.7" y2="355.0" class="release-line"/>
+<text x="272.7" y="322.0" class="tick" text-anchor="middle">3.0 s</text>
+<text x="22.0" y="358.0" class="tick" text-anchor="middle">0</text>
+<text x="189.1" y="358.0" class="tick" text-anchor="middle">2.0</text>
+<text x="398.0" y="358.0" class="tick" text-anchor="end">4.5 s</text>
+<text x="18.0" y="376.0" class="outcome-mobile" text-anchor="start">2.986 s abort</text>
+<circle cx="104.7" cy="342.0" r="4.5" class="stage-marker"/><title>lift · 0.990 s</title>
+<circle cx="192.6" cy="342.0" r="4.5" class="stage-marker"/><title>carry · 2.042 s</title>
+<path d="M255.0 336.0 L261.0 347.0 L249.0 347.0 Z" class="table-marker"/><title>table · 2.789 s</title>
+<path d="M209.2 335.0 L216.2 342.0 L209.2 349.0 L202.2 342.0 Z" class="surface-marker"/><title>surface · 2.240 s</title>
+<path d="M266.5 337.0 L276.5 347.0 M276.5 337.0 L266.5 347.0" class="abort-marker"/><title>abort · 2.986 s</title>
+</g>
+<g class="engine-row" role="group" aria-label="SOFA 26.06.00">
+<rect x="8" y="394.0" width="404" height="92" rx="9" class="row-bg alternate"/>
+<text x="18.0" y="418.0" class="engine-name" text-anchor="start">SOFA 26.06.00</text>
+<text x="402.0" y="418.0" class="status fail" text-anchor="end">FAIL</text>
+<line x1="22.0" y1="444.0" x2="398.0" y2="444.0" class="timeline"/>
+<rect x="63.8" y="440.0" width="208.9" height="8" rx="4" class="drive-band"/>
+<line x1="272.7" y1="424.0" x2="272.7" y2="457.0" class="release-line"/>
+<text x="272.7" y="424.0" class="tick" text-anchor="middle">3.0 s</text>
+<text x="22.0" y="460.0" class="tick" text-anchor="middle">0</text>
+<text x="189.1" y="460.0" class="tick" text-anchor="middle">2.0</text>
+<text x="398.0" y="460.0" class="tick" text-anchor="end">4.5 s</text>
+<text x="18.0" y="478.0" class="outcome-mobile" text-anchor="start">0.389 s table</text>
+<circle cx="97.5" cy="444.0" r="4.5" class="stage-marker"/><title>lift · 0.903 s</title>
+<circle cx="194.0" cy="444.0" r="4.5" class="stage-marker"/><title>carry · 2.058 s</title>
+<path d="M54.5 438.0 L60.5 449.0 L48.5 449.0 Z" class="table-marker"/><title>table · 0.389 s</title>
+<path d="M131.5 437.0 L138.5 444.0 L131.5 451.0 L124.5 444.0 Z" class="surface-marker"/><title>surface · 1.310 s</title>
+</g>
+<g class="engine-row" role="group" aria-label="libuipc 0.0.30">
+<rect x="8" y="496.0" width="404" height="92" rx="9" class="row-bg "/>
+<text x="18.0" y="520.0" class="engine-name" text-anchor="start">libuipc 0.0.30</text>
+<text x="402.0" y="520.0" class="status fail" text-anchor="end">FAIL</text>
+<line x1="22.0" y1="546.0" x2="398.0" y2="546.0" class="timeline"/>
+<rect x="63.8" y="542.0" width="208.9" height="8" rx="4" class="drive-band"/>
+<line x1="272.7" y1="526.0" x2="272.7" y2="559.0" class="release-line"/>
+<text x="272.7" y="526.0" class="tick" text-anchor="middle">3.0 s</text>
+<text x="22.0" y="562.0" class="tick" text-anchor="middle">0</text>
+<text x="189.1" y="562.0" class="tick" text-anchor="middle">2.0</text>
+<text x="398.0" y="562.0" class="tick" text-anchor="end">4.5 s</text>
+<text x="18.0" y="580.0" class="outcome-mobile" text-anchor="start">53.12 mm</text>
+<circle cx="94.6" cy="546.0" r="4.5" class="stage-marker"/><title>lift · 0.869 s</title>
+<circle cx="193.5" cy="546.0" r="4.5" class="stage-marker"/><title>carry · 2.053 s</title>
+</g>
+<g class="engine-row" role="group" aria-label="Bullet 3.25">
+<rect x="8" y="598.0" width="404" height="92" rx="9" class="row-bg alternate"/>
+<text x="18.0" y="622.0" class="engine-name" text-anchor="start">Bullet 3.25</text>
+<text x="402.0" y="622.0" class="status fail" text-anchor="end">FAIL</text>
+<line x1="22.0" y1="648.0" x2="398.0" y2="648.0" class="timeline"/>
+<rect x="63.8" y="644.0" width="208.9" height="8" rx="4" class="drive-band"/>
+<line x1="272.7" y1="628.0" x2="272.7" y2="661.0" class="release-line"/>
+<text x="272.7" y="628.0" class="tick" text-anchor="middle">3.0 s</text>
+<text x="22.0" y="664.0" class="tick" text-anchor="middle">0</text>
+<text x="189.1" y="664.0" class="tick" text-anchor="middle">2.0</text>
+<text x="398.0" y="664.0" class="tick" text-anchor="end">4.5 s</text>
+<text x="18.0" y="682.0" class="outcome-mobile" text-anchor="start">0% folded mass</text>
+<circle cx="94.8" cy="648.0" r="4.5" class="stage-marker"/><title>lift · 0.871 s</title>
+<circle cx="194.8" cy="648.0" r="4.5" class="stage-marker"/><title>carry · 2.068 s</title>
+</g>
+<g class="engine-row" role="group" aria-label="RaiSim 2.19.0">
+<rect x="8" y="700.0" width="404" height="92" rx="9" class="row-bg "/>
+<text x="18.0" y="724.0" class="engine-name" text-anchor="start">RaiSim 2.19.0</text>
+<text x="402.0" y="724.0" class="status fail" text-anchor="end">FAIL</text>
+<line x1="22.0" y1="750.0" x2="398.0" y2="750.0" class="timeline"/>
+<rect x="63.8" y="746.0" width="208.9" height="8" rx="4" class="drive-band"/>
+<line x1="272.7" y1="730.0" x2="272.7" y2="763.0" class="release-line"/>
+<text x="272.7" y="730.0" class="tick" text-anchor="middle">3.0 s</text>
+<text x="22.0" y="766.0" class="tick" text-anchor="middle">0</text>
+<text x="189.1" y="766.0" class="tick" text-anchor="middle">2.0</text>
+<text x="398.0" y="766.0" class="tick" text-anchor="end">4.5 s</text>
+<text x="18.0" y="784.0" class="outcome-mobile" text-anchor="start">383 crossing pairs</text>
+<circle cx="94.3" cy="750.0" r="4.5" class="stage-marker"/><title>lift · 0.865 s</title>
+<circle cx="193.5" cy="750.0" r="4.5" class="stage-marker"/><title>carry · 2.052 s</title>
+<path d="M226.7 743.0 L233.7 750.0 L226.7 757.0 L219.7 750.0 Z" class="surface-marker"/><title>surface · 2.450 s</title>
+</g>
+<line x1="16" y1="806" x2="404" y2="806" class="timeline"/>
+<text x="16.0" y="824.0" class="source" text-anchor="start">Source: pilot.json · expanded.json. Logical-step times; not a geometry replay.</text>
+</svg>

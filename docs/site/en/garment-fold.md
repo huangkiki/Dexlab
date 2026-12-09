@@ -1,6 +1,93 @@
 # Folding a T-shirt in half · Seven native engines
 
-Bring the hem over the chest, then release it and let both layers settle in alignment. Seven engines ran the fold, no-drive, and no-release cases. **MuJoCo passed. RaiSim finished with close alignment and failed on self-intersection during the fold.**
+Bring the hem over the chest, then release it and let both layers settle in alignment. Seven engines ran the fold, no-drive, and no-release cases. Start with the common timeline: **MuJoCo passed. RaiSim finished with close alignment and failed on self-intersection during the fold.**
+
+```{raw} html
+<figure class="garment-comparison-figure">
+  <a href="_static/garment-fold/engine-comparison.en.svg" aria-label="Open the seven-engine timeline">
+    <picture>
+      <source media="(max-width: 700px)" srcset="_static/garment-fold/engine-comparison-mobile.en.svg">
+      <img src="_static/garment-fold/engine-comparison.en.svg" width="940" height="748" loading="eager" alt="Seven rows, one per engine. The axis runs from 0 to 4.5 seconds. Circles mark hem lift and carry, triangles table penetration, diamonds cloth self-intersection, and crosses solver aborts. The right side shows the final verdict and decisive quantity.">
+    </picture>
+  </a>
+  <figcaption>One action and one scorer, shown as a per-engine event timeline. The figure is generated from <a href="_static/garment-fold/pilot.json">pilot.json</a> and <a href="_static/garment-fold/expanded.json">expanded.json</a>; it marks the first recorded event rather than inventing an interpolated failure time.</figcaption>
+</figure>
+```
+
+> **Evidence boundary:** MuJoCo has a complete geometry replay. The other six engines currently have hash-addressed records, per-case scores, and event ledgers, but their full 4.5-second vertex trajectories are not in the public repository. This is therefore a **staged comparison**: events and acceptance can be checked directly, but it is not yet a same-camera geometry replay for all seven engines. A chart or a final frame does not stand in for the missing process.
+
+## One table, one action
+
+The scene references NVIDIA's USDCraft-10K oak dining table for Isaac Sim. The source USD tabletop collider reaches 0.750 m in world coordinates. All seven native engines use a box measured from that mesh's bounds. The single-panel T-shirt has 217 vertices, 364 triangles, and a nominal mass of about 29.5 g. The common scene can be opened in OpenUSD. [Scene and asset provenance](https://github.com/huangkiki/Dexlab/tree/main/demos/garment-fold)
+
+Each step is 1 ms and each episode lasts 4.5 s. Starting at 0.5 s, two hem points follow the same arc and two chest points are stabilised by the same force limit. Every point uses the same position/velocity feedback force, capped at 0.65 N. All four assist forces reach zero at 3.0 s. The controls disable assistance for the whole episode or retain it through the end. These results cover **an assisted fold followed by release**; gripper contact and slip require a separate robot episode. Each engine uses its own cloth model and nominal material parameters.
+
+## Results
+
+| Engine | Same positive case | No-drive control | No-release control |
+| --- | --- | --- | --- |
+| MuJoCo 4.0.1 | **1/1**. Final-window maximum planar RMS between corresponding layers **5.34 mm** | Stays open; rejected | Only the release check fails; peak assist after 3.0 s is 13.49 mN |
+| Newton Physics 1.8.0 / Warp 1.19.0 · VBD | **0/1**. First fails the table-penetration bound; final alignment error **295.34 mm** | Stays open; rejected | Reproduces the table penetration and self-intersection before release; assist remains after 3.0 s |
+| SuperDex 1.0.1 FP64 | **Invalid 1 case**. Aborts before the end of the 2.987 s step after self-intersection | Stays open; rejected | Aborts during the same step before release, so the post-release response cannot be evaluated |
+| SOFA 26.06.00 | **0/1**. Penetrates the table before crossing the fold line | Also loses table support; rejected | Retained assist does not prevent penetration and self-intersection |
+| libuipc 0.0.30 · IPC | **0/1**. Final alignment error after settling is **53.12 mm** | Stays open; rejected | Peak assist 70.87 mN; alignment error **46.13 mm** |
+| Bullet C++ 3.25 FP64 | **0/1**. Opens by itself after release | Stays open; rejected | Alignment error **42.18 mm** with assistance retained; still moving |
+| RaiSim 2.19.0 · XPBD | **0/1**. Final alignment error **3.64 mm**, but self-intersection exceeds the bound | Stays open; rejected | The same self-intersection occurs before release; assist remains |
+
+Scoring first checks whether both hem regions rise 40 mm and cross the fold line into the chest target. It then checks that all assistance has reached zero. Over the final 0.25 s, the planar RMS error between paired points must stay at or below 45 mm, at least 80% of paired folded-region mass must remain across the fold line, and the cloth must settle. The table-penetration bound is 2 mm throughout, with independent self-intersection checks every 10 ms.
+
+## Per engine: where failure first appears
+
+<section class="solver-ledger" aria-label="Failure evidence for the seven engines">
+  <article class="solver-card" id="solver-mujoco">
+    <header><h3>MuJoCo 4.0.1</h3><span class="verdict pass">PASS</span></header>
+    <p><strong>What is visible:</strong> the hem rises, crosses the fold line, and remains settled after assist reaches zero at 3.0 s. Planar RMS error over the final 0.25 s is 5.34 mm.</p>
+    <p><strong>Control:</strong> the no-release run also aligns, but retains 13.49 mN of assist, so “the fold looks finished” is insufficient.</p>
+    <p><strong>Evidence:</strong> a complete 4.5-second geometry replay and frame-level provenance are available.</p>
+  </article>
+  <article class="solver-card" id="solver-newton">
+    <header><h3>Newton Physics 1.8.0</h3><span class="verdict fail">FAIL</span></header>
+    <p><strong>What is visible:</strong> the hem rises at 0.866 s and crosses at 2.053 s. At 2.292 s, a chest-side node is 2.31 mm inside the table with −3.80 m/s vertical velocity. The first sampled cloth self-intersection appears at 2.470 s.</p>
+    <p><strong>Consequence:</strong> over the final 0.25 s after release, only about 6.6% of the paired folded-region mass remains on the target side; final alignment error is 295.34 mm.</p>
+    <p><strong>Boundary:</strong> the first failing layer is lower-cloth support on the table. The next discriminating measurement is the contact pair, normal impulse, and node velocity around the first bound violation, separating missed candidates, unresolved penetration, and load from the upper layer.</p>
+  </article>
+  <article class="solver-card" id="solver-superdex">
+    <header><h3>SuperDex 1.0.1</h3><span class="verdict invalid">INVALID</span></header>
+    <p><strong>What is visible:</strong> the hem rises at 0.990 s and crosses at 2.042 s. Both hem assists are already at the 0.65 N cap. The first sampled self-intersection appears at 2.240 s and table penetration reaches 2.61 mm at 2.789 s.</p>
+    <p><strong>Abort:</strong> the last valid state is at 2.986 s with a maximum cloth-node speed of 9.32 m/s. The shell solver diverges on the next step, so physical release never occurs.</p>
+    <p><strong>Boundary:</strong> the positive and no-release runs are identical on every common state and assist force. The next check is the native contact point and iteration residual for the first crossing triangle pair, matched to the force-limit epoch.</p>
+  </article>
+  <article class="solver-card" id="solver-sofa">
+    <header><h3>SOFA 26.06.00</h3><span class="verdict fail">FAIL</span></header>
+    <p><strong>What is visible:</strong> at 0.389 s, a hem-side node moves downward at about 10.3 mm/s and is 2.01 mm below the table. The no-drive control exceeds the same bound at the same time.</p>
+    <p><strong>Consequence:</strong> the positive run later lifts the hem, but lower-cloth support is already lost. The first sampled self-intersection appears at 1.310 s, and the whole cloth continues to fall after release.</p>
+    <p><strong>Boundary:</strong> the first failing layer is table support. Reading the node's contact candidates, normal constraints, and correction distinguishes missed contact from an unresolved constraint.</p>
+  </article>
+  <article class="solver-card" id="solver-libuipc">
+    <header><h3>libuipc 0.0.30 · IPC</h3><span class="verdict fail">FAIL</span></header>
+    <p><strong>What is visible:</strong> the hem rises at 0.869 s and crosses at 2.053 s without sampled table penetration or self-intersection. At release, layer alignment differs by 49.84 mm; after settling the difference is 53.12 mm.</p>
+    <p><strong>First failed requirement:</strong> placement alignment exceeds the 45 mm bound. The native solver also reports raising initial contact stiffness from the requested 10 MPa to about 224 GPa.</p>
+    <p><strong>Boundary:</strong> the no-release run differs from the positive run by more than 1 mm at 2.220 s, before the action branches, so the final difference cannot be attributed to release alone. Repeat from the same pre-release state before comparing contact gap and rebound.</p>
+  </article>
+  <article class="solver-card" id="solver-bullet">
+    <header><h3>Bullet 3.25</h3><span class="verdict fail">FAIL</span></header>
+    <p><strong>What is visible:</strong> before release at 3.000 s, pairing error is 42.40 mm. After release, the upper panel opens toward its original side; target-side paired mass falls to 79.3% at 3.519 s and reaches 0% in the final open state.</p>
+    <p><strong>Control:</strong> the no-release run follows the same pre-release trajectory, remains on the target side, and is still moving.</p>
+    <p><strong>Boundary:</strong> the first failure is folded-state retention. The next measurements are velocity on both sides of the fold, bending-constraint work, and table tangential impulse to distinguish elastic rebound from frictional slip.</p>
+  </article>
+  <article class="solver-card" id="solver-raisim">
+    <header><h3>RaiSim 2.19.0 · XPBD</h3><span class="verdict fail">FAIL</span></header>
+    <p><strong>What is visible:</strong> the hem reaches the target region at 2.052 s. At 2.450 s it remains 95.9 mm above the table, while six crossing triangle pairs are detected near the fold.</p>
+    <p><strong>Geometry evidence:</strong> all six pairs have nearest-vertex spacing beyond the 3 mm particle-sphere contact distance; one is 3.69 mm apart. Vertex spheres can therefore miss while triangle interiors cross. By 4.500 s, 350 of 383 overlapping or intersecting pairs are coplanar.</p>
+    <p><strong>Boundary:</strong> final alignment reaches 3.64 mm, but geometric acceptance fails. Contact time and impulse are invisible between samples; the next check aligns native contact pairs with the complete substep.</p>
+  </article>
+</section>
+
+The no-drive control checks that leaving the shirt alone earns no success. [Original three-engine ledger](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/garment-fold/pilot.json) · [Case data for four additional engines](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/garment-fold/expanded.json)
+
+## The one complete geometry replay
+
+The MuJoCo replay below verifies the motion order and the post-release state in the passing case. It does not imply that the other six engines already have a same-camera sequence, and it does not replace their acceptance records.
 
 ```{raw} html
 <figure>
@@ -11,44 +98,13 @@ Bring the hem over the chest, then release it and let both layers settle in alig
 </figure>
 ```
 
-## Shared tabletop and motion
-
-The scene references NVIDIA's USDCraft-10K oak dining table for Isaac Sim. The source USD tabletop collider reaches 0.750 m in world coordinates. All seven native engines use a box measured from that mesh's bounds. The single-panel T-shirt has 217 vertices, 364 triangles, and a nominal mass of about 29.5 g. The common scene can be opened in OpenUSD. [Scene and asset provenance](https://github.com/huangkiki/Dexlab/tree/main/demos/garment-fold)
-
-Each episode lasts 4.5 s at a 1 ms physics step. From 0.5 s, two hem landmarks follow the same arc and two chest landmarks are stabilized by the same force-limited control. Each point uses the same position and velocity feedback with a 0.65 N limit. All four forces drop to zero at 3.0 s. Controls remove the assist entirely or retain it through the episode. This pilot measures an **assisted fold and release**. Gripper contact and slip require a separate robot episode. Each engine uses its own cloth formulation and nominal material settings.
-
-## Results
-
-| Engine | Shared fold | No-drive control | No-release control |
-| --- | --- | --- | --- |
-| MuJoCo 4.0.1 | **1/1**. Maximum final-window planar RMS alignment error **5.34 mm** | Stayed flat and was rejected | Failed the release check alone. Assist peaked at 13.49 mN after 3.0 s |
-| Newton Physics 1.8.0 / Warp 1.19.0 · VBD | **0/1**. Crossed the tabletop depth limit first. Final alignment error **295.34 mm** | Stayed flat and was rejected | Repeated the same pre-release table and self-contact failures. Assist remained active |
-| SuperDex 1.0.1 FP64 | **1 invalid**. Stopped after self-crossing before the end of the step at 2.987 s | Stayed flat and was rejected | Stopped at the same step before the release comparison could begin |
-| SOFA 26.06.00 | **0/1**. The cloth entered the table before lifting | Lost table support and was rejected | Assist stayed active, with the same penetration and self-crossing |
-| libuipc 0.0.30 · IPC | **0/1**. Settled at **53.12 mm** alignment error | Stayed flat and was rejected | Peak assist 70.87 mN, final-window alignment error **46.13 mm** |
-| Bullet C++ 3.25 FP64 | **0/1**. Unfolded after the assist was removed | Stayed flat and was rejected | Alignment error **42.18 mm** with the assist active. Settling failed |
-| RaiSim 2.19.0 · XPBD | **0/1**. Settled at **3.64 mm** alignment error and failed the crossing check | Stayed flat and was rejected | Same pre-release crossing and continued assist |
-
-The two hem points must first lift by 40 mm and then cross into the chest target area. Assist must reach zero at release. Over the final 0.25 s, planar RMS alignment error must stay within 45 mm, at least 80% of the matched moving-region mass must lie on the opposite side of the fold line, and the shirt must settle. The tabletop penetration limit is 2 mm across the full episode. Triangle self-intersections are checked independently every 10 ms.
-
-## First observed failure
-
-- **Newton Physics** cleared the lift at 0.866 s and the carry at 2.053 s. At 2.292 s the hem was still about 143 mm above the table as a chest-side node was already **2.31 mm** below the surface with a vertical velocity of **−3.80 m/s**. The two chest assist forces in the preceding interval were **3.34 and 3.47 mN**. The first sampled self-intersection followed at 2.470 s. The minimum fraction of matched moving-region mass on the target side dropped to about **6.6%** in the final window. The earliest observed failure was support between the lower cloth and the tabletop. Matched table and self-contact pairs, normal impulses and node velocities around the first exceeding step would distinguish missed candidates, excess residual penetration and load from the upper panel.
-- **SuperDex** cleared the lift at 0.990 s and the carry at 2.042 s. Both hem assist forces had reached the **0.65 N** cap. The first sampled self-intersection was at 2.240 s. Tabletop intrusion reached **2.61 mm** at 2.789 s. At the last valid state at 2.986 s the fastest cloth node moved at **9.32 m/s**, and the shell solver reported divergence in the next step. The fold and no-release recordings match exactly through all their shared states and forces. Both ended before release. The earliest observed failure was cloth self-contact. The native pairs and iteration residuals for the first crossing triangles, aligned with force clipping, would distinguish missed self-contact, insufficient iteration and controller amplification.
-- **SOFA.** The hem target stays flat for 0.5 s. At 0.389 s a hem-side node is already **2.01 mm** below the table and still descending at about **10.3 mm/s**. The no-drive control crosses the depth limit at the same time. In the fold the hem still lifts, the lower panel loses support, and at 1.310 s self-crossing is sampled. After release the cloth keeps falling. Table support is the first failure. Candidate contacts, normal constraints, and position corrections at the affected node would distinguish missed contacts from solver residual.
-- **libuipc.** The hem lifts at 0.869 s and reaches the target side at 2.053 s. The planar error is **49.84 mm** at release and **53.12 mm** after settling, above the 45 mm limit. Table and sampled self-contact checks pass. Placement alignment is the first unmet requirement. The two runs already differ by more than 1 mm at 2.220 s, before their release commands diverge. The native solver reports raising the requested initial contact stiffness from 10 MPa to about 224 GPa. Repeated runs from the same pre-release state, with contact gaps and recoil recorded, would isolate release effects.
-- **Bullet.** At 3.000 s, before the assist is removed, the fold has **42.40 mm** error and the full moving region is on the target side. The upper panel opens after release. The matched area on the target side drops to **79.3%** at 3.519 s and reaches **0%** at the end. The no-release control follows the same pre-release state, keeps the fold on the target side, and still moves. Post-release retention fails first. The crease velocities, bending work and tangential tabletop impulses would distinguish recoil from sliding.
-- **RaiSim.** The hem crosses to the target side at 2.052 s. At 2.450 s the hem is still **95.9 mm** above the table when **six** triangle pairs first cross near the fold. In each pair the nearest vertices are farther apart than the **3 mm** sphere-contact distance, including one pair at **3.69 mm**. The triangles can cross between the spheres. At 4.500 s, 350 of the 383 violating pairs are coplanar. Final-window alignment is **3.64 mm**, and the geometry check fails. Native contact pairs and impulses at every substep would establish how the collision response evolved between saved samples.
-
-The no-drive controls check that leaving the shirt alone earns no success. The MuJoCo no-release control finishes with aligned layers and fails the release check alone. [Original three-engine ledger](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/garment-fold/pilot.json) · [Case data for four additional engines](https://github.com/huangkiki/Dexlab/blob/main/docs/evidence/garment-fold/expanded.json)
-
 ## Other registered engines
 
-| Engine | Current status |
+| Engine | Current progress |
 | --- | --- |
-| Genesis 1.5.0 | The native PBD importer remeshes and assigns uniform particle masses. A shared-topology, shared-mass path is pending. [Native loader](https://github.com/Genesis-Embodied-AI/genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py) |
-| PhysX · Isaac Sim 6.2 | Startup requires software license confirmation. The USD scene has been read back. The native cloth episode is pending. |
-| Chaos · UE 5.8.4 | Native cloth is available. This task still needs its per-vertex force and state readback adapter. [Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChaosCloth?application_version=5.8) |
-| Drake 1.59.0 | The deformable API uses volume meshes. This protocol uses an open triangle surface. [DeformableModel](https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_deformable_model.html) |
+| Genesis 1.5.0 | The default PBD import remeshes and uses uniform node mass. A same-mesh, same-node-mass path remains to be connected. [Native loader](https://github.com/Genesis-Embodied-AI/genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py) |
+| PhysX · Isaac Sim 6.2 | Startup requires software-license confirmation. The USD scene has been read back; a native cloth episode remains to be run. |
+| Chaos · UE 5.8.4 | A native cloth solver exists. Per-vertex actuation and state readback for this task remain to be connected. [Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChaosCloth?application_version=5.8) |
+| Drake 1.59.0 | The current deformable API uses volumetric meshes. This protocol uses a single-layer open triangle mesh. [DeformableModel](https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_deformable_model.html) |
 
 [Experiment catalogue](experiments.md)

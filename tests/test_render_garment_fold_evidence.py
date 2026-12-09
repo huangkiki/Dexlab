@@ -1,0 +1,46 @@
+"""The garment comparison must cover every engine and remain reproducible."""
+
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+import xml.etree.ElementTree as ET
+
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/render_garment_fold_evidence.py"
+SPEC = importlib.util.spec_from_file_location("render_garment_fold_evidence", SCRIPT)
+MODULE = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = MODULE
+SPEC.loader.exec_module(MODULE)
+
+
+class GarmentFoldEvidenceTests(unittest.TestCase):
+    def test_checked_in_svgs_match_the_evidence_ledgers(self):
+        for path, expected in MODULE._expected_outputs().items():
+            with self.subTest(path=path.name):
+                self.assertEqual(path.read_text(encoding="utf-8"), expected)
+
+    def test_both_layouts_include_every_engine(self):
+        cases = MODULE._load_cases()
+        for language in MODULE.COPY:
+            for renderer in (MODULE.render_svg, MODULE.render_mobile_svg):
+                with self.subTest(language=language, renderer=renderer.__name__):
+                    root = ET.fromstring(renderer(language, cases))
+                    groups = [
+                        element
+                        for element in root.iter()
+                        if (
+                            element.tag.rsplit("}", 1)[-1] == "g"
+                            and element.attrib.get("class") == "engine-row"
+                        )
+                    ]
+                    self.assertEqual(len(groups), len(MODULE.ENGINE_ORDER))
+                    labels = [group.attrib["aria-label"] for group in groups]
+                    self.assertEqual(
+                        labels,
+                        [MODULE.ENGINE_NAMES[key] for key in MODULE.ENGINE_ORDER],
+                    )
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="748" viewBox="0 0 940 748" role="img" aria-labelledby="title desc">
+<style>
+text{font-family:'Noto Sans CJK SC','Source Han Sans SC','PingFang SC',ui-sans-serif,sans-serif;fill:#242925}
+.title{font-size:24px;font-weight:700}.subtitle{font-size:12px;fill:#6a746c}
+.row-bg{fill:transparent}.row-bg.alternate{fill:#f5f2eb}
+.engine-name{font-size:16px;font-weight:650}
+.status{font-size:10px;font-weight:700;letter-spacing:.08em}
+.status.pass{fill:#2f6f52}.status.fail,.status.invalid{fill:#b64c37}
+.timeline{stroke:#d8d6cf;stroke-width:2}
+.drive-band{fill:#dfeae2}
+.release-line{stroke:#242925;stroke-width:1;stroke-dasharray:3 3}
+.release-label,.tick{font-size:10px;fill:#6a746c}
+.stage-marker{fill:#fbf9f4;stroke:#2f6f52;stroke-width:2}
+.table-marker{fill:#b64c37}.surface-marker{fill:#b77a2a}
+.abort-marker{stroke:#b64c37;stroke-width:2.5}
+.outcome-box{fill:#eef4ef;stroke:#c8dbce}.outcome-box.fail,.outcome-box.invalid{fill:#f8ece8;stroke:#e5c5bc}
+.outcome-status{font-size:11px;font-weight:750;letter-spacing:.08em}
+.outcome-status.pass{fill:#2f6f52}.outcome-status.fail,.outcome-status.invalid{fill:#b64c37}
+.outcome-value{font-size:13px;font-weight:650}
+.outcome-mobile{font-size:11px;font-weight:650;fill:#6a746c}
+.legend{font-size:11px;fill:#6a746c}.source{font-size:11px;fill:#6a746c}
+</style>
+<title id="title">七引擎同条件时序</title>
+<desc id="desc">七行分别表示一个引擎。横轴为 0 到 4.5 秒；圆点为下摆抬起和下摆越线，三角为桌面穿透，菱形为布面自交，叉号为求解中止。右侧是末态验收与关键量。</desc>
+<rect width="100%" height="100%" fill="#fbf9f4"/>
+<text x="24.0" y="34.0" class="title" text-anchor="start">七引擎同条件时序</text>
+<text x="24.0" y="54.0" class="subtitle" text-anchor="start">七行分别表示一个引擎。横轴为 0 到 4.5 秒；圆点为下摆抬起和下摆越线，三角为桌面穿透，菱形为布面自交，叉号为求解中止。右侧是末态验收与关键量。</text>
+<text x="24.0" y="99.0" class="legend" text-anchor="start">事件：</text>
+<circle cx="78" cy="95" r="4.5" class="stage-marker"/>
+<text x="88.0" y="99.0" class="legend" text-anchor="start">抬起</text>
+<circle cx="133" cy="95" r="4.5" class="stage-marker"/>
+<text x="143.0" y="99.0" class="legend" text-anchor="start">越线</text>
+<path d="M210 89 L216 100 L204 100 Z" class="table-marker"/>
+<text x="224.0" y="99.0" class="legend" text-anchor="start">穿桌</text>
+<path d="M267 88 L274 95 L267 102 L260 95 Z" class="surface-marker"/>
+<text x="282.0" y="99.0" class="legend" text-anchor="start">自交</text>
+<path d="M330 89 L340 99 M340 89 L330 99" class="abort-marker"/>
+<text x="348.0" y="99.0" class="legend" text-anchor="start">中止</text>
+<g class="engine-row" role="group" aria-label="MuJoCo 4.0.1">
+<rect x="12" y="126.0" width="916" height="72" rx="10" class="row-bg "/>
+<text x="28.0" y="155.0" class="engine-name" text-anchor="start">MuJoCo 4.0.1</text>
+<text x="28.0" y="176.0" class="status pass" text-anchor="start">通过</text>
+<line x1="205.0" y1="174.0" x2="718.0" y2="174.0" class="timeline"/>
+<rect x="262.0" y="169.0" width="285.0" height="10" rx="5" class="drive-band"/>
+<line x1="547.0" y1="142.0" x2="547.0" y2="189.0" class="release-line"/>
+<text x="547.0" y="140.0" class="release-label" text-anchor="middle">3.0 s 撤辅助力</text>
+<text x="205.0" y="194.0" class="tick" text-anchor="middle">0</text>
+<text x="433.0" y="194.0" class="tick" text-anchor="middle">2.0</text>
+<text x="718.0" y="194.0" class="tick" text-anchor="middle">4.5 s</text>
+<circle cx="303.6" cy="174.0" r="4.5" class="stage-marker"/><title>抬起 · 0.865 s</title>
+<circle cx="438.9" cy="174.0" r="4.5" class="stage-marker"/><title>越线 · 2.052 s</title>
+<rect x="748" y="142.0" width="164" height="40" rx="7" class="outcome-box pass"/>
+<text x="830.0" y="160.0" class="outcome-status pass" text-anchor="middle">通过</text>
+<text x="830.0" y="176.0" class="outcome-value" text-anchor="middle">5.34 mm</text>
+</g>
+<g class="engine-row" role="group" aria-label="Newton Physics 1.8.0">
+<rect x="12" y="208.0" width="916" height="72" rx="10" class="row-bg alternate"/>
+<text x="28.0" y="237.0" class="engine-name" text-anchor="start">Newton Physics 1.8.0</text>
+<text x="28.0" y="258.0" class="status fail" text-anchor="start">失败</text>
+<line x1="205.0" y1="256.0" x2="718.0" y2="256.0" class="timeline"/>
+<rect x="262.0" y="251.0" width="285.0" height="10" rx="5" class="drive-band"/>
+<line x1="547.0" y1="224.0" x2="547.0" y2="271.0" class="release-line"/>
+<text x="547.0" y="222.0" class="release-label" text-anchor="middle">3.0 s 撤辅助力</text>
+<text x="205.0" y="276.0" class="tick" text-anchor="middle">0</text>
+<text x="433.0" y="276.0" class="tick" text-anchor="middle">2.0</text>
+<text x="718.0" y="276.0" class="tick" text-anchor="middle">4.5 s</text>
+<circle cx="303.7" cy="256.0" r="4.5" class="stage-marker"/><title>抬起 · 0.866 s</title>
+<circle cx="439.0" cy="256.0" r="4.5" class="stage-marker"/><title>越线 · 2.053 s</title>
+<path d="M466.3 250.0 L472.3 261.0 L460.3 261.0 Z" class="table-marker"/><title>穿桌 · 2.292 s</title>
+<path d="M486.6 249.0 L493.6 256.0 L486.6 263.0 L479.6 256.0 Z" class="surface-marker"/><title>自交 · 2.470 s</title>
+<rect x="748" y="224.0" width="164" height="40" rx="7" class="outcome-box fail"/>
+<text x="830.0" y="242.0" class="outcome-status fail" text-anchor="middle">失败</text>
+<text x="830.0" y="258.0" class="outcome-value" text-anchor="middle">295.34 mm</text>
+</g>
+<g class="engine-row" role="group" aria-label="SuperDex 1.0.1">
+<rect x="12" y="290.0" width="916" height="72" rx="10" class="row-bg "/>
+<text x="28.0" y="319.0" class="engine-name" text-anchor="start">SuperDex 1.0.1</text>
+<text x="28.0" y="340.0" class="status invalid" text-anchor="start">无效</text>
+<line x1="205.0" y1="338.0" x2="718.0" y2="338.0" class="timeline"/>
+<rect x="262.0" y="333.0" width="285.0" height="10" rx="5" class="drive-band"/>
+<line x1="547.0" y1="306.0" x2="547.0" y2="353.0" class="release-line"/>
+<text x="547.0" y="304.0" class="release-label" text-anchor="middle">3.0 s 撤辅助力</text>
+<text x="205.0" y="358.0" class="tick" text-anchor="middle">0</text>
+<text x="433.0" y="358.0" class="tick" text-anchor="middle">2.0</text>
+<text x="718.0" y="358.0" class="tick" text-anchor="middle">4.5 s</text>
+<circle cx="317.9" cy="338.0" r="4.5" class="stage-marker"/><title>抬起 · 0.990 s</title>
+<circle cx="437.8" cy="338.0" r="4.5" class="stage-marker"/><title>越线 · 2.042 s</title>
+<path d="M522.9 332.0 L528.9 343.0 L516.9 343.0 Z" class="table-marker"/><title>穿桌 · 2.789 s</title>
+<path d="M460.4 331.0 L467.4 338.0 L460.4 345.0 L453.4 338.0 Z" class="surface-marker"/><title>自交 · 2.240 s</title>
+<path d="M540.4 333.0 L550.4 343.0 M550.4 333.0 L540.4 343.0" class="abort-marker"/><title>中止 · 2.986 s</title>
+<rect x="748" y="306.0" width="164" height="40" rx="7" class="outcome-box invalid"/>
+<text x="830.0" y="324.0" class="outcome-status invalid" text-anchor="middle">无效</text>
+<text x="830.0" y="340.0" class="outcome-value" text-anchor="middle">2.986 s 中止</text>
+</g>
+<g class="engine-row" role="group" aria-label="SOFA 26.06.00">
+<rect x="12" y="372.0" width="916" height="72" rx="10" class="row-bg alternate"/>
+<text x="28.0" y="401.0" class="engine-name" text-anchor="start">SOFA 26.06.00</text>
+<text x="28.0" y="422.0" class="status fail" text-anchor="start">失败</text>
+<line x1="205.0" y1="420.0" x2="718.0" y2="420.0" class="timeline"/>
+<rect x="262.0" y="415.0" width="285.0" height="10" rx="5" class="drive-band"/>
+<line x1="547.0" y1="388.0" x2="547.0" y2="435.0" class="release-line"/>
+<text x="547.0" y="386.0" class="release-label" text-anchor="middle">3.0 s 撤辅助力</text>
+<text x="205.0" y="440.0" class="tick" text-anchor="middle">0</text>
+<text x="433.0" y="440.0" class="tick" text-anchor="middle">2.0</text>
+<text x="718.0" y="440.0" class="tick" text-anchor="middle">4.5 s</text>
+<circle cx="307.9" cy="420.0" r="4.5" class="stage-marker"/><title>抬起 · 0.903 s</title>
+<circle cx="439.6" cy="420.0" r="4.5" class="stage-marker"/><title>越线 · 2.058 s</title>
+<path d="M249.3 414.0 L255.3 425.0 L243.3 425.0 Z" class="table-marker"/><title>穿桌 · 0.389 s</title>
+<path d="M354.3 413.0 L361.3 420.0 L354.3 427.0 L347.3 420.0 Z" class="surface-marker"/><title>自交 · 1.310 s</title>
+<rect x="748" y="388.0" width="164" height="40" rx="7" class="outcome-box fail"/>
+<text x="830.0" y="406.0" class="outcome-status fail" text-anchor="middle">失败</text>
+<text x="830.0" y="422.0" class="outcome-value" text-anchor="middle">0.389 s 穿桌</text>
+</g>
+<g class="engine-row" role="group" aria-label="libuipc 0.0.30">
+<rect x="12" y="454.0" width="916" height="72" rx="10" class="row-bg "/>
+<text x="28.0" y="483.0" class="engine-name" text-anchor="start">libuipc 0.0.30</text>
+<text x="28.0" y="504.0" class="status fail" text-anchor="start">失败</text>
+<line x1="205.0" y1="502.0" x2="718.0" y2="502.0" class="timeline"/>
+<rect x="262.0" y="497.0" width="285.0" height="10" rx="5" class="drive-band"/>
+<line x1="547.0" y1="470.0" x2="547.0" y2="517.0" class="release-line"/>
+<text x="547.0" y="468.0" class="release-label" text-anchor="middle">3.0 s 撤辅助力</text>
+<text x="205.0" y="522.0" class="tick" text-anchor="middle">0</text>
+<text x="433.0" y="522.0" class="tick" text-anchor="middle">2.0</text>
+<text x="718.0" y="522.0" class="tick" text-anchor="middle">4.5 s</text>
+<circle cx="304.1" cy="502.0" r="4.5" class="stage-marker"/><title>抬起 · 0.869 s</title>
+<circle cx="439.0" cy="502.0" r="4.5" class="stage-marker"/><title>越线 · 2.053 s</title>
+<rect x="748" y="470.0" width="164" height="40" rx="7" class="outcome-box fail"/>
+<text x="830.0" y="488.0" class="outcome-status fail" text-anchor="middle">失败</text>
+<text x="830.0" y="504.0" class="outcome-value" text-anchor="middle">53.12 mm</text>
+</g>
+<g class="engine-row" role="group" aria-label="Bullet 3.25">
+<rect x="12" y="536.0" width="916" height="72" rx="10" class="row-bg alternate"/>
+<text x="28.0" y="565.0" class="engine-name" text-anchor="start">Bullet 3.25</text>
+<text x="28.0" y="586.0" class="status fail" text-anchor="start">失败</text>
+<line x1="205.0" y1="584.0" x2="718.0" y2="584.0" class="timeline"/>
+<rect x="262.0" y="579.0" width="285.0" height="10" rx="5" class="drive-band"/>
+<line x1="547.0" y1="552.0" x2="547.0" y2="599.0" class="release-line"/>
+<text x="547.0" y="550.0" class="release-label" text-anchor="middle">3.0 s 撤辅助力</text>
+<text x="205.0" y="604.0" class="tick" text-anchor="middle">0</text>
+<text x="433.0" y="604.0" class="tick" text-anchor="middle">2.0</text>
+<text x="718.0" y="604.0" class="tick" text-anchor="middle">4.5 s</text>
+<circle cx="304.3" cy="584.0" r="4.5" class="stage-marker"/><title>抬起 · 0.871 s</title>
+<circle cx="440.8" cy="584.0" r="4.5" class="stage-marker"/><title>越线 · 2.068 s</title>
+<rect x="748" y="552.0" width="164" height="40" rx="7" class="outcome-box fail"/>
+<text x="830.0" y="570.0" class="outcome-status fail" text-anchor="middle">失败</text>
+<text x="830.0" y="586.0" class="outcome-value" text-anchor="middle">0% 折区质量</text>
+</g>
+<g class="engine-row" role="group" aria-label="RaiSim 2.19.0">
+<rect x="12" y="618.0" width="916" height="72" rx="10" class="row-bg "/>
+<text x="28.0" y="647.0" class="engine-name" text-anchor="start">RaiSim 2.19.0</text>
+<text x="28.0" y="668.0" class="status fail" text-anchor="start">失败</text>
+<line x1="205.0" y1="666.0" x2="718.0" y2="666.0" class="timeline"/>
+<rect x="262.0" y="661.0" width="285.0" height="10" rx="5" class="drive-band"/>
+<line x1="547.0" y1="634.0" x2="547.0" y2="681.0" class="release-line"/>
+<text x="547.0" y="632.0" class="release-label" text-anchor="middle">3.0 s 撤辅助力</text>
+<text x="205.0" y="686.0" class="tick" text-anchor="middle">0</text>
+<text x="433.0" y="686.0" class="tick" text-anchor="middle">2.0</text>
+<text x="718.0" y="686.0" class="tick" text-anchor="middle">4.5 s</text>
+<circle cx="303.6" cy="666.0" r="4.5" class="stage-marker"/><title>抬起 · 0.865 s</title>
+<circle cx="438.9" cy="666.0" r="4.5" class="stage-marker"/><title>越线 · 2.052 s</title>
+<path d="M484.3 659.0 L491.3 666.0 L484.3 673.0 L477.3 666.0 Z" class="surface-marker"/><title>自交 · 2.450 s</title>
+<rect x="748" y="634.0" width="164" height="40" rx="7" class="outcome-box fail"/>
+<text x="830.0" y="652.0" class="outcome-status fail" text-anchor="middle">失败</text>
+<text x="830.0" y="668.0" class="outcome-value" text-anchor="middle">383 对自交</text>
+</g>
+<line x1="24" y1="712" x2="916" y2="712" class="timeline"/>
+<text x="24.0" y="730.0" class="source" text-anchor="start">源：pilot.json · expanded.json；按逻辑步时间生成，不是几何回放。</text>
+</svg>

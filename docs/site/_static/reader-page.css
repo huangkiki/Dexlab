@@ -916,3 +916,75 @@ html:lang(en) :is(.paper-sharing-local, .paper-sharing-links a) > [lang="zh-CN"]
     margin-top: 12px;
   }
 }
+
+body[data-reader-page="garment-fold"] .garment-comparison-figure img {
+  width: 100%;
+  margin: 0;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+body[data-reader-page="garment-fold"] .garment-comparison-figure picture {
+  display: block;
+}
+
+body[data-reader-page="garment-fold"] .solver-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0 26px;
+}
+
+body[data-reader-page="garment-fold"] .solver-card {
+  min-width: 0;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+body[data-reader-page="garment-fold"] .solver-card header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+body[data-reader-page="garment-fold"] .solver-card h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+body[data-reader-page="garment-fold"] .solver-card p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+body[data-reader-page="garment-fold"] .solver-card p strong {
+  color: var(--green);
+  font-weight: 650;
+}
+
+body[data-reader-page="garment-fold"] .verdict {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+
+body[data-reader-page="garment-fold"] .verdict.pass {
+  color: var(--green);
+}
+
+body[data-reader-page="garment-fold"] .verdict.fail,
+body[data-reader-page="garment-fold"] .verdict.invalid {
+  color: #a84534;
+}
+
+@media (max-width: 700px) {
+  body[data-reader-page="garment-fold"] .solver-ledger {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
