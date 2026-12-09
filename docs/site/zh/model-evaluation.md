@@ -79,7 +79,7 @@ RSS 的公开入口已按任务族盘点：[完整清单](solver-failure-invento
 - 任务集、场景、随机种子和重复次数；
 - 所有运行、失败与重试。
 
-因此公开榜单必须写明“端到端系统成绩”。同一个模型更换本体或适配器后，应作为新条目或明确的新版本，不继承旧成绩。
+因此公开榜单必须写明“端到端系统成绩”。同一个模型更换本体或适配器后，应作为新条目或明确的新版本，不继承旧成绩。Poke RoboAPI 的推荐硬件配置（广角相机、夹爪、柔顺机械臂与纯位置控制工作空间安全约束）见 [Poke RoboAPI 适配与硬件配置指南](https://github.com/huangkiki/Dexlab/blob/main/docs/roboapi-poke.zh-CN.md#%E6%8E%A8%E8%8D%90%E7%A1%AC%E4%BB%B6%E9%85%8D%E7%BD%AE%E4%B8%8E%E5%AE%89%E5%85%A8%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)。
 
 ## 正式评测流程
 

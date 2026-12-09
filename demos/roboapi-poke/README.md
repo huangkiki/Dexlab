@@ -28,7 +28,7 @@ Implemented:
 - `demos/roboapi-poke/poke_cli.py`: read-only CLI for model/schema/one-shot inference.
 - `tests/test_roboapi_poke.py`: local mock-server contract tests with no network or real API key.
 
-Not yet implemented: a robot/simulator-specific observation provider and action executor for every DexLab task. The detailed sim2real, sensor, OVRTX, solver, and threshold matrix is in [the adapter documentation](../../docs/roboapi-poke.md).
+Not yet implemented: a robot/simulator-specific observation provider and action executor for every DexLab task. The detailed sim2real, recommended hardware configurations and safety precautions, sensor, OVRTX, solver, and threshold matrix are in [the adapter documentation](../../docs/roboapi-poke.md).
 
 ## 简体中文
 
@@ -56,4 +56,4 @@ PYTHONPATH=src python demos/roboapi-poke/poke_cli.py infer \
 - `demos/roboapi-poke/poke_cli.py`：模型查询、schema 查询和单次推理 CLI。
 - `tests/test_roboapi_poke.py`：使用本地 mock server 的协议测试，不联网、不需要真实 key。
 
-尚未实现：每个 DexLab 任务各自的仿真观测提供器和动作执行器。详细的 sim2real、传感器、OVRTX、solver 和阈值矩阵见[适配层文档](../../docs/roboapi-poke.zh-CN.md)。
+尚未实现：每个 DexLab 任务各自的仿真观测提供器和动作执行器。详细的 sim2real、推荐硬件配置与安全注意事项、传感器、OVRTX、solver 和阈值矩阵见[适配层文档](../../docs/roboapi-poke.zh-CN.md)。

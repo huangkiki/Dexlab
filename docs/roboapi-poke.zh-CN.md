@@ -33,6 +33,38 @@ API key 仅从 `POKE_ROBOAPI_KEY` 读取，不写入日志、配置文件或仓�
 | 物理对象 | 真实质量、惯性、材料和摩擦 | 冻结模型与接触参数 | 不是只对数值，还要记录单位和来源 |
 | 渲染 | OVRTX 可选高质量 RGB | 同场景、材质、灯光和机位 | 渲染不得改变物理状态或评分 |
 
+## 推荐硬件配置与安全注意事项
+
+以下硬件配置建议来自实际部署经验，并非严格的兼容性硬限制。相机视场角、夹爪几何与闭合速度以及机械臂控制模式都会明显影响策略表现和执行安全；更换硬件本体时仍须作为新 cohort 独立记录，不能沿用旧成绩。
+
+### 传感器与相机
+
+- **推荐：** 广角运动相机加装增广镜头，例如 **Insta360 Ace Pro 2** 或 **DJI Action 6**。大视场腕部画面在靠近和抓取阶段仍能同时看清指尖、目标物体与周围桌面环境，并与策略预期的鱼眼输入分布一致。
+- **不推荐用于该方案：** 窄视场相机，例如 **Intel RealSense D435 / D405**。近距离操作时容易裁掉关键周边上下文，可能显著拉低模型表现。
+
+### 夹爪
+
+- **推荐：** **Robotiq 2F-85**；此外 **YAM gripper** 经测试也有良好表现。
+- **不推荐：** 原装 **Franka Panda gripper**，因为指长偏短且闭合速度较慢，在接触丰富或对闭合响应敏感的任务中容错空间不足。
+
+### 机械臂与运动控制示例参考
+
+- **推荐：** 支持柔顺控制的机械臂——**UR7e**、**UR5e**、**Franka FR3** 与 **Franka Panda**。当策略下发目标略微越过刚性表面时，柔顺控制能吸收小幅接触偏差，避免产生过大接触冲击。
+- 官方 RoboAPI 运动控制与配置参考（2026-12-09 核验）：
+  - **UR7e / UR5e（配 Robotiq 2F-85）：** [硬件配置指南（UR + Robotiq 2F-85）](https://developers.pokebot.com/zh/docs/roboapi/latest/hardware)
+  - **Franka FR3 与 Franka Panda：** [Franka 配置指南（FR3 5.9+ 用 `franky-control 2.x`，FR3 5.6.0 用 `libfranka 0.13.3`，Panda 4.2.1–4.x 用 `libfranka 0.9.2`）](https://developers.pokebot.com/zh/docs/roboapi/latest/franka)
+  - **YAM 双臂参考配置：** [双臂连接与标定](https://developers.pokebot.com/zh/docs/roboapi/latest/connect-robot) 与 [双臂硬件参考](https://developers.pokebot.com/zh/docs/roboapi/latest/dual-hardware)
+  - **硬件适配接口与坐标标定：** [硬件适配接口](https://developers.pokebot.com/zh/docs/roboapi/latest/hardware-adapters) 与 [坐标标定（Home + A/B/C）](https://developers.pokebot.com/zh/docs/roboapi/latest/calibration)
+
+### 工作空间边界与纯位置控制安全事项
+
+- **碰撞与卡死风险：** 仅支持位置控制的机械臂在意外接触时无法柔顺退让，策略目标稍有超调就可能与夹具、桌面或工件发生碰撞或卡死。
+- **实验前必须落实的安全约束：**
+  1. 在运行任何策略前，先以法兰安装面中心（UR 上 TCP 平移偏置设为零）完成 Home 与 A/B/C 坐标标定。
+  2. 在机械臂控制器或本地安全包装层中明确设置并强制执行工作空间硬边界（XYZ 空间盒、桌面最小 Z 高度下限、姿态限位以及单步位移/速度上限）。
+  3. 保持回到 Home 的路径畅通、物理急停按钮触手可及，并在正式运行前先验证空闲/停止切换逻辑。
+  4. DexLab 的 RoboAPI 适配层只负责协议与执行回执，绝不替代真实控制器安全联锁或真机标定资格。
+
 ## 传感器配置
 
 适配层只传递 RGB 图像和 8 维状态，因此仿真必须提供与真实部署同语义的腕部 RGB 观测。以下是准入清单：

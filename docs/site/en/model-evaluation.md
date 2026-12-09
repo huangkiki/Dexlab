@@ -79,7 +79,7 @@ Every entry records at least:
 - tasks, scenes, seeds, and repeat count;
 - every run, failure, and retry.
 
-The public result is therefore an **end-to-end system score**. A new embodiment or adapter creates a new entry or explicitly new version; it cannot inherit the old score.
+The public result is therefore an **end-to-end system score**. A new embodiment or adapter creates a new entry or explicitly new version; it cannot inherit the old score. For Poke RoboAPI hardware recommendations (wide-angle cameras, grippers, compliant arms, and workspace safety limits for position-only control), see the [Poke RoboAPI adapter and hardware configuration guide](https://github.com/huangkiki/Dexlab/blob/main/docs/roboapi-poke.md#recommended-hardware-configurations-and-safety).
 
 ## Official evaluation flow
 

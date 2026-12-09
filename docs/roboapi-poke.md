@@ -33,6 +33,38 @@ The key is read only from `POKE_ROBOAPI_KEY`; it is never written to logs, confi
 | Physical object | Measured mass, inertia, material, friction | Frozen model and contact parameters | Units, provenance, and explicit approximations |
 | Rendering | Optional OVRTX high-quality RGB | Same scene, materials, lighting, camera | Rendering must not alter physics or scoring |
 
+## Recommended hardware configurations and safety
+
+The hardware guidance below reflects practical deployment experience rather than strict compatibility requirements. Camera field of view, gripper geometry and closing speed, and arm control mode directly affect policy reliability and safe execution; changing embodiment still requires recording a new evaluation cohort rather than reusing scores across setups.
+
+### Sensors and cameras
+
+- **Recommended:** Wide-angle action cameras paired with an additional wide-angle lens, such as **Insta360 Ace Pro 2** or **DJI Action 6**. A wide-angle wrist view keeps the gripper fingers, target object, and nearby table context visible throughout approach and grasp while matching the expected fisheye input distribution.
+- **Not recommended for this setup:** Narrow-FOV cameras such as **Intel RealSense D435 / D405**. Their narrower field of view crops surrounding task context during close-range manipulation and can significantly degrade policy performance.
+
+### Grippers
+
+- **Recommended:** **Robotiq 2F-85**. The **YAM gripper** has also been tested with good results.
+- **Not recommended:** The stock **Franka Panda gripper**, whose shorter fingers and relatively slow closing speed limit grasp margin and contact responsiveness on dynamic or contact-rich tasks.
+
+### Robot arms and motion-control references
+
+- **Recommended:** Arms supporting compliant control — **UR7e**, **UR5e**, **Franka FR3**, and **Franka Panda**. Compliant control absorbs minor contact misalignment instead of driving large contact forces when a commanded target slightly overshoots a rigid surface.
+- Official RoboAPI motion-control and setup references (checked 2026-12-09):
+  - **UR7e / UR5e (+ Robotiq 2F-85):** [Hardware setup (UR + Robotiq 2F-85)](https://developers.pokebot.com/docs/roboapi/latest/hardware)
+  - **Franka FR3 & Franka Panda:** [Franka setup (`franky-control 2.x` for FR3 5.9+, `libfranka 0.13.3` for FR3 5.6.0, `libfranka 0.9.2` for Panda 4.2.1–4.x)](https://developers.pokebot.com/docs/roboapi/latest/franka)
+  - **YAM dual-arm reference:** [Dual-arm setup and calibration](https://developers.pokebot.com/docs/roboapi/latest/connect-robot) and [YAM hardware reference](https://developers.pokebot.com/docs/roboapi/latest/dual-hardware)
+  - **Adapter contract & frame calibration:** [Hardware adapter interfaces](https://developers.pokebot.com/docs/roboapi/latest/hardware-adapters) and [Coordinate calibration (Home + A/B/C)](https://developers.pokebot.com/docs/roboapi/latest/calibration)
+
+### Workspace boundaries and position-only control safety
+
+- **Collision and jamming risk:** Position-control-only arms do not yield gracefully on unexpected contact and can collide with fixtures or jam against the table or workpiece when policy targets overshoot.
+- **Required pre-run safeguards:**
+  1. Complete Home and A/B/C frame calibration using the flange mounting-plane center (with zero TCP translation offset on UR) before running any policy.
+  2. Define and enforce hard workspace boundaries (XYZ bounding box, minimum table-clearance Z floor, orientation limits, and per-step displacement/velocity caps) inside the robot controller or local safety wrapper before enabling model-driven execution.
+  3. Keep the return path to Home clear, keep a physical emergency stop immediately accessible, and verify safe idle/stop transitions before live trials.
+  4. Treat the DexLab RoboAPI adapter strictly as a protocol and receipt layer; it never replaces robot-controller safety interlocks or hardware qualification.
+
 ## Sensor configuration
 
 The adapter passes one RGB image and one eight-value state, so simulation must produce a wrist view with the same semantics as deployment:
