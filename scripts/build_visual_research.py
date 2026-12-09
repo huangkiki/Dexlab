@@ -434,40 +434,82 @@ def stable_engine_summary(report, language, *, website):
     ranking, details = ("查看排名", "查看逐例结果") if zh else ("See ranking", "See case results")
     paths = ("visual-comparisons.html#incline-results", "incline-latest.html")
     if website:
-        scored = []
+        incline_by_engine = {}
         for row in profiles:
             name = row["engine"]
             ver = f'UE {row["version"]}' if name == "Chaos" else row["version"]
             norm_cases = [dict(c, timestep=c["timestep_s"]) for c in row["cases"]]
             passed, _state, invalid = incline_case_cells(norm_cases, name)[-1]
-            scored.append((passed, not invalid, name, ver, invalid))
-        scored.sort(key=lambda item: (-item[0], not item[1], item[2]))
+            incline_by_engine[name] = (ver, f"{passed}/9" + ("†" if invalid else ""))
+        # Multi-domain coverage matrix (non-ranked): prevents reading one rigid incline test as a universal score.
+        # Columns: (incline_9, garment_fold, grasp_or_contact, soft_or_cut)
+        domain_rows = [
+            ("MuJoCo", incline_by_engine["MuJoCo"][0], incline_by_engine["MuJoCo"][1], "pass", "tested", "tested"),
+            ("SuperDex", incline_by_engine["SuperDex"][0], incline_by_engine["SuperDex"][1], "abort", "tested", "tested"),
+            ("PhysX", incline_by_engine["PhysX"][0], incline_by_engine["PhysX"][1], "none", "tested", "tested"),
+            ("Genesis", incline_by_engine["Genesis"][0], incline_by_engine["Genesis"][1], "none", "tested", "tested"),
+            ("Newton Physics", incline_by_engine["Newton Physics"][0], incline_by_engine["Newton Physics"][1], "bound", "tested", "tested"),
+            ("Drake", incline_by_engine["Drake"][0], incline_by_engine["Drake"][1], "none", "tested", "none"),
+            ("RaiSim", incline_by_engine["RaiSim"][0], incline_by_engine["RaiSim"][1], "bound", "none", "none"),
+            ("Chaos", incline_by_engine["Chaos"][0], incline_by_engine["Chaos"][1], "none", "tested", "none"),
+            ("Bullet", incline_by_engine["Bullet"][0], incline_by_engine["Bullet"][1], "bound", "none", "none"),
+            ("SOFA", incline_by_engine["SOFA"][0], incline_by_engine["SOFA"][1], "bound", "none", "none"),
+            ("libuipc", "1.0.0", "—", "bound", "none", "tested"),
+        ]
+        fold_copy = {
+            "pass": ("1/1", "1/1", "is-pass"),
+            "bound": ("0/1", "0/1", "is-bound"),
+            "abort": ("中止", "Abort", "is-bound"),
+            "none": ("—", "—", "is-none"),
+        }
+        dot_copy = {
+            "tested": ("已测", "Tested", "is-tested"),
+            "none": ("—", "—", "is-none"),
+        }
+        matrix_heading = (
+            "已测 11 个引擎 · 多任务覆盖" if zh else "11 tested engines · multi-task coverage"
+        )
+        headers = (
+            ("引擎", "斜面", "折衣", "接触", "软体")
+            if zh else
+            ("Engine", "Incline", "Fold", "Contact", "Soft")
+        )
         lines = [
             '  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">',
-            f'    <h2 id="home-engine-heading">{heading}</h2>',
-            '    <ol class="home-engine-bars" role="list">',
+            f'    <h2 id="home-engine-heading">{matrix_heading}</h2>',
+            '    <table class="home-engine-matrix">',
+            f'      <thead><tr><th scope="col">{headers[0]}</th><th scope="col">{headers[1]}</th>'
+            f'<th scope="col">{headers[2]}</th><th scope="col">{headers[3]}</th><th scope="col">{headers[4]}</th></tr></thead>',
+            '      <tbody>',
         ]
-        for passed, _ok, name, ver, invalid in scored:
-            pct = round(passed / 9 * 100, 1)
-            mark = "†" if invalid else ""
-            aria = (
-                f"{name} {ver}：9 个工况通过 {passed} 个" + ("，含无效记录" if invalid else "")
-                if zh else
-                f"{name} {ver}: {passed} of 9 cases passed" + (", includes invalid records" if invalid else "")
-            )
+        for name, ver, inc_val, fold_key, contact_key, soft_key in domain_rows:
+            f_zh, f_en, f_cls = fold_copy[fold_key]
+            c_zh, c_en, c_cls = dot_copy[contact_key]
+            s_zh, s_en, s_cls = dot_copy[soft_key]
+            f_txt = f_zh if zh else f_en
+            c_txt = "●" if contact_key == "tested" else "—"
+            s_txt = "●" if soft_key == "tested" else "—"
+            c_lbl = c_zh if zh else c_en
+            s_lbl = s_zh if zh else s_en
+            inc_cls = "is-none" if inc_val == "—" else "is-score"
             lines.append(
-                f'      <li aria-label="{html.escape(aria, quote=True)}">'
-                f'<span class="engine-bar-name">{html.escape(name)} <small>{html.escape(ver)}</small></span>'
-                f'<span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:{pct}%"></span></span>'
-                f'<span class="engine-bar-score">{passed}/9{mark}</span>'
-                "</li>"
+                f'        <tr>'
+                f'<th scope="row">{html.escape(name)} <small>{html.escape(ver)}</small></th>'
+                f'<td class="{inc_cls}">{html.escape(inc_val)}</td>'
+                f'<td class="{f_cls}">{html.escape(f_txt)}</td>'
+                f'<td class="{c_cls}" title="{html.escape(c_lbl)}" aria-label="{html.escape(c_lbl)}">{c_txt}</td>'
+                f'<td class="{s_cls}" title="{html.escape(s_lbl)}" aria-label="{html.escape(s_lbl)}">{s_txt}</td>'
+                '</tr>'
             )
-        lines.append("    </ol>")
-        links = " · ".join(f'<a href="{path}">{label}</a>' for label, path in zip((ranking, details), paths))
-        date = "结果更新" if zh else "Results updated"
-        note = "† 含无效记录" if zh else "† includes invalid records"
         lines.extend([
-            f'    <p><span>{date} <time datetime="{checked}">{checked}</time> · {note}</span> <span>{links}</span></p>',
+            '      </tbody>',
+            '    </table>',
+        ])
+        cov_label = "完整矩阵" if zh else "Full matrix"
+        note = "单任务不代表总分 · ● 已测 · † 含无效" if zh else "Not an overall rank · ● tested · † invalid"
+        links = f'<a href="coverage.html">{cov_label}</a> · <a href="incline-latest.html">{details}</a>'
+        lines.extend([
+            f'    <p><span>{note}</span> <span>{links}</span></p>',
             "  </aside>",
         ])
         return "\n".join(lines)

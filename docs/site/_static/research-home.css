@@ -180,58 +180,78 @@ main > section > h1 {
   line-height: 1.45;
 }
 
-.home-engine-bars {
-  display: grid;
-  gap: 5px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 13px;
-  line-height: 1.35;
+.home-engine-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 
-.home-engine-bars li {
-  display: grid;
-  grid-template-columns: minmax(128px, 1.35fr) minmax(56px, 1fr) 34px;
-  align-items: center;
-  gap: 10px;
-}
-
-.engine-bar-name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.engine-bar-name small {
+.home-engine-matrix thead th {
+  padding: 0 4px 6px;
+  border-bottom: 1px solid var(--rule);
   color: var(--muted);
   font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
-
-.engine-bar-track {
-  position: relative;
-  display: block;
-  height: 6px;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  overflow: hidden;
-}
-
-.engine-bar-fill {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-}
-
-.engine-bar-score {
-  text-align: right;
-  color: var(--ink);
-  font-size: 12px;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  text-align: center;
   white-space: nowrap;
+}
+
+.home-engine-matrix thead th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.home-engine-matrix tbody tr {
+  border-bottom: 1px solid rgba(220, 222, 212, .55);
+}
+
+.home-engine-matrix tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.home-engine-matrix tbody th {
+  padding: 4px 6px 4px 0;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.home-engine-matrix tbody th small {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.home-engine-matrix tbody td {
+  padding: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.home-engine-matrix td.is-score {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.home-engine-matrix td.is-pass {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.home-engine-matrix td.is-bound {
+  color: var(--muted);
+}
+
+.home-engine-matrix td.is-tested {
+  color: var(--accent);
+  font-size: 10px;
+}
+
+.home-engine-matrix td.is-none {
+  color: #b7bdb0;
 }
 
 .home-opening .home-engine-retest p {
@@ -239,7 +259,7 @@ main > section > h1 {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 4px 12px;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.5;
@@ -247,7 +267,7 @@ main > section > h1 {
 
 @media (min-width: 900px) {
   .home-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(350px, 410px);
+    grid-template-columns: minmax(0, 1fr) minmax(370px, 430px);
     grid-template-areas: "title versions" "diagram diagram";
     gap: 28px 40px;
     align-items: end;

@@ -25,20 +25,24 @@
 
 <!-- stable-engines:start -->
   <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
-    <h2 id="home-engine-heading">斜面复测 · 10 个物理引擎</h2>
-    <ol class="home-engine-bars" role="list">
-      <li aria-label="SuperDex 1.0.1：9 个工况通过 8 个"><span class="engine-bar-name">SuperDex <small>1.0.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:88.9%"></span></span><span class="engine-bar-score">8/9</span></li>
-      <li aria-label="PhysX 5.9.1：9 个工况通过 7 个，含无效记录"><span class="engine-bar-name">PhysX <small>5.9.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:77.8%"></span></span><span class="engine-bar-score">7/9†</span></li>
-      <li aria-label="Drake 1.59.0：9 个工况通过 6 个"><span class="engine-bar-name">Drake <small>1.59.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
-      <li aria-label="Genesis 1.5.0：9 个工况通过 6 个"><span class="engine-bar-name">Genesis <small>1.5.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
-      <li aria-label="RaiSim 2.19.0：9 个工况通过 6 个"><span class="engine-bar-name">RaiSim <small>2.19.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
-      <li aria-label="Chaos UE 5.8.4：9 个工况通过 5 个"><span class="engine-bar-name">Chaos <small>UE 5.8.4</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:55.6%"></span></span><span class="engine-bar-score">5/9</span></li>
-      <li aria-label="Bullet 3.2.7：9 个工况通过 3 个"><span class="engine-bar-name">Bullet <small>3.2.7</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:33.3%"></span></span><span class="engine-bar-score">3/9</span></li>
-      <li aria-label="MuJoCo 4.0.1：9 个工况通过 3 个"><span class="engine-bar-name">MuJoCo <small>4.0.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:33.3%"></span></span><span class="engine-bar-score">3/9</span></li>
-      <li aria-label="Newton Physics 1.8.0：9 个工况通过 1 个，含无效记录"><span class="engine-bar-name">Newton Physics <small>1.8.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:11.1%"></span></span><span class="engine-bar-score">1/9†</span></li>
-      <li aria-label="SOFA 26.06.00：9 个工况通过 0 个"><span class="engine-bar-name">SOFA <small>26.06.00</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:0.0%"></span></span><span class="engine-bar-score">0/9</span></li>
-    </ol>
-    <p><span>结果更新 <time datetime="2026-11-30">2026-11-30</time> · † 含无效记录</span> <span><a href="visual-comparisons.html#incline-results">查看排名</a> · <a href="incline-latest.html">查看逐例结果</a></span></p>
+    <h2 id="home-engine-heading">已测 11 个引擎 · 多任务覆盖</h2>
+    <table class="home-engine-matrix">
+      <thead><tr><th scope="col">引擎</th><th scope="col">斜面</th><th scope="col">折衣</th><th scope="col">接触</th><th scope="col">软体</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">MuJoCo <small>4.0.1</small></th><td class="is-score">3/9</td><td class="is-pass">1/1</td><td class="is-tested" title="已测" aria-label="已测">●</td><td class="is-tested" title="已测" aria-label="已测">●</td></tr>
+        <tr><th scope="row">SuperDex <small>1.0.1</small></th><td class="is-score">8/9</td><td class="is-bound">中止</td><td class="is-tested" title="已测" aria-label="已测">●</td><td class="is-tested" title="已测" aria-label="已测">●</td></tr>
+        <tr><th scope="row">PhysX <small>5.9.1</small></th><td class="is-score">7/9†</td><td class="is-none">—</td><td class="is-tested" title="已测" aria-label="已测">●</td><td class="is-tested" title="已测" aria-label="已测">●</td></tr>
+        <tr><th scope="row">Genesis <small>1.5.0</small></th><td class="is-score">6/9</td><td class="is-none">—</td><td class="is-tested" title="已测" aria-label="已测">●</td><td class="is-tested" title="已测" aria-label="已测">●</td></tr>
+        <tr><th scope="row">Newton Physics <small>1.8.0</small></th><td class="is-score">1/9†</td><td class="is-bound">0/1</td><td class="is-tested" title="已测" aria-label="已测">●</td><td class="is-tested" title="已测" aria-label="已测">●</td></tr>
+        <tr><th scope="row">Drake <small>1.59.0</small></th><td class="is-score">6/9</td><td class="is-none">—</td><td class="is-tested" title="已测" aria-label="已测">●</td><td class="is-none" title="—" aria-label="—">—</td></tr>
+        <tr><th scope="row">RaiSim <small>2.19.0</small></th><td class="is-score">6/9</td><td class="is-bound">0/1</td><td class="is-none" title="—" aria-label="—">—</td><td class="is-none" title="—" aria-label="—">—</td></tr>
+        <tr><th scope="row">Chaos <small>UE 5.8.4</small></th><td class="is-score">5/9</td><td class="is-none">—</td><td class="is-tested" title="已测" aria-label="已测">●</td><td class="is-none" title="—" aria-label="—">—</td></tr>
+        <tr><th scope="row">Bullet <small>3.2.7</small></th><td class="is-score">3/9</td><td class="is-bound">0/1</td><td class="is-none" title="—" aria-label="—">—</td><td class="is-none" title="—" aria-label="—">—</td></tr>
+        <tr><th scope="row">SOFA <small>26.06.00</small></th><td class="is-score">0/9</td><td class="is-bound">0/1</td><td class="is-none" title="—" aria-label="—">—</td><td class="is-none" title="—" aria-label="—">—</td></tr>
+        <tr><th scope="row">libuipc <small>1.0.0</small></th><td class="is-none">—</td><td class="is-bound">0/1</td><td class="is-none" title="—" aria-label="—">—</td><td class="is-tested" title="已测" aria-label="已测">●</td></tr>
+      </tbody>
+    </table>
+    <p><span>单任务不代表总分 · ● 已测 · † 含无效</span> <span><a href="coverage.html">完整矩阵</a> · <a href="incline-latest.html">查看逐例结果</a></span></p>
   </aside>
 <!-- stable-engines:end -->
 </div>
