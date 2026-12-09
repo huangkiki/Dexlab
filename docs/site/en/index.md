@@ -7,6 +7,10 @@
   <header class="story-hero" aria-labelledby="home-heading">
     <h1 id="home-heading">DexLab<span>.</span></h1>
     <p class="hero-thesis">Agents and simulation,<br><strong>improving together through experiments.</strong></p>
+    <p class="hero-guide">
+      <a class="hero-guide-primary" href="../../zh-cn/latest/_static/research/dexterous-simulation.html">Start with the guide: What are we talking about when we talk about dexterous simulation? →</a>
+      <a class="hero-guide-secondary" href="#experiments">5 completed experiments ↓</a>
+    </p>
   </header>
 
   <figure id="architecture" class="home-overview" data-home-reveal aria-label="DexLab architecture">
@@ -22,19 +26,19 @@
 <!-- stable-engines:start -->
   <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
     <h2 id="home-engine-heading">Incline retest · 10 physics engines</h2>
-    <ul class="home-engine-versions" role="list">
-      <li>MuJoCo <span>4.0.1</span></li>
-      <li>SuperDex <span>1.0.1</span></li>
-      <li>Genesis <span>1.5.0</span></li>
-      <li>Newton Physics <span>1.8.0</span></li>
-      <li>PhysX <span>5.9.1</span></li>
-      <li>Drake <span>1.59.0</span></li>
-      <li>Chaos <span>UE 5.8.4</span></li>
-      <li>Bullet <span>3.2.7</span></li>
-      <li>SOFA <span>26.06.00</span></li>
-      <li>RaiSim <span>2.19.0</span></li>
-    </ul>
-    <p><span>Results updated <time datetime="2026-11-30">2026-11-30</time></span> <span><a href="visual-comparisons.html#incline-results">See ranking</a> · <a href="incline-latest.html">See case results</a></span></p>
+    <ol class="home-engine-bars" role="list">
+      <li aria-label="SuperDex 1.0.1: 8 of 9 cases passed"><span class="engine-bar-name">SuperDex <small>1.0.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:88.9%"></span></span><span class="engine-bar-score">8/9</span></li>
+      <li aria-label="PhysX 5.9.1: 7 of 9 cases passed, includes invalid records"><span class="engine-bar-name">PhysX <small>5.9.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:77.8%"></span></span><span class="engine-bar-score">7/9†</span></li>
+      <li aria-label="Drake 1.59.0: 6 of 9 cases passed"><span class="engine-bar-name">Drake <small>1.59.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
+      <li aria-label="Genesis 1.5.0: 6 of 9 cases passed"><span class="engine-bar-name">Genesis <small>1.5.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
+      <li aria-label="RaiSim 2.19.0: 6 of 9 cases passed"><span class="engine-bar-name">RaiSim <small>2.19.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
+      <li aria-label="Chaos UE 5.8.4: 5 of 9 cases passed"><span class="engine-bar-name">Chaos <small>UE 5.8.4</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:55.6%"></span></span><span class="engine-bar-score">5/9</span></li>
+      <li aria-label="Bullet 3.2.7: 3 of 9 cases passed"><span class="engine-bar-name">Bullet <small>3.2.7</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:33.3%"></span></span><span class="engine-bar-score">3/9</span></li>
+      <li aria-label="MuJoCo 4.0.1: 3 of 9 cases passed"><span class="engine-bar-name">MuJoCo <small>4.0.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:33.3%"></span></span><span class="engine-bar-score">3/9</span></li>
+      <li aria-label="Newton Physics 1.8.0: 1 of 9 cases passed, includes invalid records"><span class="engine-bar-name">Newton Physics <small>1.8.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:11.1%"></span></span><span class="engine-bar-score">1/9†</span></li>
+      <li aria-label="SOFA 26.06.00: 0 of 9 cases passed"><span class="engine-bar-name">SOFA <small>26.06.00</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:0.0%"></span></span><span class="engine-bar-score">0/9</span></li>
+    </ol>
+    <p><span>Results updated <time datetime="2026-11-30">2026-11-30</time> · † includes invalid records</span> <span><a href="visual-comparisons.html#incline-results">See ranking</a> · <a href="incline-latest.html">See case results</a></span></p>
   </aside>
 <!-- stable-engines:end -->
 </div>
@@ -91,13 +95,8 @@
   <p id="conclusion" class="opening" data-home-reveal><strong>Agents learn from simulation feedback,<br>and their recorded behaviour in experiments provides evidence for testing and correcting the simulation model.</strong></p>
 </div>
 
-<section class="concept-entry" aria-label="Concept field and experiment entry">
+<section class="concept-entry" aria-label="Concept field and complete articles">
   <div id="concept-field-slot"></div>
-  <a class="directory-entry" href="#experiments">
-    <span class="directory-action">Start with representative experiments and findings</span>
-    <span class="directory-summary">Begin with five representative experiments and three research judgments; physical-validation boundaries and regression conditions close the page.</span>
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-  </a>
 </section>
 
 <section class="home-evidence" id="experiments" aria-labelledby="evidence-heading">
@@ -106,29 +105,37 @@
   <span id="evidence-feature"></span>
   <span id="blog-preview"></span>
   <header class="home-section-head">
-    <p>Representative experiments</p>
-    <h2 id="evidence-heading">From recorded behaviour to criteria.</h2>
-    <span>Task trial → First failing layer → Repair → Independent retest</span>
+    <p>Completed experiments</p>
+    <h2 id="evidence-heading">Five completed experiments, from visuals to criteria.</h2>
+    <span>Only experiments with completed controls and independent verification; provisional work stays in the catalogue</span>
   </header>
+
+  <nav class="evidence-tabs" role="tablist" aria-label="Filter completed experiments">
+    <button type="button" role="tab" aria-selected="true" data-evidence-filter="all">All <span>5</span></button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="cut">01 Cutting &amp; push</button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="wuji">02 Torsional contact</button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="apple">03 Apple-stem grasp</button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="cloth">04 Cloth deformation</button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="incline">05 Ten-engine incline</button>
+  </nav>
 
   <div class="evidence-sequence" aria-label="Representative experiment evidence sequence">
       <article class="evidence-panel" id="panel-cut" data-evidence="cut" data-evidence-reveal role="region" aria-labelledby="evidence-cut-title">
         <header class="evidence-panel-head">
           <span>01</span>
           <strong>Cutting and pushing</strong>
-          <small>11.096 / 10.209 mm</small>
+          <small>11.096 / 10.209 mm · 18 checks passed</small>
         </header>
         <div class="evidence-media evidence-media-split">
           <img src="../../zh-cn/latest/_static/cutting/tofu-cut-push/surface-rtx.gif" alt="Latest tofu two-cut and side-push recording" width="100%" loading="lazy">
           <img src="../../zh-cn/latest/_static/cutting/banana-cut-push/surface-rtx.gif" alt="Latest banana three-cut and side-push recording" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <p class="home-evidence-label">Cutting / separation criterion</p>
           <h3 id="evidence-cut-title">After cutting, prove the final piece can move independently.</h3>
-          <p class="evidence-verdict">Direct pushing after the last cut produced independent displacement for three tofu pieces and four banana pieces.</p>
+          <p class="evidence-verdict">Direct pushing after the last cut produced independent displacement for three tofu pieces and four banana pieces; the no-push negative is rejected.</p>
           <dl class="evidence-ledger">
             <div><dt>Control variable</dt><dd>Tofu 0.125 ms, η=5 Pa·s; banana 0.25 ms, η=0</dd></div>
-            <div><dt>Native readback</dt><dd>Relative displacement of active pieces and knife-contact impulse</dd></div>
+            <div><dt>Native readback</dt><dd>Relative displacement, knife impulse and connected-piece identity</dd></div>
             <div><dt>Criterion</dt><dd><strong>Pass · 11.096 / 10.209 mm</strong></dd></div>
             <div><dt>Scope</dt><dd>Synthetic materials and a fixed cut-and-push protocol; not food calibration</dd></div>
           </dl>
@@ -140,19 +147,18 @@
         <header class="evidence-panel-head">
           <span>02</span>
           <strong>Contact and torsional moment</strong>
-          <small>2.734 → 1.025 mm</small>
+          <small>2.734 → 1.025 mm · 1170× lower spin</small>
         </header>
         <div class="evidence-media">
           <img src="../../zh-cn/latest/_static/wuji-contact/comparison.gif" alt="Wuji point and torsional contact comparison" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <p class="home-evidence-label">Contact / moment direction</p>
           <h3 id="evidence-wuji-title">Persistent contact does not prevent rotation about the grasp line.</h3>
           <p class="evidence-verdict">Point contact lacks the required torque direction; synthetic torsional contact brings retention back inside its original threshold.</p>
           <dl class="evidence-ledger">
-            <div><dt>Control variable</dt><dd>Point contact replaced only by synthetic torsional contact</dd></div>
-            <div><dt>Native readback</dt><dd>Two-second hold displacement and peak angular velocity</dd></div>
-            <div><dt>Criterion</dt><dd><strong>2.734 → 1.025 mm; 29.336 → 0.024992 rad/s</strong></dd></div>
+            <div><dt>Control variable</dt><dd>Same hand and action; point contact replaced only by synthetic torsional contact</dd></div>
+            <div><dt>Native readback</dt><dd>Two-second hold displacement, peak angular velocity and release negatives</dd></div>
+            <div><dt>Criterion</dt><dd><strong>2.734 → 1.025 mm; 29.336 → 0.025 rad/s</strong></dd></div>
             <div><dt>Scope</dt><dd>Two-finger ball hold; not hardware material calibration or whole-hand capability</dd></div>
           </dl>
           <a href="wuji-contact-report.html">Open contact records, GIF and independent recomputation →</a>
@@ -163,18 +169,17 @@
         <header class="evidence-panel-head">
           <span>03</span>
           <strong>Apple-stem grasp</strong>
-          <small>1/10 · 10/10</small>
+          <small>MuJoCo 1/10 · SuperDex 10/10</small>
         </header>
         <div class="evidence-media">
           <img src="../../zh-cn/latest/_static/studio/apple.gif" alt="OpenArm and Wuji apple-stem grasp record" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <p class="home-evidence-label">Task / frozen disturbance set</p>
           <h3 id="evidence-apple-title">A fixed task can still produce different outcomes across configurations.</h3>
-          <p class="evidence-verdict">Read MuJoCo and SuperDex differences together with step size, drive, mass, position and contact representation.</p>
+          <p class="evidence-verdict">Twenty-three independent checks cover lift, two-pad support, penetration bounds and release alongside step size and contact representation.</p>
           <dl class="evidence-ledger">
             <div><dt>Control variable</dt><dd>Same set of ten fixed regression scenes with no held-out retuning</dd></div>
-            <div><dt>Native readback</dt><dd>Lift, support, sustained hold, penetration and release</dd></div>
+            <div><dt>Native readback</dt><dd>Lift, support, sustained hold, penetration and momentum balance</dd></div>
             <div><dt>Criterion</dt><dd><strong>MuJoCo 1/10 · SuperDex 10/10</strong></dd></div>
             <div><dt>Scope</dt><dd>Fixed-profile comparison, not an engine accuracy ranking</dd></div>
           </dl>
@@ -185,45 +190,45 @@
       <article class="evidence-panel" id="panel-cloth" data-evidence="cloth" data-evidence-reveal role="region" aria-labelledby="evidence-cloth-title">
         <header class="evidence-panel-head">
           <span>04</span>
-          <strong>T-shirt half-fold</strong>
-          <small>Seven engines · One passed</small>
+          <strong>Cloth deformation and contact</strong>
+          <small>7 profiles · 105 frozen records</small>
         </header>
-        <a class="evidence-media" href="garment-fold.html" aria-label="Play the OVRTX T-shirt half-fold replay">
-          <img src="_static/garment-fold/ovrtx/poster.webp" alt="The hem of a blue crew-neck T-shirt lifting off an oak table" width="960" height="600" loading="lazy">
-        </a>
+        <div class="evidence-media evidence-media-split">
+          <img src="_static/cloth-studio/sag.gif" alt="Synchronized hanging-cloth vertex playback across seven profiles" width="100%" loading="lazy">
+          <img src="_static/cloth-studio/drape.gif" alt="Synchronized sphere-drape vertex playback across seven profiles" width="100%" loading="lazy">
+        </div>
         <div class="evidence-copy">
-          <h3 id="evidence-cloth-title">Does the fold hold after release?</h3>
+          <h3 id="evidence-cloth-title">Deformation, penetration, residual motion and cost are separate checks.</h3>
+          <p class="evidence-verdict">Hanging and sphere-drape span 105 frozen records rendered directly from stored vertices with zero physics steps and unmasked penetration.</p>
           <dl class="evidence-ledger">
-            <div><dt>Shared case</dt><dd>Seven engines use the same tabletop, cloth panel and force-limited motion</dd></div>
-            <div><dt>Result</dt><dd><strong>MuJoCo 4.0.1 passed with 5.34 mm of final-window alignment error</strong></dd></div>
-            <div><dt>Replay</dt><dd>OVRTX display garment follows the recorded MuJoCo mesh</dd></div>
+            <div><dt>Control variable</dt><dd>Seven engine profiles sharing the same rest mesh, initial state and 15-case suite</dd></div>
+            <div><dt>Native readback</dt><dd>Shape, oscillation, surface crossing, peak penetration, residual motion and cost</dd></div>
+            <div><dt>Criterion</dt><dd><strong>52/105 passed · all failures and penetrations retained</strong></dd></div>
+            <div><dt>Scope</dt><dd>Different budgets and uncalibrated materials; not a real-fabric accuracy ranking</dd></div>
           </dl>
-          <a href="garment-fold.html">Play the replay and see all seven results →</a>
-          <br>
-          <a href="cloth-comparison-report.html">Open the earlier cloth experiments →</a>
+          <a href="cloth-comparison-report.html">Open all 105 records, vertex playback and protocol →</a> · <a href="garment-fold.html">Seven-engine T-shirt half-fold OVRTX replays →</a>
         </div>
       </article>
 
       <article class="evidence-panel" id="panel-incline" data-evidence="incline" data-evidence-reveal role="region" aria-labelledby="evidence-incline-title">
         <header class="evidence-panel-head">
           <span>05</span>
-          <strong>Incline contact comparison</strong>
-          <small>Per configuration</small>
+          <strong>Ten-engine incline comparison</strong>
+          <small>10 engines · 90 scored cases + 10 controls</small>
         </header>
         <div class="evidence-media">
-          <img src="../../zh-cn/latest/_static/studio/incline.gif" alt="Six-engine incline comparison record" width="100%" loading="lazy">
+          <img src="../../zh-cn/latest/_static/studio/incline.gif" alt="Ten-engine incline comparison record" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <p class="home-evidence-label">Solver / same-task response</p>
           <h3 id="evidence-incline-title">Contact representation and numerical gates still change the result.</h3>
-          <p class="evidence-verdict">Static, sliding and nominally frictionless cases are decided per profile rather than as one engine total.</p>
+          <p class="evidence-verdict">Static, sliding and nominally frictionless cases are decided per profile across three timesteps; no engine passes all nine.</p>
           <dl class="evidence-ledger">
-            <div><dt>Control variable</dt><dd>Three contact conditions and three steps across ten fixed engine profiles</dd></div>
+            <div><dt>Control variable</dt><dd>40 mm, 64 g block across 3 contact conditions × 3 steps and 10 fixed profiles</dd></div>
             <div><dt>Native readback</dt><dd>Displacement, velocity, support force, geometric overlap and observation validity</dd></div>
-            <div><dt>Criterion</dt><dd><strong>Passes, failures and invalid records remain separate</strong></dd></div>
+            <div><dt>Criterion</dt><dd><strong>Best 8/9 · passes, failures and invalid records kept separate</strong></dd></div>
             <div><dt>Scope</dt><dd>Different protocols and budgets do not form a universal solver ranking</dd></div>
           </dl>
-          <a href="visual-comparisons.html#incline">Open synchronized replay, curves and the complete matrix →</a>
+          <a href="visual-comparisons.html#incline">Open synchronized replay, curves and ten-engine matrix →</a>
         </div>
       </article>
   </div>
@@ -285,7 +290,7 @@
     <strong>Hardware experiments: 0</strong>
     <div>
       <p><strong>DexLab's claim:</strong> physical correctness is not a single “simulation succeeded” score. It is a chain of independently falsifiable checks: declared values reach the engine; units, mass, inertia and joint limits stay plausible; conservation and timestep perturbations do not produce contradictory behavior; contact and object responses stay inside physical bounds; and task scoring rejects idle, near-miss, hidden-support and wrong carry/reset shortcuts.</p>
-      <p>Passing them establishes reproducible consistency inside a frozen model; it does not prove sim-to-real. Without real sensor, robot or material data, we report neither real-material error, hardware timing error nor a reality gap. A hardware experiment remains the external validity check. <a href="https://github.com/huangkiki/Dexlab/discussions/388">Read the full evidence chain, failure cases and limits in Discussion #388 →</a></p>
+      <p>Passing them establishes reproducible consistency inside a frozen model; it does not prove sim-to-real. Without real sensor, robot or material data, DexLab reports neither real-material error, hardware timing error nor a reality gap. A hardware experiment remains the external validity check. <a href="https://github.com/huangkiki/Dexlab/discussions/388">Read the full evidence chain, failure cases and limits in Discussion #388 →</a></p>
     </div>
     <a href="https://github.com/huangkiki/Dexlab/blob/main/docs/hardware/README.zh-CN.md">View the hardware protocol →</a>
   </div>
@@ -316,11 +321,12 @@
   </ol>
 
   <div class="validity-records" data-reveal-group>
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>01 / Cutting and pushing</p>
-        <h3>Visible knife contact must explain the displacement.</h3>
-      </header>
+    <details class="validity-record" data-reveal-item open>
+      <summary>
+        <span class="validity-record-num">01 / Cutting and pushing</span>
+        <strong>Visible knife contact must explain the displacement.</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>What it guarantees</dt>
@@ -336,13 +342,15 @@
         </div>
       </dl>
       <a href="cut-push-report.html">Open the cutting protocol →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>02 / Contact torque</p>
-        <h3>Change only the contact model, then test hold, release and negatives.</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">02 / Contact torque</span>
+        <strong>Change only the contact model, then test hold, release and negatives.</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>What it guarantees</dt>
@@ -358,13 +366,15 @@
         </div>
       </dl>
       <a href="wuji-contact.html">Open the torsional-contact comparison →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>03 / Apple-stem grasp</p>
-        <h3>Ten fixed regressions allow only two fingertips to support the apple.</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">03 / Apple-stem grasp</span>
+        <strong>Ten fixed regressions allow only two fingertips to support the apple.</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>What it guarantees</dt>
@@ -380,13 +390,15 @@
         </div>
       </dl>
       <a href="experiments.html#apple-replays">Open the apple-grasp records →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>04 / Cloth</p>
-        <h3>Deformation, penetration, residual motion and cost are separate checks.</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">04 / Cloth</span>
+        <strong>Deformation, penetration, residual motion and cost are separate checks.</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>What it guarantees</dt>
@@ -402,13 +414,15 @@
         </div>
       </dl>
       <a href="cloth-comparison.html">Open the cloth comparison →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>05 / Ten-engine incline</p>
-        <h3>Read the analytic reference, three timesteps and invalid rows together.</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">05 / Ten-engine incline</span>
+        <strong>Read the analytic reference, three timesteps and invalid rows together.</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>What it guarantees</dt>
@@ -424,13 +438,15 @@
         </div>
       </dl>
       <a href="visual-comparisons.html#incline">Open the ten-engine matrix →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>06 / Calibration and transfer</p>
-        <h3>A fixture-local calibration must be retested on another load.</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">06 / Calibration and transfer</span>
+        <strong>A fixture-local calibration must be retested on another load.</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>What it guarantees</dt>
@@ -446,7 +462,8 @@
         </div>
       </dl>
       <a href="visual-comparisons.html#normal">Open the normal-response protocol →</a>
-    </article>
+      </div>
+    </details>
   </div>
 </section>
 

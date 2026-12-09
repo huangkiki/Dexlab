@@ -434,16 +434,40 @@ def stable_engine_summary(report, language, *, website):
     ranking, details = ("查看排名", "查看逐例结果") if zh else ("See ranking", "See case results")
     paths = ("visual-comparisons.html#incline-results", "incline-latest.html")
     if website:
-        lines = ['  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">',
-                 f'    <h2 id="home-engine-heading">{heading}</h2>',
-                 '    <ul class="home-engine-versions" role="list">']
-        lines.extend(f"      <li>{html.escape(name)} <span>{html.escape(version)}</span></li>"
-                     for name, version in versions)
-        lines.append("    </ul>")
+        scored = []
+        for row in profiles:
+            name = row["engine"]
+            ver = f'UE {row["version"]}' if name == "Chaos" else row["version"]
+            norm_cases = [dict(c, timestep=c["timestep_s"]) for c in row["cases"]]
+            passed, _state, invalid = incline_case_cells(norm_cases, name)[-1]
+            scored.append((passed, not invalid, name, ver, invalid))
+        scored.sort(key=lambda item: (-item[0], not item[1], item[2]))
+        lines = [
+            '  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">',
+            f'    <h2 id="home-engine-heading">{heading}</h2>',
+            '    <ol class="home-engine-bars" role="list">',
+        ]
+        for passed, _ok, name, ver, invalid in scored:
+            pct = round(passed / 9 * 100, 1)
+            mark = "†" if invalid else ""
+            aria = (
+                f"{name} {ver}：9 个工况通过 {passed} 个" + ("，含无效记录" if invalid else "")
+                if zh else
+                f"{name} {ver}: {passed} of 9 cases passed" + (", includes invalid records" if invalid else "")
+            )
+            lines.append(
+                f'      <li aria-label="{html.escape(aria, quote=True)}">'
+                f'<span class="engine-bar-name">{html.escape(name)} <small>{html.escape(ver)}</small></span>'
+                f'<span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:{pct}%"></span></span>'
+                f'<span class="engine-bar-score">{passed}/9{mark}</span>'
+                "</li>"
+            )
+        lines.append("    </ol>")
         links = " · ".join(f'<a href="{path}">{label}</a>' for label, path in zip((ranking, details), paths))
         date = "结果更新" if zh else "Results updated"
+        note = "† 含无效记录" if zh else "† includes invalid records"
         lines.extend([
-            f'    <p><span>{date} <time datetime="{checked}">{checked}</time></span> <span>{links}</span></p>',
+            f'    <p><span>{date} <time datetime="{checked}">{checked}</time> · {note}</span> <span>{links}</span></p>',
             "  </aside>",
         ])
         return "\n".join(lines)

@@ -58,14 +58,20 @@ function updateReadingProgress() {
     conceptField.classList.toggle("is-ready", conceptReveal >= .2);
   }
   if (!reduceMotion.matches) {
-    const revealDistance = Math.max(1, Math.min(height * .30, 280));
+    const revealDistance = Math.max(1, Math.min(height * .25, 220));
     const atBottom = scrollable > 0 && scrollY >= scrollable - 1;
+    const hashTarget = location.hash ? document.querySelector(location.hash) : null;
     const positions = revealPanels.map(panel => [panel, panel.getBoundingClientRect().top]);
     for (const [panel, top] of positions) {
-      if (scrollingUp && top < height) {
+      if (hashTarget && (panel === hashTarget || hashTarget.contains(panel))) {
+        panel.style.setProperty("--home-reveal-opacity", "1");
         continue;
       }
-      const progress = atBottom ? 1 : clamp((height - top) / revealDistance, 0, 1);
+      if (scrollingUp && top < height) {
+        panel.style.setProperty("--home-reveal-opacity", "1");
+        continue;
+      }
+      const progress = atBottom ? 1 : clamp((height * 1.05 - top) / revealDistance, 0, 1);
       const opacity = progress * progress * (3 - 2 * progress);
       panel.style.setProperty("--home-reveal-opacity", opacity.toFixed(3));
     }
@@ -87,7 +93,10 @@ if (pageProgress || conceptField || revealPanels.length) {
   window.addEventListener("scroll", scheduleReadingProgress, { passive: true });
   window.addEventListener("resize", scheduleReadingProgress);
   window.addEventListener("pageshow", scheduleReadingProgress);
+  window.addEventListener("hashchange", scheduleReadingProgress);
+  window.addEventListener("load", scheduleReadingProgress);
   updateReadingProgress();
+  window.requestAnimationFrame(updateReadingProgress);
 }
 
 reduceMotion.addEventListener("change", () => {
@@ -98,3 +107,53 @@ reduceMotion.addEventListener("change", () => {
   }
   scheduleReadingProgress();
 });
+
+// Interactive experiment filter tabs (progressive enhancement; works without JS).
+const evidenceTabs = [...document.querySelectorAll(".evidence-tabs [data-evidence-filter]")];
+const evidencePanels = [...document.querySelectorAll(".evidence-sequence .evidence-panel")];
+
+if (evidenceTabs.length && evidencePanels.length) {
+  function selectEvidence(key, { focusTab = false } = {}) {
+    evidenceTabs.forEach((tab) => {
+      const selected = tab.dataset.evidenceFilter === key;
+      tab.setAttribute("aria-selected", selected ? "true" : "false");
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected && focusTab) {
+        tab.focus();
+      }
+    });
+    evidencePanels.forEach((panel) => {
+      const visible = key === "all" || panel.dataset.evidence === key;
+      panel.hidden = !visible;
+      if (visible) {
+        panel.style.setProperty("--home-reveal-opacity", "1");
+      }
+    });
+    scheduleReadingProgress();
+  }
+
+  evidenceTabs.forEach((tab, index) => {
+    tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
+    tab.addEventListener("click", () => selectEvidence(tab.dataset.evidenceFilter));
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") {
+        return;
+      }
+      event.preventDefault();
+      const next =
+        event.key === "Home" ? 0 :
+        event.key === "End" ? evidenceTabs.length - 1 :
+        (index + (event.key === "ArrowRight" ? 1 : -1) + evidenceTabs.length) % evidenceTabs.length;
+      selectEvidence(evidenceTabs[next].dataset.evidenceFilter, { focusTab: true });
+    });
+  });
+
+  function syncEvidenceFromHash() {
+    const match = location.hash.match(/^#panel-(cut|wuji|apple|cloth|incline)$/);
+    if (match) {
+      selectEvidence(match[1]);
+    }
+  }
+  window.addEventListener("hashchange", syncEvidenceFromHash);
+  syncEvidenceFromHash();
+}

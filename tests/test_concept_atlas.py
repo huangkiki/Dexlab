@@ -152,20 +152,25 @@ class ConceptAtlasTests(unittest.TestCase):
         self.assertNotIn('class="concept-field-synthesis"', rendered)
         self.assertEqual(
             re.findall(r'class="concept-topic-link" href="([^"]+)"', rendered),
-            ["complementarity-contact-models.html", "cloth-comparison.html", "cut-push.html"],
+            [
+                "complementarity-contact-models.html",
+                "failure-root-cause-atlas.html",
+                "cut-push.html",
+                "cloth-comparison.html",
+                "libero-workflow.html",
+                "pd-soft-materials.html",
+            ],
         )
         self.assertEqual(rendered.count('href="distillation.html"'), 1)
         self.assertEqual(rendered.count("<h2"), 1)
         self.assertIn('href="concepts/index.html" data-concept-open', rendered)
-        self.assertIn('class="concept-topic-tag', rendered)
+        self.assertIn('class="concept-topic-tag is-topic"', rendered)
         self.assertLess(
             rendered.index('class="concept-field"'),
             rendered.index('class="concept-topics"'),
         )
-        self.assertLess(
-            rendered.index('class="concept-topics-grid"'),
-            rendered.index('class="concept-distillations"'),
-        )
+        # Homepage keeps watch-only / early-pilot distillation lists off the landing band.
+        self.assertNotIn('class="concept-distillations"', rendered)
         self.assertIn('data-concept-target="solver-fp64">FP64</span>', rendered)
 
     def test_distillation_groups_share_bilingual_anchors_and_exclude_other_articles(self):

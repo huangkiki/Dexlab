@@ -7,6 +7,10 @@
   <header class="story-hero" aria-labelledby="home-heading">
     <h1 id="home-heading">DexLab<span>.</span></h1>
     <p class="hero-thesis">让智能体与仿真，<br><strong>在实验中共同进化。</strong></p>
+    <p class="hero-guide">
+      <a class="hero-guide-primary" href="_static/research/dexterous-simulation.html">先读导读：当我们在讨论灵巧操作仿真时，我们在讨论什么？ →</a>
+      <a class="hero-guide-secondary" href="#experiments">5 项完整实验 ↓</a>
+    </p>
   </header>
 
   <figure class="home-overview" data-home-reveal id="architecture" aria-label="DexLab 架构图">
@@ -22,19 +26,19 @@
 <!-- stable-engines:start -->
   <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
     <h2 id="home-engine-heading">斜面复测 · 10 个物理引擎</h2>
-    <ul class="home-engine-versions" role="list">
-      <li>MuJoCo <span>4.0.1</span></li>
-      <li>SuperDex <span>1.0.1</span></li>
-      <li>Genesis <span>1.5.0</span></li>
-      <li>Newton Physics <span>1.8.0</span></li>
-      <li>PhysX <span>5.9.1</span></li>
-      <li>Drake <span>1.59.0</span></li>
-      <li>Chaos <span>UE 5.8.4</span></li>
-      <li>Bullet <span>3.2.7</span></li>
-      <li>SOFA <span>26.06.00</span></li>
-      <li>RaiSim <span>2.19.0</span></li>
-    </ul>
-    <p><span>结果更新 <time datetime="2026-11-30">2026-11-30</time></span> <span><a href="visual-comparisons.html#incline-results">查看排名</a> · <a href="incline-latest.html">查看逐例结果</a></span></p>
+    <ol class="home-engine-bars" role="list">
+      <li aria-label="SuperDex 1.0.1：9 个工况通过 8 个"><span class="engine-bar-name">SuperDex <small>1.0.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:88.9%"></span></span><span class="engine-bar-score">8/9</span></li>
+      <li aria-label="PhysX 5.9.1：9 个工况通过 7 个，含无效记录"><span class="engine-bar-name">PhysX <small>5.9.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:77.8%"></span></span><span class="engine-bar-score">7/9†</span></li>
+      <li aria-label="Drake 1.59.0：9 个工况通过 6 个"><span class="engine-bar-name">Drake <small>1.59.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
+      <li aria-label="Genesis 1.5.0：9 个工况通过 6 个"><span class="engine-bar-name">Genesis <small>1.5.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
+      <li aria-label="RaiSim 2.19.0：9 个工况通过 6 个"><span class="engine-bar-name">RaiSim <small>2.19.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:66.7%"></span></span><span class="engine-bar-score">6/9</span></li>
+      <li aria-label="Chaos UE 5.8.4：9 个工况通过 5 个"><span class="engine-bar-name">Chaos <small>UE 5.8.4</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:55.6%"></span></span><span class="engine-bar-score">5/9</span></li>
+      <li aria-label="Bullet 3.2.7：9 个工况通过 3 个"><span class="engine-bar-name">Bullet <small>3.2.7</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:33.3%"></span></span><span class="engine-bar-score">3/9</span></li>
+      <li aria-label="MuJoCo 4.0.1：9 个工况通过 3 个"><span class="engine-bar-name">MuJoCo <small>4.0.1</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:33.3%"></span></span><span class="engine-bar-score">3/9</span></li>
+      <li aria-label="Newton Physics 1.8.0：9 个工况通过 1 个，含无效记录"><span class="engine-bar-name">Newton Physics <small>1.8.0</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:11.1%"></span></span><span class="engine-bar-score">1/9†</span></li>
+      <li aria-label="SOFA 26.06.00：9 个工况通过 0 个"><span class="engine-bar-name">SOFA <small>26.06.00</small></span><span class="engine-bar-track" aria-hidden="true"><span class="engine-bar-fill" style="width:0.0%"></span></span><span class="engine-bar-score">0/9</span></li>
+    </ol>
+    <p><span>结果更新 <time datetime="2026-11-30">2026-11-30</time> · † 含无效记录</span> <span><a href="visual-comparisons.html#incline-results">查看排名</a> · <a href="incline-latest.html">查看逐例结果</a></span></p>
   </aside>
 <!-- stable-engines:end -->
 </div>
@@ -85,13 +89,8 @@
   <p id="conclusion" class="opening" data-home-reveal><strong>智能体从仿真反馈中学习，<br>实验中的行为记录又为检验和修正仿真模型提供证据。</strong></p>
 </div>
 
-<section class="concept-entry" aria-label="概念墙与实验入口">
+<section class="concept-entry" aria-label="概念墙与完整专题文章">
   <div id="concept-field-slot"></div>
-  <a class="directory-entry" href="#experiments">
-    <span class="directory-action">先看代表性实验与结论</span>
-    <span class="directory-summary">从五个代表实验和三个研究判断开始；物理验证边界与回归条件放在全文末尾。</span>
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
-  </a>
 </section>
 
 <section class="home-evidence" id="experiments" aria-labelledby="evidence-heading">
@@ -100,29 +99,37 @@
   <span id="evidence-feature"></span>
   <span id="blog-preview"></span>
   <header class="home-section-head">
-    <p>Representative experiments</p>
-    <h2 id="evidence-heading">从画面直接进入判据。</h2>
-    <span>任务试验 → 第一失效层 → 修复 → 独立复验</span>
+    <p>Completed experiments</p>
+    <h2 id="evidence-heading">五项完整实验，从画面直接进入判据。</h2>
+    <span>仅展示已完成正负对照与独立复算的实验；阶段性探索保留在实验目录</span>
   </header>
+
+  <nav class="evidence-tabs" role="tablist" aria-label="切换代表性实验">
+    <button type="button" role="tab" aria-selected="true" data-evidence-filter="all">全部 <span>5</span></button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="cut">01 切割与侧推</button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="wuji">02 抗扭接触</button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="apple">03 苹果梗抓取</button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="cloth">04 布料形变</button>
+    <button type="button" role="tab" aria-selected="false" data-evidence-filter="incline">05 十引擎斜面</button>
+  </nav>
 
   <div class="evidence-sequence" aria-label="代表性实验证据序列">
       <article class="evidence-panel" id="panel-cut" data-evidence="cut" data-evidence-reveal role="region" aria-labelledby="evidence-cut-title">
         <header class="evidence-panel-head">
           <span>01</span>
           <strong>切割与侧推</strong>
-          <small>11.096 / 10.209 mm</small>
+          <small>11.096 / 10.209 mm · 18 项检查通过</small>
         </header>
         <div class="evidence-media evidence-media-split">
           <img src="_static/cutting/tofu-cut-push/surface-rtx.gif" alt="豆腐两刀三块后直接侧推的最新记录" width="100%" loading="lazy">
           <img src="_static/cutting/banana-cut-push/surface-rtx.gif" alt="香蕉三刀四块后直接侧推的最新记录" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <p class="home-evidence-label">切割 / 分离判据</p>
           <h3 id="evidence-cut-title">切完，仍要证明末块能独立运动。</h3>
-          <p class="evidence-verdict">最后一刀直接侧推后，豆腐三块、香蕉四块均出现独立相对位移。</p>
+          <p class="evidence-verdict">最后一刀直接侧推后，豆腐三块、香蕉四块均出现独立相对位移；无侧推负例按预期被拒绝。</p>
           <dl class="evidence-ledger">
             <div><dt>控制变量</dt><dd>豆腐 0.125 ms、η=5 Pa·s；香蕉 0.25 ms、η=0</dd></div>
-            <div><dt>原生读回</dt><dd>活动块相对位移与刀面接触冲量</dd></div>
+            <div><dt>原生读回</dt><dd>活动块相对位移、刀面接触冲量与连通分离身份</dd></div>
             <div><dt>判据结果</dt><dd><strong>通过 · 11.096 / 10.209 mm</strong></dd></div>
             <div><dt>适用范围</dt><dd>合成材料与固定切推协议，不是食材标定</dd></div>
           </dl>
@@ -134,19 +141,18 @@
         <header class="evidence-panel-head">
           <span>02</span>
           <strong>接触与抗扭力矩</strong>
-          <small>2.734 → 1.025 mm</small>
+          <small>2.734 → 1.025 mm · 角速度降 1170×</small>
         </header>
         <div class="evidence-media">
           <img src="_static/wuji-contact/comparison.gif" alt="Wuji 点接触与抗扭接触的同时间原速比较" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <p class="home-evidence-label">接触 / 力矩方向</p>
           <h3 id="evidence-wuji-title">一直有接触，球仍可能绕夹持线转动。</h3>
-          <p class="evidence-verdict">点接触缺少力矩方向；补上合成抗扭接触后，保持才进入原定门槛。</p>
+          <p class="evidence-verdict">点接触缺少力矩方向；仅补上合成抗扭接触后，保持位移与角速度进入原定门槛。</p>
           <dl class="evidence-ledger">
-            <div><dt>控制变量</dt><dd>只将点接触改为合成抗扭接触</dd></div>
-            <div><dt>原生读回</dt><dd>2 秒保持位移与峰值角速度</dd></div>
-            <div><dt>判据结果</dt><dd><strong>2.734 → 1.025 mm；角速度 29.336 → 0.024992 rad/s</strong></dd></div>
+            <div><dt>控制变量</dt><dd>同手、同动作，只将点接触改为合成抗扭接触</dd></div>
+            <div><dt>原生读回</dt><dd>2 秒保持位移、峰值角速度与主动释放负例</dd></div>
+            <div><dt>判据结果</dt><dd><strong>2.734 → 1.025 mm；29.336 → 0.025 rad/s</strong></dd></div>
             <div><dt>适用范围</dt><dd>双指夹球工况；不是真机材料标定或全手能力</dd></div>
           </dl>
           <a href="wuji-contact-report.html">查看接触记录、GIF 与独立复算 →</a>
@@ -157,18 +163,17 @@
         <header class="evidence-panel-head">
           <span>03</span>
           <strong>苹果梗抓取</strong>
-          <small>1/10 · 10/10</small>
+          <small>MuJoCo 1/10 · SuperDex 10/10</small>
         </header>
         <div class="evidence-media">
           <img src="_static/studio/apple.gif" alt="OpenArm 与 Wuji 苹果梗抓取记录" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <p class="home-evidence-label">任务 / 固定扰动集</p>
           <h3 id="evidence-apple-title">同一条抓梗任务，固定配置仍可能给出不同结果。</h3>
-          <p class="evidence-verdict">差异必须连同步长、驱动、质量、位置和接触表示一起读。</p>
+          <p class="evidence-verdict">23 项独立检查覆盖离桌、两指真支撑、穿透上限与释放，差异须连同步长与接触表示一起读。</p>
           <dl class="evidence-ledger">
             <div><dt>控制变量</dt><dd>同一组 10 个冻结场景，不针对留出场景重调参</dd></div>
-            <div><dt>原生读回</dt><dd>离桌、支撑、持续保持、穿透与释放</dd></div>
+            <div><dt>原生读回</dt><dd>离桌、支撑、持续保持、穿透与动量平衡</dd></div>
             <div><dt>判据结果</dt><dd><strong>MuJoCo 1/10 · SuperDex 10/10</strong></dd></div>
             <div><dt>适用范围</dt><dd>固定配置对照，不是引擎精度排名</dd></div>
           </dl>
@@ -179,45 +184,45 @@
       <article class="evidence-panel" id="panel-cloth" data-evidence="cloth" data-evidence-reveal role="region" aria-labelledby="evidence-cloth-title">
         <header class="evidence-panel-head">
           <span>04</span>
-          <strong>T 恤折半</strong>
-          <small>七引擎 · 1 个通过</small>
+          <strong>布料形变与接触</strong>
+          <small>7 种配置 · 105 条冻结记录</small>
         </header>
-        <a class="evidence-media" href="garment-fold.html" aria-label="播放 T 恤折半的 OVRTX 回放">
-          <img src="_static/garment-fold/ovrtx/poster.webp" alt="圆领蓝色 T 恤的下摆离开橡木桌面" width="960" height="600" loading="lazy">
-        </a>
+        <div class="evidence-media evidence-media-split">
+          <img src="_static/cloth-studio/sag.gif" alt="七种配置固定边布料下垂同步顶点回放" width="100%" loading="lazy">
+          <img src="_static/cloth-studio/drape.gif" alt="七种配置布片覆盖球体同步顶点回放" width="100%" loading="lazy">
+        </div>
         <div class="evidence-copy">
-          <h3 id="evidence-cloth-title">下摆翻过来，松手后还能保持吗？</h3>
+          <h3 id="evidence-cloth-title">形变、穿透、残余运动和成本必须分开验收。</h3>
+          <p class="evidence-verdict">下垂与球面覆盖共 105 条冻结记录，回放直接读取保存的顶点（渲染 0 物理步），不隐藏穿透。</p>
           <dl class="evidence-ledger">
-            <div><dt>同一工况</dt><dd>七个引擎使用同一桌面、衣片和限力动作</dd></div>
-            <div><dt>判据结果</dt><dd><strong>MuJoCo 4.0.1 通过，末段对齐误差 5.34 mm</strong></dd></div>
-            <div><dt>回放</dt><dd>OVRTX 渲染，展示用衣形跟随 MuJoCo 网格</dd></div>
+            <div><dt>控制变量</dt><dd>7 种引擎配置共用同一静止网格、初态与 15 例任务集</dd></div>
+            <div><dt>原生读回</dt><dd>形状、振荡、表面穿越、最大穿透、残余运动与耗时</dd></div>
+            <div><dt>判据结果</dt><dd><strong>52/105 通过 · 全部失败与穿透记录完整保留</strong></dd></div>
+            <div><dt>适用范围</dt><dd>各引擎预算与材料未跨标定，不拼成织物精度排名</dd></div>
           </dl>
-          <a href="garment-fold.html">看回放与七引擎实测 →</a>
-          <br>
-          <a href="cloth-comparison-report.html">查看历史布料实验 →</a>
+          <a href="cloth-comparison-report.html">查看 105 条记录、顶点回放与协议 →</a> · <a href="garment-fold.html">T 恤折半七引擎 OVRTX 回放 →</a>
         </div>
       </article>
 
       <article class="evidence-panel" id="panel-incline" data-evidence="incline" data-evidence-reveal role="region" aria-labelledby="evidence-incline-title">
         <header class="evidence-panel-head">
           <span>05</span>
-          <strong>斜面接触对照</strong>
-          <small>逐配置判定</small>
+          <strong>十引擎斜面接触对照</strong>
+          <small>10 引擎 · 90 个计分工况 + 10 个负对照</small>
         </header>
         <div class="evidence-media">
-          <img src="_static/studio/incline.gif" alt="六引擎斜面同步比较记录" width="100%" loading="lazy">
+          <img src="_static/studio/incline.gif" alt="十引擎斜面同步比较记录" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <p class="home-evidence-label">Solver / 同工况响应</p>
-          <h3 id="evidence-incline-title">同一任务，接触表达和数值门禁仍会改变结果。</h3>
-          <p class="evidence-verdict">静止、滑动和名义零摩擦逐配置判定，不合并成引擎总分。</p>
+          <h3 id="evidence-incline-title">同一块方块，接触表达和数值门禁仍会改变结果。</h3>
+          <p class="evidence-verdict">静止、滑动与名义零摩擦在三档步长下逐配置判定，没有一套引擎通过全部 9 例。</p>
           <dl class="evidence-ledger">
-            <div><dt>控制变量</dt><dd>三种接触条件和三个步长，十个固定引擎配置</dd></div>
+            <div><dt>控制变量</dt><dd>40 mm、64 g 方块，3 种接触条件 × 3 档步长，10 个固定配置</dd></div>
             <div><dt>原生读回</dt><dd>位移、速度、支撑力、几何重叠与观测有效性</dd></div>
-            <div><dt>判据结果</dt><dd><strong>通过、失败和无效记录分别保留</strong></dd></div>
-            <div><dt>适用范围</dt><dd>不同协议与预算不拼成通用 solver 排名</dd></div>
+            <div><dt>判据结果</dt><dd><strong>最高 8/9 · 通过、失败与无效记录分别保留</strong></dd></div>
+            <div><dt>适用范围</dt><dd>不同接触律与预算不拼成通用 solver 排名</dd></div>
           </dl>
-          <a href="visual-comparisons.html#incline">打开同步回放、曲线与完整矩阵 →</a>
+          <a href="visual-comparisons.html#incline">打开同步回放、曲线与十引擎矩阵 →</a>
         </div>
       </article>
   </div>
@@ -310,11 +315,12 @@
   </ol>
 
   <div class="validity-records" data-reveal-group>
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>01 / 切割与侧推</p>
-        <h3>看得见的刀面接触必须解释位移。</h3>
-      </header>
+    <details class="validity-record" data-reveal-item open>
+      <summary>
+        <span class="validity-record-num">01 / 切割与侧推</span>
+        <strong>看得见的刀面接触必须解释位移。</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>物理保证</dt>
@@ -330,13 +336,15 @@
         </div>
       </dl>
       <a href="cut-push-report.html">查看切割协议与证据 →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>02 / 接触力矩</p>
-        <h3>只改接触表示，检查保持、释放和反例。</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">02 / 接触力矩</span>
+        <strong>只改接触表示，检查保持、释放和反例。</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>物理保证</dt>
@@ -352,13 +360,15 @@
         </div>
       </dl>
       <a href="wuji-contact.html">查看抗扭接触对照 →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>03 / 苹果梗抓取</p>
-        <h3>十组固定回归只允许两指真正支撑。</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">03 / 苹果梗抓取</span>
+        <strong>十组固定回归只允许两指真正支撑。</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>物理保证</dt>
@@ -374,13 +384,15 @@
         </div>
       </dl>
       <a href="experiments.html#apple-replays">查看苹果抓取记录 →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>04 / 布料</p>
-        <h3>形变、穿透、残余运动和成本分别验收。</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">04 / 布料</span>
+        <strong>形变、穿透、残余运动和成本分别验收。</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>物理保证</dt>
@@ -396,13 +408,15 @@
         </div>
       </dl>
       <a href="cloth-comparison.html">查看布料对照 →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>05 / 十引擎斜面</p>
-        <h3>解析参照、三个步长和无效记录一起读。</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">05 / 十引擎斜面</span>
+        <strong>解析参照、三个步长和无效记录一起读。</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>物理保证</dt>
@@ -418,13 +432,15 @@
         </div>
       </dl>
       <a href="visual-comparisons.html#incline">查看斜面对照矩阵 →</a>
-    </article>
+      </div>
+    </details>
 
-    <article class="validity-record" data-reveal-item>
-      <header>
-        <p>06 / 参数标定与迁移</p>
-        <h3>本夹具校准通过，必须换载荷再验一次。</h3>
-      </header>
+    <details class="validity-record" data-reveal-item>
+      <summary>
+        <span class="validity-record-num">06 / 参数标定与迁移</span>
+        <strong>本夹具校准通过，必须换载荷再验一次。</strong>
+      </summary>
+      <div class="validity-record-body">
       <dl>
         <div>
           <dt>物理保证</dt>
@@ -440,7 +456,8 @@
         </div>
       </dl>
       <a href="visual-comparisons.html#normal">查看法向响应协议 →</a>
-    </article>
+      </div>
+    </details>
   </div>
 </section>
 

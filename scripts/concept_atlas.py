@@ -646,30 +646,24 @@ def render_field(atlas, language):
         )
     topic_links = []
     topics_by_id = {topic["id"]: topic for topic in atlas["topics"]}
+    # Homepage showcases only complete, evidence-backed articles (no watch-only or unexecuted pilot walls).
     featured = (
         "complementarity-contact-models.html",
-        "cloth-comparison.html",
+        "failure-root-cause-atlas.html",
         "cut-push.html",
+        "cloth-comparison.html",
+        "libero-workflow.html",
+        "pd-soft-materials.html",
     )
     by_route = {item["href"]: item for item in grouped["synthesis"]}
-    topic_items = [by_route[route] for route in featured]
+    topic_items = [by_route[route] for route in featured if route in by_route]
     for item in topic_items:
         updated = date.fromisoformat(item["updated"])
-        updated_label = (
-            f"更新于 {updated.isoformat()}"
-            if language == "zh"
-            else f"Updated {updated.isoformat()}"
-        )
+        updated_label = updated.isoformat()
         topic = topics_by_id[item["topic"]]
-        tags = list(
-            dict.fromkeys(
-                [topic["name"][language], *item["tags"][language]]
-            )
-        )
-        tag_html = "".join(
-            f'<span class="concept-topic-tag{" is-topic" if index == 0 else ""}">'
-            f"{html.escape(tag)}</span>"
-            for index, tag in enumerate(tags)
+        topic_html = (
+            '<span class="concept-topic-tag is-topic">'
+            f"{html.escape(topic['name'][language])}</span>"
         )
         topic_links.append(
             '<a class="concept-topic-link" '
@@ -677,11 +671,11 @@ def render_field(atlas, language):
             '<span class="concept-topic-head">'
             f"<strong>{html.escape(item['name'][language])}</strong>"
             f'<span class="concept-topic-action">'
-            f'{"阅读全文 ↗" if language == "zh" else "Read article ↗"}</span></span>'
+            f'{"阅读 ↗" if language == "zh" else "Read ↗"}</span></span>'
             f'<span class="concept-topic-summary">'
             f"{html.escape(item['summary'][language])}</span>"
             '<span class="concept-topic-footer">'
-            f'<span class="concept-topic-tags">{tag_html}</span>'
+            f'<span class="concept-topic-tags">{topic_html}</span>'
             f'<time datetime="{item["updated"]}">{html.escape(updated_label)}</time>'
             "</span></a>"
         )
@@ -695,15 +689,15 @@ def render_field(atlas, language):
     latest_distillation = max(distillation_dates) if distillation_dates else None
     if latest_distillation:
         distillation_cta = (
-            f"全部 {distillation_count} 篇蒸馏 · 更新于 {latest_distillation} →"
+            f"全部 {distillation_count} 篇外部工作蒸馏 · {latest_distillation} →"
             if language == "zh"
-            else f"All {distillation_count} distillations · Updated {latest_distillation} →"
+            else f"All {distillation_count} external distillations · {latest_distillation} →"
         )
     else:
         distillation_cta = (
-            f"全部 {distillation_count} 篇蒸馏 →"
+            f"全部 {distillation_count} 篇外部工作蒸馏 →"
             if language == "zh"
-            else f"All {distillation_count} distillations →"
+            else f"All {distillation_count} external distillations →"
         )
     return (
         '<div class="concept-field-band">'
@@ -716,11 +710,10 @@ def render_field(atlas, language):
         f'{"打开交互星图" if language == "zh" else "Open the interactive atlas"}</a>'
         '<section class="concept-topics" aria-labelledby="concept-topics-title">'
         '<header class="concept-topics-head">'
-        f'<h2 id="concept-topics-title">{"文章与蒸馏" if language == "zh" else "Articles & distillations"}</h2>'
+        f'<h2 id="concept-topics-title">{"完整专题与研究文章" if language == "zh" else "Complete articles & studies"}</h2>'
         f'<a href="distillation.html">{html.escape(distillation_cta)}</a>'
         '</header>'
         f'<div class="concept-topics-grid">{"".join(topic_links)}</div>'
-        f'{render_homepage_distillations(groups, language)}'
         "</section>"
         "</div>"
     )
