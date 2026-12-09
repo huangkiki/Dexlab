@@ -24,11 +24,13 @@ Use the corresponding engine environment and a fresh record directory for each o
 | `newton` | Newton 1.8.0 and Warp 1.19.0, CPU VBD |
 | `superdex` | Matching SuperDex 1.0.1 FP64 packages |
 | `sofa` | SOFA 26.06.00 with SofaPython3 and `trimesh` available to the same Python environment |
-| `libuipc` | `pyuipc==0.0.30`, `trimesh` and CUDA |
+| `libuipc` | Frozen `pyuipc==0.0.30`, `trimesh` and CUDA. Source v1.0.0 is declared upstream, but no official v1.0.0 release/package exists; see qualification status. |
 | `bullet` | Bullet C++ 3.25 built with double precision |
 | `raisim` | RaiSim Linux x86 SDK 2.19.0 |
 
 The frozen libuipc result uses the published `pyuipc==0.0.30` wheel. Upstream source is now v1.0.0, while the latest GitHub Release and PyPI artifact remain 0.0.30; source-build requalification is tracked in [#451](https://github.com/huangkiki/Dexlab/issues/451).
+
+Genesis, PhysX, Chaos and Drake are registered but are not qualified for the common 217-vertex protocol. The exact unsupported or runtime-blocked conditions are recorded in [`docs/evidence/garment-fold/qualification-status.json`](../../docs/evidence/garment-fold/qualification-status.json).
 
 ```bash
 export PYTHONPATH=src

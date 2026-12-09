@@ -105,9 +105,13 @@ libuipc 版本检查（2026-12-09）：上游源码已在 2026-11-29 宣布 **v1
 
 | 引擎 | 当前进度 |
 | --- | --- |
-| Genesis 1.5.0 | 默认 PBD 导入会重网格，并使用均匀节点质量。同网格、同节点质量的路径待接入。[原生加载器](https://github.com/Genesis-Embodied-AI/genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py) · [实验 #447](https://github.com/huangkiki/Dexlab/issues/447) |
-| PhysX · Isaac Sim 6.2 | 启动需要软件许可确认。USD 场景已经读回，原生衣物回合待跑。[实验 #448](https://github.com/huangkiki/Dexlab/issues/448) |
-| Chaos · UE 5.8.4 | 有原生布料求解器。本任务的逐顶点施力和状态读回待接入。[Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChaosCloth?application_version=5.8) · [实验 #449](https://github.com/huangkiki/Dexlab/issues/449) |
-| Drake 1.59.0 | 当前可变形 API 使用体网格。本协议是单层开放三角面。[DeformableModel](https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_deformable_model.html) · [实验 #450](https://github.com/huangkiki/Dexlab/issues/450) |
+| Genesis 1.5.0 | **共同网格路径不支持**：原生 PBD 会按 `particle_size` 重网格，并把总质量均分给新粒子，不能保留 217 顶点评分域。[结论 #447](https://github.com/huangkiki/Dexlab/issues/447) |
+| PhysX · Isaac Sim 6.1+ | **PhysX cloth 路径不支持**：官方源码把旧 cloth/deformable API 改为报错桩，原因是 PhysX 已移除这些功能。[结论 #448](https://github.com/huangkiki/Dexlab/issues/448) |
+| Chaos · UE 5.8.4 | **当前主机阻塞**：没有 Unreal Editor／`UnrealEditor-Cmd`，也没有可运行的 5.8.4 工程构建。[结论 #449](https://github.com/huangkiki/Dexlab/issues/449) |
+| Drake 1.59.0 | **共同网格路径不支持**：当前 `DeformableModel` 注册体网格 FEM，不提供本协议所需的单层开放三角面壳。[结论 #450](https://github.com/huangkiki/Dexlab/issues/450) |
+
+```{raw} html
+<p><a href="_static/garment-fold/qualification-status.json">五引擎资格结论与恢复条件</a></p>
+```
 
 [实验目录](experiments.md)

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "protocol": "assisted-single-panel-tshirt-half-fold-v1",
+  "checked_at": "2026-12-09",
+  "engines": {
+    "genesis": {
+      "version": "1.5.0",
+      "status": "unsupported_common_mesh",
+      "issue": 447,
+      "source": "https://github.com/Genesis-Embodied-AI/Genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py",
+      "evidence": "Native PBD cloth remeshes at particle_size and assigns total mass uniformly across the resulting particles; it cannot preserve the frozen 217-vertex, 364-triangle scoring domain.",
+      "recovery": "A separately declared remeshed Genesis cohort, not the common comparison."
+    },
+    "physx": {
+      "version": "6.1.0-rc.26",
+      "status": "unsupported_physx_cloth_removed",
+      "issue": 448,
+      "source": "https://github.com/isaac-sim/IsaacSim/blob/7c206f75bdadd9e05fc457f19863ca4c3f0cb693/source/deprecated/isaacsim.core.prims/python/impl/cloth_prim.py",
+      "evidence": "The checked-in PhysX cloth/deformable implementation is an error stub because Omniverse PhysX removed the particle-based cloth features.",
+      "recovery": "A separate supported deformable backend, not relabelled as PhysX."
+    },
+    "chaos": {
+      "version": "UE 5.8.4",
+      "status": "blocked_runtime",
+      "issue": 449,
+      "source": "https://github.com/huangkiki/Dexlab/tree/main/demos/contact-benchmark/chaos-incline",
+      "evidence": "The current host has no Unreal Editor or UnrealEditor-Cmd executable and only a small UnrealTrace helper directory.",
+      "recovery": "A licensed UE 5.8.4 editor and generated project build environment."
+    },
+    "drake": {
+      "version": "1.59.0",
+      "status": "unsupported_open_surface",
+      "issue": 450,
+      "source": "https://github.com/RobotLocomotion/drake/blob/v1.59.0/multibody/plant/deformable_model.h",
+      "evidence": "DeformableModel registers fixed-topology volumetric FEM bodies; the current API does not provide the frozen single-layer open-triangle cloth domain.",
+      "recovery": "A separately declared volumetric Drake proxy, not the common comparison."
+    },
+    "libuipc": {
+      "source_version": "1.0.0",
+      "package_version": "0.0.30",
+      "status": "blocked_source_toolchain",
+      "issue": 451,
+      "source": "https://github.com/spiriMirror/libuipc/blob/main/CMakeLists.txt",
+      "evidence": "Source v1.0.0 is declared, but latest GitHub Release and PyPI pyuipc remain 0.0.30. The host has CMake 3.22.1, CUDA 12.1.66 and no vcpkg, below the documented source-build prerequisites.",
+      "recovery": "An official v1.0.0 wheel or a host with CMake >=3.26, CUDA >=12.4 and vcpkg."
+    }
+  }
+}

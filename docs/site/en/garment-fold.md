@@ -105,9 +105,13 @@ The MuJoCo replay below verifies the motion order and the post-release state in 
 
 | Engine | Current progress |
 | --- | --- |
-| Genesis 1.5.0 | The default PBD import remeshes and uses uniform node mass. A same-mesh, same-node-mass path remains to be connected. [Native loader](https://github.com/Genesis-Embodied-AI/genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py) · [Experiment #447](https://github.com/huangkiki/Dexlab/issues/447) |
-| PhysX · Isaac Sim 6.2 | Startup requires software-license confirmation. The USD scene has been read back; a native cloth episode remains to be run. [Experiment #448](https://github.com/huangkiki/Dexlab/issues/448) |
-| Chaos · UE 5.8.4 | A native cloth solver exists. Per-vertex actuation and state readback for this task remain to be connected. [Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChaosCloth?application_version=5.8) · [Experiment #449](https://github.com/huangkiki/Dexlab/issues/449) |
-| Drake 1.59.0 | The current deformable API uses volumetric meshes. This protocol uses a single-layer open triangle mesh. [DeformableModel](https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_deformable_model.html) · [Experiment #450](https://github.com/huangkiki/Dexlab/issues/450) |
+| Genesis 1.5.0 | **Common-mesh path unsupported**: native PBD remeshes at `particle_size` and distributes total mass uniformly across the new particles, so it cannot preserve the 217-vertex scoring domain. [Result #447](https://github.com/huangkiki/Dexlab/issues/447) |
+| PhysX · Isaac Sim 6.1+ | **PhysX cloth path unsupported**: official source replaces the old cloth/deformable APIs with error stubs because PhysX removed those features. [Result #448](https://github.com/huangkiki/Dexlab/issues/448) |
+| Chaos · UE 5.8.4 | **Blocked on this host**: no Unreal Editor or `UnrealEditor-Cmd`, and no runnable UE 5.8.4 project build. [Result #449](https://github.com/huangkiki/Dexlab/issues/449) |
+| Drake 1.59.0 | **Common-mesh path unsupported**: the current `DeformableModel` registers volumetric FEM bodies, not the single-layer open triangle shell required here. [Result #450](https://github.com/huangkiki/Dexlab/issues/450) |
+
+```{raw} html
+<p><a href="_static/garment-fold/qualification-status.json">Five-engine qualification results and recovery conditions</a></p>
+```
 
 [Experiment catalogue](experiments.md)
