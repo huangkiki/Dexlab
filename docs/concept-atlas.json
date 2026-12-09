@@ -101,7 +101,7 @@
     "nedo_code": {
       "zh": "NeDO 官方代码",
       "en": "Official NeDO code",
-      "url": "https://github.com/zhojyu/nedo/tree/df8f8945dabcc45cb35e5b664cddb71f00b40c61"
+      "url": "https://github.com/zhojyu/nedo/tree/5f9e94f583e08d7ce4c195ea3aca3c5883dafaa4"
     },
     "dexlab_contact": {
       "zh": "DexLab 接触响应",
@@ -325,8 +325,8 @@
         ]
       },
       "summary": {
-        "zh": "拆解 NeDO 如何在小时间步舒适区学出无矩阵迭代步，以及碰撞/DAT 占比、经验稳定性、梯度截断、断裂范式与 Tensor Core/FP32 调度边界。",
-        "en": "Dissect how NeDO learns a matrix-free update inside a small-timestep comfort zone, alongside collision/DAT cost, empirical stability, gradient truncation, fracture limits, and Tensor Core vs. FP32 balance."
+        "zh": "结合最新开源训练代码拆解 NeDO 如何在单点小时间步舒适区学出无矩阵迭代步，以及碰撞/DAT 占比、人工双钳位稳态、梯度截断、断裂范式与 Tensor Core/FP32 调度边界。",
+        "en": "Dissect how NeDO learns a matrix-free update inside a single small-timestep comfort zone—now verified against the released training code—alongside collision/DAT cost, dual-clamped empirical stability, gradient truncation, fracture limits, and Tensor Core vs. FP32 balance."
       },
       "relations": [
         {
