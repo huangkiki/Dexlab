@@ -61,10 +61,13 @@ def render_paper(source, asset_path, paper_id):
 
     authors = article.select_one(".translation-meta .authors")
     sources = article.select(".translation-meta a[href]")
+    source_urls = (urlsplit(link["href"]) for link in sources)
     if not authors or not authors.get_text(strip=True) or not any(
-        urlsplit(link["href"]).hostname == "arxiv.org" for link in sources
+        url.hostname == "arxiv.org"
+        or (url.scheme == "https" and url.hostname == "doi.org" and re.fullmatch(r"/10\.\d{4,9}/\S+", url.path))
+        for url in source_urls
     ):
-        raise ValueError("Include the authors and the original arXiv link in the paper metadata")
+        raise ValueError("Include the authors and the original arXiv or DOI link in the paper metadata")
     if not article.select_one("p.paper-pair"):
         raise ValueError("Mark bilingual paragraphs with the paper-pair class")
     for block in article.select(".paper-pair"):
