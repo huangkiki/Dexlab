@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from scripts.concept_atlas import (
+    DISTILLATION_DECISIONS,
     _normalize_relations,
     chinese_search_terms,
     distillation_groups,
@@ -79,6 +80,8 @@ class ConceptAtlasTests(unittest.TestCase):
                 self.assertIn(item["topic"], topic_ids)
                 self.assertTrue(item["tags"]["zh"], (item["id"], "tags", "zh"))
                 self.assertTrue(item["tags"]["en"], (item["id"], "tags", "en"))
+                if item.get("distillation"):
+                    self.assertIn(item.get("decision"), DISTILLATION_DECISIONS)
 
     def test_synthesis_titles_match_full_article_headings(self):
         for item in self.atlas["concepts"]:
@@ -192,11 +195,15 @@ class ConceptAtlasTests(unittest.TestCase):
             ]
             self.assertEqual(membership, expected)
             document = distillation_markdown(groups, language)
+            self.assertIn('class="decision-legend"', document)
+            for decision in DISTILLATION_DECISIONS:
+                self.assertIn(f'data-decision="{decision}"', document)
             for anchor, title, items in groups:
                 self.assertIn(f"({anchor})=\n## {title}", document)
                 article = items[0]
                 target = article["href"].removesuffix(".html") + ".md"
                 self.assertIn(f"[{article['name'][language]}]({target})", document)
+                self.assertIn(f'data-decision="{article["decision"]}"', document)
                 self.assertIn(article["updated"], document)
             self.assertNotIn("cloth-comparison.md", document)
 
@@ -212,6 +219,10 @@ class ConceptAtlasTests(unittest.TestCase):
                 rendered.count('class="concept-distillation-link"'),
                 sum(len(articles) for _, _, articles in groups),
             )
+            self.assertEqual(
+                rendered.count('class="decision-badge '),
+                sum(len(articles) for _, _, articles in groups),
+            )
             for anchor, title, articles in groups:
                 self.assertIn(
                     f'href="distillation.html#{anchor}"',
@@ -221,6 +232,7 @@ class ConceptAtlasTests(unittest.TestCase):
                 for article in articles:
                     self.assertIn(html.escape(article["name"][language]), rendered)
                     self.assertIn(f'href="{article["href"]}"', rendered)
+                    self.assertIn(f'data-decision="{article["decision"]}"', rendered)
             self.assertNotIn("<h2", rendered)
             self.assertNotIn('href="distillation.html"', rendered)
 

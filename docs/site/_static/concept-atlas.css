@@ -295,7 +295,10 @@ body[data-reader-page^="concepts/"] {
 }
 
 .concept-distillation-link {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 14px;
   padding: 7px 0;
   color: var(--ink, #282b26);
   font: 400 17px/1.5 var(--serif, Georgia, serif);
@@ -304,14 +307,69 @@ body[data-reader-page^="concepts/"] {
   overflow-wrap: anywhere;
 }
 
+.concept-distillation-title {
+  min-width: 0;
+}
+
 .concept-distillation-topic h3 a:hover,
 .concept-distillation-topic h3 a:focus-visible,
-.concept-distillation-link:hover,
-.concept-distillation-link:focus-visible {
+.concept-distillation-link:hover .concept-distillation-title,
+.concept-distillation-link:focus-visible .concept-distillation-title {
   color: var(--accent, #4f664c);
   text-decoration: underline;
   text-decoration-color: var(--accent, #4f664c);
   text-underline-offset: .18em;
+}
+
+.decision-badge {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border: 1px solid var(--rule, #dcded4);
+  border-radius: 2px;
+  font: 600 10.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: .01em;
+  vertical-align: 1px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.decision-badge.is-tone-action {
+  border-color: #9aab8e;
+  color: var(--accent, #4f664c);
+  background: rgba(79, 102, 76, .06);
+}
+
+.decision-badge.is-tone-watch {
+  border-color: var(--rule, #dcded4);
+  color: var(--muted, #60675a);
+  background: transparent;
+}
+
+.decision-badge.is-tone-reject {
+  border-color: #c89f96;
+  color: #8c4a3c;
+  background: rgba(140, 74, 60, .05);
+}
+
+.decision-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 14px 0 22px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule, #dcded4);
+  border-bottom: 1px solid var(--rule, #dcded4);
+  color: var(--muted, #60675a);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.decision-legend-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
 }
 
 .concept-dialog {

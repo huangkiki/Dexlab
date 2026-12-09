@@ -10,7 +10,7 @@
 
 1. **论文笔记入库（强制前置）**：先按 `paper-reader` 完整流程在配置的 Obsidian 笔记库生成或补全正式论文笔记（含全部原图、公式、表格、概念库与按配置刷新 MOC）。聊天摘要或草稿不能替代入库；Vault 的 git commit/push 遵循共享配置与既有授权。入库后向蒸馏阶段结构化交接：固定版本与开源现状、完整方法拆解、1–2 张最具代表性的原图 URL、核心公式、主实验/消融表与关键反例。
 2. **Blog 深度蒸馏页（单一事实源，中英文同步）**：在 `docs/site/zh/<slug>.md` 与 `docs/site/en/<slug>.md` 发布完整深度技术解析（约 1500–2500 字），**先完整讲清外部工作本身（一页速览、输入/输出与模块流水线、1–2 张核心原图、关键公式、主实验/消融对比表），再展开反例边界、对 DexLab 的借鉴顺序与最小可证伪验证切片**。
-   - 必须读取 `docs/topic-taxonomy.json`，根据文章真正回答的研究问题，为 `docs/concept-atlas.json` 中对应 `synthesis` 条目标记 `"distillation": true` 并指定最匹配的 `topic`（优先复用现有专题；仅现有分类确实无法覆盖时新增双语专题并同步测试）。
+   - 必须读取 `docs/topic-taxonomy.json`，根据文章真正回答的研究问题，为 `docs/concept-atlas.json` 中对应 `synthesis` 条目标记 `"distillation": true`、与 `dexlab-intake:v1` 一致的 `"decision"`（`adopt-existing` / `pilot` / `experiment` / `watch` / `reject`）并指定最匹配的 `topic`（优先复用现有专题；仅现有分类确实无法覆盖时新增双语专题并同步测试）。
    - 将新页面注册到 `docs/site/zh/distillation.md` 与 `docs/site/en/distillation.md` 的 `:hidden:` `toctree`（不要分散挂到 `engines.md`）。
    - 运行 `python3 scripts/build_docs.py` 及 `test_concept_atlas.py` / `test_docs_workflow.py` 严格双语验证；未读回远端前不得宣称站点已交付。
 3. **GitHub Discussion 轻量决策卡**：Blog 作为单一事实源，Discussion 不重复拷贝整篇长文，只保留：

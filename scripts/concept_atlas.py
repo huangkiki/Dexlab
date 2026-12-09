@@ -26,6 +26,33 @@ LEVEL_LABELS = {
 }
 CONCEPT_PAGE_KINDS = {"concept", "solver"}
 ITEM_KINDS = CONCEPT_PAGE_KINDS | {"synthesis"}
+DISTILLATION_DECISIONS = {
+    "adopt-existing": {
+        "tone": "action",
+        "zh": "现有代码或流程已支持，直接复用",
+        "en": "Reuse existing code or workflow directly",
+    },
+    "pilot": {
+        "tone": "action",
+        "zh": "值得先做小范围、可证伪试验",
+        "en": "Run a small, falsifiable pilot slice first",
+    },
+    "experiment": {
+        "tone": "action",
+        "zh": "需要正式受控实验判断",
+        "en": "Evaluate with a controlled experiment",
+    },
+    "watch": {
+        "tone": "watch",
+        "zh": "先观察，暂不投入开发",
+        "en": "Track without committing implementation yet",
+    },
+    "reject": {
+        "tone": "reject",
+        "zh": "当前不值得采用",
+        "en": "Not worth adopting right now",
+    },
+}
 ROLE_TO_CONCEPTS = {
     "constraint": ("equality-constraint", "contact"),
     "contact": ("contact",),
@@ -349,11 +376,16 @@ def load_atlas(
         item.setdefault("kind", "concept")
         if item["kind"] not in ITEM_KINDS:
             raise ValueError(f"{item['id']} has an unknown kind")
-        if item.get("distillation") and (
-            item["kind"] != "synthesis"
-            or not re.fullmatch(r"[a-z0-9-]+\.html", item.get("href", ""))
-        ):
-            raise ValueError(f"{item['id']} is not a local distillation article")
+        if item.get("distillation"):
+            if (
+                item["kind"] != "synthesis"
+                or not re.fullmatch(r"[a-z0-9-]+\.html", item.get("href", ""))
+            ):
+                raise ValueError(f"{item['id']} is not a local distillation article")
+            if item.get("decision") not in DISTILLATION_DECISIONS:
+                raise ValueError(
+                    f"{item['id']} has an invalid distillation decision"
+                )
         if item["kind"] == "synthesis":
             if not item.get("href"):
                 raise ValueError(f"{item['id']} is a synthesis without a target href")
@@ -442,8 +474,35 @@ def distillation_groups(atlas, language):
     ]
 
 
+def render_decision_badge(decision, language):
+    meta = DISTILLATION_DECISIONS[decision]
+    tooltip = html.escape(meta[language], quote=True)
+    code = html.escape(decision)
+    return (
+        f'<span class="decision-badge is-tone-{meta["tone"]}" '
+        f'data-decision="{code}" title="{tooltip}">{code}</span>'
+    )
+
+
+def render_decision_legend(language):
+    items = "".join(
+        '<span class="decision-legend-item">'
+        f'{render_decision_badge(decision, language)}'
+        f'<span>{html.escape(meta[language])}</span>'
+        "</span>"
+        for decision, meta in DISTILLATION_DECISIONS.items()
+    )
+    aria = "蒸馏决策说明" if language == "zh" else "Distillation decision states"
+    return f'<div class="decision-legend" role="note" aria-label="{aria}">{items}</div>'
+
+
 def distillation_markdown(groups, language):
-    lines = []
+    lines = [
+        "```{raw} html",
+        render_decision_legend(language),
+        "```",
+        "",
+    ]
     for anchor, title, articles in groups:
         lines.extend([f"({anchor})=", f"## {title}", ""])
         for article in articles:
@@ -453,8 +512,9 @@ def distillation_markdown(groups, language):
                 if language == "zh"
                 else f"Updated {article['updated']}"
             )
+            badge = render_decision_badge(article["decision"], language)
             lines.extend([
-                f"- [{article['name'][language]}]({doc}) · {updated_label}",
+                f"- [{article['name'][language]}]({doc}) {badge} · {updated_label}",
                 "",
                 f"  {article['summary'][language]}",
                 "",
@@ -469,7 +529,10 @@ def render_homepage_distillations(groups, language):
         article_links = "".join(
             '<li><a class="concept-distillation-link" '
             f'href="{html.escape(article["href"], quote=True)}">'
-            f'{html.escape(article["name"][language])}</a></li>'
+            '<span class="concept-distillation-title">'
+            f'{html.escape(article["name"][language])}</span>'
+            f'{render_decision_badge(article["decision"], language)}'
+            "</a></li>"
             for article in articles
         )
         topic_sections.append(
