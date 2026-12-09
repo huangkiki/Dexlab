@@ -280,6 +280,59 @@ main > section > h1 {
   color: #b7bdb0;
 }
 
+.home-engine-matrix td .cell-solver {
+  display: inline-block;
+  margin-left: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.home-solver-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 14px 0 0;
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--rule);
+}
+
+.home-solver-routes > div {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.home-solver-routes dt {
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.home-solver-routes dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-solver-routes dd a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(79, 102, 76, 0.28);
+}
+
+.home-solver-routes dd a:hover,
+.home-solver-routes dd a:focus-visible {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
 .home-opening .home-engine-retest p {
   display: flex;
   flex-wrap: wrap;
@@ -290,6 +343,13 @@ main > section > h1 {
   font-size: 13px;
   line-height: 1.55;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 680px) {
+  .home-solver-routes {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -313,6 +373,17 @@ main > section > h1 {
 
   .home-engine-matrix tbody td {
     padding: 6px 4px;
+  }
+
+  .home-engine-matrix td .cell-solver {
+    display: block;
+    margin-left: 0;
+    font-size: 10px;
+    line-height: 1.25;
+  }
+
+  .home-solver-routes dd {
+    font-size: 12px;
   }
 
   .home-opening .home-engine-retest p {
