@@ -472,7 +472,7 @@ def stable_engine_summary(report, language, *, website, root=ROOT):
             "none": ("—", "—", "is-none"),
         }
         matrix_heading = (
-            "已测 11 个引擎" if zh else "11 engines tested"
+            "已测 11 个引擎 · 多任务覆盖" if zh else "11 tested engines · multi-task coverage"
         )
         updated_label = (
             f"更新于 {latest_updated}" if zh else f"Updated {latest_updated}"
@@ -517,7 +517,6 @@ def stable_engine_summary(report, language, *, website, root=ROOT):
             '    </table>',
         ])
         cov_label = "完整矩阵" if zh else "Full matrix"
-        incline_label = "斜面逐例" if zh else "Incline cases"
         date_parts = (
             f'斜面 <time datetime="{checked}">{checked}</time>'
             + (f' · 折衣 <time datetime="{fold_updated}">{fold_updated}</time>' if fold_updated else "")
@@ -526,11 +525,11 @@ def stable_engine_summary(report, language, *, website, root=ROOT):
             + (f' · Fold <time datetime="{fold_updated}">{fold_updated}</time>' if fold_updated else "")
         )
         note = (
-            f"各列独立，不排总榜 · ● 已测 · † 含无效记录 · {date_parts}"
+            f"单任务不代表总分 · ● 已测 · † 含无效 · {date_parts}"
             if zh else
-            f"Per-task only, no overall rank · ● tested · † invalid · {date_parts}"
+            f"Not an overall rank · ● tested · † invalid · {date_parts}"
         )
-        links = f'<a href="coverage.html">{cov_label}</a> · <a href="incline-latest.html">{incline_label}</a>'
+        links = f'<a href="coverage.html">{cov_label}</a> · <a href="incline-latest.html">{details}</a>'
         lines.extend([
             f'    <p><span>{note}</span> <span>{links}</span></p>',
             "  </aside>",
