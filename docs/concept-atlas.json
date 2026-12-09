@@ -219,23 +219,23 @@
       "kind": "synthesis",
       "href": "nedo-learned-cloth-solver.html",
       "distillation": true,
-      "updated": "2026-12-07",
+      "updated": "2026-12-09",
       "topic": "solvers-runtime",
       "tags": {
-        "zh": ["学习型求解器", "布料仿真", "残差收敛"],
-        "en": ["learned solver", "cloth simulation", "residual convergence"]
+        "zh": ["学习型求解器", "布料仿真", "批判性拆解"],
+        "en": ["learned solver", "cloth simulation", "critical review"]
       },
       "name": {
-        "zh": "NeDO：11 万参数的网络，为什么还能越算越准？",
-        "en": "NeDO: how can a 110K-parameter network get more accurate with more iterations?"
+        "zh": "NeDO 锐评：它加速了迭代步，但离“解决物理仿真”还有多远？",
+        "en": "NeDO under scrutiny: a clever learned update step, not a solved physics engine"
       },
       "aliases": {
         "zh": ["NeDO", "Neural Deformable Optimizer"],
         "en": ["NeDO", "Neural Deformable Optimizer"]
       },
       "summary": {
-        "zh": "解释学习模块为何只替换优化更新，以及 DAT、残差、墙钟时间和穿透如何在同一条求解链里验收。",
-        "en": "Explain why the learned module replaces only an optimization update, and how DAT, residual, wall time and intersections belong on one evidence chain."
+        "zh": "拆解 NeDO 如何在小时间步舒适区学出无矩阵迭代步，以及碰撞/DAT 占比、经验稳定性、梯度截断、断裂范式与 Tensor Core/FP32 调度边界。",
+        "en": "Dissect how NeDO learns a matrix-free update inside a small-timestep comfort zone, alongside collision/DAT cost, empirical stability, gradient truncation, fracture limits, and Tensor Core vs. FP32 balance."
       },
       "relations": [
         {"type": "related", "target": "solver-iteration"},
