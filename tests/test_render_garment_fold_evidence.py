@@ -41,6 +41,21 @@ class GarmentFoldEvidenceTests(unittest.TestCase):
                         [MODULE.ENGINE_NAMES[key] for key in MODULE.ENGINE_ORDER],
                     )
 
+    def test_public_replays_use_the_mp4_video_element(self):
+        for language in ("zh", "en"):
+            path = MODULE.ROOT / "docs/site" / language / "garment-fold.md"
+            source = path.read_text(encoding="utf-8")
+            with self.subTest(language=language):
+                self.assertIn("<video controls", source)
+                self.assertIn("replay.mp4", source)
+                self.assertIn("PathTracing", source)
+                self.assertNotIn(
+                    '<img src="_static/garment-fold/ovrtx/replay.gif"',
+                    source,
+                )
+                for issue in range(446, 451):
+                    self.assertIn(f"/issues/{issue}", source)
+
 
 if __name__ == "__main__":
     unittest.main()

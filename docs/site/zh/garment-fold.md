@@ -14,13 +14,15 @@
 </figure>
 ```
 
-> **证据边界：** MuJoCo 有完整几何回放；其余六个引擎目前有哈希登记、逐例评分与事件记录，但完整 4.5 秒顶点轨迹还没有进入公开仓库。因此本页是**阶段比较**：事件和验收可以逐项核对，但不能声称六个引擎都已有同机位几何回放。补齐轨迹后再生成长条画面，不用曲线或末帧冒充过程。
+> **证据边界：** MuJoCo 有完整 OVRTX 几何回放；其余六个引擎目前有哈希登记、逐例评分与事件记录，但完整 4.5 秒顶点轨迹还没有进入公开仓库。因此本页是**阶段比较**：事件和验收可以逐项核对，但不能声称六个引擎都已有同机位 OVRTX 视频。补齐轨迹和视频的恢复条件见 [#446](https://github.com/huangkiki/Dexlab/issues/446)，不用曲线或末帧冒充过程。
 
 ## 同一张桌子，同一套动作
 
 场景引用了 NVIDIA 为 Isaac Sim 发布的 USDCraft-10K 橡木餐桌。原 USD 的桌面碰撞网格在米制坐标下高 0.750 m。七个引擎都使用从该网格实测边界得到的桌面盒。衣服是 217 个顶点、364 个三角面的单层 T 恤，名义质量约 29.5 g。公共场景可在 OpenUSD 中直接打开。[场景和资产来源](https://github.com/huangkiki/Dexlab/tree/main/demos/garment-fold)
 
 每步 1 ms，回合长 4.5 s。0.5 s 起，两处下摆点跟着同一条弧线移动，两处胸口点由相同的限力控制稳定。每点用同一条位置／速度反馈力，限幅 0.65 N。3.0 s 时四处辅助力全部归零。对照分别关闭整段辅助和保留辅助至结束。这批测的是**有辅助的折布与松手**，夹爪接触和滑脱需要独立的机器人回合。各引擎用本身的布料模型和名义材料参数。
+
+libuipc 版本检查（2026-12-09）：官方 release 与 PyPI `pyuipc` 的最新稳定版仍为 **0.0.30**，因此本轮沿用原冻结版本；若后续版本发生变化，必须在独立批次重跑而不是改写本页旧结果。
 
 ## 结果
 
@@ -91,10 +93,11 @@
 
 ```{raw} html
 <figure>
-  <a href="_static/garment-fold/ovrtx/replay.mp4" aria-label="MuJoCo 记录的 T 恤下摆抬起、翻过折线，最后松手停稳。">
-    <img src="_static/garment-fold/ovrtx/replay.gif" width="960" height="600" loading="lazy" alt="MuJoCo 记录的 T 恤下摆抬起、翻过折线，最后松手停稳。">
-  </a>
-  <figcaption>MuJoCo 4.0.1 的 4.5 秒原始动作。圆领、接缝和褶皱是跟随原始三角网格的展示层。各引擎的评分按 217 个原始顶点计算。 OVRTX · <a href="_static/garment-fold/ovrtx/provenance.json">渲染与逐帧记录</a></figcaption>
+  <video controls preload="metadata" poster="_static/garment-fold/ovrtx/poster.webp" width="960" height="600" aria-label="MuJoCo 记录的 T 恤下摆抬起、翻过折线，最后松手停稳。">
+    <source src="_static/garment-fold/ovrtx/replay.mp4" type="video/mp4">
+    <p><a href="_static/garment-fold/ovrtx/replay.mp4">打开 MuJoCo OVRTX 回放</a></p>
+  </video>
+  <figcaption>MuJoCo 4.0.1 的 4.5 秒原始动作。圆领、接缝和褶皱是跟随原始三角网格的展示层。各引擎的评分按 217 个原始顶点计算。<strong>OVRTX 0.4.1.364340 · PathTracing · 零新增物理步</strong> · <a href="_static/garment-fold/ovrtx/provenance.json">渲染与逐帧记录</a></figcaption>
 </figure>
 ```
 
@@ -102,9 +105,9 @@
 
 | 引擎 | 当前进度 |
 | --- | --- |
-| Genesis 1.5.0 | 默认 PBD 导入会重网格，并使用均匀节点质量。同网格、同节点质量的路径待接入。[原生加载器](https://github.com/Genesis-Embodied-AI/genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py) |
-| PhysX · Isaac Sim 6.2 | 启动需要软件许可确认。USD 场景已经读回，原生衣物回合待跑。 |
-| Chaos · UE 5.8.4 | 有原生布料求解器。本任务的逐顶点施力和状态读回待接入。[Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChaosCloth?application_version=5.8) |
-| Drake 1.59.0 | 当前可变形 API 使用体网格。本协议是单层开放三角面。[DeformableModel](https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_deformable_model.html) |
+| Genesis 1.5.0 | 默认 PBD 导入会重网格，并使用均匀节点质量。同网格、同节点质量的路径待接入。[原生加载器](https://github.com/Genesis-Embodied-AI/genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py) · [实验 #447](https://github.com/huangkiki/Dexlab/issues/447) |
+| PhysX · Isaac Sim 6.2 | 启动需要软件许可确认。USD 场景已经读回，原生衣物回合待跑。[实验 #448](https://github.com/huangkiki/Dexlab/issues/448) |
+| Chaos · UE 5.8.4 | 有原生布料求解器。本任务的逐顶点施力和状态读回待接入。[Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChaosCloth?application_version=5.8) · [实验 #449](https://github.com/huangkiki/Dexlab/issues/449) |
+| Drake 1.59.0 | 当前可变形 API 使用体网格。本协议是单层开放三角面。[DeformableModel](https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_deformable_model.html) · [实验 #450](https://github.com/huangkiki/Dexlab/issues/450) |
 
 [实验目录](experiments.md)

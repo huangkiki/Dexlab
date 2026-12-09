@@ -14,13 +14,15 @@ Bring the hem over the chest, then release it and let both layers settle in alig
 </figure>
 ```
 
-> **Evidence boundary:** MuJoCo has a complete geometry replay. The other six engines currently have hash-addressed records, per-case scores, and event ledgers, but their full 4.5-second vertex trajectories are not in the public repository. This is therefore a **staged comparison**: events and acceptance can be checked directly, but it is not yet a same-camera geometry replay for all seven engines. A chart or a final frame does not stand in for the missing process.
+> **Evidence boundary:** MuJoCo has a complete OVRTX geometry replay. The other six engines currently have hash-addressed records, per-case scores, and event ledgers, but their full 4.5-second vertex trajectories are not in the public repository. This is therefore a **staged comparison**: events and acceptance can be checked directly, but it is not yet a same-camera OVRTX video comparison for all seven engines. The recovery conditions are tracked in [#446](https://github.com/huangkiki/Dexlab/issues/446); a chart or a final frame does not stand in for the missing process.
 
 ## One table, one action
 
 The scene references NVIDIA's USDCraft-10K oak dining table for Isaac Sim. The source USD tabletop collider reaches 0.750 m in world coordinates. All seven native engines use a box measured from that mesh's bounds. The single-panel T-shirt has 217 vertices, 364 triangles, and a nominal mass of about 29.5 g. The common scene can be opened in OpenUSD. [Scene and asset provenance](https://github.com/huangkiki/Dexlab/tree/main/demos/garment-fold)
 
 Each step is 1 ms and each episode lasts 4.5 s. Starting at 0.5 s, two hem points follow the same arc and two chest points are stabilised by the same force limit. Every point uses the same position/velocity feedback force, capped at 0.65 N. All four assist forces reach zero at 3.0 s. The controls disable assistance for the whole episode or retain it through the end. These results cover **an assisted fold followed by release**; gripper contact and slip require a separate robot episode. Each engine uses its own cloth model and nominal material parameters.
+
+libuipc version check (2026-12-09): the official release and PyPI `pyuipc` latest stable version remain **0.0.30**, so this frozen cohort keeps that version. A later version requires a separate rerun cohort rather than relabelling these results.
 
 ## Results
 
@@ -91,10 +93,11 @@ The MuJoCo replay below verifies the motion order and the post-release state in 
 
 ```{raw} html
 <figure>
-  <a href="_static/garment-fold/ovrtx/replay.mp4" aria-label="The MuJoCo replay shows the T-shirt hem lifting, crossing the fold line, and settling after release.">
-    <img src="_static/garment-fold/ovrtx/replay.gif" width="960" height="600" loading="lazy" alt="The MuJoCo replay shows the T-shirt hem lifting, crossing the fold line, and settling after release.">
-  </a>
-  <figcaption>The 4.5-second MuJoCo 4.0.1 run. The collar, seams, and fine creases appear on a display mesh bound to the recorded triangles. All engines are scored using the 217 original vertices. OVRTX · <a href="_static/garment-fold/ovrtx/provenance.json">Renderer and frame map</a></figcaption>
+  <video controls preload="metadata" poster="_static/garment-fold/ovrtx/poster.webp" width="960" height="600" aria-label="The MuJoCo replay shows the T-shirt hem lifting, crossing the fold line, and settling after release.">
+    <source src="_static/garment-fold/ovrtx/replay.mp4" type="video/mp4">
+    <p><a href="_static/garment-fold/ovrtx/replay.mp4">Open the MuJoCo OVRTX replay</a></p>
+  </video>
+  <figcaption>The 4.5-second MuJoCo 4.0.1 run. The collar, seams, and fine creases appear on a display mesh bound to the recorded triangles. All engines are scored using the 217 original vertices. <strong>OVRTX 0.4.1.364340 · PathTracing · zero added physics steps</strong> · <a href="_static/garment-fold/ovrtx/provenance.json">Renderer and frame map</a></figcaption>
 </figure>
 ```
 
@@ -102,9 +105,9 @@ The MuJoCo replay below verifies the motion order and the post-release state in 
 
 | Engine | Current progress |
 | --- | --- |
-| Genesis 1.5.0 | The default PBD import remeshes and uses uniform node mass. A same-mesh, same-node-mass path remains to be connected. [Native loader](https://github.com/Genesis-Embodied-AI/genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py) |
-| PhysX · Isaac Sim 6.2 | Startup requires software-license confirmation. The USD scene has been read back; a native cloth episode remains to be run. |
-| Chaos · UE 5.8.4 | A native cloth solver exists. Per-vertex actuation and state readback for this task remain to be connected. [Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChaosCloth?application_version=5.8) |
-| Drake 1.59.0 | The current deformable API uses volumetric meshes. This protocol uses a single-layer open triangle mesh. [DeformableModel](https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_deformable_model.html) |
+| Genesis 1.5.0 | The default PBD import remeshes and uses uniform node mass. A same-mesh, same-node-mass path remains to be connected. [Native loader](https://github.com/Genesis-Embodied-AI/genesis/blob/v1.5.0/genesis/engine/entities/pbd_entity.py) · [Experiment #447](https://github.com/huangkiki/Dexlab/issues/447) |
+| PhysX · Isaac Sim 6.2 | Startup requires software-license confirmation. The USD scene has been read back; a native cloth episode remains to be run. [Experiment #448](https://github.com/huangkiki/Dexlab/issues/448) |
+| Chaos · UE 5.8.4 | A native cloth solver exists. Per-vertex actuation and state readback for this task remain to be connected. [Chaos Cloth](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/ChaosCloth?application_version=5.8) · [Experiment #449](https://github.com/huangkiki/Dexlab/issues/449) |
+| Drake 1.59.0 | The current deformable API uses volumetric meshes. This protocol uses a single-layer open triangle mesh. [DeformableModel](https://drake.mit.edu/doxygen_cxx/classdrake_1_1multibody_1_1_deformable_model.html) · [Experiment #450](https://github.com/huangkiki/Dexlab/issues/450) |
 
 [Experiment catalogue](experiments.md)
