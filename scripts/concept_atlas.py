@@ -996,12 +996,16 @@ def prepare_concept_pages(language_dir):
     atlas = load_atlas()
     language = "zh" if language_dir.name == "zh" else "en"
     output = language_dir / "concepts"
-    if output.exists():
-        shutil.rmtree(output)
-    output.mkdir(parents=True)
-    (output / "index.md").write_text(_index_markdown(atlas, language))
+    output.mkdir(parents=True, exist_ok=True)
+    expected = {"index.md": _index_markdown(atlas, language)}
     for item in atlas["concepts"]:
-        if item["kind"] == "synthesis":
-            continue
-        (output / f"{item['id']}.md").write_text(_page_markdown(item, atlas, language))
+        if item["kind"] != "synthesis":
+            expected[f"{item['id']}.md"] = _page_markdown(item, atlas, language)
+    for existing in list(output.iterdir()):
+        if existing.name not in expected:
+            shutil.rmtree(existing) if existing.is_dir() else existing.unlink()
+    for name, content in expected.items():
+        target = output / name
+        if not target.exists() or target.read_text() != content:
+            target.write_text(content)
     return atlas

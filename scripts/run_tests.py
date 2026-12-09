@@ -17,22 +17,22 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mujoco-profile", default=os.environ.get("DEXLAB_MUJOCO_PROFILE"),
                         help="Explicit compatibility profile; otherwise use DEXLAB_MUJOCO_PROFILE")
-    parser.add_argument("--pattern", default="test_*.py", help="Unittest discovery filename pattern")
+    parser.add_argument("--pattern", action="append", default=None,
+                        help="Unittest discovery filename pattern (repeatable)")
     parser.add_argument("--offline", action="store_true",
                         help="Run selected tests without the global native-runtime preflight")
     parser.add_argument("--check-only", action="store_true", help="Check runtime without running tests")
     args = parser.parse_args(argv)
-    if args.offline and (args.check_only or args.pattern == "test_*.py"):
+    patterns = args.pattern or ["test_*.py"]
+    if args.offline and (args.check_only or any(p == "test_*.py" for p in patterns)):
         parser.error("--offline requires a specific --pattern and cannot use --check-only")
     if not args.offline and not args.mujoco_profile:
         parser.error("Select --mujoco-profile or set DEXLAB_MUJOCO_PROFILE explicitly "
                      "(for example historical-3.11.0 for the historical environment, "
                      "or qualification-3.16.0 for a matching candidate environment).")
 
-    # The interpreter supplies dependencies; this checkout supplies reviewed code.
     sys.path[:0] = SOURCE_DIRS
-    runtime = {"python": sys.executable, "profile": args.mujoco_profile,
-               "checkout": str(ROOT)}
+    runtime = {"python": sys.executable, "profile": args.mujoco_profile, "checkout": str(ROOT)}
     try:
         import dexlab
         runtime["source"] = str(Path(dexlab.__file__).resolve())
@@ -64,13 +64,19 @@ def main(argv=None):
         environment["DEXLAB_MUJOCO_PROFILE"] = args.mujoco_profile
     inherited = environment.get("PYTHONPATH")
     environment["PYTHONPATH"] = os.pathsep.join((*SOURCE_DIRS, *([inherited] if inherited else [])))
-    if not any((ROOT / "tests").glob(args.pattern)):
-        print("No test files match: " + args.pattern, file=sys.stderr)
-        return 2
-    return subprocess.run(
-        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", args.pattern],
-        cwd=ROOT, env=environment, check=False,
-    ).returncode
+    matched = []
+    for pattern in patterns:
+        files = sorted((ROOT / "tests").glob(pattern))
+        if not files:
+            print("No test files match: " + pattern, file=sys.stderr)
+            return 2
+        matched.extend(files)
+    if len(patterns) == 1:
+        command = [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", patterns[0]]
+    else:
+        modules = list(dict.fromkeys(f"tests.{f.stem}" for f in matched if f.suffix == ".py"))
+        command = [sys.executable, "-m", "unittest", *modules]
+    return subprocess.run(command, cwd=ROOT, env=environment, check=False).returncode
 
 
 if __name__ == "__main__":

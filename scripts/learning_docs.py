@@ -92,10 +92,13 @@ def prepare_markdown(text, source, path, sources):
 def prepare_courses(language_dir):
     sources = load_sources()
     output = language_dir / 'learn'
-    if output.exists():
-        shutil.rmtree(output)
+    output.mkdir(parents=True, exist_ok=True)
+    expected = set()
     # MyST treats existing non-document files as downloadable assets.
     copy_course_assets(language_dir, sources)
+    for source in sources:
+        for path in source['files']:
+            expected.add(output / source['slug'] / path)
     chinese = language_dir.name == 'zh'
     for source in sources:
         pages = [path for path in source['files'] if path.endswith('.md')]
@@ -123,7 +126,11 @@ def prepare_courses(language_dir):
                 body += '\n```{toctree}\n:hidden:\n:maxdepth: 1\n\n' + '\n'.join(others) + '\n```\n'
             target = output / source['slug'] / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(body)
+            if not target.exists() or target.read_text() != body:
+                target.write_text(body)
+    for existing in list(output.rglob('*')):
+        if existing.is_file() and existing not in expected:
+            existing.unlink()
     return sources
 
 
@@ -131,6 +138,8 @@ def copy_course_assets(output, sources):
     for source in sources:
         for path in source['files']:
             if not path.endswith('.md'):
+                src = SOURCES / source['slug'] / path
                 target = output / 'learn' / source['slug'] / path
                 target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(SOURCES / source['slug'] / path, target)
+                if not target.exists() or target.stat().st_size != src.stat().st_size or target.read_bytes() != src.read_bytes():
+                    shutil.copyfile(src, target)
