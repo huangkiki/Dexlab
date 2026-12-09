@@ -25,7 +25,10 @@
 
 <!-- stable-engines:start -->
   <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
-    <h2 id="home-engine-heading">已测 11 个引擎</h2>
+    <div class="home-engine-head">
+      <h2 id="home-engine-heading">已测 11 个引擎</h2>
+      <time class="home-engine-updated" datetime="2026-12-09">更新于 2026-12-09</time>
+    </div>
     <table class="home-engine-matrix">
       <thead><tr><th scope="col">引擎</th><th scope="col">斜面</th><th scope="col">折衣</th><th scope="col">接触</th><th scope="col">软体</th></tr></thead>
       <tbody>
@@ -42,7 +45,7 @@
         <tr><th scope="row">libuipc <small>1.0.0</small></th><td class="is-none">—</td><td class="is-bound">0/1</td><td class="is-none" title="—" aria-label="—">—</td><td class="is-tested" title="已测" aria-label="已测">●</td></tr>
       </tbody>
     </table>
-    <p><span>各列独立，不排总榜 · ● 已测 · † 含无效记录</span> <span><a href="coverage.html">完整矩阵</a> · <a href="incline-latest.html">斜面逐例</a></span></p>
+    <p><span>各列独立，不排总榜 · ● 已测 · † 含无效记录 · 斜面 <time datetime="2026-11-30">2026-11-30</time> · 折衣 <time datetime="2026-12-09">2026-12-09</time></span> <span><a href="coverage.html">完整矩阵</a> · <a href="incline-latest.html">斜面逐例</a></span></p>
   </aside>
 <!-- stable-engines:end -->
 </div>

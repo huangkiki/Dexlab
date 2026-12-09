@@ -25,7 +25,10 @@
 
 <!-- stable-engines:start -->
   <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
-    <h2 id="home-engine-heading">11 engines tested</h2>
+    <div class="home-engine-head">
+      <h2 id="home-engine-heading">11 engines tested</h2>
+      <time class="home-engine-updated" datetime="2026-12-09">Updated 2026-12-09</time>
+    </div>
     <table class="home-engine-matrix">
       <thead><tr><th scope="col">Engine</th><th scope="col">Incline</th><th scope="col">Fold</th><th scope="col">Contact</th><th scope="col">Soft</th></tr></thead>
       <tbody>
@@ -42,7 +45,7 @@
         <tr><th scope="row">libuipc <small>1.0.0</small></th><td class="is-none">—</td><td class="is-bound">0/1</td><td class="is-none" title="—" aria-label="—">—</td><td class="is-tested" title="Tested" aria-label="Tested">●</td></tr>
       </tbody>
     </table>
-    <p><span>Per-task only, no overall rank · ● tested · † invalid</span> <span><a href="coverage.html">Full matrix</a> · <a href="incline-latest.html">Incline cases</a></span></p>
+    <p><span>Per-task only, no overall rank · ● tested · † invalid · Incline <time datetime="2026-11-30">2026-11-30</time> · Fold <time datetime="2026-12-09">2026-12-09</time></span> <span><a href="coverage.html">Full matrix</a> · <a href="incline-latest.html">Incline cases</a></span></p>
   </aside>
 <!-- stable-engines:end -->
 </div>

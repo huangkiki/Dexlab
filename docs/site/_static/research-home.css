@@ -164,35 +164,55 @@ main > section > h1 {
 
 .home-intro {
   display: grid;
-  gap: clamp(16px, 4vw, 24px);
-  margin-bottom: clamp(32px, 5vw, 56px);
+  gap: clamp(24px, 4vw, 36px);
+  margin-bottom: clamp(40px, 6vw, 64px);
 }
 
 .home-engine-retest {
-  padding-block: 14px 0;
+  padding-block: 22px 0;
   border-top: 1px solid var(--rule);
 }
 
+.home-engine-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 14px;
+}
+
 .home-engine-retest h2 {
-  margin: 0 0 10px;
-  font-size: 15px;
+  margin: 0;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.45;
+}
+
+.home-engine-updated,
+.home-engine-retest time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-engine-updated {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .home-engine-matrix {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.45;
   font-variant-numeric: tabular-nums;
 }
 
 .home-engine-matrix thead th {
-  padding: 0 4px 6px;
+  padding: 0 10px 8px;
   border-bottom: 1px solid var(--rule);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
   white-space: nowrap;
@@ -201,10 +221,15 @@ main > section > h1 {
 .home-engine-matrix thead th:first-child {
   padding-left: 0;
   text-align: left;
+  width: 34%;
 }
 
 .home-engine-matrix tbody tr {
-  border-bottom: 1px solid rgba(220, 222, 212, .55);
+  border-bottom: 1px solid rgba(220, 222, 212, .6);
+}
+
+.home-engine-matrix tbody tr:hover {
+  background: rgba(79, 102, 76, .035);
 }
 
 .home-engine-matrix tbody tr:last-child {
@@ -212,7 +237,7 @@ main > section > h1 {
 }
 
 .home-engine-matrix tbody th {
-  padding: 4px 6px 4px 0;
+  padding: 8px 12px 8px 0;
   font-weight: 500;
   text-align: left;
   color: var(--ink);
@@ -220,13 +245,14 @@ main > section > h1 {
 }
 
 .home-engine-matrix tbody th small {
+  margin-left: 6px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
 }
 
 .home-engine-matrix tbody td {
-  padding: 4px;
+  padding: 8px 10px;
   text-align: center;
   white-space: nowrap;
 }
@@ -247,7 +273,7 @@ main > section > h1 {
 
 .home-engine-matrix td.is-tested {
   color: var(--accent);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .home-engine-matrix td.is-none {
@@ -258,31 +284,39 @@ main > section > h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 4px 12px;
-  margin: 10px 0 0;
+  gap: 6px 16px;
+  margin: 12px 0 0;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 900px) {
-  .home-intro {
-    grid-template-columns: minmax(0, 1fr) minmax(370px, 430px);
-    grid-template-areas: "title versions" "diagram diagram";
-    gap: 28px 40px;
-    align-items: end;
+@media (max-width: 600px) {
+  .home-engine-matrix {
+    font-size: 12px;
   }
 
-  .story-hero {
-    grid-area: title;
+  .home-engine-matrix thead th {
+    padding: 0 4px 6px;
+    font-size: 11px;
   }
 
-  .home-overview {
-    grid-area: diagram;
+  .home-engine-matrix tbody th {
+    padding: 6px 6px 6px 0;
   }
 
-  .home-engine-retest {
-    grid-area: versions;
+  .home-engine-matrix tbody th small {
+    margin-left: 3px;
+    font-size: 11px;
+  }
+
+  .home-engine-matrix tbody td {
+    padding: 6px 4px;
+  }
+
+  .home-opening .home-engine-retest p {
+    font-size: 12px;
   }
 }
 

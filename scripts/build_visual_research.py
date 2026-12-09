@@ -418,7 +418,7 @@ def ranked_incline_rows(rows):
         yield f"{rank}. {name}", configuration, [cells[-1], *cells[:-1]]
 
 
-def stable_engine_summary(report, language, *, website):
+def stable_engine_summary(report, language, *, website, root=ROOT):
     profiles = report["profiles"]
     count = len(profiles)
     if count != 10:
@@ -441,6 +441,11 @@ def stable_engine_summary(report, language, *, website):
             norm_cases = [dict(c, timestep=c["timestep_s"]) for c in row["cases"]]
             passed, _state, invalid = incline_case_cells(norm_cases, name)[-1]
             incline_by_engine[name] = (ver, f"{passed}/9" + ("†" if invalid else ""))
+        qual_path = root / "docs/evidence/garment-fold/qualification-status.json"
+        fold_updated = ""
+        if qual_path.exists():
+            fold_updated = json.loads(qual_path.read_text()).get("checked_at", "")[:10]
+        latest_updated = max(d for d in (checked, fold_updated) if d)
         # Multi-domain coverage matrix (non-ranked): prevents reading one rigid incline test as a universal score.
         # Columns: (incline_9, garment_fold, grasp_or_contact, soft_or_cut)
         domain_rows = [
@@ -469,6 +474,9 @@ def stable_engine_summary(report, language, *, website):
         matrix_heading = (
             "已测 11 个引擎" if zh else "11 engines tested"
         )
+        updated_label = (
+            f"更新于 {latest_updated}" if zh else f"Updated {latest_updated}"
+        )
         headers = (
             ("引擎", "斜面", "折衣", "接触", "软体")
             if zh else
@@ -476,7 +484,10 @@ def stable_engine_summary(report, language, *, website):
         )
         lines = [
             '  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">',
-            f'    <h2 id="home-engine-heading">{matrix_heading}</h2>',
+            '    <div class="home-engine-head">',
+            f'      <h2 id="home-engine-heading">{matrix_heading}</h2>',
+            f'      <time class="home-engine-updated" datetime="{html.escape(latest_updated)}">{html.escape(updated_label)}</time>',
+            '    </div>',
             '    <table class="home-engine-matrix">',
             f'      <thead><tr><th scope="col">{headers[0]}</th><th scope="col">{headers[1]}</th>'
             f'<th scope="col">{headers[2]}</th><th scope="col">{headers[3]}</th><th scope="col">{headers[4]}</th></tr></thead>',
@@ -507,7 +518,18 @@ def stable_engine_summary(report, language, *, website):
         ])
         cov_label = "完整矩阵" if zh else "Full matrix"
         incline_label = "斜面逐例" if zh else "Incline cases"
-        note = "各列独立，不排总榜 · ● 已测 · † 含无效记录" if zh else "Per-task only, no overall rank · ● tested · † invalid"
+        date_parts = (
+            f'斜面 <time datetime="{checked}">{checked}</time>'
+            + (f' · 折衣 <time datetime="{fold_updated}">{fold_updated}</time>' if fold_updated else "")
+            if zh else
+            f'Incline <time datetime="{checked}">{checked}</time>'
+            + (f' · Fold <time datetime="{fold_updated}">{fold_updated}</time>' if fold_updated else "")
+        )
+        note = (
+            f"各列独立，不排总榜 · ● 已测 · † 含无效记录 · {date_parts}"
+            if zh else
+            f"Per-task only, no overall rank · ● tested · † invalid · {date_parts}"
+        )
         links = f'<a href="coverage.html">{cov_label}</a> · <a href="incline-latest.html">{incline_label}</a>'
         lines.extend([
             f'    <p><span>{note}</span> <span>{links}</span></p>',
@@ -784,8 +806,8 @@ def update(root=ROOT, check_only=False):
     retests = json.loads((root / "docs/evidence/history-retests/summary.json").read_text())
     latest = incline_with_retests(latest, retests)
     for lang, readme in (("zh", "README.zh-CN.md"), ("en", "README.md")):
-        readme_summary = stable_engine_summary(latest, lang, website=False)
-        home_summary = stable_engine_summary(latest, lang, website=True)
+        readme_summary = stable_engine_summary(latest, lang, website=False, root=root)
+        home_summary = stable_engine_summary(latest, lang, website=True, root=root)
         replace_block(root / readme, ENGINE_MARKERS, f"\n{readme_summary}\n")
         replace_block(root / f"docs/site/{lang}/index.md", ENGINE_MARKERS, home_summary)
         replace_block(root / f"docs/site/{lang}/experiments.md", MARKERS,
