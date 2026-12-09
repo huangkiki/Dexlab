@@ -137,10 +137,11 @@ body[data-reader-page^="concepts/"] {
 }
 
 .concept-topics-head {
-  display: grid;
-  grid-template-columns: minmax(180px, .55fr) minmax(0, 1.45fr);
-  gap: 16px 40px;
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
   margin-bottom: 18px;
 }
 
@@ -149,10 +150,6 @@ body[data-reader-page^="concepts/"] {
   color: var(--ink, #282b26);
   font: 400 clamp(1.8rem, 3vw, 2.35rem)/1.2 var(--serif, Georgia, serif);
   letter-spacing: -.025em;
-}
-
-.concept-topics-head a {
-  justify-self: end;
 }
 
 .concept-topics-head a,
@@ -266,32 +263,8 @@ body[data-reader-page^="concepts/"] {
 }
 
 .concept-distillations {
-  margin-top: 34px;
-  padding-top: 22px;
-  border-top: 1px solid var(--ink, #282b26);
-}
-
-.concept-distillations-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 18px;
-}
-
-.concept-distillations-head h2 {
-  margin: 0;
-  color: var(--ink, #282b26);
-  font: 400 clamp(1.8rem, 3vw, 2.35rem)/1.2 var(--serif, Georgia, serif);
-  letter-spacing: -.025em;
-}
-
-.concept-distillations-head a {
-  color: var(--accent, #4f664c);
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: .22em;
+  margin-top: 12px;
+  padding-top: 10px;
 }
 
 .concept-distillation-topics {
@@ -679,12 +652,7 @@ body[data-reader-page^="concepts/"] .lesson-article code {
   }
 
   .concept-topics-head {
-    grid-template-columns: 1fr;
     gap: 8px;
-  }
-
-  .concept-topics-head a {
-    justify-self: start;
   }
 
   .concept-distillation-topics {

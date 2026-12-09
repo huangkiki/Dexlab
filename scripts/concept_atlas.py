@@ -463,8 +463,7 @@ def distillation_markdown(groups, language):
 
 
 def render_homepage_distillations(groups, language):
-    """Render the taxonomy-grouped distillation titles shown on the homepage."""
-    article_count = sum(len(articles) for _, _, articles in groups)
+    """Render the taxonomy-grouped distillation index nested inside the homepage articles band."""
     topic_sections = []
     for anchor, title, articles in groups:
         article_links = "".join(
@@ -481,21 +480,10 @@ def render_homepage_distillations(groups, language):
             f"<ul>{article_links}</ul>"
             "</section>"
         )
-    heading = "蒸馏文章" if language == "zh" else "Research distillations"
-    index_label = (
-        f"全部 {article_count} 篇 →"
-        if language == "zh"
-        else f"All {article_count} articles →"
-    )
     return (
-        '<section class="concept-distillations" '
-        'aria-labelledby="home-distillations-title">'
-        '<header class="concept-distillations-head">'
-        f'<h2 id="home-distillations-title">{heading}</h2>'
-        f'<a href="distillation.html">{index_label}</a>'
-        "</header>"
+        '<div class="concept-distillations">'
         f'<div class="concept-distillation-topics">{"".join(topic_sections)}</div>'
-        "</section>"
+        "</div>"
     )
 
 
@@ -634,6 +622,8 @@ def render_field(atlas, language):
             f'<time datetime="{item["updated"]}">{html.escape(updated_label)}</time>'
             "</span></a>"
         )
+    groups = distillation_groups(atlas, language)
+    distillation_count = sum(len(articles) for _, _, articles in groups)
     distillation_dates = [
         item["updated"]
         for item in grouped["synthesis"]
@@ -642,12 +632,16 @@ def render_field(atlas, language):
     latest_distillation = max(distillation_dates) if distillation_dates else None
     if latest_distillation:
         distillation_cta = (
-            f"浏览蒸馏 · 最新更新 {latest_distillation}"
+            f"全部 {distillation_count} 篇蒸馏 · 更新于 {latest_distillation} →"
             if language == "zh"
-            else f"Browse distillations · Updated {latest_distillation}"
+            else f"All {distillation_count} distillations · Updated {latest_distillation} →"
         )
     else:
-        distillation_cta = "浏览蒸馏" if language == "zh" else "Browse distillations"
+        distillation_cta = (
+            f"全部 {distillation_count} 篇蒸馏 →"
+            if language == "zh"
+            else f"All {distillation_count} distillations →"
+        )
     return (
         '<div class="concept-field-band">'
         '<div class="concept-field" id="concept-field" role="navigation" '
@@ -659,12 +653,12 @@ def render_field(atlas, language):
         f'{"打开交互星图" if language == "zh" else "Open the interactive atlas"}</a>'
         '<section class="concept-topics" aria-labelledby="concept-topics-title">'
         '<header class="concept-topics-head">'
-        f'<h2 id="concept-topics-title">{"精选文章" if language == "zh" else "Selected articles"}</h2>'
+        f'<h2 id="concept-topics-title">{"文章与蒸馏" if language == "zh" else "Articles & distillations"}</h2>'
         f'<a href="distillation.html">{html.escape(distillation_cta)}</a>'
         '</header>'
         f'<div class="concept-topics-grid">{"".join(topic_links)}</div>'
+        f'{render_homepage_distillations(groups, language)}'
         "</section>"
-        f'{render_homepage_distillations(distillation_groups(atlas, language), language)}'
         "</div>"
     )
 

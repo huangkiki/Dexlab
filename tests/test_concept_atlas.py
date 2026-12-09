@@ -151,12 +151,17 @@ class ConceptAtlasTests(unittest.TestCase):
             re.findall(r'class="concept-topic-link" href="([^"]+)"', rendered),
             ["complementarity-contact-models.html", "cloth-comparison.html", "cut-push.html"],
         )
-        self.assertIn('href="distillation.html"', rendered)
+        self.assertEqual(rendered.count('href="distillation.html"'), 1)
+        self.assertEqual(rendered.count("<h2"), 1)
         self.assertIn('href="concepts/index.html" data-concept-open', rendered)
         self.assertIn('class="concept-topic-tag', rendered)
         self.assertLess(
             rendered.index('class="concept-field"'),
             rendered.index('class="concept-topics"'),
+        )
+        self.assertLess(
+            rendered.index('class="concept-topics-grid"'),
+            rendered.index('class="concept-distillations"'),
         )
         self.assertIn('data-concept-target="solver-fp64">FP64</span>', rendered)
 
@@ -216,7 +221,8 @@ class ConceptAtlasTests(unittest.TestCase):
                 for article in articles:
                     self.assertIn(html.escape(article["name"][language]), rendered)
                     self.assertIn(f'href="{article["href"]}"', rendered)
-            self.assertIn('href="distillation.html"', rendered)
+            self.assertNotIn("<h2", rendered)
+            self.assertNotIn('href="distillation.html"', rendered)
 
     def test_blog_and_synthesis_pages_expose_latest_update_date(self):
         updated_map = synthesis_updated_map(self.atlas)
