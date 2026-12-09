@@ -14,7 +14,7 @@ Bring the hem over the chest, then release it and let both layers settle in alig
 </figure>
 ```
 
-> **Evidence boundary:** MuJoCo has a complete OVRTX geometry replay. The other six engines currently have hash-addressed records, per-case scores, and event ledgers, but their full 4.5-second vertex trajectories are not in the public repository. This is therefore a **staged comparison**: events and acceptance can be checked directly, but it is not yet a same-camera OVRTX video comparison for all seven engines. The recovery conditions are tracked in [#446](https://github.com/huangkiki/Dexlab/issues/446); a chart or a final frame does not stand in for the missing process.
+> **Evidence boundary:** MuJoCo has a complete OVRTX geometry replay. The other six engines currently have hash-addressed records, per-case scores, and event ledgers, but their full 4.5-second vertex trajectories are not in the public repository. This is therefore a **staged comparison**: events and acceptance can be checked directly, but it is not yet a same-camera OVRTX video comparison for all seven engines. The recovery conditions are tracked in [#446](https://github.com/huangkiki/Dexlab/issues/446); libuipc source v1.0.0 requalification is tracked separately in [#451](https://github.com/huangkiki/Dexlab/issues/451). A chart or a final frame does not stand in for the missing process.
 
 ## One table, one action
 
@@ -22,7 +22,7 @@ The scene references NVIDIA's USDCraft-10K oak dining table for Isaac Sim. The s
 
 Each step is 1 ms and each episode lasts 4.5 s. Starting at 0.5 s, two hem points follow the same arc and two chest points are stabilised by the same force limit. Every point uses the same position/velocity feedback force, capped at 0.65 N. All four assist forces reach zero at 3.0 s. The controls disable assistance for the whole episode or retain it through the end. These results cover **an assisted fold followed by release**; gripper contact and slip require a separate robot episode. Each engine uses its own cloth model and nominal material parameters.
 
-libuipc version check (2026-12-09): the official release and PyPI `pyuipc` latest stable version remain **0.0.30**, so this frozen cohort keeps that version. A later version requires a separate rerun cohort rather than relabelling these results.
+libuipc version check (2026-12-09): upstream source announced **v1.0.0 done** on 2026-11-29 and `CMakeLists.txt` declares `1.0.0`, but the latest GitHub Release tag and PyPI `pyuipc` package remain **0.0.30**. This page keeps an explicit frozen `pyuipc==0.0.30` result rather than presenting the source version as the installed package. Source-build requalification of v1.0.0 is tracked in [#451](https://github.com/huangkiki/Dexlab/issues/451).
 
 ## Results
 

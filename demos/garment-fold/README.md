@@ -28,6 +28,8 @@ Use the corresponding engine environment and a fresh record directory for each o
 | `bullet` | Bullet C++ 3.25 built with double precision |
 | `raisim` | RaiSim Linux x86 SDK 2.19.0 |
 
+The frozen libuipc result uses the published `pyuipc==0.0.30` wheel. Upstream source is now v1.0.0, while the latest GitHub Release and PyPI artifact remain 0.0.30; source-build requalification is tracked in [#451](https://github.com/huangkiki/Dexlab/issues/451).
+
 ```bash
 export PYTHONPATH=src
 export DEXLAB_MUJOCO_PROFILE=qualification-4.0.1

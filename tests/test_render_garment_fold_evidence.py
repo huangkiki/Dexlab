@@ -53,7 +53,8 @@ class GarmentFoldEvidenceTests(unittest.TestCase):
                     '<img src="_static/garment-fold/ovrtx/replay.gif"',
                     source,
                 )
-                for issue in range(446, 451):
+                self.assertIn("1.0.0", source)
+                for issue in range(446, 452):
                     self.assertIn(f"/issues/{issue}", source)
 
 
