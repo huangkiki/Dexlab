@@ -24,4 +24,5 @@ embodiverse-evaluation
 dexretargetbench
 dat-geometric-safety
 nedo-learned-cloth-solver
+sapo-soft-adaptive-policy
 ```

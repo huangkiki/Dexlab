@@ -109,6 +109,21 @@
       "zh": "Bouaziz et al., Projective Dynamics（SIGGRAPH 2014）",
       "en": "Bouaziz et al., Projective Dynamics (SIGGRAPH 2014)",
       "url": "https://doi.org/10.1145/2601097.2601116"
+    },
+    "sapo": {
+      "zh": "Soft Adaptive Policy Optimization 论文",
+      "en": "Soft Adaptive Policy Optimization paper",
+      "url": "https://arxiv.org/abs/2511.20347v2"
+    },
+    "sapo_blog": {
+      "zh": "Qwen 官方 SAPO 说明",
+      "en": "Qwen official SAPO explainer",
+      "url": "https://qwen.ai/blog?id=sapo"
+    },
+    "sapo_swift": {
+      "zh": "ms-swift SAPO 固定实现",
+      "en": "ms-swift pinned SAPO implementation",
+      "url": "https://github.com/modelscope/ms-swift/tree/21a259877460dd0c967dcf6f52eed81e33d4359c"
     }
   },
   "concepts": [
@@ -243,6 +258,37 @@
         {"type": "related", "target": "penetration"}
       ],
       "sources": ["nedo", "nedo_code", "dat"]
+    },
+    {
+      "id": "sapo-soft-adaptive-policy",
+      "group": "synthesis",
+      "level": "core",
+      "kind": "synthesis",
+      "href": "sapo-soft-adaptive-policy.html",
+      "distillation": true,
+      "updated": "2026-12-09",
+      "topic": "skills-evaluation",
+      "tags": {
+        "zh": ["策略优化", "软门控", "重要性采样"],
+        "en": ["policy optimization", "soft gating", "importance sampling"]
+      },
+      "name": {
+        "zh": "SAPO 锐评：硬裁剪之外，那半截梯度该怎样保留？",
+        "en": "SAPO under scrutiny: how much of the clipped gradient should survive?"
+      },
+      "aliases": {
+        "zh": ["SAPO", "Soft Adaptive Policy Optimization", "软自适应策略优化"],
+        "en": ["SAPO", "Soft Adaptive Policy Optimization"]
+      },
+      "summary": {
+        "zh": "拆解 SAPO 如何用正负非对称温度的连续门控替代硬裁剪，并区分作者曲线、Swift 实现与 DexLab 当前可直接采用的策略训练诊断。",
+        "en": "Dissect how SAPO replaces hard clipping with a sign-asymmetric continuous gate, separating the authors' curves, the Swift implementation, and diagnostics usable by DexLab policy training."
+      },
+      "relations": [
+        {"type": "related", "target": "evidence-boundary"},
+        {"type": "related", "target": "task-success"}
+      ],
+      "sources": ["sapo", "sapo_blog", "sapo_swift"]
     },
     {
       "id": "robot-world-models",
