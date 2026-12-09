@@ -467,7 +467,7 @@ def stable_engine_summary(report, language, *, website):
             "none": ("—", "—", "is-none"),
         }
         matrix_heading = (
-            "已测 11 个引擎 · 多任务覆盖" if zh else "11 tested engines · multi-task coverage"
+            "已测 11 个引擎" if zh else "11 engines tested"
         )
         headers = (
             ("引擎", "斜面", "折衣", "接触", "软体")
@@ -506,8 +506,9 @@ def stable_engine_summary(report, language, *, website):
             '    </table>',
         ])
         cov_label = "完整矩阵" if zh else "Full matrix"
-        note = "单任务不代表总分 · ● 已测 · † 含无效" if zh else "Not an overall rank · ● tested · † invalid"
-        links = f'<a href="coverage.html">{cov_label}</a> · <a href="incline-latest.html">{details}</a>'
+        incline_label = "斜面逐例" if zh else "Incline cases"
+        note = "各列独立，不排总榜 · ● 已测 · † 含无效记录" if zh else "Per-task only, no overall rank · ● tested · † invalid"
+        links = f'<a href="coverage.html">{cov_label}</a> · <a href="incline-latest.html">{incline_label}</a>'
         lines.extend([
             f'    <p><span>{note}</span> <span>{links}</span></p>',
             "  </aside>",

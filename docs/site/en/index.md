@@ -6,10 +6,10 @@
 <div class="home-intro">
   <header class="story-hero" aria-labelledby="home-heading">
     <h1 id="home-heading">DexLab<span>.</span></h1>
-    <p class="hero-thesis">Agents and simulation,<br><strong>improving together through experiments.</strong></p>
+    <p class="hero-thesis">Train skills in simulation,<br><strong>test simulation with experiments.</strong></p>
     <p class="hero-guide">
-      <a class="hero-guide-primary" href="../../zh-cn/latest/_static/research/dexterous-simulation.html">Start with the guide: What are we talking about when we talk about dexterous simulation? →</a>
-      <a class="hero-guide-secondary" href="#experiments">5 completed experiments ↓</a>
+      <a class="hero-guide-primary" href="../../zh-cn/latest/_static/research/dexterous-simulation.html">Research guide: What are we talking about when we talk about dexterous simulation? →</a>
+      <a class="hero-guide-secondary" href="#experiments">Jump to experiments ↓</a>
     </p>
   </header>
 
@@ -17,15 +17,15 @@
     <a id="architecture-heading" href="../../zh-cn/latest/_static/images/dexlab-architecture.png" target="_blank" rel="noopener" aria-label="Open the original DexLab architecture image">
       <picture>
         <source srcset="../../zh-cn/latest/_static/images/dexlab-architecture.webp" type="image/webp">
-        <img src="../../zh-cn/latest/_static/images/dexlab-architecture.png" width="1804" height="872" loading="eager" decoding="async" alt="DexLab architecture, from tasks, systems under test, execution and simulation backends to evidence and scoring, with results feeding back into system improvements.">
+        <img src="../../zh-cn/latest/_static/images/dexlab-architecture.png" width="1804" height="872" loading="eager" decoding="async" alt="DexLab architecture: tasks, systems under test, execution and physics backends, raw records and independent scoring feeding back into system changes.">
       </picture>
     </a>
-    <figcaption>Architecture. <a href="coverage.html">Task and engine validation.</a></figcaption>
+    <figcaption>How a DexLab experiment runs. <a href="coverage.html">Task and engine coverage →</a></figcaption>
   </figure>
 
 <!-- stable-engines:start -->
   <aside class="home-engine-retest" aria-labelledby="home-engine-heading">
-    <h2 id="home-engine-heading">11 tested engines · multi-task coverage</h2>
+    <h2 id="home-engine-heading">11 engines tested</h2>
     <table class="home-engine-matrix">
       <thead><tr><th scope="col">Engine</th><th scope="col">Incline</th><th scope="col">Fold</th><th scope="col">Contact</th><th scope="col">Soft</th></tr></thead>
       <tbody>
@@ -42,18 +42,18 @@
         <tr><th scope="row">libuipc <small>1.0.0</small></th><td class="is-none">—</td><td class="is-bound">0/1</td><td class="is-none" title="—" aria-label="—">—</td><td class="is-tested" title="Tested" aria-label="Tested">●</td></tr>
       </tbody>
     </table>
-    <p><span>Not an overall rank · ● tested · † invalid</span> <span><a href="coverage.html">Full matrix</a> · <a href="incline-latest.html">See case results</a></span></p>
+    <p><span>Per-task only, no overall rank · ● tested · † invalid</span> <span><a href="coverage.html">Full matrix</a> · <a href="incline-latest.html">Incline cases</a></span></p>
   </aside>
 <!-- stable-engines:end -->
 </div>
 
   <div class="experiment-intro" data-home-reveal>
-    <p class="opening"><strong>A task can fail<br>for reasons beyond the policy.</strong></p>
-    <p>Numerical errors in the simulation, scene constraints and the evaluation procedure can all affect the result.</p>
+    <p class="opening"><strong>When a policy fails,<br>the policy is not always at fault.</strong></p>
+    <p>Solver residuals, hidden scene constraints, and evaluation timing bugs can all break a run.</p>
   </div>
 
   <section id="genesis" aria-label="Genesis incline experiment">
-    <p class="case-copy" data-home-reveal><strong>The solver can stop while forces and motion still disagree.</strong> In the incline experiment, the block starts at rest. The Genesis <strong>CG</strong> solver stops when the improvement per iteration falls below its stopping threshold. At step 106, the block’s change in momentum differs from the combined impulse of gravity and contact forces by <strong class="measure">3.32 × 10⁻⁷ N·s</strong>. That is <strong>3.32 times</strong> the acceptance limit of <strong class="measure">1.00 × 10⁻⁷ N·s</strong>.</p>
+    <p class="case-copy" data-home-reveal><strong>The solver stopped before forces and motion agreed.</strong> Starting from rest on a 15° incline, Genesis’s <strong>CG</strong> solver exits once per-iteration progress drops below its tolerance. At step 106, the block’s momentum change still differs from the total gravity-and-contact impulse by <strong class="measure">3.32 × 10⁻⁷ N·s</strong>—<strong>3.32×</strong> the <strong class="measure">1.00 × 10⁻⁷ N·s</strong> limit.</p>
     <figure data-home-reveal>
       <picture>
         <source media="(max-width:600px) and (prefers-reduced-motion: reduce)" width="560" height="844" srcset="../../zh-cn/latest/_static/homepage-evidence/genesis-incline-mobile.jpg">
@@ -61,13 +61,13 @@
         <source media="(max-width:600px)" width="560" height="844" srcset="../../zh-cn/latest/_static/homepage-evidence/genesis-incline-mobile.gif">
         <img width="1080" height="420" loading="lazy" src="../../zh-cn/latest/_static/homepage-evidence/genesis-incline.gif" alt="OVRTX incline replay synchronized with the measured residual. At step 106 the residual is 3.32 × 10⁻⁷ N·s, above the 1.00 × 10⁻⁷ N·s acceptance limit.">
       </picture>
-      <figcaption>15° incline with a 1 ms step. The OVRTX replay and measured residual are synchronized and pause at step 106 before looping. <a class="figure-links" href="../../zh-cn/latest/_static/homepage-evidence/genesis-incline.gif">Original GIF</a> · <a href="../../zh-cn/latest/_static/homepage-evidence/genesis-incline.mp4">Video</a></figcaption>
+      <figcaption>15° incline, 1 ms step. OVRTX replay synced with measured residual; pauses at step 106 before looping. <a class="figure-links" href="../../zh-cn/latest/_static/homepage-evidence/genesis-incline.gif">Original GIF</a> · <a href="../../zh-cn/latest/_static/homepage-evidence/genesis-incline.mp4">Video</a></figcaption>
     </figure>
-    <p class="sources"><a href="https://github.com/huangkiki/Dexlab/blob/7363a9c5b1af2fb1045b132b545f098e03ae5194/docs/genesis-incline-results.md">Incline experiment</a></p>
+    <p class="sources"><a href="https://github.com/huangkiki/Dexlab/blob/7363a9c5b1af2fb1045b132b545f098e03ae5194/docs/genesis-incline-results.md">Incline experiment record</a></p>
   </section>
 
   <section id="sponge" aria-label="Dual-arm sponge wiping">
-    <p class="case-copy" data-home-reveal><strong>Completing the wiping task depended on an extra grasp constraint in the simulation.</strong> After the grippers close on the sponge, a compliant constraint makes a small patch of the sponge follow the grippers. Both conditions use the same controller and solver settings: <strong>MJWarp’s Newton solver</strong> for rigid bodies and <strong>SuperDex’s Newton solver</strong> for the sponge, with <strong>CG</strong> configured for the inner solve. With the assist, <strong>3/3 trials passed</strong>. Without it, the sponge slipped during wiping, the controller stopped early after detecting lost pressing contact, and <strong>0/3 trials passed</strong>.</p>
+    <p class="case-copy" data-home-reveal><strong>The wiping task only passed because of an extra grasp constraint.</strong> Once the grippers close, the scene attaches a compliant constraint to a patch of the sponge so it follows the fingers. Keeping the exact same controller and solvers (<strong>MJWarp Newton</strong> for rigid bodies, <strong>SuperDex Newton</strong> for the sponge, <strong>CG</strong> inner solve): <strong>3/3 passed</strong> with the assist, and <strong>0/3 passed</strong> without it—the sponge slipped mid-wipe and the controller aborted on lost contact.</p>
     <figure data-home-reveal>
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="../../zh-cn/latest/_static/homepage-evidence/sponge-wiping.jpg">
@@ -75,14 +75,14 @@
       </picture>
       <figcaption>
         <span class="caption-pair"><span>With assist · 95.5% cleaned</span><span>Without assist · 39.9% cleaned</span></span>
-        First recorded trial in each condition, simulation time 14–41.25 s, OVRTX replay at 2× speed. <a class="figure-links" href="../../zh-cn/latest/_static/homepage-evidence/sponge-wiping.mp4">Video</a>
+        First run in each condition, simulation 14–41.25 s, OVRTX replay at 2× speed. <a class="figure-links" href="../../zh-cn/latest/_static/homepage-evidence/sponge-wiping.mp4">Video</a>
       </figcaption>
     </figure>
     <p class="sources"><a href="rss-wiping.html">Sponge wiping comparison</a></p>
   </section>
 
   <section id="libero" aria-label="LIBERO standalone evaluation">
-    <p class="case-copy" data-home-reveal><strong>Before the first action, the evaluation can already be using a stale observation.</strong> LIBERO’s official standalone evaluation script saves an observation when it sets the initial state, then advances the simulation for five settling steps. During those steps, the robot end effector’s Y coordinate changes by <strong class="measure">4.481 mm</strong>. The script discards the newer observations, so <strong>the policy computes its first action from the observation before settling, and the simulator applies it to the state after settling</strong>.</p>
+    <p class="case-copy" data-home-reveal><strong>Before the first action is even sent, the observation is already stale.</strong> LIBERO’s standalone evaluation script saves the observation at reset, then steps the simulator five times to settle. The end effector shifts by <strong class="measure">4.481 mm</strong> in Y, yet those five observations are thrown away—so <strong>the policy plans from the pre-settling state while the simulator executes on the post-settling state</strong>.</p>
     <figure data-home-reveal>
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcset="../../zh-cn/latest/_static/homepage-evidence/libero-first-observation.jpg">
@@ -90,16 +90,16 @@
       </picture>
       <figcaption>
         <span class="caption-pair"><span>State in the old observation</span><span>Current simulation state</span></span>
-        OVRTX replays from the same camera. The end effector’s Y coordinate changes by 4.481 mm in five steps. The clip ends before the first policy action. <a class="figure-links" href="../../zh-cn/latest/_static/homepage-evidence/libero-first-observation.mp4">Video</a>
+        OVRTX replays from the same camera. The end effector shifts 4.481 mm in Y over five settling steps, before the first policy action. <a class="figure-links" href="../../zh-cn/latest/_static/homepage-evidence/libero-first-observation.mp4">Video</a>
       </figcaption>
     </figure>
     <p class="sources"><a href="libero-workflow-report.html">LIBERO workflow audit</a> · <a href="https://github.com/Lifelong-Robot-Learning/LIBERO/blob/8f1084e3132a39270c3a13ebe37270a43ece2a01/libero/lifelong/evaluate.py#L260-L273">Standalone evaluation source</a></p>
   </section>
 
-  <p id="conclusion" class="opening" data-home-reveal><strong>Agents learn from simulation feedback,<br>and their recorded behaviour in experiments provides evidence for testing and correcting the simulation model.</strong></p>
+  <p id="conclusion" class="opening" data-home-reveal><strong>Agents learn from simulation,<br>and their run logs expose where the simulation itself breaks.</strong></p>
 </div>
 
-<section class="concept-entry" aria-label="Concept field and complete articles">
+<section class="concept-entry" aria-label="Concepts and featured articles">
   <div id="concept-field-slot"></div>
 </section>
 
@@ -109,12 +109,11 @@
   <span id="evidence-feature"></span>
   <span id="blog-preview"></span>
   <header class="home-section-head">
-    <p>Completed experiments</p>
-    <h2 id="evidence-heading">Five completed experiments, from visuals to criteria.</h2>
-    <span>Only experiments with completed controls and independent verification; provisional work stays in the catalogue</span>
+    <h2 id="evidence-heading">Five verified experiments</h2>
+    <span>Each has controls and independent checks; work in progress lives in the <a href="experiments.html">catalogue</a></span>
   </header>
 
-  <nav class="evidence-tabs" role="tablist" aria-label="Filter completed experiments">
+  <nav class="evidence-tabs" role="tablist" aria-label="Filter experiments">
     <button type="button" role="tab" aria-selected="true" data-evidence-filter="all">All <span>5</span></button>
     <button type="button" role="tab" aria-selected="false" data-evidence-filter="cut">01 Cutting &amp; push</button>
     <button type="button" role="tab" aria-selected="false" data-evidence-filter="wuji">02 Torsional contact</button>
@@ -123,49 +122,49 @@
     <button type="button" role="tab" aria-selected="false" data-evidence-filter="incline">05 Ten-engine incline</button>
   </nav>
 
-  <div class="evidence-sequence" aria-label="Representative experiment evidence sequence">
+  <div class="evidence-sequence" aria-label="Verified experiments">
       <article class="evidence-panel" id="panel-cut" data-evidence="cut" data-evidence-reveal role="region" aria-labelledby="evidence-cut-title">
         <header class="evidence-panel-head">
           <span>01</span>
           <strong>Cutting and pushing</strong>
-          <small>11.096 / 10.209 mm · 18 checks passed</small>
+          <small>11.096 / 10.209 mm · 18/18 passed</small>
         </header>
         <div class="evidence-media evidence-media-split">
           <img src="../../zh-cn/latest/_static/cutting/tofu-cut-push/surface-rtx.gif" alt="Latest tofu two-cut and side-push recording" width="100%" loading="lazy">
           <img src="../../zh-cn/latest/_static/cutting/banana-cut-push/surface-rtx.gif" alt="Latest banana three-cut and side-push recording" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <h3 id="evidence-cut-title">After cutting, prove the final piece can move independently.</h3>
-          <p class="evidence-verdict">Direct pushing after the last cut produced independent displacement for three tofu pieces and four banana pieces; the no-push negative is rejected.</p>
+          <h3 id="evidence-cut-title">After cutting, the last piece has to move on its own.</h3>
+          <p class="evidence-verdict">Pushing sideways after the final cut separates all three tofu pieces and four banana pieces; removing the push fails the check as intended.</p>
           <dl class="evidence-ledger">
-            <div><dt>Control variable</dt><dd>Tofu 0.125 ms, η=5 Pa·s; banana 0.25 ms, η=0</dd></div>
-            <div><dt>Native readback</dt><dd>Relative displacement, knife impulse and connected-piece identity</dd></div>
-            <div><dt>Criterion</dt><dd><strong>Pass · 11.096 / 10.209 mm</strong></dd></div>
-            <div><dt>Scope</dt><dd>Synthetic materials and a fixed cut-and-push protocol; not food calibration</dd></div>
+            <div><dt>Setup</dt><dd>Tofu at 0.125 ms (η=5 Pa·s); banana at 0.25 ms (η=0)</dd></div>
+            <div><dt>Measured</dt><dd>Piece displacement, blade impulse, and topological separation</dd></div>
+            <div><dt>Result</dt><dd><strong>18/18 checks passed · 11.096 / 10.209 mm</strong></dd></div>
+            <div><dt>Scope</dt><dd>Synthetic material parameters and fixed blade paths, not real-food calibration</dd></div>
           </dl>
-          <a href="cut-push-report.html">Open records, controls and raw data →</a>
+          <a href="cut-push-report.html">Full report and raw data →</a>
         </div>
       </article>
 
       <article class="evidence-panel" id="panel-wuji" data-evidence="wuji" data-evidence-reveal role="region" aria-labelledby="evidence-wuji-title">
         <header class="evidence-panel-head">
           <span>02</span>
-          <strong>Contact and torsional moment</strong>
-          <small>2.734 → 1.025 mm · 1170× lower spin</small>
+          <strong>Torsional contact</strong>
+          <small>2.734 → 1.025 mm · 1170× less spin</small>
         </header>
         <div class="evidence-media">
           <img src="../../zh-cn/latest/_static/wuji-contact/comparison.gif" alt="Wuji point and torsional contact comparison" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <h3 id="evidence-wuji-title">Persistent contact does not prevent rotation about the grasp line.</h3>
-          <p class="evidence-verdict">Point contact lacks the required torque direction; synthetic torsional contact brings retention back inside its original threshold.</p>
+          <h3 id="evidence-wuji-title">Staying in contact does not stop the ball from spinning.</h3>
+          <p class="evidence-verdict">Point contact cannot resist twist about the grasp axis. Adding torsional friction brings both slip and spin back inside the threshold.</p>
           <dl class="evidence-ledger">
-            <div><dt>Control variable</dt><dd>Same hand and action; point contact replaced only by synthetic torsional contact</dd></div>
-            <div><dt>Native readback</dt><dd>Two-second hold displacement, peak angular velocity and release negatives</dd></div>
-            <div><dt>Criterion</dt><dd><strong>2.734 → 1.025 mm; 29.336 → 0.025 rad/s</strong></dd></div>
-            <div><dt>Scope</dt><dd>Two-finger ball hold; not hardware material calibration or whole-hand capability</dd></div>
+            <div><dt>Setup</dt><dd>Same hand and trajectory; only switched from point contact to synthetic torsional contact</dd></div>
+            <div><dt>Measured</dt><dd>2 s hold drift, peak angular velocity, and active-release controls</dd></div>
+            <div><dt>Result</dt><dd><strong>2.734 → 1.025 mm drift; 29.336 → 0.025 rad/s spin</strong></dd></div>
+            <div><dt>Scope</dt><dd>Two-finger synthetic ball hold, not calibrated fingertip rubber</dd></div>
           </dl>
-          <a href="wuji-contact-report.html">Open contact records, GIF and independent recomputation →</a>
+          <a href="wuji-contact-report.html">Full comparison and recomputation →</a>
         </div>
       </article>
 
@@ -179,15 +178,15 @@
           <img src="../../zh-cn/latest/_static/studio/apple.gif" alt="OpenArm and Wuji apple-stem grasp record" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <h3 id="evidence-apple-title">A fixed task can still produce different outcomes across configurations.</h3>
-          <p class="evidence-verdict">Twenty-three independent checks cover lift, two-pad support, penetration bounds and release alongside step size and contact representation.</p>
+          <h3 id="evidence-apple-title">The same grasp script can pass 10/10 on one setup and 1/10 on another.</h3>
+          <p class="evidence-verdict">23 independent checks verify lift, two-pad support, penetration limits, and release—the gap only makes sense alongside timestep and contact model.</p>
           <dl class="evidence-ledger">
-            <div><dt>Control variable</dt><dd>Same set of ten fixed regression scenes with no held-out retuning</dd></div>
-            <div><dt>Native readback</dt><dd>Lift, support, sustained hold, penetration and momentum balance</dd></div>
-            <div><dt>Criterion</dt><dd><strong>MuJoCo 1/10 · SuperDex 10/10</strong></dd></div>
-            <div><dt>Scope</dt><dd>Fixed-profile comparison, not an engine accuracy ranking</dd></div>
+            <div><dt>Setup</dt><dd>Same 10 frozen scenes and scripted trajectory, no held-out retuning</dd></div>
+            <div><dt>Measured</dt><dd>Lift, fingertip support, hold duration, penetration, and momentum balance</dd></div>
+            <div><dt>Result</dt><dd><strong>MuJoCo 1/10 · SuperDex 10/10</strong></dd></div>
+            <div><dt>Scope</dt><dd>Two fixed profiles only, not an overall engine ranking</dd></div>
           </dl>
-          <a href="experiments.html#apple-replays">Open close-up replays and fixed-scene results →</a>
+          <a href="experiments.html#apple-replays">Close-up replays and 10-scene breakdown →</a>
         </div>
       </article>
 
@@ -195,44 +194,44 @@
         <header class="evidence-panel-head">
           <span>04</span>
           <strong>Cloth deformation and contact</strong>
-          <small>7 profiles · 105 frozen records</small>
+          <small>7 profiles · 105 records</small>
         </header>
         <div class="evidence-media evidence-media-split">
           <img src="_static/cloth-studio/sag.gif" alt="Synchronized hanging-cloth vertex playback across seven profiles" width="100%" loading="lazy">
           <img src="_static/cloth-studio/drape.gif" alt="Synchronized sphere-drape vertex playback across seven profiles" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <h3 id="evidence-cloth-title">Deformation, penetration, residual motion and cost are separate checks.</h3>
-          <p class="evidence-verdict">Hanging and sphere-drape span 105 frozen records rendered directly from stored vertices with zero physics steps and unmasked penetration.</p>
+          <h3 id="evidence-cloth-title">Shape, penetration, settling, and speed cannot share one score.</h3>
+          <p class="evidence-verdict">105 frozen records across hanging and sphere-drape tasks. Playbacks render saved vertices directly (zero physics steps at render time), leaving every penetration visible.</p>
           <dl class="evidence-ledger">
-            <div><dt>Control variable</dt><dd>Seven engine profiles sharing the same rest mesh, initial state and 15-case suite</dd></div>
-            <div><dt>Native readback</dt><dd>Shape, oscillation, surface crossing, peak penetration, residual motion and cost</dd></div>
-            <div><dt>Criterion</dt><dd><strong>52/105 passed · all failures and penetrations retained</strong></dd></div>
-            <div><dt>Scope</dt><dd>Different budgets and uncalibrated materials; not a real-fabric accuracy ranking</dd></div>
+            <div><dt>Setup</dt><dd>7 engine profiles sharing one rest mesh, initial state, and 15-case suite</dd></div>
+            <div><dt>Measured</dt><dd>Shape, oscillation, surface crossing, peak penetration, residual motion, and runtime</dd></div>
+            <div><dt>Result</dt><dd><strong>52/105 passed · all failures and penetrations kept</strong></dd></div>
+            <div><dt>Scope</dt><dd>Uncalibrated materials and different solver budgets; not real-fabric accuracy</dd></div>
           </dl>
-          <a href="cloth-comparison-report.html">Open all 105 records, vertex playback and protocol →</a> · <a href="garment-fold.html">Seven-engine T-shirt half-fold OVRTX replays →</a>
+          <a href="cloth-comparison-report.html">All 105 records and vertex playback →</a> · <a href="garment-fold.html">7-engine T-shirt half-fold OVRTX replays →</a>
         </div>
       </article>
 
       <article class="evidence-panel" id="panel-incline" data-evidence="incline" data-evidence-reveal role="region" aria-labelledby="evidence-incline-title">
         <header class="evidence-panel-head">
           <span>05</span>
-          <strong>Ten-engine incline comparison</strong>
-          <small>10 engines · 90 scored cases + 10 controls</small>
+          <strong>Ten-engine incline test</strong>
+          <small>10 engines · 90 cases + 10 controls</small>
         </header>
         <div class="evidence-media">
           <img src="../../zh-cn/latest/_static/studio/incline.gif" alt="Ten-engine incline comparison record" width="100%" loading="lazy">
         </div>
         <div class="evidence-copy">
-          <h3 id="evidence-incline-title">Contact representation and numerical gates still change the result.</h3>
-          <p class="evidence-verdict">Static, sliding and nominally frictionless cases are decided per profile across three timesteps; no engine passes all nine.</p>
+          <h3 id="evidence-incline-title">On a 64 g block on a slope, none of the ten engines passes all nine cases.</h3>
+          <p class="evidence-verdict">Static, sliding, and frictionless cases run across three timesteps per fixed profile, keeping passes, failures, and invalid records separate.</p>
           <dl class="evidence-ledger">
-            <div><dt>Control variable</dt><dd>40 mm, 64 g block across 3 contact conditions × 3 steps and 10 fixed profiles</dd></div>
-            <div><dt>Native readback</dt><dd>Displacement, velocity, support force, geometric overlap and observation validity</dd></div>
-            <div><dt>Criterion</dt><dd><strong>Best 8/9 · passes, failures and invalid records kept separate</strong></dd></div>
-            <div><dt>Scope</dt><dd>Different protocols and budgets do not form a universal solver ranking</dd></div>
+            <div><dt>Setup</dt><dd>40 mm, 64 g block × 3 friction regimes × 3 timesteps across 10 fixed profiles</dd></div>
+            <div><dt>Measured</dt><dd>Displacement, velocity, normal force, overlap, and readback validity</dd></div>
+            <div><dt>Result</dt><dd><strong>Best 8/9 · no engine passed all 9</strong></dd></div>
+            <div><dt>Scope</dt><dd>Different contact laws and budgets; not a universal solver leaderboard</dd></div>
           </dl>
-          <a href="visual-comparisons.html#incline">Open synchronized replay, curves and ten-engine matrix →</a>
+          <a href="visual-comparisons.html#incline">Synced replays, curves, and 10-engine table →</a>
         </div>
       </article>
   </div>
@@ -241,28 +240,27 @@
 <section class="home-answers" aria-labelledby="answer-heading">
   <section id="research-diagnosis"></section>
   <header class="home-section-head">
-    <p>Three conclusions</p>
-    <h2 id="answer-heading">Read these three judgments first.</h2>
+    <h2 id="answer-heading">Three takeaways</h2>
   </header>
   <div class="home-answer-grid">
     <article id="experiment-findings">
-      <span>01 / Experiment findings</span>
-      <h3>Results are failure boundaries, not engine rankings.</h3>
-      <p>Contact model, geometry, coupling and assisted retention can change the task verdict. Smaller steps and more iterations are not universal fixes.</p>
-      <a href="step-timing.html">Physics step performance →</a>
-      <a href="experiments.html">Open the experiment catalogue →</a>
+      <span>01 / Findings</span>
+      <h3>Experiments map failure limits, not leaderboards.</h3>
+      <p>Contact models, geometry discretization, coupling, and helper constraints can each flip an outcome. Smaller timesteps and more iterations will not fix everything.</p>
+      <a href="step-timing.html">Step timing dashboard →</a>
+      <a href="experiments.html">Full experiment catalogue →</a>
     </article>
     <article id="solver-map">
-      <span>02 / Solver understanding</span>
-      <h3>Separate engine, model, coupling and numerical configuration.</h3>
-      <p>A name can belong to different layers. Profiles become comparable only after versions, contact representation, budgets and runtime readbacks are frozen.</p>
-      <a href="solver-taxonomy.html">Read the solver taxonomy →</a>
+      <span>02 / Solver taxonomy</span>
+      <h3>Keep engine, contact model, coupling, and numerics separate.</h3>
+      <p>The same label—Newton, CG—often sits at a different layer across engines. Profiles only become comparable once versions, contact laws, budgets, and readbacks are pinned.</p>
+      <a href="solver-taxonomy.html">Solver taxonomy →</a>
     </article>
     <article id="root-causes">
       <span>03 / Sim-to-Real Gap</span>
-      <h3>The simulation gap begins before the engine.</h3>
-      <p>Check task definition, parameter delivery and force budgets through contact, scoring and hardware validation. Keep unresolved mechanisms explicit.</p>
-      <a href="failure-root-cause-atlas.html">Read the Sim-to-Real Gap guide →</a>
+      <h3>Sim-to-real errors often start before the physics step.</h3>
+      <p>Task setup, parameter delivery, actuator limits, contact solving, scoring scripts, and hardware transfer all fail in different ways. Whatever lacks evidence stays marked unresolved.</p>
+      <a href="failure-root-cause-atlas.html">Sim-to-Real Gap atlas →</a>
     </article>
   </div>
 </section>
@@ -273,54 +271,52 @@
   <span id="blog-policy"></span>
   <span id="blog-learn"></span>
   <header class="home-section-head">
-    <p>Keep exploring</p>
-    <h2 id="next-heading">Continue by need.</h2>
+    <h2 id="next-heading">Where to next</h2>
   </header>
   <div class="home-next-grid">
-    <a href="experiments.html"><strong>All experiments</strong><span>Tasks, protocols, results and retained failures</span></a>
+    <a href="experiments.html"><strong>All experiments</strong><span>Protocols, results, and retained failures</span></a>
     <a href="../../zh-cn/latest/_static/research/dexterous-simulation.html"><strong>Research guide</strong><span>Six layers of dexterous simulation</span></a>
-    <a href="learning.html"><strong>Learn simulation</strong><span>MuJoCo learning path and eight engine courses</span></a>
+    <a href="learning.html"><strong>Learn simulation</strong><span>MuJoCo track and eight engine courses</span></a>
   </div>
 </section>
 
 <section class="home-validity" id="physical-validity" aria-labelledby="validity-heading">
   <header class="home-section-head">
-    <p>Validation boundary</p>
-    <h2 id="validity-heading">No hardware experiments.<br>How is physical correctness checked?</h2>
-    <span>Claim limit: reproducible physical consistency inside a frozen simulation model.</span>
+    <h2 id="validity-heading">No hardware yet.<br>How to check physics?</h2>
+    <span>What this can establish: reproducible consistency inside a frozen simulation model.</span>
   </header>
 
   <div class="validity-boundary">
     <strong>Hardware experiments: 0</strong>
     <div>
-      <p><strong>DexLab's claim:</strong> physical correctness is not a single “simulation succeeded” score. It is a chain of independently falsifiable checks: declared values reach the engine; units, mass, inertia and joint limits stay plausible; conservation and timestep perturbations do not produce contradictory behavior; contact and object responses stay inside physical bounds; and task scoring rejects idle, near-miss, hidden-support and wrong carry/reset shortcuts.</p>
-      <p>Passing them establishes reproducible consistency inside a frozen model; it does not prove sim-to-real. Without real sensor, robot or material data, DexLab reports neither real-material error, hardware timing error nor a reality gap. A hardware experiment remains the external validity check. <a href="https://github.com/huangkiki/Dexlab/discussions/388">Read the full evidence chain, failure cases and limits in Discussion #388 →</a></p>
+      <p>A passing task score does not mean the physics is right. DexLab checks one layer at a time: declared parameters actually reach the engine; units, mass, inertia, and joint limits stay physical; conservation checks and timestep shifts catch numerical contradictions; contact and body motion stay inside physical bounds; and scorers reject idle runs, near-misses, hidden supports, and reset tricks.</p>
+      <p>Passing all of those only shows that a frozen model is internally consistent and repeatable—not that it transfers to hardware. Without real sensors, robots, or material measurements, DexLab does not claim real-material accuracy, hardware timing error, or a measured reality gap. <a href="https://github.com/huangkiki/Dexlab/discussions/388">Full checklist, failure cases, and limits in Discussion #388 →</a></p>
     </div>
-    <a href="https://github.com/huangkiki/Dexlab/blob/main/docs/hardware/README.zh-CN.md">View the hardware protocol →</a>
+    <a href="https://github.com/huangkiki/Dexlab/blob/main/docs/hardware/README.zh-CN.md">Hardware protocol →</a>
   </div>
 
-  <p><a class="lab-button" href="https://github.com/huangkiki/Dexlab/discussions">Explore DexLab Discussions <span aria-hidden="true">→</span></a></p>
+  <p><a class="lab-button" href="https://github.com/huangkiki/Dexlab/discussions">Join GitHub Discussions <span aria-hidden="true">→</span></a></p>
 
   <ol class="validity-chain" data-reveal-group>
     <li data-reveal-item>
-      <span>Freeze the input</span>
-      <h3>First prove the same object is computed.</h3>
-      <p>Record versions, source and asset hashes, units, scale, mass and inertia, initial state and control timing. Missing fields stay unknown rather than being filled with defaults.</p>
+      <span>01 / Pin inputs</span>
+      <h3>Verify the exact same setup is running.</h3>
+      <p>Record versions, source and asset hashes, units, scale, mass/inertia, initial state, and control timing. Missing fields stay blank instead of silently falling back to defaults.</p>
     </li>
     <li data-reveal-item>
-      <span>Positive and negative controls</span>
-      <h3>A positive passes and a negative is rejected.</h3>
-      <p>Controls share the same initial state and actions; only the tested condition is removed or replaced. A negative that accidentally passes invalidates the check.</p>
+      <span>02 / Controls</span>
+      <h3>Positives pass; negatives must fail.</h3>
+      <p>Keep the same initial state and actions and remove only the tested feature. If the negative still passes, the check itself is broken.</p>
     </li>
     <li data-reveal-item>
-      <span>Native readback</span>
-      <h3>Visuals explain; numbers decide.</h3>
-      <p>Independently check penetration, contact force, supporting object, momentum and angular-momentum residuals, actuation saturation and task stage. Similar pixels do not imply equivalent physics.</p>
+      <span>03 / Raw numbers</span>
+      <h3>Watch the replay; grade the numbers.</h3>
+      <p>Check penetration, contact forces, supporting bodies, linear/angular momentum residuals, actuator saturation, and task stages directly. Similar frames do not mean equivalent physics.</p>
     </li>
     <li data-reveal-item>
-      <span>Parameter regression</span>
-      <h3>Change one declared variable and rerun the full gate.</h3>
-      <p>Freeze thresholds and variables before the run. After a change, rerun task positives and negatives, base response, conservation checks and prior regressions. Do not reuse old passes or delete failures.</p>
+      <span>04 / Retest changes</span>
+      <h3>Change one variable, rerun everything.</h3>
+      <p>Lock thresholds before running. After any parameter change, rerun task controls, base responses, conservation checks, and older regressions—never reuse old passes or hide failures.</p>
     </li>
   </ol>
 
@@ -328,144 +324,144 @@
     <details class="validity-record" data-reveal-item open>
       <summary>
         <span class="validity-record-num">01 / Cutting and pushing</span>
-        <strong>Visible knife contact must explain the displacement.</strong>
+        <strong>Piece motion must come from blade impulse, not injected velocity.</strong>
       </summary>
       <div class="validity-record-body">
       <dl>
         <div>
-          <dt>What it guarantees</dt>
-          <dd>The final cut preserves three or four connected pieces, then checks active-piece displacement, knife impulse, cut history and native state. Motion and force come from stored simulation state; no material velocity is injected. The full positive passes 18 checks and the no-push negative is rejected.</dd>
+          <dt>What is checked</dt>
+          <dd>After the last cut, checks verify three or four separate connected pieces along with active-piece displacement, blade impulse, cut history, and raw state. Motion and force come directly from stored simulation states with zero injected material velocity. The positive passes all 18 checks and the no-push control fails as intended.</dd>
         </div>
         <div>
-          <dt>Regression after a parameter change</dt>
-          <dd>At a fixed timestep, only viscosity changes from η=0 to 5 Pa·s. The complete 6 s acceptance and no-push control are rerun, plus shear, volumetric, objectivity, rigid-motion, momentum and discrete-dissipation tests. Eighteen zero-viscosity material steps remain bit-identical and seven elastic records remain unchanged. Half-step behavior is sensitivity evidence, not convergence.</dd>
+          <dt>Retesting changes</dt>
+          <dd>At a fixed timestep, only viscosity changes from η=0 to 5 Pa·s, rerunning the full 6 s check and no-push control alongside shear, volumetric, objectivity, rigid-motion, momentum, and dissipation tests. Eighteen zero-viscosity steps stay bit-identical and seven elastic records stay unchanged; half-step runs are logged as sensitivity checks, not convergence.</dd>
         </div>
         <div>
-          <dt>What it cannot prove</dt>
-          <dd>Material values are synthetic and not calibrated to tofu or banana. Initial gravity settling is retained; local jitter improvement does not establish real damping or accurate knife contact force.</dd>
+          <dt>Limits</dt>
+          <dd>Material values are synthetic and uncalibrated to real tofu or banana. Initial gravity settling is kept in the run; lower jitter does not prove accurate blade forces or real food damping.</dd>
         </div>
       </dl>
-      <a href="cut-push-report.html">Open the cutting protocol →</a>
+      <a href="cut-push-report.html">Cutting protocol and records →</a>
       </div>
     </details>
 
     <details class="validity-record" data-reveal-item>
       <summary>
         <span class="validity-record-num">02 / Contact torque</span>
-        <strong>Change only the contact model, then test hold, release and negatives.</strong>
+        <strong>Swap only the contact model; check hold, release, and negatives together.</strong>
       </summary>
       <div class="validity-record-body">
       <dl>
         <div>
-          <dt>What it guarantees</dt>
-          <dd>With the same hand, controller and action, only the ball contact changes from point to torsional. Independent checks cover continuous two-pad contact, the 2 mm hold limit, active release, single-finger unloading, open/no-contact/zero-friction negatives, linear momentum and angular momentum.</dd>
+          <dt>What is checked</dt>
+          <dd>Using the same hand, controller, and motion, only the ball contact switches from point to torsional. Independent checks verify continuous two-pad contact, the 2 mm drift cap, active release, single-finger unloading, open/no-contact/zero-friction controls, and linear/angular momentum residuals.</dd>
         </div>
         <div>
-          <dt>Regression after a parameter change</dt>
-          <dd>Torsional parameters are frozen before the run; they are not swept to fit the result. v4 changes only the contact model and reruns six development controls. Historical v1–v3 failures and 15 unrun cases remain visible and are not backfilled.</dd>
+          <dt>Retesting changes</dt>
+          <dd>Torsional parameters are locked before running rather than tuned to the outcome. v4 swaps only the contact model and reruns six development controls; v1–v3 failures and 15 unrun cases stay visible and are never backfilled.</dd>
         </div>
         <div>
-          <dt>What it cannot prove</dt>
-          <dd>The ball, pads and torsional patch are synthetic. v4 still drifts slowly; passing a two-second window does not prove indefinite holding or a real fingertip material.</dd>
+          <dt>Limits</dt>
+          <dd>The ball, pads, and torsional patch are synthetic. v4 still drifts slowly; holding for 2 s does not guarantee indefinite stability or match real fingertip rubber.</dd>
         </div>
       </dl>
-      <a href="wuji-contact.html">Open the torsional-contact comparison →</a>
+      <a href="wuji-contact.html">Torsional contact comparison →</a>
       </div>
     </details>
 
     <details class="validity-record" data-reveal-item>
       <summary>
         <span class="validity-record-num">03 / Apple-stem grasp</span>
-        <strong>Ten fixed regressions allow only two fingertips to support the apple.</strong>
+        <strong>Across ten fixed scenes, only two fingertips may carry the apple.</strong>
       </summary>
       <div class="validity-record-body">
       <dl>
         <div>
-          <dt>What it guarantees</dt>
-          <dd>MuJoCo and SuperDex use the same ten fixed cases, including each frozen apple mass and pose, plus the same scripted action. Twenty-three checks cover a free rigid body with no attachment or object actuation, lift, two SDF pads supporting through hold, no table or other support, bounded penetration, retention, release and momentum balance.</dd>
+          <dt>What is checked</dt>
+          <dd>MuJoCo and SuperDex run the exact same 10 frozen scenes (locked masses and poses) and scripted trajectory. 23 checks enforce a free rigid body with no hidden attachments or external forces, table lift-off, sustained two-pad SDF support, no table resting, penetration caps, hold, release, and momentum balance.</dd>
         </div>
         <div>
-          <dt>Regression after a parameter change</dt>
-          <dd>Timestep changes rerun the full checks, not only the video. MuJoCo covers 0.125/0.25/0.5 ms and SuperDex covers 0.5/1/2 ms. MuJoCo at 0.25 ms remains a retained penetration failure, showing the gate can reject a candidate. The regression suite is frozen before evaluation and the test split is not used to retune.</dd>
+          <dt>Retesting changes</dt>
+          <dd>Any timestep change reruns all 23 checks instead of eyeballing replays: MuJoCo runs 0.125/0.25/0.5 ms and SuperDex runs 0.5/1/2 ms. MuJoCo at 0.25 ms stays recorded as a penetration failure, proving the gate rejects bad runs. The scene set is frozen before scoring and never used to retune.</dd>
         </div>
         <div>
-          <dt>What it cannot prove</dt>
-          <dd>MuJoCo 1/10 and SuperDex 10/10 describe two fixed configurations only. Stem deformation, fracture, real friction material and hardware precision are not validated, and this is not a universal engine ranking.</dd>
+          <dt>Limits</dt>
+          <dd>MuJoCo 1/10 and SuperDex 10/10 reflect two fixed setups only—no stem bending or fracture, no real-material friction calibration, and no hardware accuracy check.</dd>
         </div>
       </dl>
-      <a href="experiments.html#apple-replays">Open the apple-grasp records →</a>
+      <a href="experiments.html#apple-replays">Apple-grasp records →</a>
       </div>
     </details>
 
     <details class="validity-record" data-reveal-item>
       <summary>
         <span class="validity-record-num">04 / Cloth</span>
-        <strong>Deformation, penetration, residual motion and cost are separate checks.</strong>
+        <strong>Grade shape, penetration, settling, and runtime separately.</strong>
       </summary>
       <div class="validity-record-body">
       <dl>
         <div>
-          <dt>What it guarantees</dt>
-          <dd>Seven configurations share hanging and sphere-drape tasks in 105 frozen records. Checks cover protocol, shape, oscillation, surface crossing, penetration, residual motion and cost. Playback reads stored vertices; the renderer performs zero physics steps and never moves vertices to hide penetration.</dd>
+          <dt>What is checked</dt>
+          <dd>Seven profiles run the same hanging and sphere-drape tasks across 105 frozen records, grading protocol compliance, shape, oscillation, surface crossing, penetration depth, residual motion, and runtime. Playback reads saved vertices directly with zero render-time physics steps and no penetration cleanup.</dd>
         </div>
         <div>
-          <dt>Regression after a parameter change</dt>
-          <dd>A material or solver change becomes a new profile and reruns all 15 cases for each task; old passes are not reused. The comparator rejects mismatched initial states, rest meshes or timelines. Different engine budgets prevent pass counts from becoming a physical-accuracy ranking.</dd>
+          <dt>Retesting changes</dt>
+          <dd>Any material or solver edit counts as a new profile and reruns all 15 cases per task; old passes are never reused. The comparator refuses to align mismatched initial states, rest meshes, or timelines, and differing budgets keep pass counts from becoming an accuracy leaderboard.</dd>
         </div>
         <div>
-          <dt>What it cannot prove</dt>
-          <dd>Materials are not cross-calibrated and 52/105 is not a real-fabric accuracy rate. A green result means the frozen protocol passed, not that real cloth parameters were identified.</dd>
+          <dt>Limits</dt>
+          <dd>Materials are not cross-calibrated across engines, so 52/105 reflects protocol passes rather than real-fabric accuracy.</dd>
         </div>
       </dl>
-      <a href="cloth-comparison.html">Open the cloth comparison →</a>
+      <a href="cloth-comparison.html">Cloth comparison records →</a>
       </div>
     </details>
 
     <details class="validity-record" data-reveal-item>
       <summary>
         <span class="validity-record-num">05 / Ten-engine incline</span>
-        <strong>Read the analytic reference, three timesteps and invalid rows together.</strong>
+        <strong>Read analytic references, three timesteps, and invalid runs side by side.</strong>
       </summary>
       <div class="validity-record-body">
       <dl>
         <div>
-          <dt>What it guarantees</dt>
-          <dd>The same 40 mm, 64 g block is tested while static, sliding and at nominal zero friction, with 0.5/1/2 ms timesteps. Checks cover displacement, velocity, force and numerical consistency. The static friction inequality and <i>a</i>=<i>g</i>(sin θ−μ cos θ) are analytic or engineering references, not physical measurements.</dd>
+          <dt>What is checked</dt>
+          <dd>The same 40 mm, 64 g block runs static, sliding, and frictionless cases at 0.5/1/2 ms timesteps, checking displacement, velocity, normal force, and numerical consistency. The static-friction inequality and <i>a</i>=<i>g</i>(sin θ−μ cos θ) are analytical references, not physical measurements.</dd>
         </div>
         <div>
-          <dt>Regression after a parameter change</dt>
-          <dd>Timestep is already a nine-case cross design. Contact law, precision and execution path are frozen with each full profile. Passes, failures and invalid records count in the nine-case denominator. Negative controls are reported separately.</dd>
+          <dt>Retesting changes</dt>
+          <dd>Timestep variation is built into the nine-case grid, with contact law, precision, and runtime path locked per profile. Passes, failures, and invalid records all stay in the nine-case denominator, disabled-collision controls sit separately, and newer tweaks never overwrite past records.</dd>
         </div>
         <div>
-          <dt>What it cannot prove</dt>
-          <dd>Contact laws, budgets and applicability differ. Nine cases support per-profile decisions only; no engine passes all nine and the matrix is not a universal solver ranking.</dd>
+          <dt>Limits</dt>
+          <dd>Contact laws, solver budgets, and scopes differ across engines. None passes all nine cases, and the matrix is for per-profile inspection only.</dd>
         </div>
       </dl>
-      <a href="visual-comparisons.html#incline">Open the ten-engine matrix →</a>
+      <a href="visual-comparisons.html#incline">Ten-engine incline matrix →</a>
       </div>
     </details>
 
     <details class="validity-record" data-reveal-item>
       <summary>
         <span class="validity-record-num">06 / Calibration and transfer</span>
-        <strong>A fixture-local calibration must be retested on another load.</strong>
+        <strong>A tune that fits one load still has to pass on another weight.</strong>
       </summary>
       <div class="validity-record-body">
       <dl>
         <div>
-          <dt>What it guarantees</dt>
-          <dd>The same MuJoCo four-point contact fixture is checked against a synthetic 20 kN/m target. It starts near 80 kN/m and reaches about 20 kN/m after calibration. The unloaded separation segment remains in the dataset so gap motion is not miscounted as contact response.</dd>
+          <dt>What is checked</dt>
+          <dd>One MuJoCo four-point contact fixture is tested against a synthetic 20 kN/m stiffness target during loading: ~80 kN/m initially, ~20 kN/m after tuning. The unloaded separation segment stays in the record so gap motion is never counted as contact response.</dd>
         </div>
         <div>
-          <dt>Regression after a parameter change</dt>
-          <dd>Direct transfer to 0.1/0.4 kg gives 10.01/40.04 kN/m and fails as expected. A predeclared mass compensation gives 20.04/19.93 kN/m and passes again. Every change is checked on loading, unloading, separation and neighboring masses, not only on the calibrated load.</dd>
+          <dt>Retesting changes</dt>
+          <dd>Moving the same parameters straight to 0.1/0.4 kg yields 10.01/40.04 kN/m and fails as expected; applying pre-specified mass compensation brings it back to 20.04/19.93 kN/m. Every edit rechecks loading, unloading, separation, and neighboring masses rather than only the tuned load.</dd>
         </div>
         <div>
-          <dt>What it cannot prove</dt>
-          <dd>20 kN/m is a synthetic engineering target, not real stiffness. The result belongs only to this constant-impedance fixture and does not generalize to arbitrary geometry or real materials.</dd>
+          <dt>Limits</dt>
+          <dd>20 kN/m is a synthetic engineering target, not real material stiffness; results apply only to this constant-impedance fixture and do not generalize to arbitrary geometries or real contacts.</dd>
         </div>
       </dl>
-      <a href="visual-comparisons.html#normal">Open the normal-response protocol →</a>
+      <a href="visual-comparisons.html#normal">Normal-response protocol →</a>
       </div>
     </details>
   </div>

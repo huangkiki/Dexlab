@@ -689,15 +689,15 @@ def render_field(atlas, language):
     latest_distillation = max(distillation_dates) if distillation_dates else None
     if latest_distillation:
         distillation_cta = (
-            f"全部 {distillation_count} 篇外部工作蒸馏 · {latest_distillation} →"
+            f"全部 {distillation_count} 篇蒸馏笔记（更新于 {latest_distillation}）→"
             if language == "zh"
-            else f"All {distillation_count} external distillations · {latest_distillation} →"
+            else f"All {distillation_count} distillation notes (updated {latest_distillation}) →"
         )
     else:
         distillation_cta = (
-            f"全部 {distillation_count} 篇外部工作蒸馏 →"
+            f"全部 {distillation_count} 篇蒸馏笔记 →"
             if language == "zh"
-            else f"All {distillation_count} external distillations →"
+            else f"All {distillation_count} distillation notes →"
         )
     return (
         '<div class="concept-field-band">'
@@ -707,10 +707,10 @@ def render_field(atlas, language):
         f'<div class="concept-field-words">{"".join(words)}</div>'
         "</div></div>"
         '<a class="concept-atlas-trigger" href="concepts/index.html" data-concept-open>'
-        f'{"打开交互星图" if language == "zh" else "Open the interactive atlas"}</a>'
+        f'{"打开概念关系图" if language == "zh" else "Open concept map"}</a>'
         '<section class="concept-topics" aria-labelledby="concept-topics-title">'
         '<header class="concept-topics-head">'
-        f'<h2 id="concept-topics-title">{"完整专题与研究文章" if language == "zh" else "Complete articles & studies"}</h2>'
+        f'<h2 id="concept-topics-title">{"专题文章" if language == "zh" else "Featured articles"}</h2>'
         f'<a href="distillation.html">{html.escape(distillation_cta)}</a>'
         '</header>'
         f'<div class="concept-topics-grid">{"".join(topic_links)}</div>'

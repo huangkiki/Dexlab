@@ -198,8 +198,8 @@
         ]
       },
       "summary": {
-        "zh": "系统调研 2013–2026 年 Projective Dynamics 柔性材料仿真谱系，并在同网格五组对照实验中量化 PD、Chebyshev-PD、ADMM-PD、PD-LBFGS、VBD、干摩擦接触与 DiffPD 反传的精度和边界。",
-        "en": "Survey 2013–2026 Projective Dynamics soft-material methods and run five matched-mesh experiments quantifying PD, Chebyshev-PD, ADMM-PD, PD-LBFGS, VBD, dry frictional contact and DiffPD adjoint accuracy."
+        "zh": "梳理 2013–2026 年投影动力学（PD）柔性材料仿真路线，并在同一网格上做五组对照，实测 PD、Chebyshev-PD、ADMM-PD、PD-LBFGS、VBD、干摩擦与 DiffPD 反传的误差和失效点。",
+        "en": "Reviews 2013–2026 Projective Dynamics methods for soft materials and runs five matched-mesh experiments measuring accuracy and failure limits across PD, Chebyshev-PD, ADMM-PD, PD-LBFGS, VBD, dry friction, and DiffPD gradients."
       },
       "relations": [
         {
@@ -509,8 +509,8 @@
         ]
       },
       "summary": {
-        "zh": "用同一个解析滑块解释凸松弛的抬离和固定正则化的慢滑，定位接触定律与求解误差各自的证据。",
-        "en": "Use a single analytical block to explain lift-off and creep, and identify the evidence for contact-law effects and solver error."
+        "zh": "拿同一个解析滑块，拆解凸松弛为什么会把方块顶离桌面、固定正则化为什么会带来慢滑，把接触模型问题和求解误差分开。",
+        "en": "Uses one analytical sliding block to separate lift-off from convex relaxation and slow creep from fixed regularization, telling contact-model artifacts apart from solver error."
       },
       "relations": [
         {
@@ -622,8 +622,8 @@
         ]
       },
       "summary": {
-        "zh": "Sim-to-Real Gap 不是单一误差或引擎排名，而是一条从任务、参数、动力学和观测一直延伸到真机验证的证据链。",
-        "en": "The Sim-to-Real Gap is not a single error or engine ranking; it is an evidence chain from task and parameters through dynamics and observation to hardware validation."
+        "zh": "把仿真与真机的落差拆成七层：任务定义、参数送达、动力学与接触、观测、评分到真机验证，逐层找故障源头。",
+        "en": "Breaks the sim-to-real gap into seven checkable layers—from task setup, parameter delivery, dynamics, and observations to scoring and hardware—so failures can be traced to where they start."
       },
       "body": {
         "zh": "这篇研究总论把现有实验重新组织为七层判断，并明确没有真机数据时能够证明什么、不能证明什么。",
@@ -751,8 +751,8 @@
         ]
       },
       "summary": {
-        "zh": "区分原任务成功、观测刷新、接触诊断和数值敏感性。",
-        "en": "Separate native task success, observation refresh, contact diagnostics and numerical sensitivity."
+        "zh": "拆开看 LIBERO 的原生任务得分、首步观测滞后、接触诊断和步长敏感性，分清改了什么才真的有效。",
+        "en": "Separates raw LIBERO task scores from stale initial observations, contact diagnostics, and timestep sensitivity."
       },
       "relations": [
         {
@@ -1564,8 +1564,8 @@
         ]
       },
       "summary": {
-        "zh": "分别验收形变、下垂、穿透、残余运动和成本，不把它们混成一个引擎分数。",
-        "en": "Score deformation, sag, penetration, residual motion and cost separately instead of collapsing them into one engine score."
+        "zh": "同一块布跑完七套引擎配置，把形状、下垂、穿模、残余晃动和耗时分开记账，不揉成一个总分。",
+        "en": "Runs the same cloth tasks across seven engine profiles and grades shape, sag, penetration, residual motion, and runtime separately."
       },
       "relations": [
         {
