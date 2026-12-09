@@ -325,20 +325,20 @@ body[data-reader-page^="concepts/"] {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: 1px 6px;
+  padding: 2px 6px;
   border: 1px solid var(--rule, #dcded4);
-  border-radius: 2px;
-  font: 600 10.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  border-radius: 3px;
+  font: 500 11px/1.25 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   letter-spacing: .01em;
-  vertical-align: 1px;
+  vertical-align: middle;
   white-space: nowrap;
   text-decoration: none;
 }
 
 .decision-badge.is-tone-action {
-  border-color: #9aab8e;
+  border-color: #a8b79d;
   color: var(--accent, #4f664c);
-  background: rgba(79, 102, 76, .06);
+  background: rgba(79, 102, 76, .05);
 }
 
 .decision-badge.is-tone-watch {
@@ -348,28 +348,47 @@ body[data-reader-page^="concepts/"] {
 }
 
 .decision-badge.is-tone-reject {
-  border-color: #c89f96;
+  border-color: #cfa9a0;
   color: #8c4a3c;
   background: rgba(140, 74, 60, .05);
 }
 
 .decision-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  margin: 14px 0 22px;
-  padding: 12px 0;
-  border-top: 1px solid var(--rule, #dcded4);
-  border-bottom: 1px solid var(--rule, #dcded4);
-  color: var(--muted, #60675a);
-  font-size: 12.5px;
-  line-height: 1.5;
+  display: grid;
+  gap: 7px;
+  margin: 18px 0 28px;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--rule, #dcded4);
 }
 
-.decision-legend-item {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
+.decision-legend-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.decision-legend .decision-legend-row dt,
+.decision-legend .decision-legend-row dd {
+  margin: 0;
+  padding: 0;
+}
+
+.decision-legend .decision-legend-row dt {
+  justify-self: start;
+  font-weight: normal;
+  line-height: 1;
+}
+
+.decision-legend .decision-legend-row dd {
+  color: var(--muted, #60675a);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+li > p > .decision-badge,
+li > .decision-badge {
+  margin: 0 3px 0 6px;
 }
 
 .concept-dialog {

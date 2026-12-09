@@ -485,15 +485,15 @@ def render_decision_badge(decision, language):
 
 
 def render_decision_legend(language):
-    items = "".join(
-        '<span class="decision-legend-item">'
-        f'{render_decision_badge(decision, language)}'
-        f'<span>{html.escape(meta[language])}</span>'
-        "</span>"
+    rows = "".join(
+        '<div class="decision-legend-row">'
+        f'<dt>{render_decision_badge(decision, language)}</dt>'
+        f'<dd>{html.escape(meta[language])}</dd>'
+        "</div>"
         for decision, meta in DISTILLATION_DECISIONS.items()
     )
     aria = "蒸馏决策说明" if language == "zh" else "Distillation decision states"
-    return f'<div class="decision-legend" role="note" aria-label="{aria}">{items}</div>'
+    return f'<dl class="decision-legend" aria-label="{aria}">{rows}</dl>'
 
 
 def distillation_markdown(groups, language):
