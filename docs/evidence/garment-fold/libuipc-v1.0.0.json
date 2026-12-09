@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "protocol": "assisted-single-panel-tshirt-half-fold-v1",
+  "checked_at": "2026-12-09",
+  "prior_cohort": "docs/evidence/garment-fold/expanded.json",
+  "upstream": {
+    "repository": "https://github.com/spiriMirror/libuipc",
+    "branch": "main",
+    "commit": "788cbecde93c0abfccb8ebc59df0f3a3f3e6dce6",
+    "declared_version": "1.0.0",
+    "api_migration": "None required for geometry/constitution/force API; garment_fold_uipc.py relaxed its pyuipc==0.0.30 version check to accept 1.0.x."
+  },
+  "build_toolchain": {
+    "python": "3.11.18",
+    "cmake": "3.29.6",
+    "cuda_nvcc": "12.8.93",
+    "cxx_compiler": "x86_64-conda-linux-gnu-c++ 14.4.0",
+    "cuda_architectures": "89",
+    "gpu": "NVIDIA GeForce RTX 4090 (sm_89, driver 580.178.04)",
+    "vcpkg_tag": "2025.7.25",
+    "pyuipc_binary_sha256": "1200bd778c729bf18b4b3c7c8bd3a62f26f491cfc94a51c003f19b43dbd2436f",
+    "cuda_backend_binary_sha256": "aa49aebc53a770422bff4a9a9cb8fe757453a66e02398a8644c254ce2d0939ff"
+  },
+  "execution_source_sha256": {
+    "src/dexlab/garment_fold.py": "6dc7cc1d32e7fbaec38b4f66296fa74280035642446315b77a1ef3f854943ac3",
+    "src/dexlab/garment_fold_uipc.py": "203b2ea0684b44335a44351d67c4d51cd560e04bd9c208384caba2670872160d"
+  },
+  "before_release_fold_vs_no_release_max_difference": {
+    "max_position_m": 0.059452718751111265,
+    "max_velocity_m_s": 1.5401666230064937,
+    "max_assist_n": 0.06644861354156706,
+    "first_position_over_1mm_s": 2.23
+  },
+  "native_solver_warning": "Contact default kappa 10000000 is clamped to [223977179712.4978] (valid range: [223977179712.4978, 22397717971249.78])",
+  "runs": {
+    "fold": {
+      "native": {
+        "engine": "libuipc",
+        "version": "1.0.0",
+        "solver": "IPC",
+        "device": "cuda",
+        "precision": "float64",
+        "cloth": "Baraff-Witkin membrane and discrete shell bending",
+        "density_kg_m3": 360.0,
+        "thickness_m": 0.0005,
+        "nominal_garment_mass_kg": 0.029484,
+        "young_pa": 20000.0,
+        "shear_young_pa": 500.0,
+        "friction": 0.5,
+        "contact_stiffness_pa": 10000000.0,
+        "contact_activation_distance_m": 0.0015,
+        "table_center_m": [
+          0.0,
+          0.0,
+          0.7325
+        ],
+        "table_half_size_m": [
+          0.8,
+          0.45,
+          0.0175
+        ],
+        "actuation": "native FEM external vertex force and separate per-interval activation mask"
+      },
+      "observations": 4501,
+      "raw_record_sha256": "a56641769a0750378ba6fbfceb7aa6c7e054efb58c020d3bfa45774542554ae0",
+      "wall_s": 6.969333939000535,
+      "completed": true,
+      "score": {
+        "case": "fold",
+        "checks": {
+          "lift": true,
+          "carry": true,
+          "release": true,
+          "align": false,
+          "settle": true,
+          "table": true,
+          "surface": true
+        },
+        "passed": false,
+        "events": {
+          "first_hem_lift_s": 0.869,
+          "first_hem_over_chest_s": 2.051,
+          "first_table_depth_violation_s": null,
+          "first_sampled_surface_violation_s": null
+        },
+        "metrics": {
+          "maximum_hem_clearance_m": 0.23676951051303485,
+          "minimum_hem_forward_coordinate_at_release_m": 0.2398039352238287,
+          "post_release_max_assist_n": 0.0,
+          "final_window_max_pair_rms_error_m": 0.052169838195233215,
+          "final_window_min_folded_mass_fraction": 0.9999999999999998,
+          "final_window_max_mass_weighted_rms_speed_m_s": 0.0022264917293726328,
+          "final_window_max_height_m": 0.03550956542486694,
+          "max_table_penetration_m": 0.0,
+          "maximum_sampled_crossing_pairs": 0,
+          "maximum_sampled_degenerate_triangles": 0
+        }
+      },
+      "diagnostic_states": {
+        "release_step_pair_rms_error_m": 0.05076293786446639,
+        "final_step_pair_rms_error_m": 0.0521698381952332
+      }
+    },
+    "no-drive": {
+      "native": {
+        "engine": "libuipc",
+        "version": "1.0.0",
+        "solver": "IPC",
+        "device": "cuda",
+        "precision": "float64",
+        "cloth": "Baraff-Witkin membrane and discrete shell bending",
+        "density_kg_m3": 360.0,
+        "thickness_m": 0.0005,
+        "nominal_garment_mass_kg": 0.029484,
+        "young_pa": 20000.0,
+        "shear_young_pa": 500.0,
+        "friction": 0.5,
+        "contact_stiffness_pa": 10000000.0,
+        "contact_activation_distance_m": 0.0015,
+        "table_center_m": [
+          0.0,
+          0.0,
+          0.7325
+        ],
+        "table_half_size_m": [
+          0.8,
+          0.45,
+          0.0175
+        ],
+        "actuation": "native FEM external vertex force and separate per-interval activation mask"
+      },
+      "observations": 4501,
+      "raw_record_sha256": "93c9a2288a4ed327a48bafed0bf5722a9db4fa4b2d182acd5256a06737a233ec",
+      "wall_s": 4.152268185000139,
+      "completed": true,
+      "score": {
+        "case": "no-drive",
+        "checks": {
+          "lift": false,
+          "carry": false,
+          "release": true,
+          "align": false,
+          "settle": true,
+          "table": true,
+          "surface": true
+        },
+        "passed": false,
+        "events": {
+          "first_hem_lift_s": null,
+          "first_hem_over_chest_s": null,
+          "first_table_depth_violation_s": null,
+          "first_sampled_surface_violation_s": null
+        },
+        "metrics": {
+          "maximum_hem_clearance_m": 0.0017462392855739362,
+          "minimum_hem_forward_coordinate_at_release_m": -0.24000000947735212,
+          "post_release_max_assist_n": 0.0,
+          "final_window_max_pair_rms_error_m": 0.30989321212346194,
+          "final_window_min_folded_mass_fraction": 0.0,
+          "final_window_max_mass_weighted_rms_speed_m_s": 2.5717228988645908e-09,
+          "final_window_max_height_m": 0.0017476308478018288,
+          "max_table_penetration_m": 0.0,
+          "maximum_sampled_crossing_pairs": 0,
+          "maximum_sampled_degenerate_triangles": 0
+        }
+      },
+      "diagnostic_states": {
+        "release_step_pair_rms_error_m": 0.3098932121226718,
+        "final_step_pair_rms_error_m": 0.30989321212346194
+      }
+    },
+    "no-release": {
+      "native": {
+        "engine": "libuipc",
+        "version": "1.0.0",
+        "solver": "IPC",
+        "device": "cuda",
+        "precision": "float64",
+        "cloth": "Baraff-Witkin membrane and discrete shell bending",
+        "density_kg_m3": 360.0,
+        "thickness_m": 0.0005,
+        "nominal_garment_mass_kg": 0.029484,
+        "young_pa": 20000.0,
+        "shear_young_pa": 500.0,
+        "friction": 0.5,
+        "contact_stiffness_pa": 10000000.0,
+        "contact_activation_distance_m": 0.0015,
+        "table_center_m": [
+          0.0,
+          0.0,
+          0.7325
+        ],
+        "table_half_size_m": [
+          0.8,
+          0.45,
+          0.0175
+        ],
+        "actuation": "native FEM external vertex force and separate per-interval activation mask"
+      },
+      "observations": 4501,
+      "raw_record_sha256": "1f804955ea889b1d698d411c82f04d770e03de5633130db04fc2390ba52b7f20",
+      "wall_s": 7.128413374000047,
+      "completed": true,
+      "score": {
+        "case": "no-release",
+        "checks": {
+          "lift": true,
+          "carry": true,
+          "release": false,
+          "align": false,
+          "settle": false,
+          "table": true,
+          "surface": true
+        },
+        "passed": false,
+        "events": {
+          "first_hem_lift_s": 0.869,
+          "first_hem_over_chest_s": 2.051,
+          "first_table_depth_violation_s": null,
+          "first_sampled_surface_violation_s": null
+        },
+        "metrics": {
+          "maximum_hem_clearance_m": 0.23676950837315924,
+          "minimum_hem_forward_coordinate_at_release_m": 0.2409790763797525,
+          "post_release_max_assist_n": 0.03649048321261367,
+          "final_window_max_pair_rms_error_m": 0.052722727765286026,
+          "final_window_min_folded_mass_fraction": 0.9999999999999998,
+          "final_window_max_mass_weighted_rms_speed_m_s": 0.02385880578389501,
+          "final_window_max_height_m": 0.053255725679570154,
+          "max_table_penetration_m": 0.0,
+          "maximum_sampled_crossing_pairs": 0,
+          "maximum_sampled_degenerate_triangles": 0
+        }
+      },
+      "diagnostic_states": {
+        "release_step_pair_rms_error_m": 0.05246901464985058,
+        "final_step_pair_rms_error_m": 0.05271281455746091
+      }
+    }
+  }
+}

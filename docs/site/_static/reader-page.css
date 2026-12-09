@@ -967,6 +967,24 @@ body[data-reader-page="garment-fold"] .solver-card p strong {
   font-weight: 650;
 }
 
+body[data-reader-page="garment-fold"] .solver-card video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 960 / 600;
+  margin: 12px 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+body[data-reader-page="garment-fold"] .solver-card .replay-meta {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted, #5c665f);
+}
+
 body[data-reader-page="garment-fold"] .verdict {
   flex: 0 0 auto;
   font-size: 11px;

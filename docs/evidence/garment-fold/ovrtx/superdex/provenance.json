@@ -1,0 +1,412 @@
+{
+  "renderer": "OVRTX 0.4.1.364340",
+  "mode": "PathTracing",
+  "physics_steps": 0,
+  "interpolated_frames": 0,
+  "source_engine": "SuperDex 1.0.1",
+  "source_completed": false,
+  "source_observations": 2987,
+  "source_failure": {
+    "step": 2986,
+    "error": "SuperDex shell nonlinear solver diverged",
+    "rejected_assist_n": [
+      [
+        -0.3382726900232852,
+        -0.027913539489036982,
+        -0.5543396264904795
+      ],
+      [
+        0.1853870262052773,
+        0.2763886829637299,
+        -0.5583376634657011
+      ],
+      [
+        0.0006983797655369939,
+        -4.73887976608911e-05,
+        0.001607120484482527
+      ],
+      [
+        -0.00039790167466846604,
+        -0.00035757552903728507,
+        0.0016002888444548447
+      ]
+    ]
+  },
+  "source_record_sha256": "8dafc786427af71885976cf351c90e08a4871b80b72e6e6d927d8d8d043def28",
+  "scene_sha256": "5944c9b0099b3b3f65763e11036bc1034480165a8f76de88506fa80ff3131df5",
+  "original_table_sha256": "ac2007bbef473a6d69e653afc17581ca3ee2e90c820d6bb66b168d6508e70c66",
+  "appearance": "Tailored round-neck display mesh bound to the recorded triangles, with decorative seams and sub-2 mm surface relief.",
+  "display": {
+    "display_vertices": 7077,
+    "display_triangles": 12224,
+    "max_surface_relief_m": 0.0014035170805477438,
+    "minimum_barycentric_weight": -9.244369915985835e-16,
+    "display_attachment_sha256": "d912f6b2d47f37203a85df407f0715cd1013f2dcaf5766d5dc25980d8fa22f5a",
+    "usd_float32_export_max_error_m": 2.9802312728754998e-08
+  },
+  "display_source_sha256": "47701e13aaa9eb9ec9799c224380c0dc8efa067c1f75440573eae6032eddb318",
+  "table_texture_sha256": "460dd08d240f4a1f02982415048c3c5c200f385db212da18dc7e2df68bf4d0be",
+  "table_texture_source": "https://polyhaven.com/a/wood_table_001",
+  "render_script_sha256": "effbed3f43f308b70c741eec9653a2e0e4127ddad9ddd6ce4be7a37db6024fe2",
+  "usd_sha256": "9dd9c978a18901e822ea09ce5b2b6deb974380d22f5b3b1105b7432ec4915253",
+  "size_px": [
+    960,
+    600
+  ],
+  "fps": 20,
+  "samples_per_pixel": 64,
+  "passes_per_frame": 2,
+  "frames": [
+    {
+      "frame": 0,
+      "sample": 0,
+      "time_s": 0.0
+    },
+    {
+      "frame": 1,
+      "sample": 50,
+      "time_s": 0.05
+    },
+    {
+      "frame": 2,
+      "sample": 100,
+      "time_s": 0.1
+    },
+    {
+      "frame": 3,
+      "sample": 150,
+      "time_s": 0.15
+    },
+    {
+      "frame": 4,
+      "sample": 200,
+      "time_s": 0.2
+    },
+    {
+      "frame": 5,
+      "sample": 250,
+      "time_s": 0.25
+    },
+    {
+      "frame": 6,
+      "sample": 300,
+      "time_s": 0.3
+    },
+    {
+      "frame": 7,
+      "sample": 350,
+      "time_s": 0.35000000000000003
+    },
+    {
+      "frame": 8,
+      "sample": 400,
+      "time_s": 0.4
+    },
+    {
+      "frame": 9,
+      "sample": 450,
+      "time_s": 0.45
+    },
+    {
+      "frame": 10,
+      "sample": 500,
+      "time_s": 0.5
+    },
+    {
+      "frame": 11,
+      "sample": 550,
+      "time_s": 0.55
+    },
+    {
+      "frame": 12,
+      "sample": 600,
+      "time_s": 0.6
+    },
+    {
+      "frame": 13,
+      "sample": 650,
+      "time_s": 0.65
+    },
+    {
+      "frame": 14,
+      "sample": 700,
+      "time_s": 0.7000000000000001
+    },
+    {
+      "frame": 15,
+      "sample": 750,
+      "time_s": 0.75
+    },
+    {
+      "frame": 16,
+      "sample": 800,
+      "time_s": 0.8
+    },
+    {
+      "frame": 17,
+      "sample": 850,
+      "time_s": 0.85
+    },
+    {
+      "frame": 18,
+      "sample": 900,
+      "time_s": 0.9
+    },
+    {
+      "frame": 19,
+      "sample": 950,
+      "time_s": 0.9500000000000001
+    },
+    {
+      "frame": 20,
+      "sample": 1000,
+      "time_s": 1.0
+    },
+    {
+      "frame": 21,
+      "sample": 1050,
+      "time_s": 1.05
+    },
+    {
+      "frame": 22,
+      "sample": 1100,
+      "time_s": 1.1
+    },
+    {
+      "frame": 23,
+      "sample": 1150,
+      "time_s": 1.1500000000000001
+    },
+    {
+      "frame": 24,
+      "sample": 1200,
+      "time_s": 1.2
+    },
+    {
+      "frame": 25,
+      "sample": 1250,
+      "time_s": 1.25
+    },
+    {
+      "frame": 26,
+      "sample": 1300,
+      "time_s": 1.3
+    },
+    {
+      "frame": 27,
+      "sample": 1350,
+      "time_s": 1.35
+    },
+    {
+      "frame": 28,
+      "sample": 1400,
+      "time_s": 1.4000000000000001
+    },
+    {
+      "frame": 29,
+      "sample": 1450,
+      "time_s": 1.45
+    },
+    {
+      "frame": 30,
+      "sample": 1500,
+      "time_s": 1.5
+    },
+    {
+      "frame": 31,
+      "sample": 1550,
+      "time_s": 1.55
+    },
+    {
+      "frame": 32,
+      "sample": 1600,
+      "time_s": 1.6
+    },
+    {
+      "frame": 33,
+      "sample": 1650,
+      "time_s": 1.6500000000000001
+    },
+    {
+      "frame": 34,
+      "sample": 1700,
+      "time_s": 1.7
+    },
+    {
+      "frame": 35,
+      "sample": 1750,
+      "time_s": 1.75
+    },
+    {
+      "frame": 36,
+      "sample": 1800,
+      "time_s": 1.8
+    },
+    {
+      "frame": 37,
+      "sample": 1850,
+      "time_s": 1.85
+    },
+    {
+      "frame": 38,
+      "sample": 1900,
+      "time_s": 1.9000000000000001
+    },
+    {
+      "frame": 39,
+      "sample": 1950,
+      "time_s": 1.95
+    },
+    {
+      "frame": 40,
+      "sample": 2000,
+      "time_s": 2.0
+    },
+    {
+      "frame": 41,
+      "sample": 2050,
+      "time_s": 2.05
+    },
+    {
+      "frame": 42,
+      "sample": 2100,
+      "time_s": 2.1
+    },
+    {
+      "frame": 43,
+      "sample": 2150,
+      "time_s": 2.15
+    },
+    {
+      "frame": 44,
+      "sample": 2200,
+      "time_s": 2.2
+    },
+    {
+      "frame": 45,
+      "sample": 2250,
+      "time_s": 2.25
+    },
+    {
+      "frame": 46,
+      "sample": 2300,
+      "time_s": 2.3000000000000003
+    },
+    {
+      "frame": 47,
+      "sample": 2350,
+      "time_s": 2.35
+    },
+    {
+      "frame": 48,
+      "sample": 2400,
+      "time_s": 2.4
+    },
+    {
+      "frame": 49,
+      "sample": 2450,
+      "time_s": 2.45
+    },
+    {
+      "frame": 50,
+      "sample": 2500,
+      "time_s": 2.5
+    },
+    {
+      "frame": 51,
+      "sample": 2550,
+      "time_s": 2.5500000000000003
+    },
+    {
+      "frame": 52,
+      "sample": 2600,
+      "time_s": 2.6
+    },
+    {
+      "frame": 53,
+      "sample": 2650,
+      "time_s": 2.65
+    },
+    {
+      "frame": 54,
+      "sample": 2700,
+      "time_s": 2.7
+    },
+    {
+      "frame": 55,
+      "sample": 2750,
+      "time_s": 2.75
+    },
+    {
+      "frame": 56,
+      "sample": 2800,
+      "time_s": 2.8000000000000003
+    },
+    {
+      "frame": 57,
+      "sample": 2850,
+      "time_s": 2.85
+    },
+    {
+      "frame": 58,
+      "sample": 2900,
+      "time_s": 2.9
+    },
+    {
+      "frame": 59,
+      "sample": 2950,
+      "time_s": 2.95
+    },
+    {
+      "frame": 60,
+      "sample": 2986,
+      "time_s": 2.986
+    }
+  ],
+  "preview": false,
+  "poster": {
+    "frame": 24,
+    "sample": 1200,
+    "time_s": 1.2
+  },
+  "gif_source_frames": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60
+  ],
+  "renderer_point_readback_max_error_m": 0.0,
+  "renderer_camera_readback_max_error": 0.0,
+  "media_sha256": {
+    "poster.webp": "88680925613085de01591ec031d0cffd0c51724b08c5c9c5bceebee789f82028",
+    "replay.gif": "d02e6672c4cec9e99db15256bfd33d9c10f982c06dd2a48a1143e958841357c9",
+    "replay.mp4": "5974fc89fc7dbae1c7f8226f86aa0f6691457ebd2dc4314a4f78c21d846c9588"
+  }
+}

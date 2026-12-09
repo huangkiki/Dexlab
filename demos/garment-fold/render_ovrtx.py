@@ -25,6 +25,15 @@ FPS = 20
 WIDTH, HEIGHT = 960, 600
 SAMPLES, PASSES = 64, 2
 POSTER_FRAME = 24
+ENGINE_LABELS = {
+    "mujoco": "MuJoCo",
+    "newton": "Newton Physics",
+    "superdex": "SuperDex",
+    "sofa": "SOFA",
+    "libuipc": "libuipc",
+    "bullet": "Bullet",
+    "raisim": "RaiSim",
+}
 CAMERA = "/World/StudioCamera"
 NATIVE_GARMENT = "/World/TShirt"
 GARMENT = "/World/GarmentDisplay"
@@ -127,7 +136,6 @@ def export_stage(output, positions, indices):
 
 
 def read_frames(path, frames, output, preview):
-    import imageio.v2 as imageio
     import ovrtx
     from pxr import Usd, UsdGeom
 
@@ -138,42 +146,52 @@ def read_frames(path, frames, output, preview):
     renderer = ovrtx.Renderer(ovrtx.RendererConfig(
         log_level="error", log_file_path=str(output / "renderer.log"), active_cuda_gpus="0",
     ))
+    writer = subprocess.Popen(
+        [
+            "ffmpeg", "-hide_banner", "-loglevel", "error", "-y",
+            "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{WIDTH}x{HEIGHT}",
+            "-r", str(FPS), "-i", "-", "-an", "-c:v", "libx264", "-crf", "17",
+            "-threads", "1", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+            str(output / "replay.mp4"),
+        ],
+        stdin=subprocess.PIPE,
+    )
     try:
         renderer.open_usd(str(path))
-        with imageio.get_writer(output / "replay.mp4", fps=FPS, codec="libx264",
-                               macro_block_size=1, pixelformat="yuv420p",
-                               ffmpeg_params=["-crf", "17", "-threads", "1", "-movflags", "+faststart"]) as writer:
-            for row in frames:
-                frame = row["frame"]
-                renderer.update_from_usd_time(frame / FPS)
-                renderer.reset()
-                for _ in range(PASSES):
-                    products = renderer.step(render_products={PRODUCT}, delta_time=1 / FPS)
-                readback = renderer.read_array_attribute("points", [GARMENT])
-                vertices = np.from_dlpack(readback[GARMENT])
-                vertex_error = max(vertex_error, float(np.max(abs(vertices - np.asarray(mesh.GetPointsAttr().Get(frame))))))
-                actual_camera = np.from_dlpack(renderer.read_attribute("omni:xform", [CAMERA])).reshape(4, 4)
-                camera_error = max(camera_error, float(np.max(abs(actual_camera - expected_camera))))
-                if vertex_error > 1e-7 or camera_error > 3e-6:
-                    raise ValueError(f"Renderer sample differs from USD at frame {frame}")
-                del vertices, actual_camera, readback
-                product = products[PRODUCT]
-                mapped = product.frames[-1].render_vars["LdrColor"].map(device=ovrtx.Device.CPU)
-                view = np.from_dlpack(mapped)
-                rgb = view[:, :, :3].copy()
-                del view
-                mapped.unmap()
-                del mapped, products, product
-                writer.append_data(rgb)
-                image = Image.fromarray(rgb)
-                if preview or frame in (0, POSTER_FRAME, len(frames) - 1):
-                    image.save(output / f"frame-{frame:03}.png")
-                if not preview and frame == POSTER_FRAME:
-                    image.save(output / "poster.webp", quality=91)
-                if frame % 20 == 0:
-                    print(f"Rendered frame {frame + 1} / {len(frames)}", flush=True)
+        for row in frames:
+            frame = row["frame"]
+            renderer.update_from_usd_time(frame / FPS)
+            renderer.reset()
+            for _ in range(PASSES):
+                products = renderer.step(render_products={PRODUCT}, delta_time=1 / FPS)
+            readback = renderer.read_array_attribute("points", [GARMENT])
+            vertices = np.from_dlpack(readback[GARMENT])
+            vertex_error = max(vertex_error, float(np.max(abs(vertices - np.asarray(mesh.GetPointsAttr().Get(frame))))))
+            actual_camera = np.from_dlpack(renderer.read_attribute("omni:xform", [CAMERA])).reshape(4, 4)
+            camera_error = max(camera_error, float(np.max(abs(actual_camera - expected_camera))))
+            if vertex_error > 1e-7 or camera_error > 3e-6:
+                raise ValueError(f"Renderer sample differs from USD at frame {frame}")
+            del vertices, actual_camera, readback
+            product = products[PRODUCT]
+            mapped = product.frames[-1].render_vars["LdrColor"].map(device=ovrtx.Device.CPU)
+            view = np.from_dlpack(mapped)
+            rgb = view[:, :, :3].copy()
+            del view
+            mapped.unmap()
+            del mapped, products, product
+            writer.stdin.write(np.ascontiguousarray(rgb).tobytes())
+            image = Image.fromarray(rgb)
+            if preview or frame in (0, POSTER_FRAME, len(frames) - 1):
+                image.save(output / f"frame-{frame:03}.png")
+            if not preview and frame == POSTER_FRAME:
+                image.save(output / "poster.webp", quality=91)
+            if frame % 20 == 0:
+                print(f"Rendered frame {frame + 1} / {len(frames)}", flush=True)
     finally:
         renderer.destroy()
+        writer.stdin.close()
+        if writer.wait() != 0:
+            raise RuntimeError("FFmpeg failed to encode the replay video")
 
     return vertex_error, camera_error
 
@@ -196,14 +214,18 @@ def render(record_dir, output, preview=False):
     appearance_code = Path(__file__).with_name("display_garment.py")
     sources = {path: digest(path) for path in (record, SCENE, TABLE, TABLE_TEXTURE, appearance_code)}
     source_hash = sources[record]
-    if (source_hash != native["record_sha256"] or native.get("failure")
-            or (native["engine"]["engine"], native["engine"]["version"], native["case"])
-            != ("mujoco", "4.0.1", "fold")):
-        raise ValueError("Expected the complete, hash-checked MuJoCo 4.0.1 fold")
+    engine = native["engine"]["engine"]
+    engine_version = native["engine"]["version"]
+    if source_hash != native["record_sha256"] or native["case"] != "fold":
+        raise ValueError("Expected a hash-checked garment-fold recording")
+    if engine not in ENGINE_LABELS:
+        raise ValueError(f"Unsupported garment-fold engine: {engine}")
     with np.load(record, allow_pickle=False) as data:
         positions, times = data["positions"], data["time_s"]
-    if (positions.shape != (4501, 217, 3) or times.shape != (4501,) or not np.isfinite(positions).all()
-            or not np.allclose(times, np.arange(4501) / 1000, rtol=0, atol=1e-9)):
+    count = len(times)
+    if (positions.ndim != 3 or positions.shape[1:] != (217, 3) or positions.shape[0] != count
+            or count < 2 or not np.isfinite(positions).all()
+            or not np.allclose(times, np.arange(count) / 1000, rtol=0, atol=1e-9)):
         raise ValueError("Invalid garment position or timestamp record")
     indices = sample_indices(times, FPS)
     if preview:
@@ -220,7 +242,11 @@ def render(record_dir, output, preview=False):
     receipt = {
         "renderer": "OVRTX " + importlib.metadata.version("ovrtx"),
         "mode": "PathTracing", "physics_steps": 0, "interpolated_frames": 0,
-        "source_engine": "MuJoCo 4.0.1", "source_record_sha256": source_hash,
+        "source_engine": f"{ENGINE_LABELS[engine]} {engine_version}",
+        "source_completed": bool(native.get("completed", not native.get("failure"))),
+        "source_observations": count,
+        "source_failure": native.get("failure"),
+        "source_record_sha256": source_hash,
         "scene_sha256": sources[SCENE], "original_table_sha256": sources[TABLE],
         "appearance": "Tailored round-neck display mesh bound to the recorded triangles, with decorative seams and sub-2 mm surface relief.",
         "display": display_proof,

@@ -1,6 +1,6 @@
 """Run the shared garment experiment with libuipc's native FEM vertex loads."""
 
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 
 import numpy as np
 
@@ -8,6 +8,7 @@ import numpy as np
 class LibuipcGarment:
     def __init__(self, case, dt, *, workdir):
         import trimesh
+        import uipc
         from uipc import Engine, Logger, Scene, World, builtin, view
         from uipc.constitution import (
             AffineBodyConstitution, DiscreteShellBending, ElasticModuli2D,
@@ -16,9 +17,16 @@ class LibuipcGarment:
         from uipc.core import FiniteElementStateAccessorFeature
         from uipc.geometry import label_surface, trimesh as uipc_mesh
 
-        package = version("pyuipc")
-        if package != "0.0.30":
-            raise ValueError("The fold uses pyuipc 0.0.30 with the upstream zero-force buffer fix")
+        package = getattr(uipc, "__version__", None)
+        if not package:
+            try:
+                package = version("pyuipc")
+            except PackageNotFoundError:
+                package = ""
+        if package != "0.0.30" and not str(package).startswith("1.0."):
+            raise ValueError(
+                "The fold uses pyuipc 0.0.30 or libuipc 1.0.x with the upstream zero-force buffer fix"
+            )
         Logger.set_level(Logger.Level.Warn)
         workdir.mkdir()
         self.engine = Engine("cuda", str(workdir))

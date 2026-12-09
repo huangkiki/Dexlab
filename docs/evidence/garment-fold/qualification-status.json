@@ -37,12 +37,15 @@
     },
     "libuipc": {
       "source_version": "1.0.0",
+      "source_commit": "788cbecde93c0abfccb8ebc59df0f3a3f3e6dce6",
       "package_version": "0.0.30",
-      "status": "blocked_source_toolchain",
+      "status": "qualified_source_cohort",
       "issue": 451,
-      "source": "https://github.com/spiriMirror/libuipc/blob/main/CMakeLists.txt",
-      "evidence": "Source v1.0.0 is declared, but latest GitHub Release and PyPI pyuipc remain 0.0.30. The host has CMake 3.22.1, CUDA 12.1.66 and no vcpkg, below the documented source-build prerequisites.",
-      "recovery": "An official v1.0.0 wheel or a host with CMake >=3.26, CUDA >=12.4 and vcpkg."
+      "source": "https://github.com/spiriMirror/libuipc/commit/788cbecde93c0abfccb8ebc59df0f3a3f3e6dce6",
+      "ledger": "docs/evidence/garment-fold/libuipc-v1.0.0.json",
+      "replay": "docs/evidence/garment-fold/ovrtx/libuipc-1.0.0/replay.mp4",
+      "evidence": "Built libuipc v1.0.0 from official main (commit 788cbecd) with CMake 3.29.6, CUDA 12.8.93, GCC 14.4.0 (sm_89) and vcpkg 2025.7.25, and ran fold, no-drive and no-release under the frozen 217-vertex protocol. Positive fold reaches 52.17 mm final planar RMS (0.0 m table penetration, 0 sampled crossings) and fails the 45 mm alignment bound; initial contact kappa is still clamped to 223.98 GPa and fold vs no-release still diverges >1 mm at 2.230 s before release. The pyuipc==0.0.30 wheel cohort remains preserved in expanded.json.",
+      "recovery": "Qualified as a separate v1.0.0 source cohort; official v1.0.0 wheel distribution can be added later without overwriting either cohort."
     }
   }
 }
