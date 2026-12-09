@@ -132,3 +132,33 @@ class VisualEvidenceTests(unittest.TestCase):
             data["series"][1]["effective_parameters"],
         )
         self.assertEqual([s["verdict"] for s in data["series"]], ["fail", "pass"])
+
+    def test_readme_and_site_engine_tables_stay_in_sync(self):
+        import re
+        import sys
+        scripts_dir = str(ROOT / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from build_visual_research import ENGINE_MARKERS, update
+
+        update(ROOT, check_only=True)
+        start, end = ENGINE_MARKERS
+        for readme_name, site_rel in (
+            ("README.md", "docs/site/en/index.md"),
+            ("README.zh-CN.md", "docs/site/zh/index.md"),
+        ):
+            readme_block = (ROOT / readme_name).read_text().split(start)[1].split(end)[0]
+            site_block = (ROOT / site_rel).read_text().split(start)[1].split(end)[0]
+            site_engines = re.findall(r'<th scope="row">([^<]+?)\s*<small>([^<]+)</small></th>', site_block)
+            readme_engines = re.findall(r'^\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|', readme_block, re.M)[2:]
+            self.assertEqual(len(site_engines), 11)
+            self.assertEqual(
+                [(n.strip(), v.strip()) for n, v in readme_engines],
+                [(n.strip(), v.strip()) for n, v in site_engines],
+                f"{readme_name} engine list drifted from {site_rel}",
+            )
+            site_dates = sorted(set(re.findall(r'datetime="(\d{4}-\d{2}-\d{2})"', site_block)))
+            readme_dates = sorted(set(re.findall(r'\b\d{4}-\d{2}-\d{2}\b', readme_block)))
+            self.assertEqual(readme_dates, site_dates, f"{readme_name} dates drifted from {site_rel}")
+            for family in ("XPBD", "VBD", "PD", "IPC"):
+                self.assertIn(f"**{family}**", readme_block)

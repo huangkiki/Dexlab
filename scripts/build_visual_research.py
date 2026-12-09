@@ -445,90 +445,103 @@ def stable_engine_summary(report, language, *, website, root=ROOT):
     count = len(profiles)
     if count != 10:
         raise ValueError("Expected ten versions in the published incline retest")
-    versions = [(row["engine"], f'UE {row["version"]}' if row["engine"] == "Chaos" else row["version"])
-                for row in profiles]
     checked = report["results_updated_at"][:10]
-    cases = sum(len(row["cases"]) for row in profiles)
     zh = language == "zh"
-    heading = f"斜面复测 · {count} 个物理引擎" if zh else f"Incline retest · {count} physics engines"
-    coverage = (f"{cases} 个计分工况，{count} 个禁碰撞对照。结果更新于 {checked}。"
-                if zh else f"{cases} scored cases and {count} disabled-collision controls. Results updated on {checked}.")
-    ranking, details = ("查看排名", "查看逐例结果") if zh else ("See ranking", "See case results")
-    paths = ("visual-comparisons.html#incline-results", "incline-latest.html")
-    if website:
-        incline_by_engine = {}
-        for row in profiles:
-            name = row["engine"]
-            ver = f'UE {row["version"]}' if name == "Chaos" else row["version"]
-            norm_cases = [dict(c, timestep=c["timestep_s"]) for c in row["cases"]]
-            passed, _state, invalid = incline_case_cells(norm_cases, name)[-1]
-            prof = row.get("profile", "")
-            incline_by_engine[name] = (
-                ver,
-                f"{passed}/9" + ("†" if invalid else ""),
-                _incline_solver_tag(name, prof),
-                prof,
-            )
-        qual_path = root / "docs/evidence/garment-fold/qualification-status.json"
-        fold_updated = ""
-        if qual_path.exists():
-            fold_updated = json.loads(qual_path.read_text()).get("checked_at", "")[:10]
-        latest_updated = max(d for d in (checked, fold_updated) if d)
-        # Source-backed solver tags for garment-fold (pilot.json, expanded.json, libuipc-v1.0.0.json)
-        # and soft/deformable coverage (coverage.md, solver-taxonomy.json).
-        fold_solvers = {
-            "MuJoCo": ("Newton", "Newton · flex"),
-            "SuperDex": ("shell", "experimental-shell · NEWTON"),
-            "Newton Physics": ("VBD", "VBD · 10 iterations"),
-            "RaiSim": ("XPBD", "XPBD corotated membrane"),
-            "Bullet": ("SoftBody", "btSoftBody · SequentialImpulse"),
-            "SOFA": ("FEM", "corotational triangular FEM · implicit Euler"),
-            "libuipc": ("IPC", "IPC · Baraff-Witkin + discrete shell"),
-        }
-        soft_solvers = {
-            "MuJoCo": "flex",
-            "SuperDex": "shell",
-            "PhysX": "surface cloth",
-            "Genesis": "PBD",
-            "Newton Physics": "XPBD / VBD / Style3D",
-            "libuipc": "IPC",
-        }
-        # Multi-domain coverage matrix (non-ranked): prevents reading one rigid incline test as a universal score.
-        # Columns: (incline_9, garment_fold, grasp_or_contact, soft_or_cut)
-        domain_rows = [
-            ("MuJoCo", incline_by_engine["MuJoCo"], "pass", "tested", "tested"),
-            ("SuperDex", incline_by_engine["SuperDex"], "abort", "tested", "tested"),
-            ("PhysX", incline_by_engine["PhysX"], "none", "tested", "tested"),
-            ("Genesis", incline_by_engine["Genesis"], "none", "tested", "tested"),
-            ("Newton Physics", incline_by_engine["Newton Physics"], "bound", "tested", "tested"),
-            ("Drake", incline_by_engine["Drake"], "none", "tested", "none"),
-            ("RaiSim", incline_by_engine["RaiSim"], "bound", "none", "none"),
-            ("Chaos", incline_by_engine["Chaos"], "none", "tested", "none"),
-            ("Bullet", incline_by_engine["Bullet"], "bound", "none", "none"),
-            ("SOFA", incline_by_engine["SOFA"], "bound", "none", "none"),
-            ("libuipc", ("1.0.0", "—", "", ""), "bound", "none", "tested"),
+    incline_by_engine = {}
+    for row in profiles:
+        name = row["engine"]
+        ver = f'UE {row["version"]}' if name == "Chaos" else row["version"]
+        norm_cases = [dict(c, timestep=c["timestep_s"]) for c in row["cases"]]
+        passed, _state, invalid = incline_case_cells(norm_cases, name)[-1]
+        prof = row.get("profile", "")
+        incline_by_engine[name] = (
+            ver,
+            f"{passed}/9" + ("†" if invalid else ""),
+            _incline_solver_tag(name, prof),
+            prof,
+        )
+    qual_path = root / "docs/evidence/garment-fold/qualification-status.json"
+    fold_updated = ""
+    if qual_path.exists():
+        fold_updated = json.loads(qual_path.read_text()).get("checked_at", "")[:10]
+    latest_updated = max(d for d in (checked, fold_updated) if d)
+    # Source-backed solver tags for garment-fold (pilot.json, expanded.json, libuipc-v1.0.0.json)
+    # and soft/deformable coverage (coverage.md, solver-taxonomy.json).
+    fold_solvers = {
+        "MuJoCo": ("Newton", "Newton · flex"),
+        "SuperDex": ("shell", "experimental-shell · NEWTON"),
+        "Newton Physics": ("VBD", "VBD · 10 iterations"),
+        "RaiSim": ("XPBD", "XPBD corotated membrane"),
+        "Bullet": ("SoftBody", "btSoftBody · SequentialImpulse"),
+        "SOFA": ("FEM", "corotational triangular FEM · implicit Euler"),
+        "libuipc": ("IPC", "IPC · Baraff-Witkin + discrete shell"),
+    }
+    soft_solvers = {
+        "MuJoCo": "flex",
+        "SuperDex": "shell",
+        "PhysX": "surface cloth",
+        "Genesis": "PBD",
+        "Newton Physics": "XPBD / VBD / Style3D",
+        "libuipc": "IPC",
+    }
+    # Multi-domain coverage matrix (non-ranked): prevents reading one rigid incline test as a universal score.
+    # Columns: (incline_9, garment_fold, grasp_or_contact, soft_or_cut)
+    domain_rows = [
+        ("MuJoCo", incline_by_engine["MuJoCo"], "pass", "tested", "tested"),
+        ("SuperDex", incline_by_engine["SuperDex"], "abort", "tested", "tested"),
+        ("PhysX", incline_by_engine["PhysX"], "none", "tested", "tested"),
+        ("Genesis", incline_by_engine["Genesis"], "none", "tested", "tested"),
+        ("Newton Physics", incline_by_engine["Newton Physics"], "bound", "tested", "tested"),
+        ("Drake", incline_by_engine["Drake"], "none", "tested", "none"),
+        ("RaiSim", incline_by_engine["RaiSim"], "bound", "none", "none"),
+        ("Chaos", incline_by_engine["Chaos"], "none", "tested", "none"),
+        ("Bullet", incline_by_engine["Bullet"], "bound", "none", "none"),
+        ("SOFA", incline_by_engine["SOFA"], "bound", "none", "none"),
+        ("libuipc", ("1.0.0", "—", "", ""), "bound", "none", "tested"),
+    ]
+    fold_copy = {
+        "pass": ("1/1", "1/1", "is-pass"),
+        "bound": ("0/1", "0/1", "is-bound"),
+        "abort": ("中止", "Abort", "is-bound"),
+        "none": ("—", "—", "is-none"),
+    }
+    dot_copy = {
+        "tested": ("已测", "Tested", "is-tested"),
+        "none": ("—", "—", "is-none"),
+    }
+    matrix_heading = (
+        f"已测 {len(domain_rows)} 个引擎 · 多任务覆盖"
+        if zh else f"{len(domain_rows)} tested engines · multi-task coverage"
+    )
+    updated_label = f"更新于 {latest_updated}" if zh else f"Updated {latest_updated}"
+    headers = (
+        ("引擎", "斜面", "折衣", "接触", "软体")
+        if zh else
+        ("Engine", "Incline", "Fold", "Contact", "Soft")
+    )
+    if zh:
+        solver_route_items = [
+            ("XPBD", [("Newton 斜面 1/9†", "incline-latest.html"), ("接触 / 布料", "coverage.html"), ("RaiSim 折衣 0/1", "garment-fold.html#solver-raisim")]),
+            ("VBD", [("Newton 折衣 0/1", "garment-fold.html#solver-newton"), ("斜面 / 布料", "coverage.html"), ("柔性梁对照", "pd-soft-materials.html#pd-experiments")]),
+            ("PD", [("投影动力学 5 组柔性体对照（PD · PD-LBFGS · DiffPD）", "pd-soft-materials.html"), ("Newton Style3D", "coverage.html")]),
+            ("IPC", [("libuipc 1.0.0 折衣 0/1", "garment-fold.html#solver-libuipc-v1"), ("FEM 压痕与收敛", "libuipc-fem-convergence.html")]),
         ]
-        fold_copy = {
-            "pass": ("1/1", "1/1", "is-pass"),
-            "bound": ("0/1", "0/1", "is-bound"),
-            "abort": ("中止", "Abort", "is-bound"),
-            "none": ("—", "—", "is-none"),
-        }
-        dot_copy = {
-            "tested": ("已测", "Tested", "is-tested"),
-            "none": ("—", "—", "is-none"),
-        }
-        matrix_heading = (
-            "已测 11 个引擎 · 多任务覆盖" if zh else "11 tested engines · multi-task coverage"
-        )
-        updated_label = (
-            f"更新于 {latest_updated}" if zh else f"Updated {latest_updated}"
-        )
-        headers = (
-            ("引擎", "斜面", "折衣", "接触", "软体")
-            if zh else
-            ("Engine", "Incline", "Fold", "Contact", "Soft")
-        )
+        routes_aria = "主要求解器路线实测入口"
+    else:
+        solver_route_items = [
+            ("XPBD", [("Newton incline 1/9†", "incline-latest.html"), ("contact / cloth", "coverage.html"), ("RaiSim fold 0/1", "garment-fold.html#solver-raisim")]),
+            ("VBD", [("Newton fold 0/1", "garment-fold.html#solver-newton"), ("incline / cloth", "coverage.html"), ("beam comparison", "pd-soft-materials.html#pd-experiments")]),
+            ("PD", [("5 soft-material benchmarks (PD · PD-LBFGS · DiffPD)", "pd-soft-materials.html"), ("Newton Style3D", "coverage.html")]),
+            ("IPC", [("libuipc 1.0.0 fold 0/1", "garment-fold.html#solver-libuipc-v1"), ("FEM press & convergence", "libuipc-fem-convergence.html")]),
+        ]
+        routes_aria = "Measured solver-family routes"
+    footer_links = [
+        ("完整矩阵" if zh else "Full matrix", "coverage.html"),
+        ("求解器分层" if zh else "Solver taxonomy", "solver-taxonomy.html"),
+        ("斜面逐例" if zh else "Incline cases", "incline-latest.html"),
+        ("折衣实测" if zh else "Garment fold", "garment-fold.html"),
+    ]
+    if website:
         lines = [
             '  <aside class="home-engine-retest" aria-labelledby="home-engine-heading">',
             '    <div class="home-engine-head">',
@@ -575,30 +588,11 @@ def stable_engine_summary(report, language, *, website, root=ROOT):
             '      </tbody>',
             '    </table>',
         ])
-        if zh:
-            solver_routes = [
-                ("XPBD", '<a href="incline-latest.html">Newton 斜面 1/9†</a> · <a href="coverage.html">接触 / 布料</a> · <a href="garment-fold.html#solver-raisim">RaiSim 折衣 0/1</a>'),
-                ("VBD", '<a href="garment-fold.html#solver-newton">Newton 折衣 0/1</a> · <a href="coverage.html">斜面 / 布料</a> · <a href="pd-soft-materials.html#pd-experiments">柔性梁对照</a>'),
-                ("PD", '<a href="pd-soft-materials.html">投影动力学 5 组柔性体对照（PD · PD-LBFGS · DiffPD）</a> · <a href="coverage.html">Newton Style3D</a>'),
-                ("IPC", '<a href="garment-fold.html#solver-libuipc-v1">libuipc 1.0.0 折衣 0/1</a> · <a href="libuipc-fem-convergence.html">FEM 压痕与收敛</a>'),
-            ]
-            routes_aria = "主要求解器路线实测入口"
-        else:
-            solver_routes = [
-                ("XPBD", '<a href="incline-latest.html">Newton incline 1/9†</a> · <a href="coverage.html">contact / cloth</a> · <a href="garment-fold.html#solver-raisim">RaiSim fold 0/1</a>'),
-                ("VBD", '<a href="garment-fold.html#solver-newton">Newton fold 0/1</a> · <a href="coverage.html">incline / cloth</a> · <a href="pd-soft-materials.html#pd-experiments">beam comparison</a>'),
-                ("PD", '<a href="pd-soft-materials.html">5 soft-material benchmarks (PD · PD-LBFGS · DiffPD)</a> · <a href="coverage.html">Newton Style3D</a>'),
-                ("IPC", '<a href="garment-fold.html#solver-libuipc-v1">libuipc 1.0.0 fold 0/1</a> · <a href="libuipc-fem-convergence.html">FEM press &amp; convergence</a>'),
-            ]
-            routes_aria = "Measured solver-family routes"
         lines.append(f'    <dl class="home-solver-routes" aria-label="{routes_aria}">')
-        for fam, desc in solver_routes:
+        for fam, items in solver_route_items:
+            desc = " · ".join(f'<a href="{href}">{html.escape(lbl)}</a>' for lbl, href in items)
             lines.append(f'      <div><dt>{fam}</dt><dd>{desc}</dd></div>')
         lines.append('    </dl>')
-        cov_label = "完整矩阵" if zh else "Full matrix"
-        tax_label = "求解器分层" if zh else "Solver taxonomy"
-        fold_label = "折衣实测" if zh else "Garment fold"
-        incline_label = "斜面逐例" if zh else "Incline cases"
         date_parts = (
             f'斜面 <time datetime="{checked}">{checked}</time>'
             + (f' · 折衣 <time datetime="{fold_updated}">{fold_updated}</time>' if fold_updated else "")
@@ -611,12 +605,7 @@ def stable_engine_summary(report, language, *, website, root=ROOT):
             if zh else
             f"Not an overall rank · ● tested · † invalid · {date_parts}"
         )
-        links = (
-            f'<a href="coverage.html">{cov_label}</a> · '
-            f'<a href="solver-taxonomy.html">{tax_label}</a> · '
-            f'<a href="incline-latest.html">{incline_label}</a> · '
-            f'<a href="garment-fold.html">{fold_label}</a>'
-        )
+        links = " · ".join(f'<a href="{href}">{lbl}</a>' for lbl, href in footer_links)
         lines.extend([
             f'    <p><span>{note}</span> <span>{links}</span></p>',
             "  </aside>",
@@ -624,12 +613,36 @@ def stable_engine_summary(report, language, *, website, root=ROOT):
         return "\n".join(lines)
     route = "zh-cn" if zh else "en"
     base = f"https://huangkiki.github.io/Dexlab/{route}/latest/"
-    links = " · ".join(f"[{label}]({base}{path})" for label, path in zip((ranking, details), paths))
-    engine, version = ("引擎", "实测版本") if zh else ("Engine", "Tested version")
-    entries = [f"| {engine} | {version} | {engine} | {version} |", "| --- | --- | --- | --- |"]
-    for first, second in zip(versions[:5], versions[5:], strict=True):
-        entries.append(f"| {first[0]} | {first[1]} | {second[0]} | {second[1]} |")
-    return "\n".join([f"## {heading}", "", *entries, "", f"{coverage} {links}"])
+    ver_col = "版本" if zh else "Version"
+    entries = [
+        f"| {headers[0]} | {ver_col} | {headers[1]} | {headers[2]} | {headers[3]} | {headers[4]} |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for name, (ver, inc_val, inc_tag, _inc_prof), fold_key, contact_key, soft_key in domain_rows:
+        f_zh, f_en, _f_cls = fold_copy[fold_key]
+        f_txt = f_zh if zh else f_en
+        inc_md = f"{inc_val} ({inc_tag})" if inc_tag else inc_val
+        if fold_key != "none" and name in fold_solvers:
+            f_txt = f"{f_txt} ({fold_solvers[name][0]})"
+        c_txt = "●" if contact_key == "tested" else "—"
+        s_txt = "●" if soft_key == "tested" else "—"
+        entries.append(f"| {name} | {ver} | {inc_md} | {f_txt} | {c_txt} | {s_txt} |")
+    route_lines = [
+        f"- **{fam}**: " + " · ".join(f"[{lbl}]({base}{href})" for lbl, href in items)
+        for fam, items in solver_route_items
+    ]
+    date_parts_md = (
+        f"斜面 {checked}" + (f" · 折衣 {fold_updated}" if fold_updated else "")
+        if zh else
+        f"Incline {checked}" + (f" · Fold {fold_updated}" if fold_updated else "")
+    )
+    note_md = (
+        f"{updated_label} · 单任务不代表总分 · ● 已测 · † 含无效 · {date_parts_md}。"
+        if zh else
+        f"{updated_label} · Not an overall rank · ● tested · † invalid · {date_parts_md}."
+    )
+    links_md = " · ".join(f"[{lbl}]({base}{href})" for lbl, href in footer_links)
+    return "\n".join([f"## {matrix_heading}", "", *entries, "", *route_lines, "", f"{note_md} {links_md}"])
 
 
 def comparison_table(case, language, root, latest_incline):

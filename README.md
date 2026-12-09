@@ -21,17 +21,28 @@ The improved simulation helps the Agent learn new Skills. With those Skills, the
 
 <!-- stable-engines:start -->
 
-## Incline retest · 10 physics engines
+## 11 tested engines · multi-task coverage
 
-| Engine | Tested version | Engine | Tested version |
-| --- | --- | --- | --- |
-| MuJoCo | 4.0.1 | Drake | 1.59.0 |
-| SuperDex | 1.0.1 | Chaos | UE 5.8.4 |
-| Genesis | 1.5.0 | Bullet | 3.2.7 |
-| Newton Physics | 1.8.0 | SOFA | 26.06.00 |
-| PhysX | 5.9.1 | RaiSim | 2.19.0 |
+| Engine | Version | Incline | Fold | Contact | Soft |
+| --- | --- | --- | --- | --- | --- |
+| MuJoCo | 4.0.1 | 3/9 (PGS) | 1/1 (Newton) | ● | ● |
+| SuperDex | 1.0.1 | 8/9 (Newton) | Abort (shell) | ● | ● |
+| PhysX | 5.9.1 | 7/9† (PGS) | — | ● | ● |
+| Genesis | 1.5.0 | 6/9 (Newton) | — | ● | ● |
+| Newton Physics | 1.8.0 | 1/9† (XPBD) | 0/1 (VBD) | ● | ● |
+| Drake | 1.59.0 | 6/9 (SAP) | — | ● | — |
+| RaiSim | 2.19.0 | 6/9 (bisection) | 0/1 (XPBD) | — | — |
+| Chaos | UE 5.8.4 | 5/9 | — | ● | — |
+| Bullet | 3.2.7 | 3/9 | 0/1 (SoftBody) | — | — |
+| SOFA | 26.06.00 | 0/9 (block GS) | 0/1 (FEM) | — | — |
+| libuipc | 1.0.0 | — | 0/1 (IPC) | — | ● |
 
-90 scored cases and 10 disabled-collision controls. Results updated on 2026-11-30. [See ranking](https://huangkiki.github.io/Dexlab/en/latest/visual-comparisons.html#incline-results) · [See case results](https://huangkiki.github.io/Dexlab/en/latest/incline-latest.html)
+- **XPBD**: [Newton incline 1/9†](https://huangkiki.github.io/Dexlab/en/latest/incline-latest.html) · [contact / cloth](https://huangkiki.github.io/Dexlab/en/latest/coverage.html) · [RaiSim fold 0/1](https://huangkiki.github.io/Dexlab/en/latest/garment-fold.html#solver-raisim)
+- **VBD**: [Newton fold 0/1](https://huangkiki.github.io/Dexlab/en/latest/garment-fold.html#solver-newton) · [incline / cloth](https://huangkiki.github.io/Dexlab/en/latest/coverage.html) · [beam comparison](https://huangkiki.github.io/Dexlab/en/latest/pd-soft-materials.html#pd-experiments)
+- **PD**: [5 soft-material benchmarks (PD · PD-LBFGS · DiffPD)](https://huangkiki.github.io/Dexlab/en/latest/pd-soft-materials.html) · [Newton Style3D](https://huangkiki.github.io/Dexlab/en/latest/coverage.html)
+- **IPC**: [libuipc 1.0.0 fold 0/1](https://huangkiki.github.io/Dexlab/en/latest/garment-fold.html#solver-libuipc-v1) · [FEM press & convergence](https://huangkiki.github.io/Dexlab/en/latest/libuipc-fem-convergence.html)
+
+Updated 2026-12-09 · Not an overall rank · ● tested · † invalid · Incline 2026-11-30 · Fold 2026-12-09. [Full matrix](https://huangkiki.github.io/Dexlab/en/latest/coverage.html) · [Solver taxonomy](https://huangkiki.github.io/Dexlab/en/latest/solver-taxonomy.html) · [Incline cases](https://huangkiki.github.io/Dexlab/en/latest/incline-latest.html) · [Garment fold](https://huangkiki.github.io/Dexlab/en/latest/garment-fold.html)
 
 <!-- stable-engines:end -->
 

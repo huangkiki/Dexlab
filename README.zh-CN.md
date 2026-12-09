@@ -30,17 +30,28 @@
 
 <!-- stable-engines:start -->
 
-## 斜面复测 · 10 个物理引擎
+## 已测 11 个引擎 · 多任务覆盖
 
-| 引擎 | 实测版本 | 引擎 | 实测版本 |
-| --- | --- | --- | --- |
-| MuJoCo | 4.0.1 | Drake | 1.59.0 |
-| SuperDex | 1.0.1 | Chaos | UE 5.8.4 |
-| Genesis | 1.5.0 | Bullet | 3.2.7 |
-| Newton Physics | 1.8.0 | SOFA | 26.06.00 |
-| PhysX | 5.9.1 | RaiSim | 2.19.0 |
+| 引擎 | 版本 | 斜面 | 折衣 | 接触 | 软体 |
+| --- | --- | --- | --- | --- | --- |
+| MuJoCo | 4.0.1 | 3/9 (PGS) | 1/1 (Newton) | ● | ● |
+| SuperDex | 1.0.1 | 8/9 (Newton) | 中止 (shell) | ● | ● |
+| PhysX | 5.9.1 | 7/9† (PGS) | — | ● | ● |
+| Genesis | 1.5.0 | 6/9 (Newton) | — | ● | ● |
+| Newton Physics | 1.8.0 | 1/9† (XPBD) | 0/1 (VBD) | ● | ● |
+| Drake | 1.59.0 | 6/9 (SAP) | — | ● | — |
+| RaiSim | 2.19.0 | 6/9 (bisection) | 0/1 (XPBD) | — | — |
+| Chaos | UE 5.8.4 | 5/9 | — | ● | — |
+| Bullet | 3.2.7 | 3/9 | 0/1 (SoftBody) | — | — |
+| SOFA | 26.06.00 | 0/9 (block GS) | 0/1 (FEM) | — | — |
+| libuipc | 1.0.0 | — | 0/1 (IPC) | — | ● |
 
-90 个计分工况，10 个禁碰撞对照。结果更新于 2026-11-30。 [查看排名](https://huangkiki.github.io/Dexlab/zh-cn/latest/visual-comparisons.html#incline-results) · [查看逐例结果](https://huangkiki.github.io/Dexlab/zh-cn/latest/incline-latest.html)
+- **XPBD**: [Newton 斜面 1/9†](https://huangkiki.github.io/Dexlab/zh-cn/latest/incline-latest.html) · [接触 / 布料](https://huangkiki.github.io/Dexlab/zh-cn/latest/coverage.html) · [RaiSim 折衣 0/1](https://huangkiki.github.io/Dexlab/zh-cn/latest/garment-fold.html#solver-raisim)
+- **VBD**: [Newton 折衣 0/1](https://huangkiki.github.io/Dexlab/zh-cn/latest/garment-fold.html#solver-newton) · [斜面 / 布料](https://huangkiki.github.io/Dexlab/zh-cn/latest/coverage.html) · [柔性梁对照](https://huangkiki.github.io/Dexlab/zh-cn/latest/pd-soft-materials.html#pd-experiments)
+- **PD**: [投影动力学 5 组柔性体对照（PD · PD-LBFGS · DiffPD）](https://huangkiki.github.io/Dexlab/zh-cn/latest/pd-soft-materials.html) · [Newton Style3D](https://huangkiki.github.io/Dexlab/zh-cn/latest/coverage.html)
+- **IPC**: [libuipc 1.0.0 折衣 0/1](https://huangkiki.github.io/Dexlab/zh-cn/latest/garment-fold.html#solver-libuipc-v1) · [FEM 压痕与收敛](https://huangkiki.github.io/Dexlab/zh-cn/latest/libuipc-fem-convergence.html)
+
+更新于 2026-12-09 · 单任务不代表总分 · ● 已测 · † 含无效 · 斜面 2026-11-30 · 折衣 2026-12-09。 [完整矩阵](https://huangkiki.github.io/Dexlab/zh-cn/latest/coverage.html) · [求解器分层](https://huangkiki.github.io/Dexlab/zh-cn/latest/solver-taxonomy.html) · [斜面逐例](https://huangkiki.github.io/Dexlab/zh-cn/latest/incline-latest.html) · [折衣实测](https://huangkiki.github.io/Dexlab/zh-cn/latest/garment-fold.html)
 
 <!-- stable-engines:end -->
 
