@@ -213,6 +213,51 @@ class RoboApiClosedLoopTests(unittest.TestCase):
                 finally:
                     env.close()
 
+    def test_tilted_table_contact_not_hidden_support_and_distractor_clearance(self):
+        import numpy as np
+        from dexlab.roboapi_closed_loop import (
+            MuJoCoGraspHoldEnv,
+            VisualConfig,
+            score_closed_loop_episode,
+        )
+
+        # Tilted 40 mm cube resting on a corner on the table elevates COM by ~6.1 mm;
+        # table contact below circumradius - hz + 5 mm (~19.6 mm) must not trigger hidden_support.
+        binding = RoboApiTaskBinding()
+        n = 5
+        trace = {
+            "time_s": np.arange(1, n + 1, dtype=np.float64) / binding.control_hz,
+            "actual_flange_state": np.tile(np.array([0.0, 0.0, 0.36, 0.0, 1.0, 0.0, 0.0, 1.0]), (n, 1)),
+            "cube_pos": np.tile(np.array([0.0, -0.05, 0.0261]), (n, 1)),  # 6.1 mm clearance
+            "cube_vel": np.zeros((n, 3), dtype=np.float64),
+            "left_normal_n": np.zeros(n, dtype=np.float64),
+            "right_normal_n": np.zeros(n, dtype=np.float64),
+            "table_normal_n": np.full(n, 0.628, dtype=np.float64),
+            "other_normal_n": np.zeros(n, dtype=np.float64),
+            "max_penetration_m": np.full(n, 0.0002, dtype=np.float64),
+        }
+        score = score_closed_loop_episode(
+            trace=trace,
+            binding=binding,
+            qualification={"qualified": True},
+            execution={"error_layer": None, "total_control_steps": n, "total_physics_steps": n * 20},
+        )
+        self.assertTrue(score["physics_valid"])
+        self.assertEqual(score["metrics"]["hidden_support_steps"], 0)
+        self.assertEqual(score["failure_layer"], "task_failure")
+
+        # Seed 4 with green distractor cube must spawn clear of red cube (regression from campaign overlap)
+        dist_binding = RoboApiTaskBinding(
+            task_type="move_next_to_green",
+            visual=VisualConfig(distractor_green_cube=True),
+        )
+        env = MuJoCoGraspHoldEnv(dist_binding, seed=4)
+        try:
+            rb = env.step_control(env.flange_state_8d())
+            self.assertLess(rb["max_penetration_m"], 0.0005)
+        finally:
+            env.close()
+
 
 if __name__ == "__main__":
     unittest.main()

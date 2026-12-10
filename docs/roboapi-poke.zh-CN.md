@@ -11,7 +11,8 @@ DexLab 的 Poke RoboAPI 适配层把策略调用与具体仿真任务解耦。�
 - `poke_cli.py`：`models` / `schema` / `infer` 三个只读或单次推理命令。
 - `src/dexlab/roboapi_closed_loop.py` 与 `demos/roboapi-poke/closed_loop_demo.py`：首个无头 **RoboAPI → 6-DOF 法兰与 Robotiq 2F-85 平行夹爪控制器 → MuJoCo（`roboapi-block-grasp-hold-v1`）→ 独立四层评分器** 闭环运行器。对齐 Poke 单臂 UR+2F-85 坐标系（`quat=[0,1,0,0]`、`+Z_EE` 朝下、沿 `X_EE` 开合、重力补偿、等距鱼眼或透视腕部 RGB），启动前校验版本化任务绑定（`dexlab-roboapi-binding-v2`）与实时/mock schema，强制执行工作空间与单步位移/转角上限，以 30 Hz（精确 `dt = 1/600 s`、20 物理子步）推进真实 MuJoCo 物理并读回接触力，保留全部失败与无效尝试，输出不含 API key 的可复现证据包（`manifest.json`、`trace.npz`、`attempts.json`、`score.json`）。
 - `src/dexlab/roboapi_dual_loop.py`：面向 YAM 双臂（`robot="yam"`、20 维 `rot6d` 状态、3 路 4:3 RGB `[head, left_wrist, right_wrist]`）的无头闭环运行器，覆盖双臂抬箱、布料折半、双手交接与双物协同，配套独立四层评分器。
-- `tests/test_roboapi_closed_loop.py`：基于本地 mock server 的确定性离线测试，覆盖真实 MuJoCo 物理步进、多轮会话延续、`completed != task_success`（`noop` 判为任务失败）、非法四元数/夹爪、工作空间与跳变拦截、HTTP 500 API 故障、实时/mock schema 不匹配、YAM 双臂环境及密钥零落盘检查。
+- `scripts/run_roboapi_campaign.py` 与 `scripts/analyze_roboapi_campaign.py`：多进程隔离可断点续跑消融引擎（独立 EGL 子进程、可选 MuJoCo 3.17.0 并行对比、磁盘保护与配额清零收尾）及离线统一复算/统计/出图脚本。首轮 `local / unverified` **10,867 次实时调用实验**（`1,043` 个主批次可评回合）结果见 [Poke RoboAPI 闭环评测实验报告](https://huangkiki.github.io/Dexlab/zh-cn/latest/roboapi-campaign.html) 与 [summary.json](evidence/roboapi-campaign/summary.json)。
+- `tests/test_roboapi_closed_loop.py`：基于本地 mock server 的确定性离线测试，覆盖真实 MuJoCo 物理步进、多轮会话延续、`completed != task_success`（`noop` 判为任务失败）、非法四元数/夹爪、工作空间与跳变拦截、HTTP 500 API 故障、实时/mock schema 不匹配、YAM 双臂环境、斜立桌棱清障与干扰块防重叠生成及密钥零落盘检查。
 
 API key 仅从 `POKE_ROBOAPI_KEY` 读取，不写入日志、配置文件或仓库。
 

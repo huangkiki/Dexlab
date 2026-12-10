@@ -1,0 +1,4550 @@
+{
+  "schema_version": "dexlab-roboapi-campaign-summary-v2",
+  "evidence_status": "local / unverified simulation cohort (not an official leaderboard score or hardware calibration)",
+  "quota_exhaustion_verified": true,
+  "quota_final_server_code": "insufficient_user_quota (Cr. 0.000000 remaining; HTTP 403)",
+  "accounting": {
+    "initial_connectivity_probe_calls": 1,
+    "track0_calibration_episodes": 9,
+    "track0_calibration_calls": 70,
+    "campaign_ledger_rows": 1054,
+    "campaign_evaluable_episodes": 1043,
+    "campaign_infra_or_quota_truncated_rows": 11,
+    "campaign_api_calls": 10796,
+    "grand_total_logged_api_calls": 10867,
+    "api_calls_by_model_campaign": {
+      "poke-aurora-mono": 7187,
+      "poke-aurora-preview": 611,
+      "poke-aurora-dual": 2998,
+      "unknown": 0
+    },
+    "api_calls_by_track_campaign": {
+      "track1": 2180,
+      "track2": 3605,
+      "track3": 2878,
+      "track4": 1650,
+      "track4_tail": 483
+    },
+    "episodes_by_engine_campaign": {
+      "mujoco-3.11.0 (3.11.0)": 1003,
+      "mujoco-3.17.0 (3.17.0)": 47
+    },
+    "error_layers_all_rows": {
+      "none": 985,
+      "workspace_violation": 58,
+      "worker_crash": 4,
+      "api_error": 7
+    },
+    "failure_layers_raw_ledger": {
+      "task_failure": 959,
+      "physics_invalid": 16,
+      "none": 10,
+      "workspace_violation": 58,
+      "worker_crash": 4,
+      "api_error": 7
+    },
+    "failure_layers_uniform_rescored": {
+      "task_failure": 960,
+      "none": 10,
+      "workspace_violation": 58,
+      "physics_invalid": 15,
+      "worker_crash": 4,
+      "api_error": 7
+    },
+    "campaign_status_snapshot": {
+      "updated_utc": "2026-12-10T04:05:49.606161+00:00",
+      "episodes_done_total": 1049,
+      "episodes_done_this_run": 1046,
+      "episodes_planned": 1800,
+      "api_calls_total_campaign": 10796,
+      "api_calls_this_run": 10756,
+      "calls_per_sec": 3.593,
+      "disk_free_gb": 11.91,
+      "stop_reason": "quota_or_api_stop: Poke RoboAPI request failed with HTTP 403"
+    }
+  },
+  "track0": {
+    "episodes_count": 9,
+    "api_calls": 70,
+    "api_calls_by_model": {
+      "poke-aurora-mono": 38,
+      "poke-aurora-dual": 24,
+      "poke-aurora-preview": 8
+    },
+    "episodes": [
+      {
+        "stage": "track0_calibration",
+        "name": "0a_mono_grasp",
+        "model_id": "poke-aurora-mono",
+        "api_calls_made": 10,
+        "termination_reason": "max_control_steps",
+        "failure_layer": "physics_invalid",
+        "physics_valid": false,
+        "task_success": false,
+        "max_cube_clearance_mm": 0.25
+      },
+      {
+        "stage": "track0_calibration",
+        "name": "0b_mono_move_green",
+        "model_id": "poke-aurora-mono",
+        "api_calls_made": 10,
+        "termination_reason": "max_control_steps",
+        "failure_layer": "physics_invalid",
+        "physics_valid": false,
+        "task_success": false,
+        "max_cube_clearance_mm": -0.0
+      },
+      {
+        "stage": "track0_calibration",
+        "name": "0d1_dual_box_lift",
+        "model_id": "poke-aurora-dual",
+        "api_calls_made": 6,
+        "termination_reason": "max_control_steps",
+        "failure_layer": "task_failure",
+        "physics_valid": true,
+        "task_success": false,
+        "max_cube_clearance_mm": null
+      },
+      {
+        "stage": "track0_calibration",
+        "name": "0d2_dual_cloth_fold",
+        "model_id": "poke-aurora-dual",
+        "api_calls_made": 6,
+        "termination_reason": "max_control_steps",
+        "failure_layer": "task_failure",
+        "physics_valid": true,
+        "task_success": false,
+        "max_cube_clearance_mm": null
+      },
+      {
+        "stage": "track0_v2",
+        "name": "v2_dual_cloth",
+        "model_id": "poke-aurora-dual",
+        "api_calls_made": 8,
+        "termination_reason": "max_control_steps",
+        "failure_layer": "task_failure",
+        "physics_valid": true,
+        "task_success": false,
+        "max_cube_clearance_mm": null
+      },
+      {
+        "stage": "track0_v2",
+        "name": "v2_mono_grasp",
+        "model_id": "poke-aurora-mono",
+        "api_calls_made": 10,
+        "termination_reason": "max_control_steps",
+        "failure_layer": "task_failure",
+        "physics_valid": true,
+        "task_success": false,
+        "max_cube_clearance_mm": 44.66
+      },
+      {
+        "stage": "track0_v2",
+        "name": "v2_preview_grasp",
+        "model_id": "poke-aurora-preview",
+        "api_calls_made": 8,
+        "termination_reason": "max_control_steps",
+        "failure_layer": "task_failure",
+        "physics_valid": true,
+        "task_success": false,
+        "max_cube_clearance_mm": 2.32
+      },
+      {
+        "stage": "track0_v3_fullchunk",
+        "name": "v3_dual_handoff_full50",
+        "model_id": "poke-aurora-dual",
+        "api_calls_made": 4,
+        "termination_reason": "workspace_violation",
+        "failure_layer": "workspace_violation",
+        "physics_valid": true,
+        "task_success": false,
+        "max_cube_clearance_mm": null
+      },
+      {
+        "stage": "track0_v3_fullchunk",
+        "name": "v3_mono_full40",
+        "model_id": "poke-aurora-mono",
+        "api_calls_made": 8,
+        "termination_reason": "max_control_steps",
+        "failure_layer": "task_failure",
+        "physics_valid": true,
+        "task_success": false,
+        "max_cube_clearance_mm": -0.0
+      }
+    ]
+  },
+  "warmup_rescore_audit": [
+    {
+      "episode_id": "track1__cam_fisheye_wood__s000",
+      "trace_sha256": "84cd36564338b52a294dbfd6a8c0292429d000f953a3fd1363dcf11d6d5b7602",
+      "old_physics_valid": true,
+      "new_physics_valid": true,
+      "old_hidden_support_steps": 0,
+      "new_hidden_support_steps": 0,
+      "old_failure_layer": "task_failure",
+      "new_failure_layer": "task_failure",
+      "max_cube_clearance_mm": 4.17,
+      "changed": false
+    },
+    {
+      "episode_id": "track1__cam_fisheye_wood__s001",
+      "trace_sha256": "28b2d744b786f68857c29e670e4e9f5910c190fb97a97a0690c6731804e0cc93",
+      "old_physics_valid": true,
+      "new_physics_valid": true,
+      "old_hidden_support_steps": 0,
+      "new_hidden_support_steps": 0,
+      "old_failure_layer": "task_failure",
+      "new_failure_layer": "task_failure",
+      "max_cube_clearance_mm": 77.747,
+      "changed": false
+    },
+    {
+      "episode_id": "track1__cam_fisheye_wood__s002",
+      "trace_sha256": "93b10b24fbadbe9d3b320e8c15a675922c5f4aaf7ad6f8699af7beaaa5aca852",
+      "old_physics_valid": false,
+      "new_physics_valid": true,
+      "old_hidden_support_steps": 3,
+      "new_hidden_support_steps": 0,
+      "old_failure_layer": "physics_invalid",
+      "new_failure_layer": "task_failure",
+      "max_cube_clearance_mm": 6.088,
+      "changed": true
+    },
+    {
+      "episode_id": "track1__cam_fisheye_wood__s003",
+      "trace_sha256": "5adf4131af0700ce043d12d080a4ea469bf77e530723ffc25d58758f6d7b4fc5",
+      "old_physics_valid": true,
+      "new_physics_valid": true,
+      "old_hidden_support_steps": 0,
+      "new_hidden_support_steps": 0,
+      "old_failure_layer": "task_failure",
+      "new_failure_layer": "task_failure",
+      "max_cube_clearance_mm": -0.002,
+      "changed": false
+    }
+  ],
+  "mujoco_311_vs_317_turn1_render_diff": {
+    "seed": 0,
+    "shape": [
+      360,
+      640,
+      3
+    ],
+    "mujoco_311_turn1_sha256": "177153dae86752a5abbff01da71a27baf96def8e0b5cdbba6f6e9127d581440d",
+    "mujoco_317_turn1_sha256": "4165fc0137e6eb5c8c11250e3bf4485f2eefb6b274205cd80471a0ea9d3f397c",
+    "mean_abs_pixel_diff_255": 2.643,
+    "max_abs_pixel_diff_255": 38.0,
+    "fraction_pixels_diff_gt_5": 0.1937
+  },
+  "fisher_exact_tests": [
+    {
+      "id": "fisheye_vs_wide_pinhole_l10",
+      "label": "Fisheye vs 95 deg wide pinhole (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 1,
+        "n": 20,
+        "rate": 0.05,
+        "ci95": [
+          0.0089,
+          0.2361
+        ]
+      },
+      "fisher_p_two_sided": 0.008362
+    },
+    {
+      "id": "fisheye_vs_narrow_pinhole_l10",
+      "label": "Fisheye vs 58 deg narrow pinhole (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 1,
+        "n": 20,
+        "rate": 0.05,
+        "ci95": [
+          0.0089,
+          0.2361
+        ]
+      },
+      "fisher_p_two_sided": 0.008362
+    },
+    {
+      "id": "fisheye_vs_pinhole_pooled_l10",
+      "label": "Fisheye vs pooled rectilinear pinhole (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 2,
+        "n": 40,
+        "rate": 0.05,
+        "ci95": [
+          0.0138,
+          0.165
+        ]
+      },
+      "fisher_p_two_sided": 0.000404
+    },
+    {
+      "id": "fisheye_vs_ext15mm_2f",
+      "label": "Fisheye vs 15 mm extrinsic offset (2-finger contact)",
+      "group_a": {
+        "k": 11,
+        "n": 20,
+        "rate": 0.55,
+        "ci95": [
+          0.3421,
+          0.7418
+        ]
+      },
+      "group_b": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "fisher_p_two_sided": 0.000145
+    },
+    {
+      "id": "fisheye_vs_tilt10_l10",
+      "label": "Fisheye vs +10 deg tilt (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "fisher_p_two_sided": 0.001229
+    },
+    {
+      "id": "fisheye_vs_occlusion_2f",
+      "label": "Fisheye vs center occlusion patch (2-finger contact)",
+      "group_a": {
+        "k": 11,
+        "n": 20,
+        "rate": 0.55,
+        "ci95": [
+          0.3421,
+          0.7418
+        ]
+      },
+      "group_b": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "fisher_p_two_sided": 0.000145
+    },
+    {
+      "id": "fisheye_vs_dark_slate_l10",
+      "label": "Wood table vs dark slate table (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "fisher_p_two_sided": 0.001229
+    },
+    {
+      "id": "fisheye_vs_dim_light_l10",
+      "label": "Nominal light vs 0.45x dim light (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "fisher_p_two_sided": 0.001229
+    },
+    {
+      "id": "fisheye_vs_flat_gray_l10",
+      "label": "Wood table vs flat gray table (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 6,
+        "n": 20,
+        "rate": 0.3,
+        "ci95": [
+          0.1455,
+          0.519
+        ]
+      },
+      "fisher_p_two_sided": 0.514476
+    },
+    {
+      "id": "high_fric_vs_low_fric_l10",
+      "label": "High friction (mu>=0.8) vs low/mid (mu<=0.4) (lift >= 10 mm)",
+      "group_a": {
+        "k": 18,
+        "n": 40,
+        "rate": 0.45,
+        "ci95": [
+          0.3071,
+          0.6017
+        ]
+      },
+      "group_b": {
+        "k": 6,
+        "n": 40,
+        "rate": 0.15,
+        "ci95": [
+          0.0706,
+          0.2907
+        ]
+      },
+      "fisher_p_two_sided": 0.006602
+    },
+    {
+      "id": "high_fric_vs_low_fric_l40",
+      "label": "High friction (mu>=0.8) vs low/mid (mu<=0.4) (lift >= 40 mm)",
+      "group_a": {
+        "k": 17,
+        "n": 40,
+        "rate": 0.425,
+        "ci95": [
+          0.2851,
+          0.578
+        ]
+      },
+      "group_b": {
+        "k": 5,
+        "n": 40,
+        "rate": 0.125,
+        "ci95": [
+          0.0546,
+          0.2611
+        ]
+      },
+      "fisher_p_two_sided": 0.00518
+    },
+    {
+      "id": "cond_high_vs_low_fric_l40_given_2f",
+      "label": "Conditional lift >= 40 mm given 2f contact: mu>=0.8 vs mu=0.2",
+      "group_a": {
+        "k": 17,
+        "n": 25,
+        "rate": 0.68,
+        "ci95": [
+          0.4841,
+          0.8279
+        ]
+      },
+      "group_b": {
+        "k": 2,
+        "n": 8,
+        "rate": 0.25,
+        "ci95": [
+          0.0715,
+          0.5907
+        ]
+      },
+      "fisher_p_two_sided": 0.047342
+    },
+    {
+      "id": "base_vs_delay2_l40",
+      "label": "Zero delay vs 2-step (67 ms) action delay (lift >= 40 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "fisher_p_two_sided": 0.001229
+    },
+    {
+      "id": "base_vs_stiff_pos_l10",
+      "label": "Compliant baseline PD vs stiff position PD (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "fisher_p_two_sided": 0.001229
+    },
+    {
+      "id": "k20_vs_k10_l10",
+      "label": "Replan k=20 (0.67 s) vs k=10 (0.33 s) (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 1,
+        "n": 20,
+        "rate": 0.05,
+        "ci95": [
+          0.0089,
+          0.2361
+        ]
+      },
+      "fisher_p_two_sided": 0.008362
+    },
+    {
+      "id": "k20_vs_k40_l10",
+      "label": "Replan k=20 (0.67 s) vs k=40 full chunk (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 6,
+        "n": 20,
+        "rate": 0.3,
+        "ci95": [
+          0.1455,
+          0.519
+        ]
+      },
+      "fisher_p_two_sided": 0.514476
+    },
+    {
+      "id": "mj311_vs_mj317_l40",
+      "label": "MuJoCo 3.11.0 vs MuJoCo 3.17.0 (lift >= 40 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 2,
+        "n": 20,
+        "rate": 0.1,
+        "ci95": [
+          0.0279,
+          0.301
+        ]
+      },
+      "fisher_p_two_sided": 0.03095
+    },
+    {
+      "id": "cube_vs_sphere_thin_l10",
+      "label": "40 mm cube vs pooled sphere/thin block (lift >= 10 mm)",
+      "group_a": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "group_b": {
+        "k": 2,
+        "n": 40,
+        "rate": 0.05,
+        "ci95": [
+          0.0138,
+          0.165
+        ]
+      },
+      "fisher_p_two_sided": 0.000404
+    },
+    {
+      "id": "zh_vs_absent_object_l10",
+      "label": "Chinese grasp prompt vs absent-object control (lift >= 10 mm)",
+      "group_a": {
+        "k": 12,
+        "n": 25,
+        "rate": 0.48,
+        "ci95": [
+          0.3003,
+          0.665
+        ]
+      },
+      "group_b": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "fisher_p_two_sided": 0.000331
+    },
+    {
+      "id": "zh_vs_verbose_prompt_l10",
+      "label": "Chinese grasp prompt vs verbose stepwise prompt (lift >= 10 mm)",
+      "group_a": {
+        "k": 12,
+        "n": 25,
+        "rate": 0.48,
+        "ci95": [
+          0.3003,
+          0.665
+        ]
+      },
+      "group_b": {
+        "k": 1,
+        "n": 20,
+        "rate": 0.05,
+        "ci95": [
+          0.0089,
+          0.2361
+        ]
+      },
+      "fisher_p_two_sided": 0.00223
+    },
+    {
+      "id": "base_vs_soft_penetration_phys_invalid",
+      "label": "Baseline vs soft contact (physics_invalid rate)",
+      "group_a": {
+        "k": 0,
+        "n": 20,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1611
+        ]
+      },
+      "group_b": {
+        "k": 9,
+        "n": 20,
+        "rate": 0.45,
+        "ci95": [
+          0.2582,
+          0.6579
+        ]
+      },
+      "fisher_p_two_sided": 0.001229
+    },
+    {
+      "id": "dual_k25_vs_slice10_42_ws",
+      "label": "YAM dual-arm k=25 vs [10,42) slice (workspace_violation)",
+      "group_a": {
+        "k": 0,
+        "n": 75,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0487
+        ]
+      },
+      "group_b": {
+        "k": 30,
+        "n": 70,
+        "rate": 0.4286,
+        "ci95": [
+          0.3194,
+          0.5452
+        ]
+      },
+      "fisher_p_two_sided": 0.0
+    }
+  ],
+  "task_success_episodes": [
+    {
+      "episode_id": "track1__cam_fisheye_wood__s018",
+      "track": "track1",
+      "condition": "cam_fisheye_wood",
+      "seed": 18,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 173.58,
+      "sustained_hold_s": 1.333,
+      "hold_drift_mm": 13.36,
+      "peak_penetration_mm": 1.209
+    },
+    {
+      "episode_id": "track2__contact_point_condim3__s002",
+      "track": "track2",
+      "condition": "contact_point_condim3",
+      "seed": 2,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 181.9,
+      "sustained_hold_s": 2.6,
+      "hold_drift_mm": 9.99,
+      "peak_penetration_mm": 0.323
+    },
+    {
+      "episode_id": "track2__contact_point_condim3__s004",
+      "track": "track2",
+      "condition": "contact_point_condim3",
+      "seed": 4,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 194.19,
+      "sustained_hold_s": 3.333,
+      "hold_drift_mm": 14.91,
+      "peak_penetration_mm": 0.416
+    },
+    {
+      "episode_id": "track2__contact_rolling_condim6__s007",
+      "track": "track2",
+      "condition": "contact_rolling_condim6",
+      "seed": 7,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 150.58,
+      "sustained_hold_s": 1.867,
+      "hold_drift_mm": 10.36,
+      "peak_penetration_mm": 0.584
+    },
+    {
+      "episode_id": "track2__friction_high_12__s001",
+      "track": "track2",
+      "condition": "friction_high_12",
+      "seed": 1,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 282.76,
+      "sustained_hold_s": 1.333,
+      "hold_drift_mm": 5.69,
+      "peak_penetration_mm": 0.787
+    },
+    {
+      "episode_id": "track2__mass_heavy_250g__s018",
+      "track": "track2",
+      "condition": "mass_heavy_250g",
+      "seed": 18,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 110.27,
+      "sustained_hold_s": 1.233,
+      "hold_drift_mm": 6.82,
+      "peak_penetration_mm": 1.251
+    },
+    {
+      "episode_id": "track2__horizon_k40_openloop__s001",
+      "track": "track2",
+      "condition": "horizon_k40_openloop",
+      "seed": 1,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 6,
+      "max_cube_clearance_mm": 110.72,
+      "sustained_hold_s": 4.133,
+      "hold_drift_mm": 13.68,
+      "peak_penetration_mm": 1.086
+    },
+    {
+      "episode_id": "track4__prompt_zh_grasp__s012",
+      "track": "track4",
+      "condition": "prompt_zh_grasp",
+      "seed": 12,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 98.27,
+      "sustained_hold_s": 1.233,
+      "hold_drift_mm": 9.14,
+      "peak_penetration_mm": 1.214
+    },
+    {
+      "episode_id": "track4__preview_low_friction__s000",
+      "track": "track4",
+      "condition": "preview_low_friction",
+      "seed": 0,
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 117.86,
+      "sustained_hold_s": 1.267,
+      "hold_drift_mm": 3.08,
+      "peak_penetration_mm": 1.217
+    },
+    {
+      "episode_id": "track4__preview_low_friction__s014",
+      "track": "track4",
+      "condition": "preview_low_friction",
+      "seed": 14,
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "api_calls_made": 10,
+      "max_cube_clearance_mm": 163.54,
+      "sustained_hold_s": 1.533,
+      "hold_drift_mm": 9.56,
+      "peak_penetration_mm": 0.871
+    }
+  ],
+  "physics_invalid_episodes_uniform": [
+    {
+      "episode_id": "track1__move_next_to_green__s004",
+      "track": "track1",
+      "condition": "move_next_to_green",
+      "seed": 4,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 3.167,
+      "max_cube_clearance_mm": 0.01,
+      "two_finger_contact_steps": 0,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track2__ctrl_stiff_pos__s019",
+      "track": "track2",
+      "condition": "ctrl_stiff_pos",
+      "seed": 19,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 3.02,
+      "max_cube_clearance_mm": 0.95,
+      "two_finger_contact_steps": 0,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track2__engine_mujoco_317__s016",
+      "track": "track2",
+      "condition": "engine_mujoco_317",
+      "seed": 16,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.17.0",
+      "primary_failure_layer": "workspace_violation",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 2.621,
+      "max_cube_clearance_mm": 232.0,
+      "two_finger_contact_steps": 31,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__prompt_zh_move_green__s004",
+      "track": "track4",
+      "condition": "prompt_zh_move_green",
+      "seed": 4,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 3.167,
+      "max_cube_clearance_mm": 0.01,
+      "two_finger_contact_steps": 0,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__preview_wide_pinhole__s005",
+      "track": "track4",
+      "condition": "preview_wide_pinhole",
+      "seed": 5,
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 2.69,
+      "max_cube_clearance_mm": 115.41,
+      "two_finger_contact_steps": 65,
+      "sustained_hold_s": 1.367,
+      "hold_drift_mm": 9.18
+    },
+    {
+      "episode_id": "track4__preview_low_friction__s009",
+      "track": "track4",
+      "condition": "preview_low_friction",
+      "seed": 9,
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 2.524,
+      "max_cube_clearance_mm": 4.24,
+      "two_finger_contact_steps": 37,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__preview_low_friction__s010",
+      "track": "track4",
+      "condition": "preview_low_friction",
+      "seed": 10,
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 2.862,
+      "max_cube_clearance_mm": 246.72,
+      "two_finger_contact_steps": 40,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s002",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 2,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 8.056,
+      "max_cube_clearance_mm": 1.71,
+      "two_finger_contact_steps": 18,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s006",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 6,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 3.087,
+      "max_cube_clearance_mm": 0.22,
+      "two_finger_contact_steps": 0,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s007",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 7,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 3.691,
+      "max_cube_clearance_mm": 2.33,
+      "two_finger_contact_steps": 19,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s010",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 10,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 5.43,
+      "max_cube_clearance_mm": 4.82,
+      "two_finger_contact_steps": 1,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s011",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 11,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 4.905,
+      "max_cube_clearance_mm": 6.88,
+      "two_finger_contact_steps": 13,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s013",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 13,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 7.421,
+      "max_cube_clearance_mm": 174.99,
+      "two_finger_contact_steps": 65,
+      "sustained_hold_s": 1.233,
+      "hold_drift_mm": 10.8
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s015",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 15,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 5.407,
+      "max_cube_clearance_mm": -0.34,
+      "two_finger_contact_steps": 18,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s017",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 17,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 4.15,
+      "max_cube_clearance_mm": -0.34,
+      "two_finger_contact_steps": 0,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    },
+    {
+      "episode_id": "track4__counterexample_soft_penetration__s016",
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "seed": 16,
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "primary_failure_layer": "physics_invalid",
+      "physics_checks": {
+        "has_recorded_steps": true,
+        "all_states_finite": true,
+        "clock_progression_exact": true,
+        "penetration_within_limit": false,
+        "no_hidden_support_while_lifted": true
+      },
+      "peak_penetration_mm": 3.846,
+      "max_cube_clearance_mm": -0.34,
+      "two_finger_contact_steps": 0,
+      "sustained_hold_s": 0.0,
+      "hold_drift_mm": null
+    }
+  ],
+  "infra_and_quota_truncation_records": [
+    {
+      "episode_id": "track4__preview_wide_pinhole__s007",
+      "track": "track4",
+      "condition": "preview_wide_pinhole",
+      "seed": 7,
+      "api_calls_made": 0,
+      "error_layer": "worker_crash",
+      "error_detail": "line 331, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/http/client.py\", line 300, in _read_status\n    raise RemoteDisconnected(\"Remote end closed connection without\"\nhttp.client.RemoteDisconnected: Remote end closed connection without response\n"
+    },
+    {
+      "episode_id": "track4__preview_wide_pinhole__s011",
+      "track": "track4",
+      "condition": "preview_wide_pinhole",
+      "seed": 11,
+      "api_calls_made": 0,
+      "error_layer": "worker_crash",
+      "error_detail": "line 331, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/http/client.py\", line 300, in _read_status\n    raise RemoteDisconnected(\"Remote end closed connection without\"\nhttp.client.RemoteDisconnected: Remote end closed connection without response\n"
+    },
+    {
+      "episode_id": "track4__preview_wide_pinhole__s008",
+      "track": "track4",
+      "condition": "preview_wide_pinhole",
+      "seed": 8,
+      "api_calls_made": 0,
+      "error_layer": "worker_crash",
+      "error_detail": "line 331, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/http/client.py\", line 300, in _read_status\n    raise RemoteDisconnected(\"Remote end closed connection without\"\nhttp.client.RemoteDisconnected: Remote end closed connection without response\n"
+    },
+    {
+      "episode_id": "track4__preview_wide_pinhole__s010",
+      "track": "track4",
+      "condition": "preview_wide_pinhole",
+      "seed": 10,
+      "api_calls_made": 0,
+      "error_layer": "worker_crash",
+      "error_detail": "line 331, in begin\n    version, status, reason = self._read_status()\n                              ^^^^^^^^^^^^^^^^^^^\n  File \"~/.local/share/uv/python/cpython-3.12.12-linux-x86_64-gnu/lib/python3.12/http/client.py\", line 300, in _read_status\n    raise RemoteDisconnected(\"Remote end closed connection without\"\nhttp.client.RemoteDisconnected: Remote end closed connection without response\n"
+    },
+    {
+      "episode_id": "track4__preview_wide_pinhole__s009",
+      "track": "track4",
+      "condition": "preview_wide_pinhole",
+      "seed": 9,
+      "api_calls_made": 8,
+      "error_layer": "api_error",
+      "error_detail": "Poke RoboAPI request failed: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)"
+    },
+    {
+      "episode_id": "track4_tail__cam_narrow_pinhole__s026",
+      "track": "track4_tail",
+      "condition": "cam_narrow_pinhole",
+      "seed": 26,
+      "api_calls_made": 6,
+      "error_layer": "api_error",
+      "error_detail": "Poke RoboAPI request failed with HTTP 403"
+    },
+    {
+      "episode_id": "track4_tail__friction_low_02__s026",
+      "track": "track4_tail",
+      "condition": "friction_low_02",
+      "seed": 26,
+      "api_calls_made": 1,
+      "error_layer": "api_error",
+      "error_detail": "Poke RoboAPI request failed with HTTP 403"
+    },
+    {
+      "episode_id": "track4_tail__engine_mujoco_317__s026",
+      "track": "track4_tail",
+      "condition": "engine_mujoco_317",
+      "seed": 26,
+      "api_calls_made": 0,
+      "error_layer": "api_error",
+      "error_detail": "Poke RoboAPI request failed with HTTP 403"
+    },
+    {
+      "episode_id": "track4_tail__contact_point_condim3__s026",
+      "track": "track4_tail",
+      "condition": "contact_point_condim3",
+      "seed": 26,
+      "api_calls_made": 3,
+      "error_layer": "api_error",
+      "error_detail": "Poke RoboAPI request failed with HTTP 403"
+    },
+    {
+      "episode_id": "track4_tail__cam_fisheye_wood__s026",
+      "track": "track4_tail",
+      "condition": "cam_fisheye_wood",
+      "seed": 26,
+      "api_calls_made": 7,
+      "error_layer": "api_error",
+      "error_detail": "Poke RoboAPI request failed with HTTP 403"
+    },
+    {
+      "episode_id": "track4_tail__model_preview_baseline__s026",
+      "track": "track4_tail",
+      "condition": "model_preview_baseline",
+      "seed": 26,
+      "api_calls_made": 1,
+      "error_layer": "api_error",
+      "error_detail": "Poke RoboAPI request failed with HTTP 403"
+    }
+  ],
+  "conditions": [
+    {
+      "track": "track1",
+      "condition": "cam_fisheye_wood",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 1,
+      "task_success_rate": 0.05,
+      "task_success_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "none": 1
+      },
+      "descend_below_220mm_episodes": 13,
+      "any_finger_contact_episodes": 14,
+      "any_finger_contact_rate": 0.7,
+      "two_finger_contact_episodes": 11,
+      "two_finger_contact_rate": 0.55,
+      "two_finger_contact_ci95": [
+        0.3421,
+        0.7418
+      ],
+      "lifted_10mm_episodes": 9,
+      "lifted_10mm_rate": 0.45,
+      "lifted_10mm_ci95": [
+        0.2582,
+        0.6579
+      ],
+      "lifted_40mm_episodes": 9,
+      "lifted_40mm_rate": 0.45,
+      "lifted_40mm_ci95": [
+        0.2582,
+        0.6579
+      ],
+      "lifted_80mm_episodes": 5,
+      "lifted_80mm_rate": 0.25,
+      "lift_10mm_given_2f_rate": 0.8182,
+      "lift_40mm_given_2f_rate": 0.8182,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 5,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.8097,
+      "mean_max_clearance_mm": 58.33,
+      "max_clearance_mm": 245.54,
+      "median_min_xy_error_mm": 13.36,
+      "mean_sustained_hold_s": 0.108333,
+      "mean_peak_penetration_mm": 0.636,
+      "max_peak_penetration_mm": 1.715,
+      "mean_cube_displacement_mm": 24.32
+    },
+    {
+      "track": "track1",
+      "condition": "cam_narrow_pinhole",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 187,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.8,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 4,
+      "workspace_violation_rate": 0.2,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 16,
+        "workspace_violation": 4
+      },
+      "descend_below_220mm_episodes": 7,
+      "any_finger_contact_episodes": 3,
+      "any_finger_contact_rate": 0.15,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.1,
+      "two_finger_contact_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 1,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.65675,
+      "mean_max_clearance_mm": 1.17,
+      "max_clearance_mm": 11.62,
+      "median_min_xy_error_mm": 25.61,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.13,
+      "max_peak_penetration_mm": 0.808,
+      "mean_cube_displacement_mm": 2.3
+    },
+    {
+      "track": "track1",
+      "condition": "cam_wide_pinhole",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 198,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.85,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 3,
+      "workspace_violation_rate": 0.15,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "workspace_violation": 3,
+        "task_failure": 17
+      },
+      "descend_below_220mm_episodes": 18,
+      "any_finger_contact_episodes": 7,
+      "any_finger_contact_rate": 0.35,
+      "two_finger_contact_episodes": 3,
+      "two_finger_contact_rate": 0.15,
+      "two_finger_contact_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 1,
+      "lifted_80mm_rate": 0.05,
+      "lift_10mm_given_2f_rate": 0.3333,
+      "lift_40mm_given_2f_rate": 0.3333,
+      "knock_away_episodes": 3,
+      "turn1_hesitation_episodes": 6,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.5533,
+      "mean_max_clearance_mm": 9.49,
+      "max_clearance_mm": 174.74,
+      "median_min_xy_error_mm": 20.46,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.528,
+      "max_peak_penetration_mm": 2.392,
+      "mean_cube_displacement_mm": 7.3
+    },
+    {
+      "track": "track1",
+      "condition": "ext_offset_15mm",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 4,
+      "any_finger_contact_episodes": 2,
+      "any_finger_contact_rate": 0.1,
+      "two_finger_contact_episodes": 0,
+      "two_finger_contact_rate": 0.0,
+      "two_finger_contact_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": null,
+      "lift_40mm_given_2f_rate": null,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 6,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.68145,
+      "mean_max_clearance_mm": 0.39,
+      "max_clearance_mm": 7.84,
+      "median_min_xy_error_mm": 36.46,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.104,
+      "max_peak_penetration_mm": 1.423,
+      "mean_cube_displacement_mm": 2.58
+    },
+    {
+      "track": "track1",
+      "condition": "ext_tilt_plus10",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 14,
+      "any_finger_contact_episodes": 6,
+      "any_finger_contact_rate": 0.3,
+      "two_finger_contact_episodes": 3,
+      "two_finger_contact_rate": 0.15,
+      "two_finger_contact_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.0,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 3,
+      "turn1_hesitation_episodes": 4,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.5313,
+      "mean_max_clearance_mm": 0.8,
+      "max_clearance_mm": 8.25,
+      "median_min_xy_error_mm": 25.61,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.251,
+      "max_peak_penetration_mm": 1.28,
+      "mean_cube_displacement_mm": 4.56
+    },
+    {
+      "track": "track1",
+      "condition": "light_bright",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 10,
+      "any_finger_contact_episodes": 9,
+      "any_finger_contact_rate": 0.45,
+      "two_finger_contact_episodes": 6,
+      "two_finger_contact_rate": 0.3,
+      "two_finger_contact_ci95": [
+        0.1455,
+        0.519
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 1,
+      "lifted_80mm_rate": 0.05,
+      "lift_10mm_given_2f_rate": 0.1667,
+      "lift_40mm_given_2f_rate": 0.1667,
+      "knock_away_episodes": 3,
+      "turn1_hesitation_episodes": 9,
+      "full_episode_stall_episodes": 1,
+      "median_turn1_latency_s": 1.65945,
+      "mean_max_clearance_mm": 13.46,
+      "max_clearance_mm": 260.38,
+      "median_min_xy_error_mm": 19.87,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.39,
+      "max_peak_penetration_mm": 2.016,
+      "mean_cube_displacement_mm": 11.4
+    },
+    {
+      "track": "track1",
+      "condition": "light_dim",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 12,
+      "any_finger_contact_episodes": 9,
+      "any_finger_contact_rate": 0.45,
+      "two_finger_contact_episodes": 5,
+      "two_finger_contact_rate": 0.25,
+      "two_finger_contact_ci95": [
+        0.1119,
+        0.4687
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.0,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 2,
+      "turn1_hesitation_episodes": 6,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.7132,
+      "mean_max_clearance_mm": 0.65,
+      "max_clearance_mm": 8.17,
+      "median_min_xy_error_mm": 23.89,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.248,
+      "max_peak_penetration_mm": 1.17,
+      "mean_cube_displacement_mm": 3.12
+    },
+    {
+      "track": "track1",
+      "condition": "move_next_to_green",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 19,
+      "physics_valid_rate": 0.95,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "physics_invalid": 1
+      },
+      "descend_below_220mm_episodes": 7,
+      "any_finger_contact_episodes": 5,
+      "any_finger_contact_rate": 0.25,
+      "two_finger_contact_episodes": 4,
+      "two_finger_contact_rate": 0.2,
+      "two_finger_contact_ci95": [
+        0.0807,
+        0.416
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.25,
+      "lift_40mm_given_2f_rate": 0.25,
+      "knock_away_episodes": 2,
+      "turn1_hesitation_episodes": 9,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.5985,
+      "mean_max_clearance_mm": 2.7,
+      "max_clearance_mm": 52.49,
+      "median_min_xy_error_mm": 31.6,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.37,
+      "max_peak_penetration_mm": 3.167,
+      "mean_cube_displacement_mm": 2.44
+    },
+    {
+      "track": "track1",
+      "condition": "occlusion_patch",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 7,
+      "any_finger_contact_episodes": 2,
+      "any_finger_contact_rate": 0.1,
+      "two_finger_contact_episodes": 0,
+      "two_finger_contact_rate": 0.0,
+      "two_finger_contact_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": null,
+      "lift_40mm_given_2f_rate": null,
+      "knock_away_episodes": 0,
+      "turn1_hesitation_episodes": 12,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.5455,
+      "mean_max_clearance_mm": 0.3,
+      "max_clearance_mm": 2.98,
+      "median_min_xy_error_mm": 32.51,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.076,
+      "max_peak_penetration_mm": 0.288,
+      "mean_cube_displacement_mm": 0.56
+    },
+    {
+      "track": "track1",
+      "condition": "table_dark_slate",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 5,
+      "any_finger_contact_episodes": 4,
+      "any_finger_contact_rate": 0.2,
+      "two_finger_contact_episodes": 3,
+      "two_finger_contact_rate": 0.15,
+      "two_finger_contact_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.0,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 2,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.44565,
+      "mean_max_clearance_mm": 0.54,
+      "max_clearance_mm": 5.73,
+      "median_min_xy_error_mm": 16.8,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.191,
+      "max_peak_penetration_mm": 1.824,
+      "mean_cube_displacement_mm": 2.47
+    },
+    {
+      "track": "track1",
+      "condition": "table_flat_gray",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 195,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.8,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 4,
+      "workspace_violation_rate": 0.2,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 16,
+        "workspace_violation": 4
+      },
+      "descend_below_220mm_episodes": 20,
+      "any_finger_contact_episodes": 15,
+      "any_finger_contact_rate": 0.75,
+      "two_finger_contact_episodes": 10,
+      "two_finger_contact_rate": 0.5,
+      "two_finger_contact_ci95": [
+        0.2993,
+        0.7007
+      ],
+      "lifted_10mm_episodes": 6,
+      "lifted_10mm_rate": 0.3,
+      "lifted_10mm_ci95": [
+        0.1455,
+        0.519
+      ],
+      "lifted_40mm_episodes": 5,
+      "lifted_40mm_rate": 0.25,
+      "lifted_40mm_ci95": [
+        0.1119,
+        0.4687
+      ],
+      "lifted_80mm_episodes": 5,
+      "lifted_80mm_rate": 0.25,
+      "lift_10mm_given_2f_rate": 0.6,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 7,
+      "turn1_hesitation_episodes": 1,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.45695,
+      "mean_max_clearance_mm": 46.07,
+      "max_clearance_mm": 288.25,
+      "median_min_xy_error_mm": 10.13,
+      "mean_sustained_hold_s": 0.151667,
+      "mean_peak_penetration_mm": 0.721,
+      "max_peak_penetration_mm": 1.72,
+      "mean_cube_displacement_mm": 24.55
+    },
+    {
+      "track": "track2",
+      "condition": "contact_point_condim3",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 198,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 2,
+      "task_success_rate": 0.1,
+      "task_success_ci95": [
+        0.0279,
+        0.301
+      ],
+      "failure_layers": {
+        "task_failure": 17,
+        "none": 2,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 13,
+      "any_finger_contact_episodes": 9,
+      "any_finger_contact_rate": 0.45,
+      "two_finger_contact_episodes": 9,
+      "two_finger_contact_rate": 0.45,
+      "two_finger_contact_ci95": [
+        0.2582,
+        0.6579
+      ],
+      "lifted_10mm_episodes": 5,
+      "lifted_10mm_rate": 0.25,
+      "lifted_10mm_ci95": [
+        0.1119,
+        0.4687
+      ],
+      "lifted_40mm_episodes": 4,
+      "lifted_40mm_rate": 0.2,
+      "lifted_40mm_ci95": [
+        0.0807,
+        0.416
+      ],
+      "lifted_80mm_episodes": 4,
+      "lifted_80mm_rate": 0.2,
+      "lift_10mm_given_2f_rate": 0.5556,
+      "lift_40mm_given_2f_rate": 0.4444,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 4,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.36065,
+      "mean_max_clearance_mm": 40.82,
+      "max_clearance_mm": 290.88,
+      "median_min_xy_error_mm": 13.8,
+      "mean_sustained_hold_s": 0.388333,
+      "mean_peak_penetration_mm": 0.405,
+      "max_peak_penetration_mm": 1.374,
+      "mean_cube_displacement_mm": 14.83
+    },
+    {
+      "track": "track2",
+      "condition": "contact_pyramidal",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 6,
+      "any_finger_contact_episodes": 3,
+      "any_finger_contact_rate": 0.15,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.1,
+      "two_finger_contact_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 1,
+      "lifted_80mm_rate": 0.05,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 2,
+      "turn1_hesitation_episodes": 5,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.46195,
+      "mean_max_clearance_mm": 9.19,
+      "max_clearance_mm": 173.91,
+      "median_min_xy_error_mm": 19.54,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.215,
+      "max_peak_penetration_mm": 1.285,
+      "mean_cube_displacement_mm": 6.92
+    },
+    {
+      "track": "track2",
+      "condition": "contact_rolling_condim6",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 194,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 1,
+      "task_success_rate": 0.05,
+      "task_success_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "failure_layers": {
+        "task_failure": 18,
+        "none": 1,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 15,
+      "any_finger_contact_episodes": 8,
+      "any_finger_contact_rate": 0.4,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.1,
+      "two_finger_contact_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 1,
+      "lifted_80mm_rate": 0.05,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 8,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.50505,
+      "mean_max_clearance_mm": 8.02,
+      "max_clearance_mm": 150.58,
+      "median_min_xy_error_mm": 25.99,
+      "mean_sustained_hold_s": 0.093333,
+      "mean_peak_penetration_mm": 0.223,
+      "max_peak_penetration_mm": 1.392,
+      "mean_cube_displacement_mm": 3.86
+    },
+    {
+      "track": "track2",
+      "condition": "ctrl_compliant_pd",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 196,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 12,
+      "any_finger_contact_episodes": 8,
+      "any_finger_contact_rate": 0.4,
+      "two_finger_contact_episodes": 4,
+      "two_finger_contact_rate": 0.2,
+      "two_finger_contact_ci95": [
+        0.0807,
+        0.416
+      ],
+      "lifted_10mm_episodes": 2,
+      "lifted_10mm_rate": 0.1,
+      "lifted_10mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_40mm_episodes": 2,
+      "lifted_40mm_rate": 0.1,
+      "lifted_40mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_80mm_episodes": 2,
+      "lifted_80mm_rate": 0.1,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 6,
+      "full_episode_stall_episodes": 1,
+      "median_turn1_latency_s": 1.58685,
+      "mean_max_clearance_mm": 20.45,
+      "max_clearance_mm": 224.2,
+      "median_min_xy_error_mm": 21.99,
+      "mean_sustained_hold_s": 0.016667,
+      "mean_peak_penetration_mm": 0.151,
+      "max_peak_penetration_mm": 0.761,
+      "mean_cube_displacement_mm": 6.89
+    },
+    {
+      "track": "track2",
+      "condition": "ctrl_stiff_pos",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 19,
+      "physics_valid_rate": 0.95,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 18,
+        "workspace_violation": 1,
+        "physics_invalid": 1
+      },
+      "descend_below_220mm_episodes": 10,
+      "any_finger_contact_episodes": 6,
+      "any_finger_contact_rate": 0.3,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.1,
+      "two_finger_contact_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.0,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 2,
+      "turn1_hesitation_episodes": 3,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.71165,
+      "mean_max_clearance_mm": 0.85,
+      "max_clearance_mm": 8.08,
+      "median_min_xy_error_mm": 24.84,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.52,
+      "max_peak_penetration_mm": 3.02,
+      "mean_cube_displacement_mm": 3.93
+    },
+    {
+      "track": "track2",
+      "condition": "delay_2steps",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 13,
+      "any_finger_contact_episodes": 7,
+      "any_finger_contact_rate": 0.35,
+      "two_finger_contact_episodes": 6,
+      "two_finger_contact_rate": 0.3,
+      "two_finger_contact_ci95": [
+        0.1455,
+        0.519
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.1667,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 5,
+      "turn1_hesitation_episodes": 5,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.64485,
+      "mean_max_clearance_mm": 2.83,
+      "max_clearance_mm": 34.49,
+      "median_min_xy_error_mm": 20.45,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.392,
+      "max_peak_penetration_mm": 1.558,
+      "mean_cube_displacement_mm": 8.76
+    },
+    {
+      "track": "track2",
+      "condition": "engine_mujoco_317",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.17.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 19,
+      "physics_valid_rate": 0.95,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 11,
+      "any_finger_contact_episodes": 11,
+      "any_finger_contact_rate": 0.55,
+      "two_finger_contact_episodes": 8,
+      "two_finger_contact_rate": 0.4,
+      "two_finger_contact_ci95": [
+        0.2188,
+        0.6134
+      ],
+      "lifted_10mm_episodes": 4,
+      "lifted_10mm_rate": 0.2,
+      "lifted_10mm_ci95": [
+        0.0807,
+        0.416
+      ],
+      "lifted_40mm_episodes": 2,
+      "lifted_40mm_rate": 0.1,
+      "lifted_40mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_80mm_episodes": 2,
+      "lifted_80mm_rate": 0.1,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.25,
+      "knock_away_episodes": 2,
+      "turn1_hesitation_episodes": 9,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.6501,
+      "mean_max_clearance_mm": 23.35,
+      "max_clearance_mm": 232.0,
+      "median_min_xy_error_mm": 16.73,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.463,
+      "max_peak_penetration_mm": 2.621,
+      "mean_cube_displacement_mm": 9.61
+    },
+    {
+      "track": "track2",
+      "condition": "engine_mujoco_317_condim3",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.17.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 198,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 11,
+      "any_finger_contact_episodes": 8,
+      "any_finger_contact_rate": 0.4,
+      "two_finger_contact_episodes": 5,
+      "two_finger_contact_rate": 0.25,
+      "two_finger_contact_ci95": [
+        0.1119,
+        0.4687
+      ],
+      "lifted_10mm_episodes": 2,
+      "lifted_10mm_rate": 0.1,
+      "lifted_10mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_40mm_episodes": 2,
+      "lifted_40mm_rate": 0.1,
+      "lifted_40mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.4,
+      "lift_40mm_given_2f_rate": 0.4,
+      "knock_away_episodes": 3,
+      "turn1_hesitation_episodes": 8,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.6276,
+      "mean_max_clearance_mm": 6.95,
+      "max_clearance_mm": 63.66,
+      "median_min_xy_error_mm": 15.7,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.51,
+      "max_peak_penetration_mm": 2.244,
+      "mean_cube_displacement_mm": 7.39
+    },
+    {
+      "track": "track2",
+      "condition": "friction_high_12",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 1,
+      "task_success_rate": 0.05,
+      "task_success_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "none": 1
+      },
+      "descend_below_220mm_episodes": 17,
+      "any_finger_contact_episodes": 16,
+      "any_finger_contact_rate": 0.8,
+      "two_finger_contact_episodes": 14,
+      "two_finger_contact_rate": 0.7,
+      "two_finger_contact_ci95": [
+        0.481,
+        0.8545
+      ],
+      "lifted_10mm_episodes": 9,
+      "lifted_10mm_rate": 0.45,
+      "lifted_10mm_ci95": [
+        0.2582,
+        0.6579
+      ],
+      "lifted_40mm_episodes": 8,
+      "lifted_40mm_rate": 0.4,
+      "lifted_40mm_ci95": [
+        0.2188,
+        0.6134
+      ],
+      "lifted_80mm_episodes": 7,
+      "lifted_80mm_rate": 0.35,
+      "lift_10mm_given_2f_rate": 0.6429,
+      "lift_40mm_given_2f_rate": 0.5714,
+      "knock_away_episodes": 0,
+      "turn1_hesitation_episodes": 7,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.42965,
+      "mean_max_clearance_mm": 79.33,
+      "max_clearance_mm": 282.75,
+      "median_min_xy_error_mm": 14.7,
+      "mean_sustained_hold_s": 0.108333,
+      "mean_peak_penetration_mm": 0.791,
+      "max_peak_penetration_mm": 2.355,
+      "mean_cube_displacement_mm": 29.19
+    },
+    {
+      "track": "track2",
+      "condition": "friction_low_02",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 16,
+      "any_finger_contact_episodes": 11,
+      "any_finger_contact_rate": 0.55,
+      "two_finger_contact_episodes": 8,
+      "two_finger_contact_rate": 0.4,
+      "two_finger_contact_ci95": [
+        0.2188,
+        0.6134
+      ],
+      "lifted_10mm_episodes": 3,
+      "lifted_10mm_rate": 0.15,
+      "lifted_10mm_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_40mm_episodes": 2,
+      "lifted_40mm_rate": 0.1,
+      "lifted_40mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_80mm_episodes": 2,
+      "lifted_80mm_rate": 0.1,
+      "lift_10mm_given_2f_rate": 0.375,
+      "lift_40mm_given_2f_rate": 0.25,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 4,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.4362,
+      "mean_max_clearance_mm": 22.98,
+      "max_clearance_mm": 269.84,
+      "median_min_xy_error_mm": 14.0,
+      "mean_sustained_hold_s": 0.063333,
+      "mean_peak_penetration_mm": 0.603,
+      "max_peak_penetration_mm": 2.34,
+      "mean_cube_displacement_mm": 11.26
+    },
+    {
+      "track": "track2",
+      "condition": "friction_mid_04",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 9,
+      "any_finger_contact_episodes": 9,
+      "any_finger_contact_rate": 0.45,
+      "two_finger_contact_episodes": 5,
+      "two_finger_contact_rate": 0.25,
+      "two_finger_contact_ci95": [
+        0.1119,
+        0.4687
+      ],
+      "lifted_10mm_episodes": 3,
+      "lifted_10mm_rate": 0.15,
+      "lifted_10mm_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_40mm_episodes": 3,
+      "lifted_40mm_rate": 0.15,
+      "lifted_40mm_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_80mm_episodes": 1,
+      "lifted_80mm_rate": 0.05,
+      "lift_10mm_given_2f_rate": 0.6,
+      "lift_40mm_given_2f_rate": 0.6,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 4,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.5588,
+      "mean_max_clearance_mm": 18.15,
+      "max_clearance_mm": 211.8,
+      "median_min_xy_error_mm": 20.69,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.379,
+      "max_peak_penetration_mm": 1.382,
+      "mean_cube_displacement_mm": 11.44
+    },
+    {
+      "track": "track2",
+      "condition": "horizon_k10",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 300,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 6,
+      "any_finger_contact_episodes": 5,
+      "any_finger_contact_rate": 0.25,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.1,
+      "two_finger_contact_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 4,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.6505,
+      "mean_max_clearance_mm": 3.4,
+      "max_clearance_mm": 63.98,
+      "median_min_xy_error_mm": 29.55,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.231,
+      "max_peak_penetration_mm": 1.42,
+      "mean_cube_displacement_mm": 2.77
+    },
+    {
+      "track": "track2",
+      "condition": "horizon_k40_openloop",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 120,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 1,
+      "task_success_rate": 0.05,
+      "task_success_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "failure_layers": {
+        "task_failure": 18,
+        "none": 1,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 16,
+      "any_finger_contact_episodes": 13,
+      "any_finger_contact_rate": 0.65,
+      "two_finger_contact_episodes": 9,
+      "two_finger_contact_rate": 0.45,
+      "two_finger_contact_ci95": [
+        0.2582,
+        0.6579
+      ],
+      "lifted_10mm_episodes": 6,
+      "lifted_10mm_rate": 0.3,
+      "lifted_10mm_ci95": [
+        0.1455,
+        0.519
+      ],
+      "lifted_40mm_episodes": 4,
+      "lifted_40mm_rate": 0.2,
+      "lifted_40mm_ci95": [
+        0.0807,
+        0.416
+      ],
+      "lifted_80mm_episodes": 4,
+      "lifted_80mm_rate": 0.2,
+      "lift_10mm_given_2f_rate": 0.6667,
+      "lift_40mm_given_2f_rate": 0.4444,
+      "knock_away_episodes": 3,
+      "turn1_hesitation_episodes": 4,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.65215,
+      "mean_max_clearance_mm": 43.77,
+      "max_clearance_mm": 373.9,
+      "median_min_xy_error_mm": 17.93,
+      "mean_sustained_hold_s": 0.263333,
+      "mean_peak_penetration_mm": 0.501,
+      "max_peak_penetration_mm": 1.654,
+      "mean_cube_displacement_mm": 16.27
+    },
+    {
+      "track": "track2",
+      "condition": "mass_heavy_250g",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 1,
+      "task_success_rate": 0.05,
+      "task_success_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "none": 1
+      },
+      "descend_below_220mm_episodes": 12,
+      "any_finger_contact_episodes": 9,
+      "any_finger_contact_rate": 0.45,
+      "two_finger_contact_episodes": 4,
+      "two_finger_contact_rate": 0.2,
+      "two_finger_contact_ci95": [
+        0.0807,
+        0.416
+      ],
+      "lifted_10mm_episodes": 3,
+      "lifted_10mm_rate": 0.15,
+      "lifted_10mm_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_40mm_episodes": 2,
+      "lifted_40mm_rate": 0.1,
+      "lifted_40mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_80mm_episodes": 2,
+      "lifted_80mm_rate": 0.1,
+      "lift_10mm_given_2f_rate": 0.75,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 7,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.64665,
+      "mean_max_clearance_mm": 16.19,
+      "max_clearance_mm": 191.13,
+      "median_min_xy_error_mm": 12.3,
+      "mean_sustained_hold_s": 0.096667,
+      "mean_peak_penetration_mm": 0.287,
+      "max_peak_penetration_mm": 1.331,
+      "mean_cube_displacement_mm": 9.47
+    },
+    {
+      "track": "track2",
+      "condition": "model_preview_baseline",
+      "kind": "mono",
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 199,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 13,
+      "any_finger_contact_episodes": 12,
+      "any_finger_contact_rate": 0.6,
+      "two_finger_contact_episodes": 8,
+      "two_finger_contact_rate": 0.4,
+      "two_finger_contact_ci95": [
+        0.2188,
+        0.6134
+      ],
+      "lifted_10mm_episodes": 4,
+      "lifted_10mm_rate": 0.2,
+      "lifted_10mm_ci95": [
+        0.0807,
+        0.416
+      ],
+      "lifted_40mm_episodes": 3,
+      "lifted_40mm_rate": 0.15,
+      "lifted_40mm_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_80mm_episodes": 2,
+      "lifted_80mm_rate": 0.1,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.375,
+      "knock_away_episodes": 2,
+      "turn1_hesitation_episodes": 3,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.69215,
+      "mean_max_clearance_mm": 32.75,
+      "max_clearance_mm": 326.33,
+      "median_min_xy_error_mm": 16.3,
+      "mean_sustained_hold_s": 0.151667,
+      "mean_peak_penetration_mm": 0.401,
+      "max_peak_penetration_mm": 2.002,
+      "mean_cube_displacement_mm": 13.91
+    },
+    {
+      "track": "track2",
+      "condition": "shape_cylinder",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 10,
+      "any_finger_contact_episodes": 8,
+      "any_finger_contact_rate": 0.4,
+      "two_finger_contact_episodes": 5,
+      "two_finger_contact_rate": 0.25,
+      "two_finger_contact_ci95": [
+        0.1119,
+        0.4687
+      ],
+      "lifted_10mm_episodes": 2,
+      "lifted_10mm_rate": 0.1,
+      "lifted_10mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_40mm_episodes": 2,
+      "lifted_40mm_rate": 0.1,
+      "lifted_40mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_80mm_episodes": 2,
+      "lifted_80mm_rate": 0.1,
+      "lift_10mm_given_2f_rate": 0.4,
+      "lift_40mm_given_2f_rate": 0.4,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 5,
+      "full_episode_stall_episodes": 1,
+      "median_turn1_latency_s": 1.5818,
+      "mean_max_clearance_mm": 20.14,
+      "max_clearance_mm": 284.5,
+      "median_min_xy_error_mm": 15.68,
+      "mean_sustained_hold_s": 0.03,
+      "mean_peak_penetration_mm": 0.293,
+      "max_peak_penetration_mm": 1.522,
+      "mean_cube_displacement_mm": 7.04
+    },
+    {
+      "track": "track2",
+      "condition": "shape_sphere",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 10,
+      "any_finger_contact_episodes": 4,
+      "any_finger_contact_rate": 0.2,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.1,
+      "two_finger_contact_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 1,
+      "lifted_80mm_rate": 0.05,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 4,
+      "turn1_hesitation_episodes": 8,
+      "full_episode_stall_episodes": 1,
+      "median_turn1_latency_s": 1.38555,
+      "mean_max_clearance_mm": 5.1,
+      "max_clearance_mm": 102.09,
+      "median_min_xy_error_mm": 26.67,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.175,
+      "max_peak_penetration_mm": 1.375,
+      "mean_cube_displacement_mm": 35.44
+    },
+    {
+      "track": "track2",
+      "condition": "shape_thin_block",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 13,
+      "any_finger_contact_episodes": 5,
+      "any_finger_contact_rate": 0.25,
+      "two_finger_contact_episodes": 3,
+      "two_finger_contact_rate": 0.15,
+      "two_finger_contact_ci95": [
+        0.0524,
+        0.3604
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.3333,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 5,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.601,
+      "mean_max_clearance_mm": 1.93,
+      "max_clearance_mm": 35.1,
+      "median_min_xy_error_mm": 12.18,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.227,
+      "max_peak_penetration_mm": 1.308,
+      "mean_cube_displacement_mm": 2.91
+    },
+    {
+      "track": "track3",
+      "condition": "dual_box_lift_condim3",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 240,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 1,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 1,
+      "any_contact_rate": 0.05,
+      "any_contact_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "mean_obj_displacement_mm": 0.01,
+      "max_obj_displacement_mm": 0.21,
+      "max_obj_z_mm": 47.2,
+      "median_left_travel_mm": 74.549012,
+      "median_right_travel_mm": 103.939127,
+      "median_left_min_z_mm": 223.868326,
+      "median_right_min_z_mm": 184.236097,
+      "median_left_min_dist_mm": 282.633287,
+      "median_right_min_dist_mm": 319.682032,
+      "mean_peak_penetration_mm": 0.064
+    },
+    {
+      "track": "track3",
+      "condition": "dual_box_lift_k25",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 25,
+      "episodes_evaluable": 25,
+      "api_calls": 300,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 25,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1332
+      ],
+      "failure_layers": {
+        "task_failure": 25
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 2,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 2,
+      "any_contact_rate": 0.08,
+      "any_contact_ci95": [
+        0.0222,
+        0.2497
+      ],
+      "mean_obj_displacement_mm": 1.0,
+      "max_obj_displacement_mm": 24.48,
+      "max_obj_z_mm": 53.36,
+      "median_left_travel_mm": 80.870043,
+      "median_right_travel_mm": 87.951163,
+      "median_left_min_z_mm": 208.641568,
+      "median_right_min_z_mm": 203.07261,
+      "median_left_min_dist_mm": 305.391876,
+      "median_right_min_dist_mm": 311.438448,
+      "mean_peak_penetration_mm": 0.055
+    },
+    {
+      "track": "track3",
+      "condition": "dual_box_lift_low_fric",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 240,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.1611
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 45.0,
+      "median_left_travel_mm": 76.807083,
+      "median_right_travel_mm": 94.185822,
+      "median_left_min_z_mm": 224.596002,
+      "median_right_min_z_mm": 221.83526,
+      "median_left_min_dist_mm": 313.877661,
+      "median_right_min_dist_mm": 328.592448,
+      "mean_peak_penetration_mm": 0.039
+    },
+    {
+      "track": "track3",
+      "condition": "dual_box_lift_slice10_42",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 25,
+      "episodes_evaluable": 25,
+      "api_calls": 277,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.76,
+      "physics_valid_episodes": 25,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 6,
+      "workspace_violation_rate": 0.24,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1332
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "workspace_violation": 6
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 5,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 5,
+      "any_contact_rate": 0.2,
+      "any_contact_ci95": [
+        0.0886,
+        0.3913
+      ],
+      "mean_obj_displacement_mm": 7.93,
+      "max_obj_displacement_mm": 110.02,
+      "max_obj_z_mm": 119.14,
+      "median_left_travel_mm": 158.479754,
+      "median_right_travel_mm": 199.925713,
+      "median_left_min_z_mm": 162.409645,
+      "median_right_min_z_mm": 130.103427,
+      "median_left_min_dist_mm": 305.62503,
+      "median_right_min_dist_mm": 268.31793,
+      "mean_peak_penetration_mm": 0.452
+    },
+    {
+      "track": "track3",
+      "condition": "dual_cloth_fold_k25",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 25,
+      "episodes_evaluable": 25,
+      "api_calls": 300,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 25,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1332
+      ],
+      "failure_layers": {
+        "task_failure": 25
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.1332
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 4.0,
+      "median_left_travel_mm": 104.828441,
+      "median_right_travel_mm": 123.441657,
+      "median_left_min_z_mm": 192.13526,
+      "median_right_min_z_mm": 166.32934,
+      "median_left_min_dist_mm": 424.020007,
+      "median_right_min_dist_mm": 244.090943,
+      "mean_peak_penetration_mm": 0.068
+    },
+    {
+      "track": "track3",
+      "condition": "dual_cloth_fold_slice10_42",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 25,
+      "episodes_evaluable": 25,
+      "api_calls": 250,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.4,
+      "physics_valid_episodes": 25,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 15,
+      "workspace_violation_rate": 0.6,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1332
+      ],
+      "failure_layers": {
+        "workspace_violation": 15,
+        "task_failure": 10
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.1332
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 4.0,
+      "median_left_travel_mm": 217.209886,
+      "median_right_travel_mm": 210.147034,
+      "median_left_min_z_mm": 128.689298,
+      "median_right_min_z_mm": 105.766218,
+      "median_left_min_dist_mm": 442.424838,
+      "median_right_min_dist_mm": 224.558224,
+      "mean_peak_penetration_mm": 0.197
+    },
+    {
+      "track": "track3",
+      "condition": "dual_cloth_fold_zh",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 240,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.1611
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 4.0,
+      "median_left_travel_mm": 114.944635,
+      "median_right_travel_mm": 121.757498,
+      "median_left_min_z_mm": 206.597037,
+      "median_right_min_z_mm": 177.693938,
+      "median_left_min_dist_mm": 440.367972,
+      "median_right_min_dist_mm": 254.69099,
+      "mean_peak_penetration_mm": 0.054
+    },
+    {
+      "track": "track3",
+      "condition": "dual_handoff_k25",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 25,
+      "episodes_evaluable": 25,
+      "api_calls": 300,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 25,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1332
+      ],
+      "failure_layers": {
+        "task_failure": 25
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.1332
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 22.0,
+      "median_left_travel_mm": 141.196645,
+      "median_right_travel_mm": 150.476726,
+      "median_left_min_z_mm": 201.512793,
+      "median_right_min_z_mm": 167.782533,
+      "median_left_min_dist_mm": 260.960942,
+      "median_right_min_dist_mm": 406.76173,
+      "mean_peak_penetration_mm": 0.055
+    },
+    {
+      "track": "track3",
+      "condition": "dual_handoff_slice10_42",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 192,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.55,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 9,
+      "workspace_violation_rate": 0.45,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "workspace_violation": 9,
+        "task_failure": 11
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.1611
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 22.0,
+      "median_left_travel_mm": 280.509388,
+      "median_right_travel_mm": 179.960202,
+      "median_left_min_z_mm": 174.816009,
+      "median_right_min_z_mm": 141.556858,
+      "median_left_min_dist_mm": 268.797912,
+      "median_right_min_dist_mm": 436.488774,
+      "mean_peak_penetration_mm": 0.109
+    },
+    {
+      "track": "track3",
+      "condition": "dual_head_cam_wide",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 239,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.95,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.05,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "workspace_violation": 1
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.1611
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 45.0,
+      "median_left_travel_mm": 56.820399,
+      "median_right_travel_mm": 81.557684,
+      "median_left_min_z_mm": 224.269804,
+      "median_right_min_z_mm": 233.30592,
+      "median_left_min_dist_mm": 302.730296,
+      "median_right_min_dist_mm": 330.420977,
+      "mean_peak_penetration_mm": 0.039
+    },
+    {
+      "track": "track3",
+      "condition": "dual_two_block_sort",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 25,
+      "episodes_evaluable": 25,
+      "api_calls": 300,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 25,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1332
+      ],
+      "failure_layers": {
+        "task_failure": 25
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.1332
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 20.0,
+      "median_left_travel_mm": 127.993747,
+      "median_right_travel_mm": 120.515215,
+      "median_left_min_z_mm": 215.390016,
+      "median_right_min_z_mm": 190.838412,
+      "median_left_min_dist_mm": 264.62746,
+      "median_right_min_dist_mm": 406.412953,
+      "mean_peak_penetration_mm": 0.082
+    },
+    {
+      "track": "track4",
+      "condition": "counterexample_soft_penetration",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 11,
+      "physics_valid_rate": 0.55,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 11,
+        "physics_invalid": 9
+      },
+      "descend_below_220mm_episodes": 12,
+      "any_finger_contact_episodes": 10,
+      "any_finger_contact_rate": 0.5,
+      "two_finger_contact_episodes": 7,
+      "two_finger_contact_rate": 0.35,
+      "two_finger_contact_ci95": [
+        0.1812,
+        0.5671
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 1,
+      "lifted_80mm_rate": 0.05,
+      "lift_10mm_given_2f_rate": 0.1429,
+      "lift_40mm_given_2f_rate": 0.1429,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 9,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.7017,
+      "mean_max_clearance_mm": 9.45,
+      "max_clearance_mm": 174.99,
+      "median_min_xy_error_mm": 18.25,
+      "mean_sustained_hold_s": 0.061667,
+      "mean_peak_penetration_mm": 2.739,
+      "max_peak_penetration_mm": 8.056,
+      "mean_cube_displacement_mm": 4.52
+    },
+    {
+      "track": "track4",
+      "condition": "preview_low_friction",
+      "kind": "mono",
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 18,
+      "physics_valid_rate": 0.9,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 2,
+      "task_success_rate": 0.1,
+      "task_success_ci95": [
+        0.0279,
+        0.301
+      ],
+      "failure_layers": {
+        "task_failure": 16,
+        "none": 2,
+        "physics_invalid": 2
+      },
+      "descend_below_220mm_episodes": 16,
+      "any_finger_contact_episodes": 12,
+      "any_finger_contact_rate": 0.6,
+      "two_finger_contact_episodes": 9,
+      "two_finger_contact_rate": 0.45,
+      "two_finger_contact_ci95": [
+        0.2582,
+        0.6579
+      ],
+      "lifted_10mm_episodes": 5,
+      "lifted_10mm_rate": 0.25,
+      "lifted_10mm_ci95": [
+        0.1119,
+        0.4687
+      ],
+      "lifted_40mm_episodes": 5,
+      "lifted_40mm_rate": 0.25,
+      "lifted_40mm_ci95": [
+        0.1119,
+        0.4687
+      ],
+      "lifted_80mm_episodes": 5,
+      "lifted_80mm_rate": 0.25,
+      "lift_10mm_given_2f_rate": 0.5556,
+      "lift_40mm_given_2f_rate": 0.5556,
+      "knock_away_episodes": 3,
+      "turn1_hesitation_episodes": 8,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.45065,
+      "mean_max_clearance_mm": 41.11,
+      "max_clearance_mm": 246.72,
+      "median_min_xy_error_mm": 17.73,
+      "mean_sustained_hold_s": 0.256667,
+      "mean_peak_penetration_mm": 0.637,
+      "max_peak_penetration_mm": 2.862,
+      "mean_cube_displacement_mm": 19.71
+    },
+    {
+      "track": "track4",
+      "condition": "preview_wide_pinhole",
+      "kind": "mono",
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 15,
+      "api_calls": 158,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 14,
+      "physics_valid_rate": 0.9333,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.2039
+      ],
+      "failure_layers": {
+        "task_failure": 14,
+        "physics_invalid": 1
+      },
+      "descend_below_220mm_episodes": 11,
+      "any_finger_contact_episodes": 4,
+      "any_finger_contact_rate": 0.2667,
+      "two_finger_contact_episodes": 3,
+      "two_finger_contact_rate": 0.2,
+      "two_finger_contact_ci95": [
+        0.0705,
+        0.4519
+      ],
+      "lifted_10mm_episodes": 2,
+      "lifted_10mm_rate": 0.1333,
+      "lifted_10mm_ci95": [
+        0.0374,
+        0.3788
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.0667,
+      "lifted_40mm_ci95": [
+        0.0119,
+        0.2982
+      ],
+      "lifted_80mm_episodes": 1,
+      "lifted_80mm_rate": 0.0667,
+      "lift_10mm_given_2f_rate": 0.6667,
+      "lift_40mm_given_2f_rate": 0.3333,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 8,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.5496,
+      "mean_max_clearance_mm": 10.41,
+      "max_clearance_mm": 115.41,
+      "median_min_xy_error_mm": 25.76,
+      "mean_sustained_hold_s": 0.091111,
+      "mean_peak_penetration_mm": 0.454,
+      "max_peak_penetration_mm": 2.69,
+      "mean_cube_displacement_mm": 11.44
+    },
+    {
+      "track": "track4",
+      "condition": "prompt_absent_object",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 151,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.9,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 2,
+      "workspace_violation_rate": 0.1,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 18,
+        "workspace_violation": 2
+      },
+      "descend_below_220mm_episodes": 1,
+      "any_finger_contact_episodes": 1,
+      "any_finger_contact_rate": 0.05,
+      "two_finger_contact_episodes": 0,
+      "two_finger_contact_rate": 0.0,
+      "two_finger_contact_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": null,
+      "lift_40mm_given_2f_rate": null,
+      "knock_away_episodes": 0,
+      "turn1_hesitation_episodes": 9,
+      "full_episode_stall_episodes": 1,
+      "median_turn1_latency_s": 1.65015,
+      "mean_max_clearance_mm": 0.14,
+      "max_clearance_mm": 2.88,
+      "median_min_xy_error_mm": 49.79,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.038,
+      "max_peak_penetration_mm": 0.232,
+      "mean_cube_displacement_mm": 0.01
+    },
+    {
+      "track": "track4",
+      "condition": "prompt_hold_explicit",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 25,
+      "episodes_evaluable": 25,
+      "api_calls": 298,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.92,
+      "physics_valid_episodes": 25,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 2,
+      "workspace_violation_rate": 0.08,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1332
+      ],
+      "failure_layers": {
+        "task_failure": 23,
+        "workspace_violation": 2
+      },
+      "descend_below_220mm_episodes": 22,
+      "any_finger_contact_episodes": 19,
+      "any_finger_contact_rate": 0.76,
+      "two_finger_contact_episodes": 11,
+      "two_finger_contact_rate": 0.44,
+      "two_finger_contact_ci95": [
+        0.2667,
+        0.6293
+      ],
+      "lifted_10mm_episodes": 8,
+      "lifted_10mm_rate": 0.32,
+      "lifted_10mm_ci95": [
+        0.1721,
+        0.5159
+      ],
+      "lifted_40mm_episodes": 6,
+      "lifted_40mm_rate": 0.24,
+      "lifted_40mm_ci95": [
+        0.115,
+        0.4343
+      ],
+      "lifted_80mm_episodes": 4,
+      "lifted_80mm_rate": 0.16,
+      "lift_10mm_given_2f_rate": 0.7273,
+      "lift_40mm_given_2f_rate": 0.5455,
+      "knock_away_episodes": 2,
+      "turn1_hesitation_episodes": 10,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.6228,
+      "mean_max_clearance_mm": 33.39,
+      "max_clearance_mm": 201.61,
+      "median_min_xy_error_mm": 28.73,
+      "mean_sustained_hold_s": 0.029333,
+      "mean_peak_penetration_mm": 0.596,
+      "max_peak_penetration_mm": 1.948,
+      "mean_cube_displacement_mm": 18.84
+    },
+    {
+      "track": "track4",
+      "condition": "prompt_verbose_stepwise",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 20,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 20
+      },
+      "descend_below_220mm_episodes": 7,
+      "any_finger_contact_episodes": 4,
+      "any_finger_contact_rate": 0.2,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.1,
+      "two_finger_contact_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.05,
+      "lifted_10mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.1611
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 0,
+      "turn1_hesitation_episodes": 4,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.59895,
+      "mean_max_clearance_mm": 0.99,
+      "max_clearance_mm": 15.89,
+      "median_min_xy_error_mm": 29.78,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.129,
+      "max_peak_penetration_mm": 0.842,
+      "mean_cube_displacement_mm": 1.68
+    },
+    {
+      "track": "track4",
+      "condition": "prompt_zh_grasp",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 25,
+      "episodes_evaluable": 25,
+      "api_calls": 243,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.96,
+      "physics_valid_episodes": 25,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.04,
+      "task_success_episodes": 1,
+      "task_success_rate": 0.04,
+      "task_success_ci95": [
+        0.0071,
+        0.1954
+      ],
+      "failure_layers": {
+        "task_failure": 23,
+        "workspace_violation": 1,
+        "none": 1
+      },
+      "descend_below_220mm_episodes": 23,
+      "any_finger_contact_episodes": 20,
+      "any_finger_contact_rate": 0.8,
+      "two_finger_contact_episodes": 15,
+      "two_finger_contact_rate": 0.6,
+      "two_finger_contact_ci95": [
+        0.4074,
+        0.766
+      ],
+      "lifted_10mm_episodes": 12,
+      "lifted_10mm_rate": 0.48,
+      "lifted_10mm_ci95": [
+        0.3003,
+        0.665
+      ],
+      "lifted_40mm_episodes": 12,
+      "lifted_40mm_rate": 0.48,
+      "lifted_40mm_ci95": [
+        0.3003,
+        0.665
+      ],
+      "lifted_80mm_episodes": 11,
+      "lifted_80mm_rate": 0.44,
+      "lift_10mm_given_2f_rate": 0.8,
+      "lift_40mm_given_2f_rate": 0.8,
+      "knock_away_episodes": 3,
+      "turn1_hesitation_episodes": 3,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.4767,
+      "mean_max_clearance_mm": 73.92,
+      "max_clearance_mm": 294.88,
+      "median_min_xy_error_mm": 15.14,
+      "mean_sustained_hold_s": 0.234667,
+      "mean_peak_penetration_mm": 0.736,
+      "max_peak_penetration_mm": 1.928,
+      "mean_cube_displacement_mm": 25.72
+    },
+    {
+      "track": "track4",
+      "condition": "prompt_zh_move_green",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 20,
+      "episodes_evaluable": 20,
+      "api_calls": 200,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 19,
+      "physics_valid_rate": 0.95,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.1611
+      ],
+      "failure_layers": {
+        "task_failure": 19,
+        "physics_invalid": 1
+      },
+      "descend_below_220mm_episodes": 11,
+      "any_finger_contact_episodes": 8,
+      "any_finger_contact_rate": 0.4,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.1,
+      "two_finger_contact_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_10mm_episodes": 2,
+      "lifted_10mm_rate": 0.1,
+      "lifted_10mm_ci95": [
+        0.0279,
+        0.301
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.05,
+      "lifted_40mm_ci95": [
+        0.0089,
+        0.2361
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 1.0,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 3,
+      "turn1_hesitation_episodes": 2,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.49405,
+      "mean_max_clearance_mm": 4.44,
+      "max_clearance_mm": 54.93,
+      "median_min_xy_error_mm": 21.69,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.514,
+      "max_peak_penetration_mm": 3.167,
+      "mean_cube_displacement_mm": 14.14
+    },
+    {
+      "track": "track4_tail",
+      "condition": "cam_fisheye_wood",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 7,
+      "episodes_evaluable": 6,
+      "api_calls": 67,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 6,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.3903
+      ],
+      "failure_layers": {
+        "task_failure": 6
+      },
+      "descend_below_220mm_episodes": 2,
+      "any_finger_contact_episodes": 2,
+      "any_finger_contact_rate": 0.3333,
+      "two_finger_contact_episodes": 0,
+      "two_finger_contact_rate": 0.0,
+      "two_finger_contact_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": null,
+      "lift_40mm_given_2f_rate": null,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 1,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.1223,
+      "mean_max_clearance_mm": 0.56,
+      "max_clearance_mm": 2.95,
+      "median_min_xy_error_mm": 24.69,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.166,
+      "max_peak_penetration_mm": 0.429,
+      "mean_cube_displacement_mm": 3.54
+    },
+    {
+      "track": "track4_tail",
+      "condition": "cam_narrow_pinhole",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 7,
+      "episodes_evaluable": 6,
+      "api_calls": 66,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 6,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.3903
+      ],
+      "failure_layers": {
+        "task_failure": 6
+      },
+      "descend_below_220mm_episodes": 1,
+      "any_finger_contact_episodes": 0,
+      "any_finger_contact_rate": 0.0,
+      "two_finger_contact_episodes": 0,
+      "two_finger_contact_rate": 0.0,
+      "two_finger_contact_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": null,
+      "lift_40mm_given_2f_rate": null,
+      "knock_away_episodes": 0,
+      "turn1_hesitation_episodes": 1,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.4331,
+      "mean_max_clearance_mm": -0.0,
+      "max_clearance_mm": -0.0,
+      "median_min_xy_error_mm": 46.3,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.028,
+      "max_peak_penetration_mm": 0.028,
+      "mean_cube_displacement_mm": 0.0
+    },
+    {
+      "track": "track4_tail",
+      "condition": "contact_point_condim3",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 7,
+      "episodes_evaluable": 6,
+      "api_calls": 55,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.8333,
+      "physics_valid_episodes": 6,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.1667,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.3903
+      ],
+      "failure_layers": {
+        "task_failure": 5,
+        "workspace_violation": 1
+      },
+      "descend_below_220mm_episodes": 2,
+      "any_finger_contact_episodes": 1,
+      "any_finger_contact_rate": 0.1667,
+      "two_finger_contact_episodes": 1,
+      "two_finger_contact_rate": 0.1667,
+      "two_finger_contact_ci95": [
+        0.0301,
+        0.5635
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.0,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 0,
+      "turn1_hesitation_episodes": 3,
+      "full_episode_stall_episodes": 1,
+      "median_turn1_latency_s": 1.30425,
+      "mean_max_clearance_mm": 0.06,
+      "max_clearance_mm": 0.36,
+      "median_min_xy_error_mm": 46.47,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.192,
+      "max_peak_penetration_mm": 0.888,
+      "mean_cube_displacement_mm": 0.13
+    },
+    {
+      "track": "track4_tail",
+      "condition": "dual_box_lift_k25",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 6,
+      "episodes_evaluable": 6,
+      "api_calls": 60,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 6,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.3903
+      ],
+      "failure_layers": {
+        "task_failure": 6
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.3903
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 45.0,
+      "median_left_travel_mm": 70.179751,
+      "median_right_travel_mm": 102.168108,
+      "median_left_min_z_mm": 238.385461,
+      "median_right_min_z_mm": 209.157505,
+      "median_left_min_dist_mm": 311.855508,
+      "median_right_min_dist_mm": 311.372422,
+      "mean_peak_penetration_mm": 0.028
+    },
+    {
+      "track": "track4_tail",
+      "condition": "dual_cloth_fold_k25",
+      "kind": "dual",
+      "model_id": "poke-aurora-dual",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 6,
+      "episodes_evaluable": 6,
+      "api_calls": 60,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 6,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.3903
+      ],
+      "failure_layers": {
+        "task_failure": 6
+      },
+      "left_contact_episodes": 0,
+      "right_contact_episodes": 0,
+      "bilateral_contact_episodes": 0,
+      "any_contact_episodes": 0,
+      "any_contact_rate": 0.0,
+      "any_contact_ci95": [
+        0.0,
+        0.3903
+      ],
+      "mean_obj_displacement_mm": 0.0,
+      "max_obj_displacement_mm": 0.0,
+      "max_obj_z_mm": 4.0,
+      "median_left_travel_mm": 106.964182,
+      "median_right_travel_mm": 107.294674,
+      "median_left_min_z_mm": 224.685513,
+      "median_right_min_z_mm": 198.594058,
+      "median_left_min_dist_mm": 445.422478,
+      "median_right_min_dist_mm": 248.715269,
+      "mean_peak_penetration_mm": 0.027
+    },
+    {
+      "track": "track4_tail",
+      "condition": "engine_mujoco_317",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.17.0",
+      "episodes_logged": 7,
+      "episodes_evaluable": 6,
+      "api_calls": 60,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 6,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.3903
+      ],
+      "failure_layers": {
+        "task_failure": 6
+      },
+      "descend_below_220mm_episodes": 4,
+      "any_finger_contact_episodes": 3,
+      "any_finger_contact_rate": 0.5,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.3333,
+      "two_finger_contact_ci95": [
+        0.0968,
+        0.7
+      ],
+      "lifted_10mm_episodes": 1,
+      "lifted_10mm_rate": 0.1667,
+      "lifted_10mm_ci95": [
+        0.0301,
+        0.5635
+      ],
+      "lifted_40mm_episodes": 1,
+      "lifted_40mm_rate": 0.1667,
+      "lifted_40mm_ci95": [
+        0.0301,
+        0.5635
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.5,
+      "lift_40mm_given_2f_rate": 0.5,
+      "knock_away_episodes": 1,
+      "turn1_hesitation_episodes": 2,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.6541,
+      "mean_max_clearance_mm": 9.2,
+      "max_clearance_mm": 48.33,
+      "median_min_xy_error_mm": 33.94,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.256,
+      "max_peak_penetration_mm": 0.95,
+      "mean_cube_displacement_mm": 9.47
+    },
+    {
+      "track": "track4_tail",
+      "condition": "friction_low_02",
+      "kind": "mono",
+      "model_id": "poke-aurora-mono",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 7,
+      "episodes_evaluable": 6,
+      "api_calls": 61,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 1.0,
+      "physics_valid_episodes": 6,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 0,
+      "workspace_violation_rate": 0.0,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.3903
+      ],
+      "failure_layers": {
+        "task_failure": 6
+      },
+      "descend_below_220mm_episodes": 4,
+      "any_finger_contact_episodes": 1,
+      "any_finger_contact_rate": 0.1667,
+      "two_finger_contact_episodes": 0,
+      "two_finger_contact_rate": 0.0,
+      "two_finger_contact_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": null,
+      "lift_40mm_given_2f_rate": null,
+      "knock_away_episodes": 0,
+      "turn1_hesitation_episodes": 3,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.41655,
+      "mean_max_clearance_mm": 0.03,
+      "max_clearance_mm": 0.21,
+      "median_min_xy_error_mm": 34.1,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.088,
+      "max_peak_penetration_mm": 0.272,
+      "mean_cube_displacement_mm": 0.61
+    },
+    {
+      "track": "track4_tail",
+      "condition": "model_preview_baseline",
+      "kind": "mono",
+      "model_id": "poke-aurora-preview",
+      "mujoco_version": "3.11.0",
+      "episodes_logged": 7,
+      "episodes_evaluable": 6,
+      "api_calls": 54,
+      "env_qualified_rate": 1.0,
+      "execution_valid_rate": 0.8333,
+      "physics_valid_episodes": 6,
+      "physics_valid_rate": 1.0,
+      "workspace_violation_episodes": 1,
+      "workspace_violation_rate": 0.1667,
+      "task_success_episodes": 0,
+      "task_success_rate": 0.0,
+      "task_success_ci95": [
+        0.0,
+        0.3903
+      ],
+      "failure_layers": {
+        "workspace_violation": 1,
+        "task_failure": 5
+      },
+      "descend_below_220mm_episodes": 5,
+      "any_finger_contact_episodes": 3,
+      "any_finger_contact_rate": 0.5,
+      "two_finger_contact_episodes": 2,
+      "two_finger_contact_rate": 0.3333,
+      "two_finger_contact_ci95": [
+        0.0968,
+        0.7
+      ],
+      "lifted_10mm_episodes": 0,
+      "lifted_10mm_rate": 0.0,
+      "lifted_10mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_40mm_episodes": 0,
+      "lifted_40mm_rate": 0.0,
+      "lifted_40mm_ci95": [
+        0.0,
+        0.3903
+      ],
+      "lifted_80mm_episodes": 0,
+      "lifted_80mm_rate": 0.0,
+      "lift_10mm_given_2f_rate": 0.0,
+      "lift_40mm_given_2f_rate": 0.0,
+      "knock_away_episodes": 2,
+      "turn1_hesitation_episodes": 1,
+      "full_episode_stall_episodes": 0,
+      "median_turn1_latency_s": 1.6841,
+      "mean_max_clearance_mm": 1.74,
+      "max_clearance_mm": 8.27,
+      "median_min_xy_error_mm": 14.1,
+      "mean_sustained_hold_s": 0.0,
+      "mean_peak_penetration_mm": 0.306,
+      "max_peak_penetration_mm": 0.854,
+      "mean_cube_displacement_mm": 11.57
+    }
+  ]
+}

@@ -8,6 +8,7 @@ Selection <selection>
 Solver configuration roles <solver-taxonomy>
 Solver synchronization and preCICE <solver-coupling>
 Co-evolution and model evaluation <model-evaluation>
+Poke RoboAPI closed-loop campaign (10,867 calls) <roboapi-campaign>
 Contact laws and solver residuals <complementarity-contact-models>
 Uranus generative environment backend <uranus-backend>
 ```

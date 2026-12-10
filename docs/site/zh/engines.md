@@ -8,6 +8,7 @@
 求解配置分层 <solver-taxonomy>
 多求解器同步与 preCICE <solver-coupling>
 共同进化与模型评测 <model-evaluation>
+Poke RoboAPI 闭环评测实验（10,867 次调用） <roboapi-campaign>
 接触定律与求解残差 <complementarity-contact-models>
 Uranus 生成式环境后端 <uranus-backend>
 ```

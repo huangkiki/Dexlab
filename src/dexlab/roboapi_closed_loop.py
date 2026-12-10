@@ -717,12 +717,24 @@ class MuJoCoGraspHoldEnv:
         self.binding = binding
         self.seed = int(seed)
         rng = np.random.default_rng(self.seed)
-        # Seeded initial cube XY perturbation (keep inside wrist FOV above table)
+        # Seeded initial cube XY perturbation (keep inside wrist FOV above table and clear of green distractor)
+        has_green = bool(binding.visual.distractor_green_cube or binding.task_type == "move_next_to_green")
         if self.seed == 0:
-            self.cube_initial_xy = (-0.02, -0.06) if binding.visual.distractor_green_cube else (0.0, -0.05)
+            self.cube_initial_xy = (-0.02, -0.06) if has_green else (0.0, -0.05)
         else:
+            hx, hy, _ = binding.effective_half_extents()
+            min_sep_xy = max(hx, hy) + 0.020 + 0.015  # red half + green half (20mm) + 15mm margin
+            gx, gy = binding.visual.distractor_xy
             jx = float(rng.uniform(-0.06, 0.06))
             jy = float(rng.uniform(-0.10, -0.01))
+            if has_green:
+                for _ in range(32):
+                    if max(abs(jx - gx), abs(jy - gy)) >= min_sep_xy:
+                        break
+                    jx = float(rng.uniform(-0.06, 0.06))
+                    jy = float(rng.uniform(-0.10, -0.01))
+                if max(abs(jx - gx), abs(jy - gy)) < min_sep_xy:
+                    jx = gx - min_sep_xy
             self.cube_initial_xy = (jx, jy)
         self.xml = _build_grasp_hold_mjcf(binding, self.cube_initial_xy)
         self.model = mujoco.MjModel.from_xml_string(self.xml)
@@ -1042,13 +1054,16 @@ def score_closed_loop_episode(
     max_clock_error = float(np.max(np.abs(times - expected_times))) if n_steps > 0 else float("inf")
     peak_penetration_m = float(np.max(max_pen)) if n_steps > 0 else float("inf")
 
-    hz = binding.effective_half_extents()[2]
+    # Check hidden/non-finger support only once object COM is geometrically above any tilted
+    # corner-contact height on the table (circumradius - hz + 5 mm margin).
+    hx, hy, hz = binding.effective_half_extents()
+    circumradius = math.sqrt(hx * hx + hy * hy + hz * hz)
+    clear_of_table_margin_m = (circumradius - hz) + 0.005
     clearance = cube_pos[:, 2] - hz if n_steps > 0 else np.array([], dtype=np.float64)
     speeds = np.linalg.norm(cube_vel, axis=1) if n_steps > 0 else np.array([], dtype=np.float64)
     max_clearance_m = float(np.max(clearance)) if n_steps > 0 else 0.0
 
-    # Check hidden/non-finger support while clearly lifted (> 5 mm above table)
-    lifted_mask = clearance > 0.005 if n_steps > 0 else np.array([], dtype=bool)
+    lifted_mask = clearance > clear_of_table_margin_m if n_steps > 0 else np.array([], dtype=bool)
     hidden_support_steps = (
         int(
             np.sum(
