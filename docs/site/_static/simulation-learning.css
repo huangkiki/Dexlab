@@ -294,6 +294,55 @@ h3:hover .headerlink,
 .lesson-article blockquote p:last-child {
   margin: 0;
 }
+.lesson-article .bilingual-source {
+  font-size: 13px;
+  color: var(--muted);
+  margin: -6px 0 20px;
+}
+.lesson-article .bilingual-pair {
+  margin: 0 0 22px;
+  padding-left: 14px;
+  border-left: 2px solid var(--rule);
+}
+.lesson-article .bilingual-en {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+  margin: 0 0 8px;
+}
+.lesson-article .bilingual-zh {
+  color: var(--ink);
+  margin: 0;
+}
+.lesson-article .bilingual-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 22px;
+}
+.lesson-article .bilingual-list > li {
+  margin: 0 0 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--rule);
+}
+.lesson-article .bilingual-list > li .bilingual-en {
+  margin: 0 0 6px;
+}
+.lesson-article .bilingual-figure {
+  margin: 24px 0;
+  padding: 18px;
+  background: var(--panel);
+}
+.lesson-article .bilingual-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 12px;
+}
+.lesson-article .bilingual-figure figcaption {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
 .lesson-article table {
   border-collapse: collapse;
   width: 100%;
@@ -521,6 +570,13 @@ h3:hover .headerlink,
   .lesson-article td {
     padding: 10px 6px;
   }
+  .lesson-article .bilingual-pair,
+  .lesson-article .bilingual-list > li {
+    padding-left: 10px;
+  }
+  .lesson-article .bilingual-figure {
+    padding: 14px;
+  }
 }
 @media print {
   .lesson-rail,
@@ -540,7 +596,12 @@ h3:hover .headerlink,
   body {
     background: white;
   }
-  .lesson-article details {
+  .lesson-article details,
+  .lesson-article .bilingual-pair,
+  .lesson-article .bilingual-list > li {
     break-inside: avoid;
+  }
+  .lesson-article .bilingual-en {
+    color: inherit;
   }
 }

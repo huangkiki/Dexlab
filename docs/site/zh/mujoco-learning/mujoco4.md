@@ -27,7 +27,7 @@ MuJoCo 4 把 **Studio** 移出 experimental，结合 Filament 渲染、可组合
 
 ## 分清 4.0 新增与 3.x 积累
 
-`mujoco.batch` 的新批量 API 在 **3.17.0** 已加入；MJX、MuJoCo Warp、多点接触、休眠等也有各自的 3.x 演进历史。官方“3.0 到 4.0”总结不表示所有能力都在 4.0.0 首次出现。下一课把批量吞吐与单实例延迟分开。[逐版本记录](https://mujoco.readthedocs.io/en/4.0.0/changelog.html)
+`mujoco.batch` 的新批量 API 在 **3.17.0** 已加入；MJX、MuJoCo Warp、多点接触、[原生岛屿休眠（3.4.0 引入，中英对照精读）](sleeping.md)等也有各自的 3.x 演进历史。官方“3.0 到 4.0”总结不表示所有能力都在 4.0.0 首次出现。后续[性能课](performance.md)把批量吞吐与单实例延迟分开。[逐版本记录](https://mujoco.readthedocs.io/en/4.0.0/changelog.html)
 
 <details class="explanation"><summary>评估迁移时，优先读这些兼容性变化</summary>
 <p>Python 3.10 已不受支持；旧版单包升级涉及文件迁移，需遵循官方安装说明。旧 composite / cable 路线被 flexcomp 替代，Studio 导入路径也有变化。4.0.0 还修正了球关节和自由关节的 RK4 姿态积分，并改变 tendon sidesite 语义；已有模型的轨迹可能因此变化。</p>
@@ -39,4 +39,4 @@ MuJoCo 4 把 **Studio** 移出 experimental，结合 Filament 渲染、可组合
 
 <details><summary>如果当前问题是控制消息延迟，应该先启用 speculative contacts 吗？</summary><p>没有直接依据。先测消息、控制更新与物理步进的时序。只有证据指向单步穿越或对应碰撞机制时，speculative contacts 才是相关候选。新特性与实际瓶颈之间需要一条明确的因果联系。</p></details>
 
-继续读：[版本与证据基线](../learn/mujoco/docs/versions.md) · [flex 与弹性](../learn/mujoco/docs/flex-and-elasticity.md) · [记录与回放](../learn/mujoco/docs/recording-and-replay.md)
+继续读：[原生岛屿休眠（原文中英对照）](sleeping.md) · [版本与证据基线](../learn/mujoco/docs/versions.md) · [flex 与弹性](../learn/mujoco/docs/flex-and-elasticity.md) · [记录与回放](../learn/mujoco/docs/recording-and-replay.md)

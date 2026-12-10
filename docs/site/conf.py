@@ -78,6 +78,7 @@ def setup(app):
         ('mujoco-learning/step', '一步仿真，几种时间', 'One step, several clocks'),
         ('mujoco-learning/contact', '接触、摩擦与求解', 'Contact, friction and solving'),
         ('mujoco-learning/mujoco4', '读懂 MuJoCo 4', 'Understand MuJoCo 4'),
+        ('mujoco-learning/sleeping', '原生岛屿休眠（中英对照）', 'Native island sleeping (bilingual)'),
         ('mujoco-learning/performance', '性能与运行路径', 'Performance and execution'),
         ('mujoco-learning/diagnosis', '从失败到下一次改进', 'From failure to improvement'),
     ]

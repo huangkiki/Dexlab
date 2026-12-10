@@ -36,7 +36,7 @@ This course does not assume MATRiX's current version, defaults or performance. B
 
 ## Where MuJoCo 4 fits
 
-The [version 4 lesson](mujoco-learning/mujoco4.md) connects changes to problems: speculative contacts to fast thin-object encounters, plasticity to history dependence, Studio to inspection, and batching to throughput. Understand the question before selecting a capability.
+The [version 4 lesson](mujoco-learning/mujoco4.md) connects changes to problems: speculative contacts to fast thin-object encounters, plasticity to history dependence, Studio to inspection, and batching to throughput. Understand the question before selecting a capability. For [native island sleeping](mujoco-learning/sleeping.md) (introduced in 3.4.0 and tracked to 4.0.1), a dedicated bilingual reader collects the official links and paragraph-by-paragraph English–Chinese excerpts.
 
 As checked on **2026-11-13**, the official stable release is [4.0.1](https://github.com/google-deepmind/mujoco/releases/tag/4.0.1). The existing [detailed courses](learn/mujoco/docs/curriculum.md) retain a **3.15.0** source-reading baseline. They are not relabeled as validated 4.0 runtime experiments.
 
@@ -58,6 +58,7 @@ Sim Learning and the independent courses retain their original text, primarily i
 mujoco-learning/step
 mujoco-learning/contact
 mujoco-learning/mujoco4
+mujoco-learning/sleeping
 mujoco-learning/performance
 mujoco-learning/diagnosis
 Foundations and solver guide <learn/sim/README>

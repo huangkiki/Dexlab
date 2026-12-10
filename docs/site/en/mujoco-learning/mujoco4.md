@@ -27,7 +27,7 @@ Inspection tools help reveal state. Rendering quality alone does not validate co
 
 ## Separate the 4.0 delta from the 3.x journey
 
-The new `mujoco.batch` API arrived in **3.17.0**. MJX, MuJoCo Warp, multi-point contacts and sleeping also have their own 3.x histories. A “3.0 to 4.0” overview does not mean every capability debuted in 4.0.0. The next lesson separates batch throughput from single-instance latency. [Per-release changelog](https://mujoco.readthedocs.io/en/4.0.0/changelog.html)
+The new `mujoco.batch` API arrived in **3.17.0**. MJX, MuJoCo Warp, multi-point contacts and [native island sleeping (introduced in 3.4.0; bilingual reader)](sleeping.md) also have their own 3.x histories. A “3.0 to 4.0” overview does not mean every capability debuted in 4.0.0. The [performance lesson](performance.md) separates batch throughput from single-instance latency. [Per-release changelog](https://mujoco.readthedocs.io/en/4.0.0/changelog.html)
 
 <details class="explanation"><summary>Compatibility changes worth reading before migration</summary>
 <p>Python 3.10 is no longer supported. Upgrading the old monolithic package involves moved files; follow official installation instructions. Flexcomp replaces the old composite/cable path, and Studio import paths changed. Version 4.0.0 also corrected RK4 orientation integration for ball/free joints and changed tendon sidesite semantics, potentially changing existing trajectories.</p>
@@ -39,4 +39,4 @@ The new `mujoco.batch` API arrived in **3.17.0**. MJX, MuJoCo Warp, multi-point 
 
 <details><summary>If the current problem is delayed control messages, should speculative contacts be the first change?</summary><p>There is no direct basis for that choice. Measure message timing, control updates and physics steps first. Speculative contacts becomes relevant when evidence points to within-step crossings or its corresponding collision mechanism. Connect a new feature to the actual bottleneck.</p></details>
 
-Read more: [Version and evidence baseline](../learn/mujoco/docs/versions.md) · [Flex and elasticity](../learn/mujoco/docs/flex-and-elasticity.md) · [Recording and replay](../learn/mujoco/docs/recording-and-replay.md)
+Read more: [Native island sleeping (bilingual reader)](sleeping.md) · [Version and evidence baseline](../learn/mujoco/docs/versions.md) · [Flex and elasticity](../learn/mujoco/docs/flex-and-elasticity.md) · [Recording and replay](../learn/mujoco/docs/recording-and-replay.md)

@@ -36,7 +36,7 @@
 
 ## MuJoCo 4 从哪里看
 
-[MuJoCo 4 更新课](mujoco-learning/mujoco4.md)把发布变化与旧知识连接起来：speculative contacts 对应高速薄物体，塑性对应历史依赖，Studio 对应观察与调试，批量执行对应吞吐量。先理解问题，再选择能力。
+[MuJoCo 4 更新课](mujoco-learning/mujoco4.md)把发布变化与旧知识连接起来：speculative contacts 对应高速薄物体，塑性对应历史依赖，Studio 对应观察与调试，批量执行对应吞吐量。先理解问题，再选择能力。对于从 3.4.0 演进至 4.0.1 的[原生岛屿休眠机制](mujoco-learning/sleeping.md)，另提供官方原文链接索引与逐段中英对照精读。
 
 截至 **2026-11-13**，官方稳定版为 [4.0.1](https://github.com/google-deepmind/mujoco/releases/tag/4.0.1)。现有[深入课程](learn/mujoco/docs/curriculum.md)仍保留 **3.15.0** 的固定源码阅读基线；它们不会被标成已完成 4.0 运行验证。
 
@@ -58,6 +58,7 @@
 mujoco-learning/step
 mujoco-learning/contact
 mujoco-learning/mujoco4
+mujoco-learning/sleeping
 mujoco-learning/performance
 mujoco-learning/diagnosis
 共同基础与 Solver 教程 <learn/sim/README>

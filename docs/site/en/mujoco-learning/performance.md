@@ -35,4 +35,4 @@ Retain task outcomes and key physical quantities. Dropped contacts, missing obse
 
 In one actual scene, determine whether physics, control updates and rendering share a blocking path. Distinguish computation, waiting for data and display latency before choosing the next optimization.
 
-Read more: [Sensors and sampling](../learn/mujoco/docs/sensors-and-sampling.md) · [Rendering and viewers](../learn/mujoco/docs/rendering-and-viewer.md) · [Backends and differentiation](../learn/mujoco/docs/backends-and-differentiation.md)
+Read more: [Native island sleeping (bilingual reader)](sleeping.md) · [Sensors and sampling](../learn/mujoco/docs/sensors-and-sampling.md) · [Rendering and viewers](../learn/mujoco/docs/rendering-and-viewer.md) · [Backends and differentiation](../learn/mujoco/docs/backends-and-differentiation.md)

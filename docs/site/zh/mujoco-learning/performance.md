@@ -35,4 +35,4 @@
 
 先查一个实际场景的物理步、控制更新与渲染是否在同一阻塞路径上，再决定优化对象。把“物理计算慢”“等待数据”“显示慢”分开，下一次修改才有明确目标。
 
-继续读：[传感与采样](../learn/mujoco/docs/sensors-and-sampling.md) · [渲染与查看器](../learn/mujoco/docs/rendering-and-viewer.md) · [后端与微分边界](../learn/mujoco/docs/backends-and-differentiation.md)
+继续读：[原生岛屿休眠（原文中英对照）](sleeping.md) · [传感与采样](../learn/mujoco/docs/sensors-and-sampling.md) · [渲染与查看器](../learn/mujoco/docs/rendering-and-viewer.md) · [后端与微分边界](../learn/mujoco/docs/backends-and-differentiation.md)

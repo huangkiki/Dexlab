@@ -23,7 +23,7 @@
     <aside class="lesson-rail">
       <details class="chapter-menu" open>
         <summary>{{ 'MuJoCo 学习路线' if zh else 'MuJoCo learning route' }}</summary>
-        <div class="progress-info" data-enhanced hidden><span id="read-count" aria-live="polite"></span><progress id="read-progress" max="6" value="0" aria-label="{{ '阅读进度' if zh else 'Reading progress' }}"></progress></div>
+        <div class="progress-info" data-enhanced hidden><span id="read-count" aria-live="polite"></span><progress id="read-progress" max="{{ learning_lessons|length }}" value="0" aria-label="{{ '阅读进度' if zh else 'Reading progress' }}"></progress></div>
         <nav aria-label="{{ '课程目录' if zh else 'Course contents' }}"><ol>
           {% for lesson in learning_lessons %}
           <li><a href="{{ pathto(lesson[0]) }}" data-lesson-link="{{ lesson[0] }}"{% if loop.index0 == learning_index %} aria-current="page"{% endif %}><span class="lesson-number">{{ loop.index }}</span><span>{{ lesson[label_index] }}<small class="read-state" hidden>{{ '已读' if zh else 'Read' }}</small></span></a></li>
