@@ -12,6 +12,8 @@ from pathlib import Path
 from dexlab.roboapi_poke import (
     PokeSession,
     RoboApiClient,
+    validate_dual_output,
+    validate_dual_state,
     validate_output,
     validate_state,
 )
@@ -122,6 +124,13 @@ class RoboApiPokeTests(unittest.TestCase):
             validate_output([[0, 0, 0, 0, 0, 0, 1, 0.5]]),
             [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.5]],
         )
+        dual_ok = [0.2, 0.3, 0.35, 1, 0, 0, 0, 1, 0, 1.0, 0.2, -0.3, 0.35, 1, 0, 0, 0, 1, 0, 1.0]
+        self.assertEqual(len(validate_dual_state(dual_ok)), 20)
+        self.assertEqual(len(validate_dual_output([dual_ok])[0]), 20)
+        bad_dual = list(dual_ok)
+        bad_dual[3:9] = [1, 0, 0, 1, 0, 0]  # non-orthogonal rot6d
+        with self.assertRaises(ValueError):
+            validate_dual_state(bad_dual)
 
     def test_models_schema_and_session_roundtrip(self):
         self.assertEqual(self.client.models(), [{"id": "poke-aurora-preview"}])

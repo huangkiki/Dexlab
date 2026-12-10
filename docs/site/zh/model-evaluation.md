@@ -19,7 +19,7 @@ DexLab 面向通用操作模型、VLA/WAM、Agent-as-policy 与远程机器人 A
 
 ## 当前状态
 
-仓库已经具备任务场景、原生观测、独立评分、失败保留和离线证据链；远程模型执行器和公开 leaderboard 仍在建设中。当前可以申请小范围 pilot，但不能把仓库内脚本化案例视为一个外部模型的已测成绩。
+仓库已经具备任务场景、原生观测、独立评分、失败保留、离线证据链，以及首个 `local / unverified` 无头 RoboAPI 抓取保持闭环 pilot（MuJoCo 中的 `roboapi-block-grasp-hold-v1`，含独立四层评分与不含密钥的证据清单，见 [Poke RoboAPI 适配文档](https://github.com/huangkiki/Dexlab/blob/main/docs/roboapi-poke.zh-CN.md)）。其余接触丰富任务的观测/动作映射、官方远程评测、真机 sim-to-real 与公开 leaderboard 仍明确待建；本地或 mock 闭环示例不构成外部模型的官方榜单成绩。
 
 [申请模型评测 pilot](https://github.com/huangkiki/Dexlab/issues/new?template=model-evaluation.md&title=%5BModel+eval%5D+) · [查看现有实验](experiments.md) · [复算一组证据](quickstart.md)
 

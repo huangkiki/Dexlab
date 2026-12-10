@@ -8,7 +8,10 @@ DexLab 的 Poke RoboAPI 适配层把策略调用与具体仿真任务解耦。�
 - `PokeSession`：维护 `session_id`、`next_turn`、上一轮 assistant 消息和 tool 回执，下一轮请求不会丢失执行历史。
 - 输入校验：8 维状态、归一化 xyzw 四元数、夹爪 `[0,1]`、PNG/JPEG 图像。
 - 输出校验：非空动作块，每行 8 维，有限数值，四元数归一化，夹爪范围容差。
-- `inspect.py`：`models` / `schema` / `infer` 三个只读或单次推理命令。
+- `poke_cli.py`：`models` / `schema` / `infer` 三个只读或单次推理命令。
+- `src/dexlab/roboapi_closed_loop.py` 与 `demos/roboapi-poke/closed_loop_demo.py`：首个无头 **RoboAPI → 6-DOF 法兰与 Robotiq 2F-85 平行夹爪控制器 → MuJoCo（`roboapi-block-grasp-hold-v1`）→ 独立四层评分器** 闭环运行器。对齐 Poke 单臂 UR+2F-85 坐标系（`quat=[0,1,0,0]`、`+Z_EE` 朝下、沿 `X_EE` 开合、重力补偿、等距鱼眼或透视腕部 RGB），启动前校验版本化任务绑定（`dexlab-roboapi-binding-v2`）与实时/mock schema，强制执行工作空间与单步位移/转角上限，以 30 Hz（精确 `dt = 1/600 s`、20 物理子步）推进真实 MuJoCo 物理并读回接触力，保留全部失败与无效尝试，输出不含 API key 的可复现证据包（`manifest.json`、`trace.npz`、`attempts.json`、`score.json`）。
+- `src/dexlab/roboapi_dual_loop.py`：面向 YAM 双臂（`robot="yam"`、20 维 `rot6d` 状态、3 路 4:3 RGB `[head, left_wrist, right_wrist]`）的无头闭环运行器，覆盖双臂抬箱、布料折半、双手交接与双物协同，配套独立四层评分器。
+- `tests/test_roboapi_closed_loop.py`：基于本地 mock server 的确定性离线测试，覆盖真实 MuJoCo 物理步进、多轮会话延续、`completed != task_success`（`noop` 判为任务失败）、非法四元数/夹爪、工作空间与跳变拦截、HTTP 500 API 故障、实时/mock schema 不匹配、YAM 双臂环境及密钥零落盘检查。
 
 API key 仅从 `POKE_ROBOAPI_KEY` 读取，不写入日志、配置文件或仓库。
 
@@ -91,6 +94,7 @@ OVRTX 用于高质量 RGB/合成数据回放，不负责物理。物理步进仍
 
 | 任务 | solver 与版本 | 关键参数/实现 | 冻结阈值 | 渲染与 RoboAPI 状态 |
 | --- | --- | --- | --- | --- |
+| 方块抓取保持 pilot（`roboapi-block-grasp-hold-v1`） | MuJoCo 3.11.0 CPU（`implicitfast`、椭圆摩擦锥、`condim=4`） | 40 mm 64 g 方块、重力补偿 6-DOF 法兰 PD（`+Z_EE` 朝下、`163 mm` 垫片偏置）+ 85 mm 平行夹爪、30 Hz（`dt=1/600 s`）、工作空间与步长上限 | 离桌 ≥ 80 mm、双指持续保持 ≥ 1.0 s、漂移 ≤ 15 mm、穿透 ≤ 2.5 mm、零隐藏支撑 | MuJoCo EGL 等距鱼眼/透视腕部 RGB；**已实现 local/unverified 闭环 pilot**（mock 与在线 HTTP 已验证；正式远程榜待建设） |
 | Wuji 双指夹球 | MuJoCo 3.17.0 CPU，SDF，implicit-sampled-PD | 20 g 球，v4 合成抗扭接触，步长/控制周期来自 protocol | 两秒保持位移 ≤ 2 mm，主动释放，负例 | MuJoCo 记录回放；RoboAPI 执行映射待接入 |
 | 苹果抓梗 | MuJoCo 3.11.0 / SuperDex 1.0.0 FP64，SDF–SDF | OpenArm 双臂 + Wuji，已知位姿、IK、脚本关节目标 | 14 s 抓持、间隙、两指连续支撑、穿透、动量平衡 | MuJoCo 记录/OVRTX 回放；RoboAPI 映射待接入 |
 | 海绵擦拭 | RSS 固定 `23417de`；Newton 1.6 / MuJoCo/MJWarp 3.12 / SuperDex 1.0 FP32 | latch 柔顺辅助、60 Hz、16 刚体子步、2 SuperDex 步 | 清洁率 ≥ 90%、峰值力/压力、归位误差，无辅助对照保留失败 | tiled + OVRTX 回放；RoboAPI 映射待接入 |

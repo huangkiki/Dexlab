@@ -113,6 +113,7 @@
 ## 按需要继续
 
 - [全部实验](docs/site/zh/experiments.md)
+- [RoboAPI 闭环 pilot（本地未核验，仅 MuJoCo 抓取保持示例；其余任务、正式榜与真机待建）](docs/roboapi-poke.zh-CN.md)
 - [研究导读](docs/site/_static/research/dexterous-simulation.html)
 - [仿真学习](docs/site/zh/learning.md)
 

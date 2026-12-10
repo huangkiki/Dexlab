@@ -19,7 +19,7 @@ See [visual goal-signal auditing](mask-conditioned-gcrl.md) for the boundary bet
 
 ## Current status
 
-The repository already contains task scenes, native observations, independent scoring, retained failures, and offline evidence records. The remote model executor and public leaderboard are still being built. Scoped pilot requests are welcome, but a scripted example in this repository is not a measured score for an external model.
+The repository already contains task scenes, native observations, independent scoring, retained failures, offline evidence records, and a first `local / unverified` headless RoboAPI closed-loop grasp-and-hold pilot (`roboapi-block-grasp-hold-v1` in MuJoCo with independent 4-layer scoring and credential-safe manifests; see [Poke RoboAPI adapter](https://github.com/huangkiki/Dexlab/blob/main/docs/roboapi-poke.md)). Other documented contact-rich tasks, hosted official evaluation, real-robot sim-to-real claims, and the public leaderboard remain explicitly pending; a local or mock-server pilot is not a measured leaderboard score for an external model.
 
 [Request a model-evaluation pilot](https://github.com/huangkiki/Dexlab/issues/new?template=model-evaluation.md&title=%5BModel+eval%5D+) · [Browse experiments](experiments.md) · [Rescore one evidence pair](quickstart.md)
 

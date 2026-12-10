@@ -55,6 +55,7 @@ Updated 2026-12-09 · Not an overall rank · ● tested · † invalid · Inclin
 - **Cutting is checked beyond the animation:** tofu and banana records verify piece connectivity, contact impulse and independent motion.
 - **A grasp is not a fold:** cloth experiments score deformation, penetration, residual motion and release separately.
 - **Incline contact:** [ten engine profiles](https://huangkiki.github.io/Dexlab/en/latest/visual-comparisons.html#incline-results) run the same nine cases. Each result retains its pass, failure or invalid status.
+- **RoboAPI closed-loop pilot (local/unverified):** [Poke RoboAPI adapter and headless MuJoCo grasp-and-hold runner](docs/roboapi-poke.md) separates API completion from environment qualification, physics validity and task success; other tasks, official leaderboard scoring and real-robot sim-to-real remain pending.
 
 [Browse all experiments →](https://huangkiki.github.io/Dexlab/en/latest/experiments.html)
 

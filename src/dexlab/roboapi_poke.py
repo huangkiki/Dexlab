@@ -21,6 +21,8 @@ from typing import Any, Iterable, Sequence
 
 DEFAULT_BASE_URL = "https://api.pokebot.com/v1"
 STATE_LENGTH = 8
+DUAL_STATE_LENGTH = 20
+DUAL_ARM_STRIDE = 10
 GRIPPER_INDEX = 7
 QUATERNION_SLICE = slice(3, 7)
 
@@ -72,6 +74,66 @@ def validate_output(output: Any) -> list[list[float]]:
     return rows
 
 
+def _validate_rot6d(values: Sequence[float], *, label: str, exc_cls: type[Exception]) -> None:
+    c1 = values[0:3]
+    c2 = values[3:6]
+    n1 = math.sqrt(sum(v * v for v in c1))
+    n2 = math.sqrt(sum(v * v for v in c2))
+    dot = sum(a * b for a, b in zip(c1, c2))
+    if not (math.isclose(n1, 1.0, abs_tol=1e-2) and math.isclose(n2, 1.0, abs_tol=1e-2)):
+        raise exc_cls(f"{label} rot6d columns must have unit length")
+    if abs(dot) > 1e-2:
+        raise exc_cls(f"{label} rot6d columns must be mutually orthogonal")
+
+
+def validate_dual_state(state: Sequence[float]) -> list[float]:
+    values = [float(value) for value in state]
+    if len(values) != DUAL_STATE_LENGTH:
+        raise ValueError(f"dual-arm state must contain {DUAL_STATE_LENGTH} numbers, got {len(values)}")
+    if not all(math.isfinite(value) for value in values):
+        raise ValueError("dual-arm state must contain only finite numbers")
+    for arm_name, offset in (("left", 0), ("right", DUAL_ARM_STRIDE)):
+        arm = values[offset : offset + DUAL_ARM_STRIDE]
+        _validate_rot6d(arm[3:9], label=f"{arm_name} arm state", exc_cls=ValueError)
+        if not 0.0 <= arm[9] <= 1.0:
+            raise ValueError(f"{arm_name} arm gripper value must be in [0, 1]")
+    return values
+
+
+def validate_dual_output(output: Any) -> list[list[float]]:
+    if not isinstance(output, list) or not output:
+        raise PokeProtocolError("execute_actions output must be a nonempty list")
+    rows: list[list[float]] = []
+    for row in output:
+        if not isinstance(row, list) or len(row) != DUAL_STATE_LENGTH:
+            raise PokeProtocolError(
+                f"each dual-arm action row must contain {DUAL_STATE_LENGTH} numbers"
+            )
+        values = [float(value) for value in row]
+        if not all(math.isfinite(value) for value in values):
+            raise PokeProtocolError("dual-arm action rows must contain only finite numbers")
+        for arm_name, offset in (("left", 0), ("right", DUAL_ARM_STRIDE)):
+            arm = values[offset : offset + DUAL_ARM_STRIDE]
+            _validate_rot6d(arm[3:9], label=f"{arm_name} arm action", exc_cls=PokeProtocolError)
+            if not -0.05 <= arm[9] <= 1.05:
+                raise PokeProtocolError(f"{arm_name} arm action gripper value is outside allowed range")
+        rows.append(values)
+    return rows
+
+
+def validate_any_state(state: Sequence[float], *, state_dim: int | None = None) -> list[float]:
+    dim = state_dim if state_dim is not None else len(state)
+    if dim == DUAL_STATE_LENGTH:
+        return validate_dual_state(state)
+    return validate_state(state)
+
+
+def validate_any_output(output: Any, *, state_dim: int = STATE_LENGTH) -> list[list[float]]:
+    if state_dim == DUAL_STATE_LENGTH:
+        return validate_dual_output(output)
+    return validate_output(output)
+
+
 def _image_data_url(path: str | Path) -> str:
     image = Path(path)
     mime_type = mimetypes.guess_type(image.name)[0]
@@ -81,15 +143,30 @@ def _image_data_url(path: str | Path) -> str:
     return f"data:{mime_type};base64,{encoded}"
 
 
-def _user_message(instruction: str, state: Sequence[float], image_path: str | Path) -> dict[str, Any]:
-    text = json.dumps({"instruction": instruction, "state": validate_state(state)})
-    return {
-        "role": "user",
-        "content": [
-            {"type": "text", "text": text},
-            {"type": "image_url", "image_url": {"url": _image_data_url(image_path)}},
-        ],
-    }
+def _normalize_image_paths(
+    image_path: str | Path | Sequence[str | Path],
+) -> list[Path]:
+    if isinstance(image_path, (str, Path)):
+        return [Path(image_path)]
+    paths = [Path(p) for p in image_path]
+    if not paths:
+        raise ValueError("at least one image path is required")
+    return paths
+
+
+def _user_message(
+    instruction: str,
+    state: Sequence[float],
+    image_path: str | Path | Sequence[str | Path],
+    *,
+    state_dim: int | None = None,
+) -> dict[str, Any]:
+    validated = validate_any_state(state, state_dim=state_dim)
+    text = json.dumps({"instruction": instruction, "state": validated})
+    content: list[dict[str, Any]] = [{"type": "text", "text": text}]
+    for path in _normalize_image_paths(image_path):
+        content.append({"type": "image_url", "image_url": {"url": _image_data_url(path)}})
+    return {"role": "user", "content": content}
 
 
 class RoboApiClient:
@@ -150,8 +227,18 @@ class RoboApiClient:
             raise PokeProtocolError("/models schema did not return an object")
         return payload
 
-    def create_session(self, model_id: str) -> dict[str, Any]:
-        payload, _ = self._request("POST", "/sessions", {"model": model_id})
+    def list_robots(self, model_id: str) -> list[dict[str, Any]]:
+        payload, _ = self._request("GET", f"/models/{model_id}/robots")
+        data = payload.get("data") if isinstance(payload, dict) else None
+        if not isinstance(data, list):
+            raise PokeProtocolError("/models robots did not return a data list")
+        return data
+
+    def create_session(self, model_id: str, *, robot: str | None = None) -> dict[str, Any]:
+        body: dict[str, Any] = {"model": model_id}
+        if robot:
+            body["robot"] = robot
+        payload, _ = self._request("POST", "/sessions", body)
         if not isinstance(payload, dict) or not payload.get("id"):
             raise PokeProtocolError("/sessions did not return a session id")
         return payload
@@ -164,11 +251,12 @@ class RoboApiClient:
         turn: int,
         instruction: str,
         state: Sequence[float],
-        image_path: str | Path,
+        image_path: str | Path | Sequence[str | Path],
         preceding_messages: Iterable[dict[str, Any]] | None = None,
+        state_dim: int | None = None,
     ) -> tuple[dict[str, Any], str | None]:
         messages = list(preceding_messages or [])
-        messages.append(_user_message(instruction, state, image_path))
+        messages.append(_user_message(instruction, state, image_path, state_dim=state_dim))
         payload = {
             "model": model_id,
             "metadata": {"session_id": session_id, "turn": str(turn)},
@@ -193,7 +281,11 @@ class RoboApiClient:
         return payload
 
 
-def parse_actions(response: dict[str, Any]) -> tuple[list[list[float]], dict[str, Any], str]:
+def parse_actions(
+    response: dict[str, Any],
+    *,
+    state_dim: int = STATE_LENGTH,
+) -> tuple[list[list[float]], dict[str, Any], str]:
     """Return the validated action chunk, assistant message, and tool call id."""
 
     try:
@@ -209,37 +301,54 @@ def parse_actions(response: dict[str, Any]) -> tuple[list[list[float]], dict[str
         arguments = json.loads(call["function"]["arguments"])
     except (KeyError, TypeError, json.JSONDecodeError) as error:
         raise PokeProtocolError("execute_actions arguments are not valid JSON") from error
-    output = validate_output(arguments.get("output"))
+    output = validate_any_output(arguments.get("output"), state_dim=state_dim)
     return output, message, call["id"]
 
 
 class PokeSession:
     """Stateful Poke RoboAPI session that owns assistant/tool message history."""
 
-    def __init__(self, client: RoboApiClient, model_id: str):
+    def __init__(
+        self,
+        client: RoboApiClient,
+        model_id: str,
+        *,
+        robot: str | None = None,
+        state_dim: int = STATE_LENGTH,
+    ):
         self.client = client
         self.model_id = model_id
+        self.robot = robot
+        self.state_dim = int(state_dim)
         self.session_id: str | None = None
         self.instruction: str | None = None
         self.next_turn: int | None = None
         self.last_assistant: dict[str, Any] | None = None
         self.last_tool_call_id: str | None = None
         self.last_request_id: str | None = None
+        self.last_warnings: list[Any] = []
+        self.last_metadata: dict[str, Any] = {}
         self._pending_feedback: list[dict[str, Any]] = []
 
     def start(self, instruction: str) -> str:
         if not instruction.strip():
             raise ValueError("task instruction must not be empty")
-        session = self.client.create_session(self.model_id)
+        session = self.client.create_session(self.model_id, robot=self.robot)
         self.session_id = session["id"]
         self.next_turn = int(session.get("next_turn", 1))
         self.instruction = instruction
         self.last_assistant = None
         self.last_tool_call_id = None
+        self.last_warnings = []
+        self.last_metadata = {}
         self._pending_feedback = []
         return self.session_id
 
-    def infer(self, state: Sequence[float], image_path: str | Path) -> list[list[float]]:
+    def infer(
+        self,
+        state: Sequence[float],
+        image_path: str | Path | Sequence[str | Path],
+    ) -> list[list[float]]:
         if self.session_id is None or self.next_turn is None or self.instruction is None:
             raise RuntimeError("start() must be called before infer()")
         response, request_id = self.client.chat_completion(
@@ -250,8 +359,9 @@ class PokeSession:
             state=state,
             image_path=image_path,
             preceding_messages=self._pending_feedback,
+            state_dim=self.state_dim,
         )
-        actions, assistant, tool_call_id = parse_actions(response)
+        actions, assistant, tool_call_id = parse_actions(response, state_dim=self.state_dim)
         try:
             self.next_turn = int(response["metadata"]["next_turn"])
         except (KeyError, TypeError, ValueError) as error:
@@ -259,6 +369,8 @@ class PokeSession:
         self.last_assistant = assistant
         self.last_tool_call_id = tool_call_id
         self.last_request_id = request_id
+        self.last_warnings = list(response.get("warnings") or [])
+        self.last_metadata = dict(response.get("metadata") or {})
         self._pending_feedback = []
         return actions
 

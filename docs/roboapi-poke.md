@@ -8,7 +8,10 @@ The DexLab Poke RoboAPI adapter separates policy calls from task-specific simula
 - `PokeSession`: tracks `session_id`, `next_turn`, the previous assistant message, and tool feedback so later turns retain execution history.
 - Input validation: eight-value state, normalized xyzw quaternion, gripper in `[0,1]`, PNG/JPEG image.
 - Output validation: nonempty action chunk, eight numbers per row, finite values, normalized quaternion, gripper tolerance.
-- `inspect.py`: `models`, `schema`, and `infer` commands.
+- `poke_cli.py`: `models`, `schema`, and `infer` commands.
+- `src/dexlab/roboapi_closed_loop.py` and `demos/roboapi-poke/closed_loop_demo.py`: headless **RoboAPI → 6-DOF flange & Robotiq 2F-85 parallel-gripper controller → MuJoCo (`roboapi-block-grasp-hold-v1`) → independent 4-layer scorer** closed-loop runner. Aligns to the Poke single-arm UR+2F-85 frame (`quat=[0,1,0,0]`, `+Z_EE` downward, `X_EE` opening axis, gravity-compensated control, equidistant fisheye or pinhole wrist RGB), validates the versioned task binding (`dexlab-roboapi-binding-v2`) against both live and simplified model schemas, enforces workspace and per-step motion limits, executes real 30 Hz control steps (`20` substeps at exact `dt = 1/600 s`) with contact force readback, retains all failed/invalid attempts, and emits credential-safe reproducible manifests (`manifest.json`, `trace.npz`, `attempts.json`, `score.json`).
+- `src/dexlab/roboapi_dual_loop.py`: headless dual-arm YAM (`robot="yam"`, 20D `rot6d` state, 3 synced 4:3 RGB cameras `[head, left_wrist, right_wrist]`) closed-loop runner for bimanual box lift, cloth fold, handoff, and two-block coordination with independent 4-layer scoring.
+- `tests/test_roboapi_closed_loop.py`: deterministic local mock-server tests exercising real MuJoCo physics, multi-turn session continuation, `completed != task_success` (`noop` task failure), invalid quaternions/grippers, workspace/step-jump rejections, HTTP 500 API errors, live/mock schema mismatches, dual-arm YAM environments, and credential non-persistence.
 
 The key is read only from `POKE_ROBOAPI_KEY`; it is never written to logs, configuration, or the repository.
 
@@ -91,6 +94,7 @@ This table records implementation identity from existing evidence. Tasks not yet
 
 | Task | Solver and version | Key parameters/implementation | Frozen acceptance | Rendering and RoboAPI status |
 | --- | --- | --- | --- | --- |
+| Grasp-and-hold block pilot (`roboapi-block-grasp-hold-v1`) | MuJoCo 3.11.0 CPU (`implicitfast`, elliptic cone, `condim=4`) | 40 mm 64 g cube, gravity-compensated 6-DOF flange PD (`+Z_EE` down, `163 mm` pad offset) + 85 mm parallel gripper, 30 Hz (`dt=1/600 s`), workspace/step limits | ≥ 80 mm lift clearance, ≥ 1.0 s sustained two-finger hold, ≤ 15 mm drift, ≤ 2.5 mm penetration, zero hidden support | MuJoCo EGL equidistant fisheye / pinhole wrist RGB; **local/unverified closed-loop pilot implemented** (mock & live HTTP verified; official remote leaderboard pending) |
 | Wuji sphere pinch | MuJoCo 3.17.0 CPU, SDF, implicit sampled PD | 20 g sphere, v4 synthetic torsional contact, protocol timestep/control period | two-second hold ≤ 2 mm, active release, negative controls | MuJoCo recorded replay; execution mapping pending |
 | Apple-stem grasp | MuJoCo 3.11.0 / SuperDex 1.0.0 FP64, SDF–SDF | OpenArm arms + Wuji, known pose, IK, scripted joint targets | 14 s grasp, clearance, two-pad support, penetration, momentum | MuJoCo recorded / OVRTX replay; mapping pending |
 | Sponge wiping | RSS `23417de`; Newton 1.6 / MuJoCo/MJWarp 3.12 / SuperDex 1.0 FP32 | compliant latch, 60 Hz, 16 rigid substeps, 2 SuperDex steps | cleaning ≥ 90%, peak force/pressure, return error, unassisted failures retained | tiled + OVRTX replay; mapping pending |
